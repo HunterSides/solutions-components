@@ -8,8 +8,6 @@ src\assets\t9n\crowdsource-manager
 src\assets\t9n\crowdsource-reporter
 src\assets\t9n\delete-button
 src\assets\t9n\edit-card
-src\assets\t9n\feature-comments
-src\assets\t9n\feature-form-flow-item
 src\assets\t9n\feature-list
 src\assets\t9n\info-card
 src\assets\t9n\instant-apps-export
@@ -25,9 +23,6 @@ src\assets\t9n\instant-apps-splash
 src\assets\t9n\json-editor
 src\assets\t9n\layer-list
 src\assets\t9n\layer-table
-src\assets\t9n\layout-manager
-src\assets\t9n\list-flow-item
-src\assets\t9n\location-flow-item
 src\assets\t9n\map-card
 src\assets\t9n\map-draw-tools
 src\assets\t9n\map-layer-picker

@@ -15,6 +15,7 @@
 | `icon`         | `icon`          | string: The icon to display in the component                                                                                              | `string`               | `undefined` |
 | `ids`          | --              | number[]: The ids that would be deleted                                                                                                   | `any[]`                | `[]`        |
 | `layer`        | --              | esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html               | `FeatureLayer`         | `undefined` |
+| `locale`       | `locale`        | string: Locale to use for translation of stings in the UI                                                                                 | `string`               | `undefined` |
 
 
 ## Events

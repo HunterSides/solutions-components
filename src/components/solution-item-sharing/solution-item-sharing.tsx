@@ -46,9 +46,29 @@ export class SolutionItemSharing {
    */
   @Prop({ mutable: true, reflect: true }) groupId = "";
 
-  @Watch("groupId") itemIdWatchHandler(): void {
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  @Watch("groupId")
+  itemIdWatchHandler(): void {
     const itemEdit = state.getItemInfo(this.groupId);
     this.sharing = itemEdit.groupDetails;
+  }
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
   }
 
   //--------------------------------------------------------------------------

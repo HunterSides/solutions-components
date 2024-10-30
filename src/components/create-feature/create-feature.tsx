@@ -60,6 +60,11 @@ export class CreateFeature {
   @Prop() customizeSubmit?: boolean = false;
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * ISearchConfiguration: Configuration details for the Search widget
    */
   @Prop() searchConfiguration: ISearchConfiguration;
@@ -226,6 +231,15 @@ export class CreateFeature {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
+
   /**
    * Called each time the mapView prop is changed.
    */

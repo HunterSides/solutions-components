@@ -68,6 +68,11 @@ export class DeleteButton {
    */
   @Prop() layer: __esri.FeatureLayer;
 
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -121,6 +126,14 @@ export class DeleteButton {
   @Watch("layer")
   async layerWatchHandler(): Promise<void> {
     this._setDeleteEnabled();
+  }
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
   }
 
   //--------------------------------------------------------------------------
@@ -243,6 +256,7 @@ export class DeleteButton {
         id="solution-delete-dialog"
         ids={this.ids}
         layer={this.layer}
+        locale={this.locale}
         onDeleteDialogClose={() => this._confirmDelete = false}
         open={this._confirmDelete}
       />

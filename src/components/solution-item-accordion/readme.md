@@ -7,9 +7,10 @@
 
 ## Properties
 
-| Property        | Attribute | Description                                   | Type              | Default |
-| --------------- | --------- | --------------------------------------------- | ----------------- | ------- |
-| `templateInfos` | --        | ITemplateInfo[]: Collection of template infos | `ITemplateInfo[]` | `[]`    |
+| Property        | Attribute | Description                                               | Type              | Default     |
+| --------------- | --------- | --------------------------------------------------------- | ----------------- | ----------- |
+| `locale`        | `locale`  | string: Locale to use for translation of stings in the UI | `string`          | `undefined` |
+| `templateInfos` | --        | ITemplateInfo[]: Collection of template infos             | `ITemplateInfo[]` | `[]`        |
 
 
 ## Dependencies

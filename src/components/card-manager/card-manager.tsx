@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, Host, h, Listen, Prop, State, Event, EventEmitter } from "@stencil/core";
+import { Component, Element, Host, h, Listen, Prop, State, Event, EventEmitter, Watch } from "@stencil/core";
 import CardManager_T9n from "../../assets/t9n/card-manager/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { queryFeaturesByID } from "../../utils/queryUtils";
@@ -58,6 +58,11 @@ export class CardManager {
    * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
    */
   @Prop({ mutable: true }) layer: __esri.FeatureLayer;
+
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
 
   /**
    * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
@@ -137,6 +142,14 @@ export class CardManager {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //
@@ -232,6 +245,7 @@ export class CardManager {
                 graphics={this._graphics}
                 isLoading={this._cardLoading}
                 isMobile={this.isMobile}
+                locale={this.locale}
                 mapView={this.mapView}
               />
             </div>
@@ -292,6 +306,7 @@ export class CardManager {
       <div>
         {this._showCreateFeatureComponent && <create-feature
           customizeSubmit
+          locale={this.locale}
           mapView={this.mapView}
           onDrawComplete={() => { this._showSubmitBtn = true }}
           onEditingAttachment={(evt) => { this._showSubmitBtn = !evt.detail }}

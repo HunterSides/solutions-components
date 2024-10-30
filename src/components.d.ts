@@ -5,11 +5,11 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, ELayoutMode, IBasemapConfig, IConsentResponse, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
+import { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IConsentResponse, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
 import { IReportingOptions as IReportingOptions1 } from "./components";
 import { ILayerItemsHash } from "./components/layer-list/layer-list";
 import { UserSession } from "@esri/solution-common";
-export { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, ELayoutMode, IBasemapConfig, IConsentResponse, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
+export { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IConsentResponse, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
 export { IReportingOptions as IReportingOptions1 } from "./components";
 export { ILayerItemsHash } from "./components/layer-list/layer-list";
 export { UserSession } from "@esri/solution-common";
@@ -49,6 +49,10 @@ export namespace Components {
           * @returns Promise resolving with the translated unit
          */
         "getTranslatedUnit": (unit: string) => Promise<string>;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * number: The component's maximum selectable value.
          */
@@ -92,6 +96,10 @@ export namespace Components {
          */
         "layer": __esri.FeatureLayer;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView": __esri.MapView;
@@ -117,6 +125,10 @@ export namespace Components {
           * Initialize and return the telemetry instance if consent has been granted
          */
         "getInstance": () => Promise<Telemetry | undefined>;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * string[]: Any ids for the analytics configured to receive events from the telemety instance
          */
@@ -147,6 +159,10 @@ export namespace Components {
           * boolean: When true the application will be in mobile mode, controls the mobile or desktop view
          */
         "isMobile": boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -183,6 +199,10 @@ export namespace Components {
           * boolean: Set this to true when have a custom submit button in the app. This will hide the header and footer elements of the editor and user needs to execute the submit method manually.
          */
         "customizeSubmit"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -305,6 +325,10 @@ export namespace Components {
           * boolean: When true a introduction window has been enabled in the consuming application. Also when true a floating button will be shown in the lower right of the window that will emit an event when clicked that the consuming application can respond to that will open the introduction window.
          */
         "introductionWindowEnabled": boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * IMapInfo[]: array of map infos (name and id)
          */
@@ -432,6 +456,10 @@ export namespace Components {
          */
         "level": string;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * string: The text that will display at the top of the landing page
          */
         "loginTitle": string;
@@ -519,6 +547,10 @@ export namespace Components {
           * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
          */
         "layer": __esri.FeatureLayer;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
     }
     interface DeleteDialog {
         /**
@@ -529,6 +561,10 @@ export namespace Components {
           * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
          */
         "layer": __esri.FeatureLayer;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * boolean: When true the delete dialog will be displayed
          */
@@ -548,6 +584,10 @@ export namespace Components {
          */
         "graphics": __esri.Graphic[];
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView": __esri.MapView;
@@ -555,8 +595,6 @@ export namespace Components {
           * When true the component is displayed
          */
         "open": boolean;
-    }
-    interface FeatureComments {
     }
     interface FeatureDetails {
         /**
@@ -571,6 +609,10 @@ export namespace Components {
           * ILayerItemsHash: LayerDetailsHash for each layer in the map
          */
         "layerItemsHash": ILayerItemsHash;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -597,8 +639,6 @@ export namespace Components {
          */
         "toggleListView": () => Promise<void>;
     }
-    interface FeatureFormFlowItem {
-    }
     interface FeatureList {
         /**
           * boolean: If true will consider the FeatureFilter applied on the layerview
@@ -612,6 +652,10 @@ export namespace Components {
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight and zoom to the extent of the feature geometry
          */
         "highlightOnMap"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -667,8 +711,6 @@ export namespace Components {
          */
         "whereClause"?: string;
     }
-    interface FeaturesFlowItem {
-    }
     interface FloorFilter {
         /**
           * boolean: when true the Floor Filter widget will be available
@@ -718,6 +760,10 @@ export namespace Components {
          */
         "isMobile": boolean;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView": __esri.MapView;
@@ -766,6 +812,10 @@ export namespace Components {
          */
         "instanceid": any;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * Frees the editor events and memory; to be called when the web component is no longer needed.  Because the component lifecycle doesn't include an "onDestroy" event (@see https://stenciljs.com/docs/component-lifecycle#disconnectedcallback) and TypeScript/JavaScript does automatic garbage collection without a callback hook until ES2021 (@see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/FinalizationRegistry), this cleanup call needs to be called manually.
          */
         "prepareForDeletion": () => Promise<void>;
@@ -794,6 +844,10 @@ export namespace Components {
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */
         "layers": string[];
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -870,6 +924,10 @@ export namespace Components {
          */
         "isMobile": boolean;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * boolean: when true the map is hidden and map specific controls should be hidden
          */
         "mapHidden": boolean;
@@ -913,12 +971,6 @@ export namespace Components {
           * number: default scale to zoom to when zooming to a single point feature
          */
         "zoomToScale": number;
-    }
-    interface LayoutManager {
-    }
-    interface ListFlowItem {
-    }
-    interface LocationFlowItem {
     }
     interface MapCard {
         /**
@@ -997,6 +1049,10 @@ export namespace Components {
           * When true the component will render an optimized view for mobile devices
          */
         "isMobile": boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * IMapInfo: key configuration details about the current map
          */
@@ -1093,6 +1149,10 @@ export namespace Components {
          */
         "graphics": __esri.Graphic[];
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView": __esri.MapView;
@@ -1162,6 +1222,10 @@ export namespace Components {
          */
         "isMobile": boolean;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView": __esri.MapView;
@@ -1221,6 +1285,10 @@ export namespace Components {
           * boolean: when true map list will shown in half width.
          */
         "isMapLayout"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * IMapInfo[]: array of map infos (name and id)
          */
@@ -1407,6 +1475,10 @@ export namespace Components {
          */
         "layout": "horizontal" | "vertical";
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView": __esri.MapView;
@@ -1461,6 +1533,10 @@ export namespace Components {
           * @returns Promise resolving when function is done
          */
         "downloadPDF": (webmap: __esri.Map, exportInfos: IExportInfos, removeDuplicates?: boolean, title?: string, initialImageDataUrl?: string) => Promise<void>;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
     }
     interface PublicNotification {
         /**
@@ -1564,8 +1640,6 @@ export namespace Components {
          */
         "sketchPolygonSymbol": __esri.SimpleFillSymbol | any;
     }
-    interface RefineResultsFlowItem {
-    }
     interface RefineSelection {
         /**
           * esri/views/layers/FeatureLayerView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-FeatureLayerView.html
@@ -1608,6 +1682,10 @@ export namespace Components {
          */
         "authentication": UserSession;
         "getSpatialReferenceInfo": () => Promise<ISolutionSpatialReferenceInfo>;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         "saveSolution": () => Promise<void>;
         "serializedAuthentication": string;
         /**
@@ -1640,6 +1718,10 @@ export namespace Components {
          */
         "itemId": string;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * Contains the organization based variables
          */
         "organizationVariables": string;
@@ -1650,6 +1732,10 @@ export namespace Components {
     }
     interface SolutionItemAccordion {
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
+        /**
           * ITemplateInfo[]: Collection of template infos
          */
         "templateInfos": ITemplateInfo[];
@@ -1659,6 +1745,10 @@ export namespace Components {
           * A template's itemId.
          */
         "itemId": string;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
     }
     interface SolutionItemIcon {
         /**
@@ -1680,8 +1770,16 @@ export namespace Components {
           * A template's groupId.
          */
         "groupId": string;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
     }
     interface SolutionOrganizationVariables {
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * Contains the public value for this component.
          */
@@ -1696,6 +1794,10 @@ export namespace Components {
           * A template's itemId. This is used to get the correct model from a store in the json-editor
          */
         "itemId": string;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
     }
     interface SolutionSpatialRef {
         /**
@@ -1719,6 +1821,10 @@ export namespace Components {
           * List of services the spatial reference should apply to
          */
         "featureServices": IFeatureServiceEnabledStatus[];
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
     }
     interface SolutionTemplateData {
         /**
@@ -1729,6 +1835,10 @@ export namespace Components {
           * A template's itemId. This is used to get the correct model from a store in the json-editor
          */
         "itemId": string;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         "organizationVariables": string;
         /**
           * Contains the solution based variables
@@ -1740,6 +1850,10 @@ export namespace Components {
         "varsOpen": boolean;
     }
     interface SolutionVariables {
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * Contains the public value for this component.
          */
@@ -1764,6 +1878,10 @@ export namespace Components {
           * Returns the current spatial reference description. (Exposes protected variable `spatialRef` for testing.)
          */
         "getSpatialRef": () => Promise<ISpatialRefRepresentation>;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale": string;
         /**
           * Contains the public value for this component, which is a wkid or a wkt.
          */
@@ -1862,10 +1980,6 @@ export interface LayerListCustomEvent<T> extends CustomEvent<T> {
 export interface LayerTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLLayerTableElement;
-}
-export interface LayoutManagerCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLLayoutManagerElement;
 }
 export interface MapCardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2139,12 +2253,6 @@ declare global {
         prototype: HTMLEditCardElement;
         new (): HTMLEditCardElement;
     };
-    interface HTMLFeatureCommentsElement extends Components.FeatureComments, HTMLStencilElement {
-    }
-    var HTMLFeatureCommentsElement: {
-        prototype: HTMLFeatureCommentsElement;
-        new (): HTMLFeatureCommentsElement;
-    };
     interface HTMLFeatureDetailsElementEventMap {
         "loadingStatus": boolean;
         "commentSelect": __esri.Graphic;
@@ -2166,12 +2274,6 @@ declare global {
         prototype: HTMLFeatureDetailsElement;
         new (): HTMLFeatureDetailsElement;
     };
-    interface HTMLFeatureFormFlowItemElement extends Components.FeatureFormFlowItem, HTMLStencilElement {
-    }
-    var HTMLFeatureFormFlowItemElement: {
-        prototype: HTMLFeatureFormFlowItemElement;
-        new (): HTMLFeatureFormFlowItemElement;
-    };
     interface HTMLFeatureListElementEventMap {
         "featureSelect": __esri.Graphic;
     }
@@ -2188,12 +2290,6 @@ declare global {
     var HTMLFeatureListElement: {
         prototype: HTMLFeatureListElement;
         new (): HTMLFeatureListElement;
-    };
-    interface HTMLFeaturesFlowItemElement extends Components.FeaturesFlowItem, HTMLStencilElement {
-    }
-    var HTMLFeaturesFlowItemElement: {
-        prototype: HTMLFeaturesFlowItemElement;
-        new (): HTMLFeaturesFlowItemElement;
     };
     interface HTMLFloorFilterElementEventMap {
         "facilityChanged": string;
@@ -2273,35 +2369,6 @@ declare global {
     var HTMLLayerTableElement: {
         prototype: HTMLLayerTableElement;
         new (): HTMLLayerTableElement;
-    };
-    interface HTMLLayoutManagerElementEventMap {
-        "layoutChanged": ELayoutMode;
-    }
-    interface HTMLLayoutManagerElement extends Components.LayoutManager, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLLayoutManagerElementEventMap>(type: K, listener: (this: HTMLLayoutManagerElement, ev: LayoutManagerCustomEvent<HTMLLayoutManagerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLLayoutManagerElementEventMap>(type: K, listener: (this: HTMLLayoutManagerElement, ev: LayoutManagerCustomEvent<HTMLLayoutManagerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLLayoutManagerElement: {
-        prototype: HTMLLayoutManagerElement;
-        new (): HTMLLayoutManagerElement;
-    };
-    interface HTMLListFlowItemElement extends Components.ListFlowItem, HTMLStencilElement {
-    }
-    var HTMLListFlowItemElement: {
-        prototype: HTMLListFlowItemElement;
-        new (): HTMLListFlowItemElement;
-    };
-    interface HTMLLocationFlowItemElement extends Components.LocationFlowItem, HTMLStencilElement {
-    }
-    var HTMLLocationFlowItemElement: {
-        prototype: HTMLLocationFlowItemElement;
-        new (): HTMLLocationFlowItemElement;
     };
     interface HTMLMapCardElementEventMap {
         "mapChanged": IMapChange;
@@ -2459,12 +2526,6 @@ declare global {
     var HTMLPublicNotificationElement: {
         prototype: HTMLPublicNotificationElement;
         new (): HTMLPublicNotificationElement;
-    };
-    interface HTMLRefineResultsFlowItemElement extends Components.RefineResultsFlowItem, HTMLStencilElement {
-    }
-    var HTMLRefineResultsFlowItemElement: {
-        prototype: HTMLRefineResultsFlowItemElement;
-        new (): HTMLRefineResultsFlowItemElement;
     };
     interface HTMLRefineSelectionElementEventMap {
         "selectionLoadingChange": boolean;
@@ -2656,19 +2717,13 @@ declare global {
         "delete-button": HTMLDeleteButtonElement;
         "delete-dialog": HTMLDeleteDialogElement;
         "edit-card": HTMLEditCardElement;
-        "feature-comments": HTMLFeatureCommentsElement;
         "feature-details": HTMLFeatureDetailsElement;
-        "feature-form-flow-item": HTMLFeatureFormFlowItemElement;
         "feature-list": HTMLFeatureListElement;
-        "features-flow-item": HTMLFeaturesFlowItemElement;
         "floor-filter": HTMLFloorFilterElement;
         "info-card": HTMLInfoCardElement;
         "json-editor": HTMLJsonEditorElement;
         "layer-list": HTMLLayerListElement;
         "layer-table": HTMLLayerTableElement;
-        "layout-manager": HTMLLayoutManagerElement;
-        "list-flow-item": HTMLListFlowItemElement;
-        "location-flow-item": HTMLLocationFlowItemElement;
         "map-card": HTMLMapCardElement;
         "map-draw-tools": HTMLMapDrawToolsElement;
         "map-fullscreen": HTMLMapFullscreenElement;
@@ -2681,7 +2736,6 @@ declare global {
         "pci-calculator": HTMLPciCalculatorElement;
         "pdf-download": HTMLPdfDownloadElement;
         "public-notification": HTMLPublicNotificationElement;
-        "refine-results-flow-item": HTMLRefineResultsFlowItemElement;
         "refine-selection": HTMLRefineSelectionElement;
         "share-item": HTMLShareItemElement;
         "solution-configuration": HTMLSolutionConfigurationElement;
@@ -2731,6 +2785,10 @@ declare namespace LocalJSX {
           * esri/geometry/Geometry: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Geometry.html
          */
         "geometries"?: __esri.Geometry[];
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         /**
           * number: The component's maximum selectable value.
          */
@@ -2786,6 +2844,10 @@ declare namespace LocalJSX {
          */
         "layer"?: __esri.FeatureLayer;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView"?: __esri.MapView;
@@ -2820,6 +2882,10 @@ declare namespace LocalJSX {
          */
         "firstUseVar": string;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * string[]: Any ids for the analytics configured to receive events from the telemety instance
          */
         "measurementIds": string[];
@@ -2853,6 +2919,10 @@ declare namespace LocalJSX {
           * boolean: When true the application will be in mobile mode, controls the mobile or desktop view
          */
         "isMobile"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -2903,6 +2973,10 @@ declare namespace LocalJSX {
           * boolean: Set this to true when have a custom submit button in the app. This will hide the header and footer elements of the editor and user needs to execute the submit method manually.
          */
         "customizeSubmit"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -3038,6 +3112,10 @@ declare namespace LocalJSX {
          */
         "introductionWindowEnabled"?: boolean;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * IMapInfo[]: array of map infos (name and id)
          */
         "mapInfos"?: IMapInfo[];
@@ -3172,6 +3250,10 @@ declare namespace LocalJSX {
          */
         "level"?: string;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * string: The text that will display at the top of the landing page
          */
         "loginTitle"?: string;
@@ -3268,6 +3350,10 @@ declare namespace LocalJSX {
          */
         "layer"?: __esri.FeatureLayer;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * Emitted on demand when features have been deleted
          */
         "onEditsComplete"?: (event: DeleteButtonCustomEvent<EditType>) => void;
@@ -3281,6 +3367,10 @@ declare namespace LocalJSX {
           * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
          */
         "layer"?: __esri.FeatureLayer;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         /**
           * Emitted on demand when features have been deleted
          */
@@ -3308,6 +3398,10 @@ declare namespace LocalJSX {
          */
         "graphics"?: __esri.Graphic[];
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView"?: __esri.MapView;
@@ -3328,8 +3422,6 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
     }
-    interface FeatureComments {
-    }
     interface FeatureDetails {
         /**
           * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
@@ -3339,6 +3431,10 @@ declare namespace LocalJSX {
           * ILayerItemsHash: LayerDetailsHash for each layer in the map
          */
         "layerItemsHash"?: ILayerItemsHash;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -3372,8 +3468,6 @@ declare namespace LocalJSX {
          */
         "showUserImageInCommentsList"?: boolean;
     }
-    interface FeatureFormFlowItem {
-    }
     interface FeatureList {
         /**
           * boolean: If true will consider the FeatureFilter applied on the layerview
@@ -3387,6 +3481,10 @@ declare namespace LocalJSX {
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight and zoom to the extent of the feature geometry
          */
         "highlightOnMap"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -3440,8 +3538,6 @@ declare namespace LocalJSX {
          */
         "whereClause"?: string;
     }
-    interface FeaturesFlowItem {
-    }
     interface FloorFilter {
         /**
           * boolean: when true the Floor Filter widget will be available
@@ -3494,6 +3590,10 @@ declare namespace LocalJSX {
          */
         "isMobile"?: boolean;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView"?: __esri.MapView;
@@ -3528,6 +3628,10 @@ declare namespace LocalJSX {
          */
         "instanceid"?: any;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * Contains the public value for this component; it is not changed by the editor. When changed, the change overwrites the contents of the editor.
          */
         "value"?: any;
@@ -3541,6 +3645,10 @@ declare namespace LocalJSX {
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */
         "layers"?: string[];
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
@@ -3608,6 +3716,10 @@ declare namespace LocalJSX {
          */
         "isMobile"?: boolean;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * boolean: when true the map is hidden and map specific controls should be hidden
          */
         "mapHidden"?: boolean;
@@ -3655,16 +3767,6 @@ declare namespace LocalJSX {
           * number: default scale to zoom to when zooming to a single point feature
          */
         "zoomToScale"?: number;
-    }
-    interface LayoutManager {
-        /**
-          * Emitted when the layout should change
-         */
-        "onLayoutChanged"?: (event: LayoutManagerCustomEvent<ELayoutMode>) => void;
-    }
-    interface ListFlowItem {
-    }
-    interface LocationFlowItem {
     }
     interface MapCard {
         /**
@@ -3743,6 +3845,10 @@ declare namespace LocalJSX {
           * When true the component will render an optimized view for mobile devices
          */
         "isMobile"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         /**
           * IMapInfo: key configuration details about the current map
          */
@@ -3838,6 +3944,10 @@ declare namespace LocalJSX {
          */
         "graphics"?: __esri.Graphic[];
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView"?: __esri.MapView;
@@ -3922,6 +4032,10 @@ declare namespace LocalJSX {
          */
         "isMobile"?: boolean;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView"?: __esri.MapView;
@@ -3985,6 +4099,10 @@ declare namespace LocalJSX {
           * boolean: when true map list will shown in half width.
          */
         "isMapLayout"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         /**
           * IMapInfo[]: array of map infos (name and id)
          */
@@ -4164,6 +4282,10 @@ declare namespace LocalJSX {
          */
         "layout"?: "horizontal" | "vertical";
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView"?: __esri.MapView;
@@ -4199,6 +4321,10 @@ declare namespace LocalJSX {
           * boolean: Controls the enabled/disabled state of download
          */
         "disabled"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
     }
     interface PublicNotification {
         /**
@@ -4306,8 +4432,6 @@ declare namespace LocalJSX {
          */
         "sketchPolygonSymbol"?: __esri.SimpleFillSymbol | any;
     }
-    interface RefineResultsFlowItem {
-    }
     interface RefineSelection {
         /**
           * esri/views/layers/FeatureLayerView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-FeatureLayerView.html
@@ -4357,6 +4481,10 @@ declare namespace LocalJSX {
           * Credentials for requests, which can be a serialized UserSession
          */
         "authentication"?: UserSession;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         "serializedAuthentication"?: string;
         /**
           * Used to show/hide loading indicator
@@ -4388,6 +4516,10 @@ declare namespace LocalJSX {
          */
         "itemId"?: string;
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * Contains the organization based variables
          */
         "organizationVariables"?: string;
@@ -4398,6 +4530,10 @@ declare namespace LocalJSX {
     }
     interface SolutionItemAccordion {
         /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
+        /**
           * ITemplateInfo[]: Collection of template infos
          */
         "templateInfos"?: ITemplateInfo[];
@@ -4407,6 +4543,10 @@ declare namespace LocalJSX {
           * A template's itemId.
          */
         "itemId"?: string;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
     }
     interface SolutionItemIcon {
         /**
@@ -4427,8 +4567,16 @@ declare namespace LocalJSX {
           * A template's groupId.
          */
         "groupId"?: string;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
     }
     interface SolutionOrganizationVariables {
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         "onOrganizationVariableSelected"?: (event: SolutionOrganizationVariablesCustomEvent<{ itemId: string, value: string }>) => void;
         /**
           * Contains the public value for this component.
@@ -4444,6 +4592,10 @@ declare namespace LocalJSX {
           * A template's itemId. This is used to get the correct model from a store in the json-editor
          */
         "itemId"?: string;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
     }
     interface SolutionSpatialRef {
         /**
@@ -4458,6 +4610,10 @@ declare namespace LocalJSX {
           * List of services the spatial reference should apply to
          */
         "featureServices"?: IFeatureServiceEnabledStatus[];
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         "onEnableDefaultSpatialReferenceChange"?: (event: SolutionSpatialRefCustomEvent<{ defaultWkid: string }>) => void;
         "onEnabledSpatialReferenceChange"?: (event: SolutionSpatialRefCustomEvent<{ enabled: boolean }>) => void;
         "onFeatureServiceSpatialReferenceChange"?: (event: SolutionSpatialRefCustomEvent<IFeatureServiceEnabledStatus>) => void;
@@ -4471,6 +4627,10 @@ declare namespace LocalJSX {
           * A template's itemId. This is used to get the correct model from a store in the json-editor
          */
         "itemId"?: string;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         "organizationVariables"?: string;
         /**
           * Contains the solution based variables
@@ -4482,6 +4642,10 @@ declare namespace LocalJSX {
         "varsOpen"?: boolean;
     }
     interface SolutionVariables {
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         "onSolutionVariableSelected"?: (event: SolutionVariablesCustomEvent<{ itemId: string, value: string }>) => void;
         /**
           * Contains the public value for this component.
@@ -4497,6 +4661,10 @@ declare namespace LocalJSX {
           * When true, all are disabled to prevent interaction.
          */
         "disabled"?: boolean;
+        /**
+          * string: Locale to use for translation of stings in the UI
+         */
+        "locale"?: string;
         "onSpatialReferenceChange"?: (event: SpatialRefCustomEvent<IValueChange>) => void;
         /**
           * Contains the public value for this component, which is a wkid or a wkt.
@@ -4532,19 +4700,13 @@ declare namespace LocalJSX {
         "delete-button": DeleteButton;
         "delete-dialog": DeleteDialog;
         "edit-card": EditCard;
-        "feature-comments": FeatureComments;
         "feature-details": FeatureDetails;
-        "feature-form-flow-item": FeatureFormFlowItem;
         "feature-list": FeatureList;
-        "features-flow-item": FeaturesFlowItem;
         "floor-filter": FloorFilter;
         "info-card": InfoCard;
         "json-editor": JsonEditor;
         "layer-list": LayerList;
         "layer-table": LayerTable;
-        "layout-manager": LayoutManager;
-        "list-flow-item": ListFlowItem;
-        "location-flow-item": LocationFlowItem;
         "map-card": MapCard;
         "map-draw-tools": MapDrawTools;
         "map-fullscreen": MapFullscreen;
@@ -4557,7 +4719,6 @@ declare namespace LocalJSX {
         "pci-calculator": PciCalculator;
         "pdf-download": PdfDownload;
         "public-notification": PublicNotification;
-        "refine-results-flow-item": RefineResultsFlowItem;
         "refine-selection": RefineSelection;
         "share-item": ShareItem;
         "solution-configuration": SolutionConfiguration;
@@ -4593,19 +4754,13 @@ declare module "@stencil/core" {
             "delete-button": LocalJSX.DeleteButton & JSXBase.HTMLAttributes<HTMLDeleteButtonElement>;
             "delete-dialog": LocalJSX.DeleteDialog & JSXBase.HTMLAttributes<HTMLDeleteDialogElement>;
             "edit-card": LocalJSX.EditCard & JSXBase.HTMLAttributes<HTMLEditCardElement>;
-            "feature-comments": LocalJSX.FeatureComments & JSXBase.HTMLAttributes<HTMLFeatureCommentsElement>;
             "feature-details": LocalJSX.FeatureDetails & JSXBase.HTMLAttributes<HTMLFeatureDetailsElement>;
-            "feature-form-flow-item": LocalJSX.FeatureFormFlowItem & JSXBase.HTMLAttributes<HTMLFeatureFormFlowItemElement>;
             "feature-list": LocalJSX.FeatureList & JSXBase.HTMLAttributes<HTMLFeatureListElement>;
-            "features-flow-item": LocalJSX.FeaturesFlowItem & JSXBase.HTMLAttributes<HTMLFeaturesFlowItemElement>;
             "floor-filter": LocalJSX.FloorFilter & JSXBase.HTMLAttributes<HTMLFloorFilterElement>;
             "info-card": LocalJSX.InfoCard & JSXBase.HTMLAttributes<HTMLInfoCardElement>;
             "json-editor": LocalJSX.JsonEditor & JSXBase.HTMLAttributes<HTMLJsonEditorElement>;
             "layer-list": LocalJSX.LayerList & JSXBase.HTMLAttributes<HTMLLayerListElement>;
             "layer-table": LocalJSX.LayerTable & JSXBase.HTMLAttributes<HTMLLayerTableElement>;
-            "layout-manager": LocalJSX.LayoutManager & JSXBase.HTMLAttributes<HTMLLayoutManagerElement>;
-            "list-flow-item": LocalJSX.ListFlowItem & JSXBase.HTMLAttributes<HTMLListFlowItemElement>;
-            "location-flow-item": LocalJSX.LocationFlowItem & JSXBase.HTMLAttributes<HTMLLocationFlowItemElement>;
             "map-card": LocalJSX.MapCard & JSXBase.HTMLAttributes<HTMLMapCardElement>;
             "map-draw-tools": LocalJSX.MapDrawTools & JSXBase.HTMLAttributes<HTMLMapDrawToolsElement>;
             "map-fullscreen": LocalJSX.MapFullscreen & JSXBase.HTMLAttributes<HTMLMapFullscreenElement>;
@@ -4618,7 +4773,6 @@ declare module "@stencil/core" {
             "pci-calculator": LocalJSX.PciCalculator & JSXBase.HTMLAttributes<HTMLPciCalculatorElement>;
             "pdf-download": LocalJSX.PdfDownload & JSXBase.HTMLAttributes<HTMLPdfDownloadElement>;
             "public-notification": LocalJSX.PublicNotification & JSXBase.HTMLAttributes<HTMLPublicNotificationElement>;
-            "refine-results-flow-item": LocalJSX.RefineResultsFlowItem & JSXBase.HTMLAttributes<HTMLRefineResultsFlowItemElement>;
             "refine-selection": LocalJSX.RefineSelection & JSXBase.HTMLAttributes<HTMLRefineSelectionElement>;
             "share-item": LocalJSX.ShareItem & JSXBase.HTMLAttributes<HTMLShareItemElement>;
             "solution-configuration": LocalJSX.SolutionConfiguration & JSXBase.HTMLAttributes<HTMLSolutionConfigurationElement>;

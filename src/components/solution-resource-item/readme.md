@@ -11,6 +11,7 @@
 | ---------------- | --------- | ------------------------------------------------------------------------------------------ | ------------- | ----------- |
 | `authentication` | --        | Credentials for requests                                                                   | `UserSession` | `undefined` |
 | `itemId`         | `item-id` | A template's itemId. This is used to get the correct model from a store in the json-editor | `string`      | `""`        |
+| `locale`         | `locale`  | string: Locale to use for translation of stings in the UI                                  | `string`      | `undefined` |
 
 
 ## Dependencies

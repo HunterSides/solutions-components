@@ -361,6 +361,14 @@ export class MapSelectTools {
   }
 
   /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
+
+  /**
    * Called each time the mapView prop is changed.
    */
   @Watch("mapView")
@@ -510,6 +518,7 @@ export class MapSelectTools {
               class={mapToolsClass}
               editGraphicsEnabled={!this._useLayerFeaturesEnabled}
               graphics={this._graphics}
+              locale={this.locale}
               mapView={this.mapView}
               onSketchGraphicsChange={(evt) => void this._sketchGraphicsChanged(evt)}
               pointSymbol={this.sketchPointSymbol}
@@ -573,6 +582,7 @@ export class MapSelectTools {
             disabled={!this._searchDistanceEnabled}
             distance={bufferDistance}
             geometries={this.geometries}
+            locale={this.locale}
             onBufferComplete={(evt) => void this._bufferComplete(evt)}
             ref={(el) => this._bufferTools = el}
             unit={this.selectionSet?.unit || this.defaultBufferUnit}
@@ -624,6 +634,7 @@ export class MapSelectTools {
         <div class={useLayerFeaturesClass + " padding-top-1"}>
           <map-layer-picker
             enabledLayerIds={this.selectionLayerIds}
+            locale={this.locale}
             mapView={this.mapView}
             onLayerSelectionChange={(evt) => { void this._layerSelectionChange(evt) }}
             selectedIds={this.layerViews.map(l => l.layer.id)}
@@ -700,6 +711,7 @@ export class MapSelectTools {
         <calcite-label class="font-bold width-full label-margin-0">{this._translations.inputLayer}
           <map-layer-picker
             enabledLayerIds={this.enabledLayerIds}
+            locale={this.locale}
             mapView={this.mapView}
             onLayerSelectionChange={(evt) => void this._inputLayerSelectionChange(evt)}
             selectedIds={this.selectLayerView ? [this.selectLayerView.layer.id] : this.selectionSet ? [this.selectionSet.layerView.layer.id] : []}

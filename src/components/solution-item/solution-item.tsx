@@ -58,6 +58,11 @@ export class SolutionItem {
   }
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * Contains the solution based variables
    */
   @Prop({ mutable: true, reflect: true }) solutionVariables = "";
@@ -66,6 +71,20 @@ export class SolutionItem {
    * Contains the organization based variables
    */
   @Prop({ mutable: true, reflect: true }) organizationVariables = "";
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //
@@ -155,11 +174,13 @@ export class SolutionItem {
       <calcite-tab class="config-tab" id="group-tab" selected={true}>
         <solution-item-details
           item-id={this.itemId}
+          locale={this.locale}
         />
       </calcite-tab>
       <calcite-tab class="config-tab" id="share-tab">
         <solution-item-sharing
           group-id={this.itemId}
+          locale={this.locale}
         />
       </calcite-tab>
     </calcite-tabs>
@@ -184,12 +205,14 @@ export class SolutionItem {
       <calcite-tab class="config-tab" selected={true}>
         <solution-item-details
           item-id={this.itemId}
+          locale={this.locale}
         />
       </calcite-tab>
       <calcite-tab class="config-tab" id="data-tab">
         <solution-template-data
           instanceid="data"
           item-id={this.itemId}
+          locale={this.locale}
           organization-variables={this.organizationVariables}
           solution-variables={this.solutionVariables}
         />
@@ -198,6 +221,7 @@ export class SolutionItem {
         <solution-template-data
           instanceid="properties"
           item-id={this.itemId}
+          locale={this.locale}
           organization-variables={this.organizationVariables}
           solution-variables={this.solutionVariables}
         />
@@ -207,6 +231,7 @@ export class SolutionItem {
           authentication={this.authentication}
           class="solutions-resource-container"
           item-id={this.itemId}
+          locale={this.locale}
         />
       </calcite-tab>
     </calcite-tabs>

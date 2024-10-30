@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, Event, EventEmitter, Host, h, Method, Prop, State } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, h, Method, Prop, State, Watch } from '@stencil/core';
 import ConsentManager_T9n from "../../assets/t9n/consent-manager/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { Telemetry } from "@esri/telemetry";
@@ -46,6 +46,11 @@ export class ConsentManager {
    * will keep track of the users choice for consent
    */
   @Prop() firstUseVar!: string;
+
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
 
   /**
    * string[]: Any ids for the analytics configured to receive events from the telemety instance
@@ -102,6 +107,14 @@ export class ConsentManager {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //

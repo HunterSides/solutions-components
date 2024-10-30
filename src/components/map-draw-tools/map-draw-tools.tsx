@@ -64,6 +64,11 @@ export class MapDrawTools {
   @Prop({ mutable: true }) graphics: __esri.Graphic[];
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
    */
   @Prop({ mutable: true }) mapView: __esri.MapView;
@@ -169,6 +174,14 @@ export class MapDrawTools {
       this._sketchGraphicsLayer.removeAll();
       this._sketchGraphicsLayer.addMany(v);
     }
+  }
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
   }
 
   /**

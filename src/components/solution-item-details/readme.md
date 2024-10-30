@@ -7,9 +7,10 @@
 
 ## Properties
 
-| Property | Attribute | Description          | Type     | Default |
-| -------- | --------- | -------------------- | -------- | ------- |
-| `itemId` | `item-id` | A template's itemId. | `string` | `""`    |
+| Property | Attribute | Description                                               | Type     | Default     |
+| -------- | --------- | --------------------------------------------------------- | -------- | ----------- |
+| `itemId` | `item-id` | A template's itemId.                                      | `string` | `""`        |
+| `locale` | `locale`  | string: Locale to use for translation of stings in the UI | `string` | `undefined` |
 
 
 ## Dependencies

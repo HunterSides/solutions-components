@@ -27,6 +27,7 @@
 | `layerExpressions`            | --                                 | ILayerExpression[]: Array of layer expressions for layers (filter configuration)                          | `ILayerExpression[]`   | `[]`        |
 | `layerId`                     | `layer-id`                         | string: Layer id of the feature from URL params                                                           | `string`               | `undefined` |
 | `level`                       | `level`                            | string: Id of the zoom level from URL params                                                              | `string`               | `undefined` |
+| `locale`                      | `locale`                           | string: Locale to use for translation of stings in the UI                                                 | `string`               | `undefined` |
 | `loginTitle`                  | `login-title`                      | string: The text that will display at the top of the landing page                                         | `string`               | `undefined` |
 | `mapInfos`                    | --                                 | IMapInfo[]: array of map infos (name and id)                                                              | `IMapInfo[]`           | `[]`        |
 | `mapView`                     | --                                 | esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html | `MapView`              | `undefined` |

@@ -11,6 +11,7 @@
 | ---------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------- | ---------- | ----------- |
 | `applyLayerViewFilter` | `apply-layer-view-filter` | boolean: If true will consider the FeatureFilter applied on the layerview                               | `boolean`  | `false`     |
 | `layers`               | --                        | string[]: If passed will show only these layers in the list if they are present in map and are editable | `string[]` | `undefined` |
+| `locale`               | `locale`                  | string: Locale to use for translation of stings in the UI                                               | `string`   | `undefined` |
 | `mapView`              | --                        | esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html  | `MapView`  | `undefined` |
 | `showFeatureCount`     | `show-feature-count`      | boolean: if true display's feature count for each layer                                                 | `boolean`  | `true`      |
 | `showNextIcon`         | `show-next-icon`          | boolean: If true display's arrow icon on each layer item                                                | `boolean`  | `false`     |

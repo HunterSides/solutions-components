@@ -13,6 +13,7 @@
 | `disabled`     | `disabled`      |                                                                                                                   | `boolean`                                       | `false`     |
 | `distance`     | `distance`      | number: The distance used for buffer                                                                              | `number`                                        | `0`         |
 | `geometries`   | --              | esri/geometry/Geometry: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Geometry.html | `Geometry[]`                                    | `[]`        |
+| `locale`       | `locale`        | string: Locale to use for translation of stings in the UI                                                         | `string`                                        | `undefined` |
 | `max`          | `max`           | number: The component's maximum selectable value.                                                                 | `number`                                        | `undefined` |
 | `min`          | `min`           | number: The component's minimum selectable value.                                                                 | `number`                                        | `0`         |
 | `sliderTicks`  | `slider-ticks`  | number: Displays tick marks on the number line at a specified interval.                                           | `number`                                        | `10`        |

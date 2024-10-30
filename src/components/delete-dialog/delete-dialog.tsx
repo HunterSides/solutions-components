@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, Event, EventEmitter, Host, h, Prop, State } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, h, Prop, State, Watch } from '@stencil/core';
 import DeleteDialog_T9n from "../../assets/t9n/delete-button/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { EditType } from "../../utils/interfaces";
@@ -50,6 +50,11 @@ export class DeleteDialog {
   @Prop() layer: __esri.FeatureLayer;
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * boolean: When true the delete dialog will be displayed
    */
   @Prop() open = false;
@@ -82,6 +87,14 @@ export class DeleteDialog {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //

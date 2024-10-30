@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, Prop, VNode, h, State, Fragment, Event, EventEmitter, Method } from "@stencil/core";
+import { Component, Element, Prop, VNode, h, State, Fragment, Event, EventEmitter, Method, Watch } from "@stencil/core";
 import { getAllLayers, getFeatureLayerView, getMapLayerHash } from "../../utils/mapViewUtils";
 import LayerList_T9n from "../../assets/t9n/layer-list/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
@@ -60,6 +60,11 @@ export class LayerList {
    * string[]: If passed will show only these layers in the list if they are present in map and are editable
    */
   @Prop() layers: string[];
+
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
 
   /**
    * boolean: if true display's feature count for each layer
@@ -118,6 +123,14 @@ export class LayerList {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //

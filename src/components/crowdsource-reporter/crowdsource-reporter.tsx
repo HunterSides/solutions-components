@@ -130,6 +130,11 @@ export class CrowdsourceReporter {
   @Prop() level: string;
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * string: The text that will display at the top of the landing page
    */
   @Prop() loginTitle: string;
@@ -488,6 +493,14 @@ export class CrowdsourceReporter {
   }
 
   /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
+
+  /**
    * Called each time the mapView prop is changed.
    */
   @Watch("mapView")
@@ -532,7 +545,7 @@ export class CrowdsourceReporter {
     if (this._editableLayerIds) {
       await this._updateFeatures();
       setTimeout(() => {
-        // refresh layer list when user is on layer list panel 
+        // refresh layer list when user is on layer list panel
         if (this._flowItems[this._flowItems.length - 1] === "layer-list" && this._layerList) {
           void this._layerList.refresh();
         }
@@ -875,6 +888,7 @@ export class CrowdsourceReporter {
             applyLayerViewFilter={this.showMyReportsOnly}
             class="height-full"
             layers={this._editableLayerIds?.length > 0 ? this._editableLayerIds : this._layers}
+            locale={this.locale}
             mapView={this.mapView}
             onLayerSelect={this.displayFeaturesList.bind(this)}
             onLayersListLoaded={this.layerListLoaded.bind(this)}
@@ -915,6 +929,7 @@ export class CrowdsourceReporter {
           <layer-list
             class="height-full"
             layers={onlyReportingLayers}
+            locale={this.locale}
             mapView={this.mapView}
             onLayerSelect={this.navigateToCreateFeature.bind(this)}
             showFeatureCount={false}
@@ -963,6 +978,7 @@ export class CrowdsourceReporter {
             floorLevel={this.floorLevel}
             formElements={this._formElements.find(elm => elm.id === this._selectedLayerId)}
             isMobile={this.isMobile}
+            locale={this.locale}
             mapView={this.mapView}
             onDrawComplete={this.onFormReady.bind(this)}
             onEditingAttachment={this.showSubmitCancelButton.bind(this)}
@@ -1392,6 +1408,7 @@ export class CrowdsourceReporter {
             applyLayerViewFilter={this.showMyReportsOnly}
             class="height-full"
             highlightOnHover
+            locale={this.locale}
             mapView={this.mapView}
             noFeaturesFoundMsg={this._translations.featureErrorMsg}
             onFeatureSelect={this.onFeatureSelectFromList.bind(this)}
@@ -1493,6 +1510,7 @@ export class CrowdsourceReporter {
             class={'full-height'}
             graphics={this._selectedFeature}
             layerItemsHash={this._layerItemsHash}
+            locale={this.locale}
             mapView={this.mapView}
             onAddComment={this.showAddCommentsPanel.bind(this)}
             onCommentSelect={this.onCommentSelectFromList.bind(this)}
@@ -1581,6 +1599,7 @@ export class CrowdsourceReporter {
             highlightEnabled={false}
             isLoading={false}
             isMobile={false}
+            locale={this.locale}
             mapView={this.mapView}
             paginationEnabled={false}
           />
@@ -1623,6 +1642,7 @@ export class CrowdsourceReporter {
         <calcite-panel>
           <create-related-feature
             customizeSubmit
+            locale={this.locale}
             mapView={this.mapView}
             onFail={this.addCommentFailed.bind(this)}
             onFormReady={this.onFormReady.bind(this)}

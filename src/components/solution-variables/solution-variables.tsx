@@ -46,7 +46,27 @@ export class SolutionVariables {
    */
   @Prop({ mutable: true, reflect: true }) value = "";
 
-  @Watch("value") valueWatchHandler(): void {
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
+
+  @Watch("value")
+  valueWatchHandler(): void {
     this._solutionVariables = JSON.parse(this.value);
   }
 

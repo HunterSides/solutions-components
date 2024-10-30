@@ -40,6 +40,11 @@ export class SolutionItemAccordion {
   //--------------------------------------------------------------------------
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * ITemplateInfo[]: Collection of template infos
    */
   @Prop() templateInfos: ITemplateInfo[] = [];
@@ -116,6 +121,14 @@ export class SolutionItemAccordion {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
 
   @Watch("templateInfos")
   async templateInfosWatchHandler(): Promise<void> {

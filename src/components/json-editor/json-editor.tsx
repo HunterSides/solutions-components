@@ -49,7 +49,7 @@
  *   ></json-editor>
 */
 
-import { Component, Element, Host, h, Method, Prop, VNode } from '@stencil/core';
+import { Component, Element, Host, h, Method, Prop, VNode, Watch } from '@stencil/core';
 import JsonEditor_T9n from '../../assets/t9n/json-editor/resources.json';
 import { getLocaleComponentStrings } from '../../utils/locale';
 
@@ -93,10 +93,29 @@ export class JsonEditor {
   @Prop({ mutable: true, reflect: true }) instanceid: any = "";
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * Contains the public value for this component; it is not changed by the editor.
    * When changed, the change overwrites the contents of the editor.
    */
   @Prop({ mutable: true, reflect: true }) value: any = "";
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //

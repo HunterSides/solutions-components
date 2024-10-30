@@ -61,6 +61,11 @@ export class FeatureDetails {
   @Prop() layerItemsHash: ILayerItemsHash;
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * boolean: When true the profile image of the comment creator will be shown in the comments list
    */
   @Prop() showUserImageInCommentsList: boolean = false;
@@ -288,6 +293,7 @@ export class FeatureDetails {
           highlightEnabled={false}
           isLoading={false}
           isMobile={false}
+          locale={this.locale}
           mapView={this.mapView}
           onSelectionChanged={(e) => { this.featureSelectionChange.emit(e.detail) }}
           paginationEnabled={false}
@@ -329,6 +335,7 @@ export class FeatureDetails {
         {this.relatedTableId && this._commentsAvailable &&
           <feature-list
             class="height-full"
+            locale={this.locale}
             mapView={this.mapView}
             onFeatureSelect={(e) => { this.commentSelect.emit(e.detail) }}
             pageSize={5}

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, Event, EventEmitter, Host, h, Prop, State, VNode } from "@stencil/core";
+import { Component, Element, Event, EventEmitter, Host, h, Prop, State, VNode, Watch } from "@stencil/core";
 import { EDrawMode, ESelectionMode, EWorkflowType, IRefineOperation, ISelectionSet } from "../../utils/interfaces";
 import { getIdSets, getFeatureLayerView, highlightAllFeatures } from "../../utils/mapViewUtils";
 import { queryFeaturesByGeometry } from "../../utils/queryUtils";
@@ -155,6 +155,14 @@ export class RefineSelection {
   //
   //--------------------------------------------------------------------------
 
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    await this._getTranslations();
+  }
+
   //--------------------------------------------------------------------------
   //
   //  Methods (public)
@@ -215,6 +223,7 @@ export class RefineSelection {
               </div>
               <map-layer-picker
                 enabledLayerIds={this._enabledLayerIds}
+                locale={this.locale}
                 mapView={this.mapView}
                 onLayerSelectionChange={(evt) => { void this._layerSelectionChange(evt) }}
                 ref={(el) => { this._layerPicker = el }}
@@ -263,6 +272,7 @@ export class RefineSelection {
             <map-draw-tools
               active={true}
               drawMode={EDrawMode.REFINE}
+              locale={this.locale}
               mapView={this.mapView}
               onDrawRedo={() => this._redo()}
               onDrawUndo={() => this._undo()}
