@@ -36,7 +36,7 @@ export class LayerTable {
   //  Host element access
   //
   //--------------------------------------------------------------------------
-  @Element() el: HTMLCrowdsourceManagerElement;
+  @Element() el: HTMLLayerTableElement;
 
   //--------------------------------------------------------------------------
   //
@@ -527,6 +527,8 @@ export class LayerTable {
    */
   @Watch("locale")
   async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
     await this._getTranslations();
   }
 

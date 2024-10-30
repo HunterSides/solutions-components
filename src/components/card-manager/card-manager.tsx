@@ -148,6 +148,8 @@ export class CardManager {
    */
   @Watch("locale")
   async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
     await this._getTranslations();
   }
 

@@ -30,7 +30,7 @@ export class DeleteButton {
   //  Host element access
   //
   //--------------------------------------------------------------------------
-  @Element() el: HTMLBufferToolsElement;
+  @Element() el: HTMLDeleteButtonElement;
 
   //--------------------------------------------------------------------------
   //
@@ -133,6 +133,8 @@ export class DeleteButton {
    */
   @Watch("locale")
   async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
     await this._getTranslations();
   }
 
