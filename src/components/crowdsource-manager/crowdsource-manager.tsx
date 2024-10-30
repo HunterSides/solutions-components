@@ -167,11 +167,6 @@ export class CrowdsourceManager {
   @Prop() enableZoom = true;
 
   /**
-   * boolean: when true the map will be hidden on load
-   */
-  @Prop() hideMapOnLoad = false;
-
-  /**
    * string: Locale to use for translation of stings in the UI
    */
   @Prop() locale: string;
@@ -428,14 +423,6 @@ export class CrowdsourceManager {
   }
 
   /**
-   * When true and no appLayout is defined the map will be hidden on load
-   */
-  @Watch("hideMapOnLoad")
-  hideMapOnLoadWatchHandler(): void {
-    console.warn("hideMapOnLoad will be removed. Please use appLayout to control layout options.");
-  }
-
-  /**
    * Fetch translations when the locale is updated
    */
   @Watch("locale")
@@ -600,8 +587,6 @@ export class CrowdsourceManager {
     if (!this._defaultAppLayoutHonored && this.defaultAppLayout) {
       this._defaultAppLayoutHonored = true;
       this.appLayout = this.defaultAppLayout;
-    } else if (this.hideMapOnLoad && !this.appLayout) {
-      this.appLayout = 'tableView';
     } else if (!this.appLayout) {
       this.appLayout = 'splitView';
     }
