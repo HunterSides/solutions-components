@@ -206,11 +206,9 @@ export class InfoCard {
     this.el.lang = this.locale;
     await this._getTranslations();
     if (this._features) {
-      this._features.close();
-      this._features.open({
-        features: this.graphics,
-        featureMenuOpen: this._showListView
-      });
+      const graphics = [...this.graphics];
+      this.graphics = [];
+      this.graphics = graphics;
     }
   }
 
