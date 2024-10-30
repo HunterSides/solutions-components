@@ -203,6 +203,13 @@ export class InfoCard {
   @Watch("locale")
   async localeWatchHandler(): Promise<void> {
     await this._getTranslations();
+    if (this._features) {
+      this._features.close();
+      this._features.open({
+        features: this.graphics,
+        featureMenuOpen: this._showListView
+      });
+    }
   }
 
   /**
