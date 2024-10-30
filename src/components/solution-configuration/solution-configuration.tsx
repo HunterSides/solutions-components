@@ -49,6 +49,11 @@ export class SolutionConfiguration {
    */
   @Prop({ mutable: true }) authentication = new UserSession({});
 
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
   @Prop({ mutable: true }) serializedAuthentication = "";
 
   @Watch("serializedAuthentication") async serializedAuthenticationWatchHandler(): Promise<void> {
@@ -68,6 +73,22 @@ export class SolutionConfiguration {
   * Used to show/hide loading indicator
   */
   @Prop({ mutable: true, reflect: true }) showLoading = false;
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //
@@ -162,6 +183,7 @@ export class SolutionConfiguration {
                       authentication={this.authentication}
                       item-id={this._currentEditItemId}
                       key={`${this.solutionItemId}-item`}
+                      locale={this.locale}
                       organization-variables={this._organizationVariables}
                       solution-item-id={this.solutionItemId}
                       solution-variables={this._solutionVariables}
@@ -179,6 +201,7 @@ export class SolutionConfiguration {
                         featureServices={state.getStoreInfo("featureServices").map(fs => fs.name)}
                         id="configure-solution-spatial-ref"
                         key={`${this.solutionItemId}-spatial-ref`}
+                        locale={this.locale}
                       />
                     </div>
                   </calcite-tab>

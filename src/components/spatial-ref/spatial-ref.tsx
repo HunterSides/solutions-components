@@ -55,9 +55,30 @@ export class SpatialRef {
   @Prop({ mutable: true, reflect: true }) disabled = false;
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * Contains the public value for this component, which is a wkid or a wkt.
    */
   @Prop({ mutable: true, reflect: true }) value: string = this.defaultWkid.toString();
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
 
   @Watch("value")
   valueChanged(newValue: string): void {

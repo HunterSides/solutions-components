@@ -14,6 +14,7 @@
 | `enableEditGeometry`      | `enable-edit-geometry`        | When true the geometry of the current feature will be editable                                                              | `boolean`      | `false`     |
 | `isMobile`                | `is-mobile`                   | When true the component will render an optimized view for mobile devices                                                    | `boolean`      | `undefined` |
 | `layer`                   | --                            | esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html | `FeatureLayer` | `undefined` |
+| `locale`                  | `locale`                      | string: Locale to use for translation of stings in the UI                                                                   | `string`       | `undefined` |
 | `mapView`                 | --                            | esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html                   | `MapView`      | `undefined` |
 | `selectedFeaturesIds`     | --                            | A list of ids that are currently selected                                                                                   | `number[]`     | `undefined` |
 | `selectingFeatureFromMap` | `selecting-feature-from-map`  | boolean: When select feature from map message will shown                                                                    | `boolean`      | `undefined` |

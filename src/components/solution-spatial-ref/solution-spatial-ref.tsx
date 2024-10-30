@@ -77,6 +77,27 @@ export class SolutionSpatialRef {
   */
   @Prop({ mutable: true, reflect: true }) featureServices: IFeatureServiceEnabledStatus[] = [];
 
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
+
   //--------------------------------------------------------------------------
   //
   //  Lifecycle

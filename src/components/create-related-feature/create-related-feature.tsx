@@ -41,6 +41,11 @@ export class CreateRelatedFeature {
   //--------------------------------------------------------------------------
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
    */
   @Prop() mapView: __esri.MapView;
@@ -126,6 +131,17 @@ export class CreateRelatedFeature {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
+
   /**
   * Called each time the mapView prop is changed.
   */

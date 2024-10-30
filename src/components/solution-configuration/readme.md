@@ -10,6 +10,7 @@
 | Property                   | Attribute                   | Description                                                     | Type          | Default               |
 | -------------------------- | --------------------------- | --------------------------------------------------------------- | ------------- | --------------------- |
 | `authentication`           | --                          | Credentials for requests, which can be a serialized UserSession | `UserSession` | `new UserSession({})` |
+| `locale`                   | `locale`                    | string: Locale to use for translation of stings in the UI       | `string`      | `undefined`           |
 | `serializedAuthentication` | `serialized-authentication` |                                                                 | `string`      | `""`                  |
 | `showLoading`              | `show-loading`              | Used to show/hide loading indicator                             | `boolean`     | `false`               |
 | `solutionItemId`           | `solution-item-id`          | Contains the current solution item id                           | `string`      | `""`                  |

@@ -139,6 +139,11 @@ export class MapCard {
   @Prop() homeZoomToolsSize: "s" | "m" | "l" = "m";
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * IMapInfo[]: array of map infos (name and id)
    */
   @Prop() mapInfos: IMapInfo[] = [];
@@ -420,6 +425,16 @@ export class MapCard {
   }
 
   /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
+
+  /**
    * watch for changes in map view and get the first layer
    */
   @Watch("mapView")
@@ -604,6 +619,7 @@ export class MapCard {
           enableSearch={this.enableSearch}
           enableSingleExpand={this.enableSingleExpand}
           homeZoomToolsSize={this.homeZoomToolsSize}
+          locale={this.locale}
           mapView={this.mapView}
           mapWidgetsSize={this.mapWidgetsSize}
           position={this.mapWidgetsPosition}
@@ -873,6 +889,7 @@ export class MapCard {
         <map-picker
           class={mapPickerClass}
           isMapLayout={this.isMapLayout}
+          locale={this.locale}
           mapInfos={this.mapInfos}
           ref={(el) => this._mapPicker = el} />
 
@@ -884,6 +901,7 @@ export class MapCard {
               display="inline-flex"
               height={50}
               isMobile={this.isMobile}
+              locale={this.locale}
               mapView={this.mapView}
               onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
               placeholderIcon="layers"

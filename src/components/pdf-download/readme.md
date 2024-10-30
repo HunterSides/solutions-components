@@ -7,10 +7,11 @@
 
 ## Properties
 
-| Property                  | Attribute                     | Description                                              | Type      | Default     |
-| ------------------------- | ----------------------------- | -------------------------------------------------------- | --------- | ----------- |
-| `defaultNumLabelsPerPage` | `default-num-labels-per-page` | number: The default number of labels per page to export  | `number`  | `undefined` |
-| `disabled`                | `disabled`                    | boolean: Controls the enabled/disabled state of download | `boolean` | `false`     |
+| Property                  | Attribute                     | Description                                               | Type      | Default     |
+| ------------------------- | ----------------------------- | --------------------------------------------------------- | --------- | ----------- |
+| `defaultNumLabelsPerPage` | `default-num-labels-per-page` | number: The default number of labels per page to export   | `number`  | `undefined` |
+| `disabled`                | `disabled`                    | boolean: Controls the enabled/disabled state of download  | `boolean` | `false`     |
+| `locale`                  | `locale`                      | string: Locale to use for translation of stings in the UI | `string`  | `undefined` |
 
 
 ## Methods

@@ -7,9 +7,10 @@
 
 ## Properties
 
-| Property  | Attribute  | Description           | Type     | Default |
-| --------- | ---------- | --------------------- | -------- | ------- |
-| `groupId` | `group-id` | A template's groupId. | `string` | `""`    |
+| Property  | Attribute  | Description                                               | Type     | Default     |
+| --------- | ---------- | --------------------------------------------------------- | -------- | ----------- |
+| `groupId` | `group-id` | A template's groupId.                                     | `string` | `""`        |
+| `locale`  | `locale`   | string: Locale to use for translation of stings in the UI | `string` | `undefined` |
 
 
 ## Methods

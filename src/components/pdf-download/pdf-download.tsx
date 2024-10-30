@@ -19,7 +19,7 @@ import * as pdfLabelFormats from "../../assets/data/labelFormats.json";
 import * as downloadUtils from "../../utils/downloadUtils";
 import PdfDownload_T9n from "../../assets/t9n/pdf-download/resources.json";
 import { loadModules } from "../../utils/loadModules";
-import { Component, Element, Host, h, Method, Prop, State, VNode } from "@stencil/core";
+import { Component, Element, Host, h, Method, Prop, State, VNode, Watch } from "@stencil/core";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { IExportInfos } from "../../utils/interfaces";
 
@@ -51,6 +51,11 @@ export class PdfDownload {
    * boolean: Controls the enabled/disabled state of download
    */
   @Prop() disabled = false;
+
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
 
   //--------------------------------------------------------------------------
   //
@@ -85,6 +90,16 @@ export class PdfDownload {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //

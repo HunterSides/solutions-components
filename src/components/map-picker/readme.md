@@ -7,10 +7,11 @@
 
 ## Properties
 
-| Property      | Attribute       | Description                                           | Type         | Default     |
-| ------------- | --------------- | ----------------------------------------------------- | ------------ | ----------- |
-| `isMapLayout` | `is-map-layout` | boolean: when true map list will shown in half width. | `boolean`    | `undefined` |
-| `mapInfos`    | --              | IMapInfo[]: array of map infos (name and id)          | `IMapInfo[]` | `[]`        |
+| Property      | Attribute       | Description                                               | Type         | Default     |
+| ------------- | --------------- | --------------------------------------------------------- | ------------ | ----------- |
+| `isMapLayout` | `is-map-layout` | boolean: when true map list will shown in half width.     | `boolean`    | `undefined` |
+| `locale`      | `locale`        | string: Locale to use for translation of stings in the UI | `string`     | `undefined` |
+| `mapInfos`    | --              | IMapInfo[]: array of map infos (name and id)              | `IMapInfo[]` | `[]`        |
 
 
 ## Events

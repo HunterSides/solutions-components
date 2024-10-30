@@ -42,11 +42,33 @@ export class SolutionOrganizationVariables {
   //--------------------------------------------------------------------------
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * Contains the public value for this component.
    */
   @Prop({ mutable: true, reflect: true }) value = "";
 
-  @Watch("value") valueWatchHandler(): void {
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
+
+  @Watch("value")
+  valueWatchHandler(): void {
     this._organizationVariables = JSON.parse(this.value);
   }
 

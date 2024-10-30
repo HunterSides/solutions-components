@@ -40,6 +40,11 @@ export class MapPicker {
   //--------------------------------------------------------------------------
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * IMapInfo[]: array of map infos (name and id)
    */
   @Prop() mapInfos: IMapInfo[] = [];
@@ -102,6 +107,16 @@ export class MapPicker {
       this._loadedId = v?.id;
       this.mapInfoChange.emit(v);
     }
+  }
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
   }
 
   /**

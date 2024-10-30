@@ -11,6 +11,7 @@
 | ------------- | -------------- | ------------------------------------------------------------------------------- | --------- | ----------------------------- |
 | `defaultWkid` | `default-wkid` | The wkid that will be used as the default when no user selection has been made. | `number`  | `102100`                      |
 | `disabled`    | `disabled`     | When true, all are disabled to prevent interaction.                             | `boolean` | `false`                       |
+| `locale`      | `locale`       | string: Locale to use for translation of stings in the UI                       | `string`  | `undefined`                   |
 | `value`       | `value`        | Contains the public value for this component, which is a wkid or a wkt.         | `string`  | `this.defaultWkid.toString()` |
 
 

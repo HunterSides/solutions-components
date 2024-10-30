@@ -34,7 +34,7 @@ export class DeductCalculator {
   //  Host element access
   //
   //--------------------------------------------------------------------------
-  @Element() el: HTMLBufferToolsElement;
+  @Element() el: HTMLDeductCalculatorElement;
 
   //--------------------------------------------------------------------------
   //

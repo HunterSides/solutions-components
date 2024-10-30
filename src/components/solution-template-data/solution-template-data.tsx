@@ -70,6 +70,11 @@ export class SolutionTemplateData {
       , null, 2);
   }
 
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
   /*
    * Contains the organization based variables
    */
@@ -84,6 +89,22 @@ export class SolutionTemplateData {
    * Used to show/hide the variable containers
    */
   @Prop({ mutable: true, reflect: true }) varsOpen = true;
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //
@@ -134,6 +155,7 @@ export class SolutionTemplateData {
                 <json-editor
                   class="solution-data-editor-container"
                   instanceid={this.itemId + "|" + this.instanceid}
+                  locale={this.locale}
                   value={this.value}
                 />
               </div>
@@ -152,11 +174,13 @@ export class SolutionTemplateData {
                 />
                 <div class={this.varsOpen ? "org-vars" : "org-vars display-none"} id="orgVars">
                   <solution-organization-variables
+                    locale={this.locale}
                     value={this.organizationVariables}
                   />
                 </div>
                 <div class={this.varsOpen ? "sol-vars" : "sol-vars display-none"} id="solVars">
                   <solution-variables
+                    locale={this.locale}
                     value={this.solutionVariables}
                   />
                 </div>

@@ -7,11 +7,12 @@
 
 ## Properties
 
-| Property          | Attribute        | Description                                                             | Type                             | Default |
-| ----------------- | ---------------- | ----------------------------------------------------------------------- | -------------------------------- | ------- |
-| `enableDefault`   | `enable-default` | When true, a default value is used for feature services.                | `boolean`                        | `false` |
-| `enabled`         | `enabled`        | When true, all but the main switch are disabled to prevent interaction. | `boolean`                        | `false` |
-| `featureServices` | --               | List of services the spatial reference should apply to                  | `IFeatureServiceEnabledStatus[]` | `[]`    |
+| Property          | Attribute        | Description                                                             | Type                             | Default     |
+| ----------------- | ---------------- | ----------------------------------------------------------------------- | -------------------------------- | ----------- |
+| `enableDefault`   | `enable-default` | When true, a default value is used for feature services.                | `boolean`                        | `false`     |
+| `enabled`         | `enabled`        | When true, all but the main switch are disabled to prevent interaction. | `boolean`                        | `false`     |
+| `featureServices` | --               | List of services the spatial reference should apply to                  | `IFeatureServiceEnabledStatus[]` | `[]`        |
+| `locale`          | `locale`         | string: Locale to use for translation of stings in the UI               | `string`                         | `undefined` |
 
 
 ## Events

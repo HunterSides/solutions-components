@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, h, Host, Listen, Prop, State, VNode } from '@stencil/core';
+import { Component, Element, h, Host, Listen, Prop, State, VNode, Watch } from '@stencil/core';
 import '@esri/calcite-components';
 import state from "../../utils/solution-store";
 import SolutionItemDetails_T9n from '../../assets/t9n/solution-item-details/resources.json';
@@ -47,6 +47,27 @@ export class SolutionItemDetails {
    * A template's itemId.
    */
   @Prop({ mutable: true, reflect: true }) itemId = "";
+
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
 
   //--------------------------------------------------------------------------
   //

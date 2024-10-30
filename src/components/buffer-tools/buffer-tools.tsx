@@ -55,6 +55,11 @@ export class BufferTools {
   @Prop({ mutable: true }) geometries: __esri.Geometry[] = [];
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * number: The component's maximum selectable value.
    */
   @Prop({ mutable: true }) max: number;
@@ -138,6 +143,16 @@ export class BufferTools {
   @Watch("disabled")
   disabledWatchHandler(): void {
     this._buffer();
+  }
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
   }
 
   //--------------------------------------------------------------------------

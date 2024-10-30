@@ -7,9 +7,10 @@
 
 ## Properties
 
-| Property | Attribute | Description                                   | Type     | Default |
-| -------- | --------- | --------------------------------------------- | -------- | ------- |
-| `value`  | `value`   | Contains the public value for this component. | `string` | `""`    |
+| Property | Attribute | Description                                               | Type     | Default     |
+| -------- | --------- | --------------------------------------------------------- | -------- | ----------- |
+| `locale` | `locale`  | string: Locale to use for translation of stings in the UI | `string` | `undefined` |
+| `value`  | `value`   | Contains the public value for this component.             | `string` | `""`        |
 
 
 ## Events

@@ -11,6 +11,7 @@
 | -------- | --------- | --------------------------------------------------------------------------------------------------------------------------- | -------------- | ----------- |
 | `ids`    | --        | number[]: The ids that would be deleted                                                                                     | `any[]`        | `[]`        |
 | `layer`  | --        | esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html | `FeatureLayer` | `undefined` |
+| `locale` | `locale`  | string: Locale to use for translation of stings in the UI                                                                   | `string`       | `undefined` |
 | `open`   | `open`    | boolean: When true the delete dialog will be displayed                                                                      | `boolean`      | `false`     |
 
 

@@ -36,7 +36,7 @@ export class LayerTable {
   //  Host element access
   //
   //--------------------------------------------------------------------------
-  @Element() el: HTMLCrowdsourceManagerElement;
+  @Element() el: HTMLLayerTableElement;
 
   //--------------------------------------------------------------------------
   //
@@ -93,6 +93,11 @@ export class LayerTable {
    * When true the component will render an optimized view for mobile devices
    */
   @Prop() isMobile: boolean;
+
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
 
   /**
    * boolean: when true the map is hidden and map specific controls should be hidden
@@ -518,6 +523,16 @@ export class LayerTable {
   }
 
   /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
+
+  /**
    * Reset the toolInfos when mapHidden prop changes so we can show/hide any map dependant tool(s)
    */
   @Watch("mapHidden")
@@ -854,6 +869,7 @@ export class LayerTable {
           id={"deleteDialogId"}
           ids={this._getIds()}
           layer={this._layer}
+          locale={this.locale}
           onDeleteDialogClose={() => this._deleteDialogOpen = false}
           open={this._deleteDialogOpen}
           ref={(el) => this._deleteDialog = el}
@@ -1076,6 +1092,7 @@ export class LayerTable {
             display="inline-flex"
             height={50}
             isMobile={this.isMobile}
+            locale={this.locale}
             mapView={this.mapView}
             onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
             placeholderIcon="layers"
@@ -1767,6 +1784,7 @@ export class LayerTable {
             id="solutions-delete"
             ids={this._getIds()}
             layer={this._layer}
+            locale={this.locale}
           />
         ) : (
           <calcite-action

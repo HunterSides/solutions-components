@@ -53,7 +53,19 @@ export class SolutionResourceItem {
    */
   @Prop({ mutable: true, reflect: true }) itemId = "";
 
-  @Watch("itemId") itemIdWatchHandler(): void {
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  //--------------------------------------------------------------------------
+  //
+  //  Watch handlers
+  //
+  //--------------------------------------------------------------------------
+
+  @Watch("itemId")
+  itemIdWatchHandler(): void {
     const item = state.getItemInfo(this.itemId);
     this.resourceFilePaths = item.resourceFilePaths;
     this.resources = item.resources.map(
@@ -61,6 +73,16 @@ export class SolutionResourceItem {
       // eslint-disable-next-line @typescript-eslint/restrict-plus-operands
       (path) => path.substring(path.lastIndexOf("/") + 1)
     );
+  }
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
   }
 
   //--------------------------------------------------------------------------

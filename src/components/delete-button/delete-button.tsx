@@ -30,7 +30,7 @@ export class DeleteButton {
   //  Host element access
   //
   //--------------------------------------------------------------------------
-  @Element() el: HTMLBufferToolsElement;
+  @Element() el: HTMLDeleteButtonElement;
 
   //--------------------------------------------------------------------------
   //
@@ -67,6 +67,11 @@ export class DeleteButton {
    * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
    */
   @Prop() layer: __esri.FeatureLayer;
+
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
 
   //--------------------------------------------------------------------------
   //
@@ -121,6 +126,16 @@ export class DeleteButton {
   @Watch("layer")
   async layerWatchHandler(): Promise<void> {
     this._setDeleteEnabled();
+  }
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
   }
 
   //--------------------------------------------------------------------------
@@ -243,6 +258,7 @@ export class DeleteButton {
         id="solution-delete-dialog"
         ids={this.ids}
         layer={this.layer}
+        locale={this.locale}
         onDeleteDialogClose={() => this._confirmDelete = false}
         open={this._confirmDelete}
       />

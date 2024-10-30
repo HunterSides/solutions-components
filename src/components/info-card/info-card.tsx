@@ -77,6 +77,11 @@ export class InfoCard {
   @Prop() highlightEnabled?: boolean = true;
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * boolean: If true will show the pagination for multiple features
    */
   @Prop() paginationEnabled?: boolean = true;
@@ -190,6 +195,21 @@ export class InfoCard {
   @Watch("isMobile")
   async isMobileWatchHandler(): Promise<void> {
     await this._initFeaturesWidget();
+  }
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+    if (this._features) {
+      const graphics = [...this.graphics];
+      this.graphics = [];
+      this.graphics = graphics;
+    }
   }
 
   /**
@@ -383,6 +403,7 @@ export class InfoCard {
                       id="solutions-delete"
                       ids={ids}
                       layer={this._layer}
+                      locale={this.locale}
                       onEditsComplete={() => this._closePopup()}
                     />
                   ) : undefined
@@ -449,6 +470,7 @@ export class InfoCard {
             enableEditGeometry={this.enableEditGeometry}
             graphicIndex={this._features?.selectedFeatureIndex}
             graphics={this.graphics}
+            locale={this.locale}
             mapView={this.mapView}
             open={this._editRecordOpen}
           />

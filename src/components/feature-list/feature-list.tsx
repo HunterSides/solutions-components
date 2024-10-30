@@ -73,6 +73,11 @@ export class FeatureList {
   @Prop() highlightOnHover?: boolean = false;
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * ISortingInfo: Sorting field and order using which features list will be sorted
    */
   @Prop() sortingInfo?: ISortingInfo;
@@ -213,6 +218,16 @@ export class FeatureList {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
 
   /**
    * Watch for selectedLayerId change and update layer instance and features list for new layerId

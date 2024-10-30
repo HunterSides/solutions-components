@@ -344,6 +344,16 @@ export class PublicNotification {
   //--------------------------------------------------------------------------
 
   /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
+
+  /**
    * Called each time the mapView prop is changed.
    */
   @Watch("mapView")
@@ -1155,6 +1165,7 @@ export class PublicNotification {
           <pdf-download
             defaultNumLabelsPerPage={parseInt(this.defaultNumLabelsPerPage.toString(), 10)}
             disabled={!this._downloadActive}
+            locale={this.locale}
             ref={(el) => { this._downloadTools = el }}
           />
         </div>

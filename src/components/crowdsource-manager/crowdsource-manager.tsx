@@ -172,6 +172,11 @@ export class CrowdsourceManager {
   @Prop() hideMapOnLoad = false;
 
   /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
    * IMapInfo[]: array of map infos (name and id)
    */
   @Prop() mapInfos: IMapInfo[] = [];
@@ -430,6 +435,16 @@ export class CrowdsourceManager {
     console.warn("hideMapOnLoad will be removed. Please use appLayout to control layout options.");
   }
 
+  /**
+   * Fetch translations when the locale is updated
+   */
+  @Watch("locale")
+  async localeWatchHandler(): Promise<void> {
+    // to support url param and language switcher
+    this.el.lang = this.locale;
+    await this._getTranslations();
+  }
+
   //--------------------------------------------------------------------------
   //
   //  Methods (public)
@@ -626,6 +641,7 @@ export class CrowdsourceManager {
               id="solutions-delete"
               ids={this._layerTable.selectedIds}
               layer={this._layer}
+              locale={this.locale}
             />
           ) : undefined}
         </div>
@@ -874,6 +890,7 @@ export class CrowdsourceManager {
           homeZoomToolsSize={"s"}
           isMapLayout={isMapLayout}
           isMobile={this._isMobile}
+          locale={this.locale}
           mapInfo={this._mapInfo}
           mapInfos={this.mapInfos?.filter(mapInfo => mapInfo.visible !== false)}
           mapWidgetsIndex={0}
@@ -956,6 +973,7 @@ export class CrowdsourceManager {
           enableEditGeometry={this?._mapInfo?.enableEditGeometry}
           isMobile={this._isPortraitMobile}
           layer={this._layer}
+          locale={this.locale}
           mapView={this?._mapView}
           onBackFromCreateWorkFlow={() => {
             this._showInformationHeader = true;
@@ -1026,6 +1044,7 @@ export class CrowdsourceManager {
             enableInlineEdit={this?._mapInfo?.enableInlineEdit}
             enableShare={this.enableShare}
             isMobile={this._isPortraitMobile}
+            locale={this.locale}
             mapHidden={isTableLayout}
             mapInfo={this._mapInfo}
             mapView={this?._mapView}
