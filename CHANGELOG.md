@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.10.41] - November 1st 2024
+Various package updates
+
 ## [0.10.40] - October 30th 2024
 Add locale prop to all components with translations.
 Remove hideMapOnLoad
@@ -882,4 +885,5 @@ Recover from test releases
 [0.10.38]: https://github.com/Esri/solution.js/compare/v0.10.37...v0.10.38 "v0.10.38"
 [0.10.39]: https://github.com/Esri/solution.js/compare/v0.10.38...v0.10.39 "v0.10.39"
 [0.10.40]: https://github.com/Esri/solution.js/compare/v0.10.39...v0.10.40 "v0.10.40"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.40...HEAD "Unreleased Changes"
+[0.10.41]: https://github.com/Esri/solution.js/compare/v0.10.40...v0.10.41 "v0.10.41"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.41...HEAD "Unreleased Changes"
