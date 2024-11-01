@@ -83,7 +83,7 @@
     "workbox-build": "^7.1.1"
   },
   "dependencies": {
-    "@arcgis/core": ">=4.31.0-next.20241016 <4.32",
+    "@arcgis/core": ">=4.31.0-next.20241030 <4.32",
     "@esri/arcgis-html-sanitizer": "^4.0.3",
     "@esri/arcgis-rest-auth": "^3.7.0",
     "@esri/arcgis-rest-feature-layer": "^3.7.0",
@@ -99,7 +99,7 @@
     "jspdf": "^2.5.2",
     "minimist": "^1.2.8",
     "pdf-lib": "^1.17.1",
-    "templates-common-library-esm": "npm:templates-common-library@0.0.504-esm"
+    "templates-common-library-esm": "npm:templates-common-library@0.0.581-esm"
   },
   "repository": {
     "type": "git",
