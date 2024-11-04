@@ -80,7 +80,7 @@ export class SolutionSpatialRef {
   /**
    * string: Locale to use for translation of stings in the UI
    */
-  @Prop() locale: string;
+  @Prop({ mutable: true }) locale: string;
 
   //--------------------------------------------------------------------------
   //
