@@ -1162,9 +1162,10 @@ export class CrowdsourceManager {
               this._handleFilterListReset();
               void this._mapCard.resetFilter();
             }}
-            onFilterUpdate={() => {
-              void this._layerTable?.filterUpdate();
-              void this._mapCard.updateFilterState();
+            onFilterUpdate={async () => {
+              const active = this._filterList.filterCount > 0;
+              await this._layerTable?.filterUpdate(active);
+              await this._mapCard.updateFilterState(active);
             }}
             ref={(el) => this._filterList = el}
             view={this._mapView}

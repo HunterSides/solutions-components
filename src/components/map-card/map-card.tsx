@@ -500,8 +500,10 @@ export class MapCard {
    * updates the filter
    */
   @Method()
-  async updateFilterState(): Promise<void> {
-    this._filterActive = this._definitionExpression !== this.selectedLayer.definitionExpression;
+  async updateFilterState(
+    active: boolean
+  ): Promise<void> {
+    this._filterActive = active;
     this._updateShareUrl();
   }
 

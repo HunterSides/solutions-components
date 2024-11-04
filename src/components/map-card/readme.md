@@ -68,9 +68,15 @@ Type: `Promise<void>`
 
 
 
-### `updateFilterState() => Promise<void>`
+### `updateFilterState(active: boolean) => Promise<void>`
 
 updates the filter
+
+#### Parameters
+
+| Name     | Type      | Description |
+| -------- | --------- | ----------- |
+| `active` | `boolean` |             |
 
 #### Returns
 

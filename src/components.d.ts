@@ -914,7 +914,7 @@ export namespace Components {
         /**
           * Updates the filter
          */
-        "filterUpdate": () => Promise<void>;
+        "filterUpdate": (active: boolean) => Promise<void>;
         /**
           * When true the component will render an optimized view for mobile devices
          */
@@ -1112,7 +1112,7 @@ export namespace Components {
         /**
           * updates the filter
          */
-        "updateFilterState": () => Promise<void>;
+        "updateFilterState": (active: boolean) => Promise<void>;
         /**
           * updates the layer in map layer picker
          */
