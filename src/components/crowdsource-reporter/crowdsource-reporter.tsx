@@ -854,11 +854,12 @@ export class CrowdsourceReporter {
    * Check if the layers definitionExpression has been modified and update the feature list depending on the applied filters
    * @protected
    */
-  protected async _handleFilterUpdate(): Promise<void> {
+  protected async _handleFilterUpdate(
+    active: boolean
+  ): Promise<void> {
     this._showLoadingIndicator = true;
-    //if filter are applied the url params will be generated
-    //set the filter active state based on the length of applied filters
-    this._filterActive = this._filterList.urlParams.getAll('filter').length > 0;
+    //if filters are applied the url params will be generated
+    this._filterActive = active;
     this._filterUrlParams = this._filterList.urlParams.getAll('filter');
     await this._featureList.refresh();
     this._showLoadingIndicator = false;
@@ -1467,7 +1468,7 @@ export class CrowdsourceReporter {
             comboboxOverlayPositioning="fixed"
             layerExpressions={currentLayersExpressions}
             onFilterListReset={() => this._handleFilterListReset()}
-            onFilterUpdate={() => this._handleFilterUpdate()}
+            onFilterUpdate={() => this._handleFilterUpdate(this._filterList.filterCount > 0)}
             ref={(el) => this._filterList = el}
             resetBtn={false}
             resetFiltersOnDisconnect={false}

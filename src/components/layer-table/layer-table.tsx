@@ -641,8 +641,10 @@ export class LayerTable {
    * Updates the filter
    */
   @Method()
-  async filterUpdate(): Promise<void> {
-    await this._handleFilterUpdate();
+  async filterUpdate(
+    active: boolean
+  ): Promise<void> {
+    await this._handleFilterUpdate(active);
   }
 
   /**
@@ -2264,7 +2266,7 @@ export class LayerTable {
             comboboxOverlayPositioning="fixed"
             layerExpressions={this._layerExpressions}
             onFilterListReset={() => void this._handleFilterListReset()}
-            onFilterUpdate={() => void this._handleFilterUpdate()}
+            onFilterUpdate={() => void this._handleFilterUpdate(this._filterList.filterCount > 0)}
             ref={(el) => this._filterList = el}
             view={this.mapView}
             zoomBtn={false}
@@ -2288,7 +2290,9 @@ export class LayerTable {
    * Check if the layers definitionExpression has been modified
    * @protected
    */
-  protected async _handleFilterUpdate(): Promise<void> {
+  protected async _handleFilterUpdate(
+    active: boolean
+  ): Promise<void> {
     const defExp = this._layer.definitionExpression;
     if (this._floorExpression) {
       const regEx = new RegExp(`${this._floorField} = ['].+[']`, "gm");
@@ -2297,8 +2301,7 @@ export class LayerTable {
           `${defExp} AND (${this._floorExpression})` : this._floorExpression;
     }
 
-    this._filterActive = this._definitionExpression !== this._layer.definitionExpression &&
-      (this._floorExpression ? this._layer.definitionExpression !== this._floorExpression : true);
+    this._filterActive = active;
 
     this._updateShareUrl();
     await this._searchFullText();
