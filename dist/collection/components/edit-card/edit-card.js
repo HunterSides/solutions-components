@@ -18,14 +18,10 @@ export class EditCard {
         this._translations = undefined;
     }
     el;
-    _layerEditHandle;
     Editor;
     _editor;
     _layer;
     _editContainer;
-    _editControlElements;
-    _editingDisabled;
-    _shouldClose = false;
     reactiveUtils;
     async graphicsWatchHandler() {
         console.log("graphicsWatchHandler");
@@ -37,9 +33,8 @@ export class EditCard {
         console.log("openWatchHandler");
         if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
             await this._initEditorWidget();
-            if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open && !this._shouldClose) {
+            if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
                 await this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
-                this._shouldClose = true;
             }
         }
         if (!v) {
@@ -72,7 +67,7 @@ export class EditCard {
     }
     render() {
         console.log("render");
-        return (h(Host, { key: '0d9c71c7dcf07a7ea67e77e34055815de21a4fb7' }, h("div", { key: '0c45ecee683a55c41d12a4c80882c2c64729e66d', class: "position-absolute" }, h("div", { key: '761bdfeb5276dadd521f1446726665f34de704af', class: "position-absolute" }, h("div", { key: 'f2b2bf871a07c3d6545d6ab5c3903e466b589dc4', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
+        return (h(Host, { key: '36c7bc7250ec03a36225b7df5337c45802c43377' }, h("div", { key: '7994ab68530a9a3d5bf6f339bfae8ec07111e713', class: "position-absolute" }, h("div", { key: 'bd496d97186863448f8f8dab9bfd4cb17d72c567', class: "position-absolute" }, h("div", { key: 'b42946303c1d6dd62bac978c26d0e161b6d736fa', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
     }
     async _initEditorWidget() {
         console.log("_initEditorWidget");
@@ -103,15 +98,9 @@ export class EditCard {
     }
     async _closeEdit(destroyOnClose) {
         console.log("_closeEdit");
-        this._shouldClose = true;
         if (destroyOnClose && this._editor?.activeWorkflow) {
-            if (this._editor.activeWorkflow?.activeWorkflow?.hasPendingEdits) {
-                await this._editor.activeWorkflow.reset();
-                await this._editor.cancelWorkflow();
-            }
             this._editor.destroy();
         }
-        this._shouldClose = false;
         this.closeEdit.emit();
     }
     static get is() { return "edit-card"; }

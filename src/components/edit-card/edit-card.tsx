@@ -27,8 +27,6 @@ export class EditCard {
 
   @State() _translations: typeof EditCard_T9n;
 
-  protected _layerEditHandle: __esri.WatchHandle;
-
   protected Editor: typeof import("esri/widgets/Editor");
 
   protected _editor: __esri.Editor;
@@ -36,12 +34,6 @@ export class EditCard {
   protected _layer: __esri.FeatureLayer | __esri.SubtypeSublayer;
 
   protected _editContainer: HTMLDivElement;
-
-  protected _editControlElements: any[];
-
-  protected _editingDisabled: boolean;
-
-  protected _shouldClose = false;
 
   protected reactiveUtils: typeof import("esri/core/reactiveUtils");
 
@@ -58,9 +50,8 @@ export class EditCard {
     console.log("openWatchHandler")
     if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
       await this._initEditorWidget();
-      if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open && !this._shouldClose) {
+      if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
         await this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
-        this._shouldClose = true;
       }
     }
     if (!v) {
@@ -150,17 +141,9 @@ export class EditCard {
     destroyOnClose: boolean
   ): Promise<void> {
     console.log("_closeEdit")
-
-    this._shouldClose = true;
     if (destroyOnClose && this._editor?.activeWorkflow) {
-      if ((this._editor.activeWorkflow as any)?.activeWorkflow?.hasPendingEdits) {
-        await this._editor.activeWorkflow.reset();
-        await this._editor.cancelWorkflow();
-      }
       this._editor.destroy();
     }
-
-    this._shouldClose = false;
     this.closeEdit.emit();
   }
 }

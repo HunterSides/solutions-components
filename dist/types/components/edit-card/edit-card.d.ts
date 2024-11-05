@@ -9,14 +9,10 @@ export declare class EditCard {
     open: boolean;
     graphicIndex: number;
     _translations: typeof EditCard_T9n;
-    protected _layerEditHandle: __esri.WatchHandle;
     protected Editor: typeof import("esri/widgets/Editor");
     protected _editor: __esri.Editor;
     protected _layer: __esri.FeatureLayer | __esri.SubtypeSublayer;
     protected _editContainer: HTMLDivElement;
-    protected _editControlElements: any[];
-    protected _editingDisabled: boolean;
-    protected _shouldClose: boolean;
     protected reactiveUtils: typeof import("esri/core/reactiveUtils");
     graphicsWatchHandler(): Promise<void>;
     openWatchHandler(v: boolean): Promise<void>;
