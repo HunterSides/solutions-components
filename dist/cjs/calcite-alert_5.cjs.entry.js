@@ -1294,7 +1294,9 @@ const EditCard = class {
         if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
             await this._initEditorWidget();
             if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
-                await this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
+                setTimeout(() => {
+                    void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
+                }, 1000);
             }
         }
         if (!v) {
@@ -1327,7 +1329,7 @@ const EditCard = class {
     }
     render() {
         console.log("render");
-        return (index.h(index.Host, { key: '36c7bc7250ec03a36225b7df5337c45802c43377' }, index.h("div", { key: '7994ab68530a9a3d5bf6f339bfae8ec07111e713', class: "position-absolute" }, index.h("div", { key: 'bd496d97186863448f8f8dab9bfd4cb17d72c567', class: "position-absolute" }, index.h("div", { key: 'b42946303c1d6dd62bac978c26d0e161b6d736fa', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
+        return (index.h(index.Host, { key: '3c14c8bc5aec4f28a851ba123815d924ea4e639d' }, index.h("div", { key: '5b53f0f466ab54de403f74d4114547aeaa627e9c', class: "position-absolute" }, index.h("div", { key: '3b00866a2f2094d12f662dc50467639049ab17e4', class: "position-absolute" }, index.h("div", { key: '13d496107261897eedb7dda28de08feb837fe99c', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
     }
     async _initEditorWidget() {
         console.log("_initEditorWidget");
@@ -1357,7 +1359,7 @@ const EditCard = class {
         }
     }
     async _closeEdit(destroyOnClose) {
-        console.log("_closeEdit");
+        console.log(`_closeEdit: ${destroyOnClose}`);
         if (destroyOnClose && this._editor?.activeWorkflow) {
             this._editor.destroy();
         }

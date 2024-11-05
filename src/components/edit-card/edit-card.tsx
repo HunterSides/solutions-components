@@ -51,7 +51,9 @@ export class EditCard {
     if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
       await this._initEditorWidget();
       if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
-        await this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
+        setTimeout(() => {
+          void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
+        }, 1000)
       }
     }
     if (!v) {
@@ -140,7 +142,7 @@ export class EditCard {
   protected async _closeEdit(
     destroyOnClose: boolean
   ): Promise<void> {
-    console.log("_closeEdit")
+    console.log(`_closeEdit: ${destroyOnClose}`)
     if (destroyOnClose && this._editor?.activeWorkflow) {
       this._editor.destroy();
     }
