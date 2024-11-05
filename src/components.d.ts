@@ -567,29 +567,11 @@ export namespace Components {
         "open": boolean;
     }
     interface EditCard {
-        /**
-          * When true the geometry of the current feature will be editable
-         */
         "enableEditGeometry": boolean;
-        /**
-          * The index of the current graphic
-         */
         "graphicIndex": number;
-        /**
-          * esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-         */
         "graphics": __esri.Graphic[];
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
         "locale": string;
-        /**
-          * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView": __esri.MapView;
-        /**
-          * When true the component is displayed
-         */
         "open": boolean;
     }
     interface FeatureDetails {
@@ -2232,7 +2214,6 @@ declare global {
     };
     interface HTMLEditCardElementEventMap {
         "closeEdit": void;
-        "editsComplete": void;
         "refreshGraphics": __esri.Graphic[];
     }
     interface HTMLEditCardElement extends Components.EditCard, HTMLStencilElement {
@@ -3377,41 +3358,13 @@ declare namespace LocalJSX {
         "open"?: boolean;
     }
     interface EditCard {
-        /**
-          * When true the geometry of the current feature will be editable
-         */
         "enableEditGeometry"?: boolean;
-        /**
-          * The index of the current graphic
-         */
         "graphicIndex"?: number;
-        /**
-          * esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-         */
         "graphics"?: __esri.Graphic[];
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
         "locale"?: string;
-        /**
-          * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView"?: __esri.MapView;
-        /**
-          * Emitted on demand when the Editor widget should be closed
-         */
         "onCloseEdit"?: (event: EditCardCustomEvent<void>) => void;
-        /**
-          * Emitted on demand when edits are completed on current edit layer
-         */
-        "onEditsComplete"?: (event: EditCardCustomEvent<void>) => void;
-        /**
-          * Emitted on demand when the editor is closed to handle things like attachment updates that don't fire the standard edit update event when complete
-         */
         "onRefreshGraphics"?: (event: EditCardCustomEvent<__esri.Graphic[]>) => void;
-        /**
-          * When true the component is displayed
-         */
         "open"?: boolean;
     }
     interface FeatureDetails {
