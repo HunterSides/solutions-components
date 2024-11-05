@@ -192,8 +192,6 @@ graph TD;
   info-card --> edit-card
   info-card --> calcite-alert
   info-card --> calcite-panel
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
   calcite-alert --> calcite-icon
   calcite-alert --> calcite-chip
   calcite-flow-item --> calcite-action

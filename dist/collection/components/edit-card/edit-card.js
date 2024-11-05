@@ -15,7 +15,6 @@ export class EditCard {
         this.mapView = undefined;
         this.open = false;
         this.graphicIndex = 0;
-        this._editorLoading = false;
         this._translations = undefined;
     }
     el;
@@ -37,20 +36,17 @@ export class EditCard {
     async openWatchHandler(v) {
         console.log("openWatchHandler");
         if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
-            this._editorLoading = true;
             await this._initEditorWidget();
             if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open && !this._shouldClose) {
                 await this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
                 this._shouldClose = true;
             }
-            this._editorLoading = false;
         }
         if (!v) {
             await this._closeEdit(true);
         }
     }
     closeEdit;
-    refreshGraphics;
     async featureSelectionChange() {
         console.log("featureSelectionChange");
         if (this.open) {
@@ -76,13 +72,7 @@ export class EditCard {
     }
     render() {
         console.log("render");
-        // This is a temp workaround hopefully...this._editingDisabled should reflect the current state but does not
-        // when you use MULTI edit mode...is fine in SINGLE
-        const editDisabled = this.graphics?.length > 0 && this.graphics[0] ?
-            !this.graphics[0].layer.editingEnabled : true;
-        const tableNodeClass = this._editorLoading ? "display-none" : "position-absolute";
-        const loadingClass = this._editorLoading ? "" : "display-none";
-        return (h(Host, { key: 'b0ace126fdd66492118bef2cb44ac981c7d6ad39' }, h("div", { key: '59d406b88ccde5493ab704b94cf8771d5ed8c97d', class: "position-absolute" }, editDisabled ? (h("calcite-notice", { kind: "warning", open: true, slot: "content-top", width: "full" }, h("div", { slot: "message" }, this._translations.enableEditing))) : undefined, h("div", { key: '2f0fafae12e86900e92e45db0a46ad26732ee652', class: "position-absolute" }, h("div", { key: '50c27565ecec97395a465428c4a9b530ab51c67f', class: tableNodeClass, id: "feature-form", ref: (el) => this._editContainer = el }), h("calcite-loader", { key: 'f7a5dc604fab931d10db174a67f5171a70477c43', class: loadingClass, label: "", scale: "s" })))));
+        return (h(Host, { key: '0d9c71c7dcf07a7ea67e77e34055815de21a4fb7' }, h("div", { key: '0c45ecee683a55c41d12a4c80882c2c64729e66d', class: "position-absolute" }, h("div", { key: '761bdfeb5276dadd521f1446726665f34de704af', class: "position-absolute" }, h("div", { key: 'f2b2bf871a07c3d6545d6ab5c3903e466b589dc4', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
     }
     async _initEditorWidget() {
         console.log("_initEditorWidget");
@@ -120,12 +110,6 @@ export class EditCard {
                 await this._editor.cancelWorkflow();
             }
             this._editor.destroy();
-        }
-        else {
-            if (this.graphicIndex > -1 && this.graphics?.length > 0) {
-                console.log("_closeEdit refreshGraphics could it be something with this");
-                this.refreshGraphics.emit(this.graphics);
-            }
         }
         this._shouldClose = false;
         this.closeEdit.emit();
@@ -258,7 +242,6 @@ export class EditCard {
     }
     static get states() {
         return {
-            "_editorLoading": {},
             "_translations": {}
         };
     }
@@ -277,26 +260,6 @@ export class EditCard {
                     "original": "void",
                     "resolved": "void",
                     "references": {}
-                }
-            }, {
-                "method": "refreshGraphics",
-                "name": "refreshGraphics",
-                "bubbles": true,
-                "cancelable": true,
-                "composed": true,
-                "docs": {
-                    "tags": [],
-                    "text": ""
-                },
-                "complexType": {
-                    "original": "__esri.Graphic[]",
-                    "resolved": "Graphic[]",
-                    "references": {
-                        "___esri": {
-                            "location": "global",
-                            "id": "global::___esri"
-                        }
-                    }
                 }
             }];
     }

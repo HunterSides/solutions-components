@@ -8,7 +8,6 @@ export declare class EditCard {
     mapView: __esri.MapView;
     open: boolean;
     graphicIndex: number;
-    _editorLoading: boolean;
     _translations: typeof EditCard_T9n;
     protected _layerEditHandle: __esri.WatchHandle;
     protected Editor: typeof import("esri/widgets/Editor");
@@ -22,7 +21,6 @@ export declare class EditCard {
     graphicsWatchHandler(): Promise<void>;
     openWatchHandler(v: boolean): Promise<void>;
     closeEdit: EventEmitter<void>;
-    refreshGraphics: EventEmitter<__esri.Graphic[]>;
     featureSelectionChange(): Promise<void>;
     componentWillLoad(): Promise<void>;
     componentWillRender(): Promise<void>;

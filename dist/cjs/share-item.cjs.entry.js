@@ -53,7 +53,7 @@ const ShareItem = class {
     //
     //--------------------------------------------------------------------------
     render() {
-        return (index.h(index.Host, { key: 'a8d200d4f119571b482fa8c9f87d759458157fe3' }, index.h("slot", { key: 'fcac9d578b04a4330016dfbb09c0a38735d7f2e7' })));
+        return (index.h(index.Host, { key: 'fb0d98cfbbb4becfc168d715f6198a3923f58e03' }, index.h("slot", { key: '60b3c4db7192cc50fb57056c172abf8fb0e048fd' })));
     }
 };
 ShareItem.style = ShareItemStyle0;

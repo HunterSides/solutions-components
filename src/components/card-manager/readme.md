@@ -80,9 +80,6 @@ graph TD;
   calcite-modal --> calcite-scrim
   calcite-modal --> calcite-icon
   calcite-scrim --> calcite-loader
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
-  calcite-notice --> calcite-icon
   calcite-alert --> calcite-icon
   calcite-alert --> calcite-chip
   calcite-chip --> calcite-icon
@@ -95,6 +92,7 @@ graph TD;
   calcite-popover --> calcite-icon
   calcite-flow-item --> calcite-action
   calcite-flow-item --> calcite-panel
+  calcite-notice --> calcite-icon
   create-feature --> calcite-notice
   create-feature --> calcite-loader
   crowdsource-manager --> card-manager

@@ -126,9 +126,6 @@ graph TD;
   delete-dialog --> calcite-button
   calcite-modal --> calcite-scrim
   calcite-modal --> calcite-icon
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
-  calcite-notice --> calcite-icon
   calcite-alert --> calcite-icon
   calcite-alert --> calcite-chip
   calcite-chip --> calcite-icon
@@ -141,6 +138,7 @@ graph TD;
   feature-list --> calcite-avatar
   feature-list --> calcite-icon
   feature-list --> calcite-tooltip
+  calcite-notice --> calcite-icon
   calcite-list --> calcite-scrim
   calcite-list --> calcite-stack
   calcite-list --> calcite-filter

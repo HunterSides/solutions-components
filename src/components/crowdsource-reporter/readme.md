@@ -204,8 +204,6 @@ graph TD;
   delete-dialog --> calcite-button
   calcite-modal --> calcite-scrim
   calcite-modal --> calcite-icon
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
   create-related-feature --> calcite-notice
   create-related-feature --> calcite-loader
   style crowdsource-reporter fill:#f9f,stroke:#333,stroke-width:4px

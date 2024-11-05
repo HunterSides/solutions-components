@@ -25,8 +25,6 @@ export class EditCard {
 
   @Prop() graphicIndex = 0;
 
-  @State() _editorLoading = false;
-
   @State() _translations: typeof EditCard_T9n;
 
   protected _layerEditHandle: __esri.WatchHandle;
@@ -58,15 +56,12 @@ export class EditCard {
   @Watch("open")
   async openWatchHandler(v: boolean): Promise<void> {
     console.log("openWatchHandler")
-
     if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
-      this._editorLoading = true;
       await this._initEditorWidget();
       if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open && !this._shouldClose) {
         await this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
         this._shouldClose = true;
       }
-      this._editorLoading = false;
     }
     if (!v) {
       await this._closeEdit(true);
@@ -74,8 +69,6 @@ export class EditCard {
   }
 
   @Event() closeEdit: EventEmitter<void>;
-
-  @Event() refreshGraphics: EventEmitter<__esri.Graphic[]>;
 
   @Listen("featureSelectionChange", { target: "window" })
   async featureSelectionChange(): Promise<void> {
@@ -108,40 +101,14 @@ export class EditCard {
 
   render() {
     console.log("render")
-
-    // This is a temp workaround hopefully...this._editingDisabled should reflect the current state but does not
-    // when you use MULTI edit mode...is fine in SINGLE
-    const editDisabled = this.graphics?.length > 0 && this.graphics[0] ?
-      !(this.graphics[0].layer as __esri.FeatureLayer).editingEnabled : true;
-    const tableNodeClass = this._editorLoading ? "display-none" : "position-absolute";
-    const loadingClass = this._editorLoading ? "" : "display-none";
     return (
       <Host>
         <div class="position-absolute">
-          {
-            editDisabled ? (
-              <calcite-notice
-                kind="warning"
-                open={true}
-                slot="content-top"
-                width="full"
-              >
-                <div slot="message">
-                  {this._translations.enableEditing}
-                </div>
-              </calcite-notice>
-            ) : undefined
-          }
           <div class="position-absolute">
             <div
-              class={tableNodeClass}
+              class="position-absolute"
               id="feature-form"
               ref={(el) => this._editContainer = el}
-            />
-            <calcite-loader
-              class={loadingClass}
-              label=""
-              scale="s"
             />
           </div>
         </div>
@@ -191,11 +158,6 @@ export class EditCard {
         await this._editor.cancelWorkflow();
       }
       this._editor.destroy();
-    } else {
-      if (this.graphicIndex > -1 && this.graphics?.length > 0) {
-        console.log("_closeEdit refreshGraphics could it be something with this")
-        this.refreshGraphics.emit(this.graphics);
-      }
     }
 
     this._shouldClose = false;

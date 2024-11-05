@@ -586,9 +586,8 @@ declare module "preact/src/jsx" {
         "ondeleteDialogClose"?: (event: CustomEvent<any>) => void;
       }
 
-      "edit-card": Omit<JSX.SolutionsEditCard, "onCloseEdit" | "onRefreshGraphics"> & JSXInternal.HTMLAttributes<HTMLSolutionsEditCardElement> & {
+      "edit-card": Omit<JSX.SolutionsEditCard, "onCloseEdit"> & JSXInternal.HTMLAttributes<HTMLSolutionsEditCardElement> & {
         "oncloseEdit"?: (event: CustomEvent<any>) => void;
-        "onrefreshGraphics"?: (event: CustomEvent<any>) => void;
       }
 
       "feature-details": Omit<JSX.SolutionsFeatureDetails, "onLoadingStatus" | "onCommentSelect" | "onAddComment" | "onLikeOrDislikeClicked" | "onFeatureSelectionChange"> & JSXInternal.HTMLAttributes<HTMLSolutionsFeatureDetailsElement> & {

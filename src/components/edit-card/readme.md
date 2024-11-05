@@ -19,10 +19,9 @@
 
 ## Events
 
-| Event             | Description | Type                     |
-| ----------------- | ----------- | ------------------------ |
-| `closeEdit`       |             | `CustomEvent<void>`      |
-| `refreshGraphics` |             | `CustomEvent<Graphic[]>` |
+| Event       | Description | Type                |
+| ----------- | ----------- | ------------------- |
+| `closeEdit` |             | `CustomEvent<void>` |
 
 
 ## Dependencies
@@ -31,17 +30,9 @@
 
  - [info-card](../info-card)
 
-### Depends on
-
-- calcite-notice
-- calcite-loader
-
 ### Graph
 ```mermaid
 graph TD;
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
-  calcite-notice --> calcite-icon
   info-card --> edit-card
   style edit-card fill:#f9f,stroke:#333,stroke-width:4px
 ```

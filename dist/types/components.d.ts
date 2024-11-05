@@ -2214,7 +2214,6 @@ declare global {
     };
     interface HTMLEditCardElementEventMap {
         "closeEdit": void;
-        "refreshGraphics": __esri.Graphic[];
     }
     interface HTMLEditCardElement extends Components.EditCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLEditCardElementEventMap>(type: K, listener: (this: HTMLEditCardElement, ev: EditCardCustomEvent<HTMLEditCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -3364,7 +3363,6 @@ declare namespace LocalJSX {
         "locale"?: string;
         "mapView"?: __esri.MapView;
         "onCloseEdit"?: (event: EditCardCustomEvent<void>) => void;
-        "onRefreshGraphics"?: (event: EditCardCustomEvent<__esri.Graphic[]>) => void;
         "open"?: boolean;
     }
     interface FeatureDetails {
