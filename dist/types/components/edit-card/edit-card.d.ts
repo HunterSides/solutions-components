@@ -17,9 +17,7 @@ export declare class EditCard {
     graphicsWatchHandler(): Promise<void>;
     openWatchHandler(v: boolean): Promise<void>;
     closeEdit: EventEmitter<void>;
-    featureSelectionChange(): Promise<void>;
     componentWillLoad(): Promise<void>;
-    componentWillRender(): Promise<void>;
     render(): any;
     protected _initEditorWidget(): Promise<void>;
     protected _closeEdit(destroyOnClose: boolean): Promise<void>;

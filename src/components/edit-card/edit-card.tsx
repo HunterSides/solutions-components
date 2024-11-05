@@ -1,4 +1,4 @@
-import { Component, Element, Event, EventEmitter, Host, h, Listen, Prop, State, Watch } from "@stencil/core";
+import { Component, Element, Event, EventEmitter, Host, h, Prop, State, Watch } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
 import EditCard_T9n from "../../assets/t9n/edit-card/resources.json"
 import { getLocaleComponentStrings } from "../../utils/locale";
@@ -43,6 +43,10 @@ export class EditCard {
     if (this.graphics.length === 0 && this.open) {
       await this._closeEdit(true);
     }
+
+    if (this.graphics?.length > 0 && this.graphics[0]?.layer) {
+      this._layer = this.graphics[0].layer as __esri.FeatureLayer | __esri.SubtypeSublayer;
+    }
   }
 
   @Watch("open")
@@ -63,14 +67,14 @@ export class EditCard {
 
   @Event() closeEdit: EventEmitter<void>;
 
-  @Listen("featureSelectionChange", { target: "window" })
-  async featureSelectionChange(): Promise<void> {
-    console.log("featureSelectionChange")
+  // @Listen("featureSelectionChange", { target: "window" })
+  // async featureSelectionChange(): Promise<void> {
+  //   console.log("featureSelectionChange")
 
-    if (this.open) {
-      await this._closeEdit(false);
-    }
-  }
+  //   if (this.open) {
+  //     await this._closeEdit(false);
+  //   }
+  // }
 
   async componentWillLoad(): Promise<void> {
     console.log("componentWillLoad")
@@ -84,13 +88,10 @@ export class EditCard {
     this._translations = messages[0] as typeof EditCard_T9n;
   }
 
-  async componentWillRender(): Promise<void> {
-    console.log("componentWillRender")
+  // async componentWillRender(): Promise<void> {
+  //   console.log("componentWillRender")
 
-    if (this.graphics?.length > 0 && this.graphics[0]?.layer) {
-      this._layer = this.graphics[0].layer as __esri.FeatureLayer | __esri.SubtypeSublayer;
-    }
-  }
+  // }
 
   render() {
     console.log("render")

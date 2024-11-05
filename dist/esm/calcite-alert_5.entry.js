@@ -1284,6 +1284,9 @@ const EditCard = class {
         if (this.graphics.length === 0 && this.open) {
             await this._closeEdit(true);
         }
+        if (this.graphics?.length > 0 && this.graphics[0]?.layer) {
+            this._layer = this.graphics[0].layer;
+        }
     }
     async openWatchHandler(v) {
         console.log("openWatchHandler");
@@ -1300,12 +1303,13 @@ const EditCard = class {
         }
     }
     closeEdit;
-    async featureSelectionChange() {
-        console.log("featureSelectionChange");
-        if (this.open) {
-            await this._closeEdit(false);
-        }
-    }
+    // @Listen("featureSelectionChange", { target: "window" })
+    // async featureSelectionChange(): Promise<void> {
+    //   console.log("featureSelectionChange")
+    //   if (this.open) {
+    //     await this._closeEdit(false);
+    //   }
+    // }
     async componentWillLoad() {
         console.log("componentWillLoad");
         const [Editor, reactiveUtils] = await loadModules([
@@ -1317,15 +1321,12 @@ const EditCard = class {
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
-    async componentWillRender() {
-        console.log("componentWillRender");
-        if (this.graphics?.length > 0 && this.graphics[0]?.layer) {
-            this._layer = this.graphics[0].layer;
-        }
-    }
+    // async componentWillRender(): Promise<void> {
+    //   console.log("componentWillRender")
+    // }
     render() {
         console.log("render");
-        return (h(Host, { key: '3c14c8bc5aec4f28a851ba123815d924ea4e639d' }, h("div", { key: '5b53f0f466ab54de403f74d4114547aeaa627e9c', class: "position-absolute" }, h("div", { key: '3b00866a2f2094d12f662dc50467639049ab17e4', class: "position-absolute" }, h("div", { key: '13d496107261897eedb7dda28de08feb837fe99c', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
+        return (h(Host, { key: 'aead92c3d21abc41efa539ef3e1eb5cc50e68475' }, h("div", { key: '6d0ca6a48de6d1e2bed2b56adc8781f009fd2dad', class: "position-absolute" }, h("div", { key: '5aaca196faf76e69c07d1f0fe978c5174d22a844', class: "position-absolute" }, h("div", { key: '0a49c990ff738377f3159baa0d164e47e221add9', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
     }
     async _initEditorWidget() {
         console.log("_initEditorWidget");
