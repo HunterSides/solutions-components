@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.10.43] - November 6th 2024
+Filter fix and IAC update
+
 ## [0.10.42] - November 4th 2024
 Set filter active based on filterCount
 
@@ -890,4 +893,5 @@ Recover from test releases
 [0.10.40]: https://github.com/Esri/solution.js/compare/v0.10.39...v0.10.40 "v0.10.40"
 [0.10.41]: https://github.com/Esri/solution.js/compare/v0.10.40...v0.10.41 "v0.10.41"
 [0.10.42]: https://github.com/Esri/solution.js/compare/v0.10.41...v0.10.42 "v0.10.42"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.42...HEAD "Unreleased Changes"
+[0.10.43]: https://github.com/Esri/solution.js/compare/v0.10.42...v0.10.43 "v0.10.43"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.43...HEAD "Unreleased Changes"
