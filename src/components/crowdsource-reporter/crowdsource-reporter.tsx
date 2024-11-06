@@ -22,7 +22,6 @@ import CrowdsourceReporter_T9n from "../../assets/t9n/crowdsource-reporter/resou
 import { getAllLayers, getAllTables, getFeatureLayerView, getLayerOrTable, getMapLayerHash, highlightFeatures } from "../../utils/mapViewUtils";
 import { queryFeaturesByID } from "../../utils/queryUtils";
 import { ILayerItemsHash } from "../layer-list/layer-list";
-import { FilterInitState } from "@esri/instant-apps-components";
 
 @Component({
   tag: "crowdsource-reporter",
@@ -464,19 +463,19 @@ export class CrowdsourceReporter {
   protected _formElements = [];
 
   /**
-   * string[]: URL params set by using filters.
-   */
-  protected _filterUrlParams: string[];
-
-  /**
-   * FilterInitState: filter's init state
-   */
-  protected _filterInitState: FilterInitState;
-
-  /**
    * string: Previous selected layer id
    */
   protected _prevSelectedLayerId: string;
+
+  /**
+   * ILayerExpression[]: current LayerExpressions based on the selected layer
+   */
+  protected _currentLayerExpressions: ILayerExpression[];
+
+  /**
+   * { [key: string]: string }: definitionExpressions for each layer
+   */
+  protected _initDefExpressions: { [key: string]: string };
 
   //--------------------------------------------------------------------------
   //
@@ -508,6 +507,7 @@ export class CrowdsourceReporter {
   @Watch("mapView")
   async mapViewWatchHandler(): Promise<void> {
     await this.mapView.when(async () => {
+      this.setInitExpressions();
       await this.setMapView();
     });
   }
@@ -595,8 +595,19 @@ export class CrowdsourceReporter {
       this._layers = this.reportingOptions ? Object.keys(this.reportingOptions).filter((layerId: string) => {
         return this.reportingOptions[layerId].visible;
       }) : [];
+      this.setInitExpressions();
       await this.setMapView();
     });
+  }
+
+   /**
+   * StencilJS: Called before every render().
+   * Update the filter list's initial definition expressions when the filter list component is available
+   */
+   componentWillRender(): void {
+    if (this._flowItems.includes('filter-panel')) {
+      void this._filterList?.updateInitDefExpressions({ initDefExpressions: this._initDefExpressions });
+    }
   }
 
   /**
@@ -730,7 +741,6 @@ export class CrowdsourceReporter {
           break;
         case "filter-panel":
           renderLists.push(this.getFilterPanel());
-          void this._restoreFilters();
           break;
         case "feature-details":
           renderLists.push(this.getFeatureDetailsFlowItem());
@@ -825,29 +835,12 @@ export class CrowdsourceReporter {
   }
 
   /**
-   * Restores the applied filters
-   * @protected
-   */
-  protected _restoreFilters(): void {
-    // call the restore function when instant-apps-filter-list is ready
-    setTimeout(() => {
-      const canRestoreFilter = this._filterList && this._filterUrlParams && this._filterInitState;
-      if (canRestoreFilter) {
-        void this._filterList.restoreFilters(this._filterUrlParams[0], this._filterInitState);
-      }
-      this._filterInitState = null;
-    }, 200);
-  }
-
-  /**
    * Reset the filter
    * @protected
    */
   protected async _handleFilterListReset(): Promise<void> {
     //on reset filter list reset the filter states
     this._filterActive = false;
-    this._filterUrlParams = null;
-    this._filterInitState = null;
   }
 
   /**
@@ -858,9 +851,7 @@ export class CrowdsourceReporter {
     active: boolean
   ): Promise<void> {
     this._showLoadingIndicator = true;
-    //if filters are applied the url params will be generated
     this._filterActive = active;
-    this._filterUrlParams = this._filterList.urlParams.getAll('filter');
     await this._featureList.refresh();
     this._showLoadingIndicator = false;
   }
@@ -1143,10 +1134,7 @@ export class CrowdsourceReporter {
     if (evt.detail.layerId && evt.detail.layerName) {
       await this.setSelectedLayer(evt.detail.layerId, evt.detail.layerName);
     }
-    // reset the applied filter when switching to another layer
-    if (this._selectedLayerId !== this._prevSelectedLayerId && this._filterActive) {
-      await this.resetFilter();
-    }
+
     void this.updateNonVisibleLayersOnMap(true);
     // get the form template elements to pass in create-feature to create a LEVELID field in feature-form
     this._getFormElements();
@@ -1222,22 +1210,9 @@ export class CrowdsourceReporter {
     };
     this._updatedSortOption = "sortNewest";
     await this.setSelectedLayer(evt.detail.layerId, evt.detail.layerName);
+    void this.handleSelectedLayersFilter();
     this._flowItems = [...this._flowItems, "feature-list"];
-    // reset the applied filter when switching to another layer
-    if (this._selectedLayerId !== this._prevSelectedLayerId && this._filterActive) {
-      await this.resetFilter();
-    }
     this._prevSelectedLayerId = this._selectedLayerId;
-  }
-
-  /**
-   * Reset's the applied filter
-   * @protected
-   */
-  protected async resetFilter(): Promise<void> {
-    const prevLayer = await getLayerOrTable(this.mapView, this._prevSelectedLayerId);
-    prevLayer.definitionExpression = this._filterInitState.initDefExpressions[this._prevSelectedLayerId];
-    void this._handleFilterListReset();
   }
 
   /**
@@ -1245,7 +1220,9 @@ export class CrowdsourceReporter {
    * @protected
    */
   protected async backFromFilterPanel(): Promise<void> {
-    this._filterInitState = await this._filterList.getFilterInitState();
+    if (this._filterList != null) {
+      this._currentLayerExpressions = await this._filterList.getCurrentLayerExpressions();
+    }
     await this._featureList.refresh();
     this.backFromSelectedPanel();
   }
@@ -1374,9 +1351,8 @@ export class CrowdsourceReporter {
     layerId: string,
     layerName: string
   ): Node {
-    const layerExpressions = this.layerExpressions?.filter((exp) => exp.id === this._selectedLayerId);
     const canCreateReports = this._getLayersConfig(this._selectedLayerId)?.reporting && this._layerItemsHash[this._selectedLayerId].supportsAdd;
-    const showFilterIcon = layerExpressions?.length > 0;
+    const showFilterIcon = this._currentLayerExpressions?.length > 0;
     return (
       <calcite-flow-item
         collapsed={this.isMobile && this._sidePanelCollapsed}
@@ -1432,7 +1408,6 @@ export class CrowdsourceReporter {
    * @protected
    */
   protected getFilterPanel(): Node {
-    const currentLayersExpressions = this.layerExpressions ? this.layerExpressions.filter((exp) => exp.id === this._selectedLayerId) : [];
     return (
       <calcite-flow-item
         collapsed={this.isMobile && this._sidePanelCollapsed}
@@ -1448,7 +1423,7 @@ export class CrowdsourceReporter {
               appearance="solid"
               class={"footer-top-button footer-button"}
               disabled={!this._filterActive}
-              onClick={() => { void this._filterList?.forceReset() }}
+              onClick={this.resetFilterList.bind(this)}
               width="full">
               {this._translations.resetFilter}
             </calcite-button>
@@ -1466,7 +1441,7 @@ export class CrowdsourceReporter {
             autoUpdateUrl={false}
             closeBtnOnClick={() => undefined}
             comboboxOverlayPositioning="fixed"
-            layerExpressions={currentLayersExpressions}
+            layerExpressions={this._currentLayerExpressions}
             onFilterListReset={() => this._handleFilterListReset()}
             onFilterUpdate={() => this._handleFilterUpdate(this._filterList.filterCount > 0)}
             ref={(el) => this._filterList = el}
@@ -1687,6 +1662,7 @@ export class CrowdsourceReporter {
     } else {
       if (this._editableLayerIds.length > 1) {
         void this.setSelectedLayer('', '');
+        void this.handlePrevLayersFilter();
       }
       this._currentFeatureId = '';
     }
@@ -1978,7 +1954,8 @@ export class CrowdsourceReporter {
       detail: this._editableLayerIds
     } as CustomEvent
     await this.layerListLoaded(evt);
-    void this.setSelectedLayer(this._validLayers[0].id, this._validLayers[0].title);
+    await this.setSelectedLayer(this._validLayers[0].id, this._validLayers[0].title);
+    void this.handleSelectedLayersFilter();
   }
 
   /**
@@ -2036,5 +2013,100 @@ export class CrowdsourceReporter {
         }
       }
     }
+  }
+
+  /**
+   * Handles updating the current layer expressions and definition expression for the selected layer
+   * @protected
+   */
+  protected async handleSelectedLayersFilter(): Promise<void> {
+    if (this._selectedLayer) {
+      this._currentLayerExpressions = this.layerExpressions ? this.layerExpressions.filter(exp => exp.id === this._selectedLayerId) : [];
+      this.setActiveDefinitionExpressions();
+    }
+  }
+
+    /**
+   * Handles updating the previous layer's definition expression to it's initial definition expression
+   * @protected
+   */
+    protected async handlePrevLayersFilter(): Promise<void> {
+      if (this._prevSelectedLayerId) {
+        const prevLayer = await getLayerOrTable(this.mapView, this._prevSelectedLayerId);
+        if (prevLayer) {
+          prevLayer.definitionExpression = this._initDefExpressions[this._prevSelectedLayerId];
+        }
+      }
+    }
+
+  /**
+   * Resets the selected layer's definition expression with the initial definition expression
+   * @protected
+   */
+  protected resetFilterList(): void {
+    void this._filterList?.forceReset();    
+    if (this._selectedLayer != null) {
+      this._selectedLayer.definitionExpression = this._initDefExpressions[this._selectedLayerId];
+      this._filterActive = false;
+    }
+  }
+
+  /**
+   * Sets the active definition expressions for the selected layer
+   * @protected
+   */
+  protected setActiveDefinitionExpressions(): void {
+    if (this._selectedLayer == null) {
+      return;
+    }
+    const defExpressions: string[] = [];
+    if (this._currentLayerExpressions?.length > 0) {
+      const layerExpression = this._currentLayerExpressions[0];
+      for (const expression of layerExpression.expressions) {
+        const { active, definitionExpression } = expression;
+        if (active && definitionExpression) {
+          defExpressions.push(`(${definitionExpression})`);
+        }
+      }
+      this._filterActive = defExpressions.length > 0;
+      this.updateFilterLayerDefExpression(defExpressions, layerExpression.operator);
+    }
+  }
+
+  /**
+   * Updates the selected layer's definition expression based on the active expressions
+   * @protected
+   */
+  protected updateFilterLayerDefExpression(defExpressions: string[], operator: string): void {
+    const initDefExpression = this._initDefExpressions[this._selectedLayerId];
+    const combinedExpressions =
+      defExpressions?.length > 0 && initDefExpression != null
+        ? `(${defExpressions.join(operator)}) AND (${initDefExpression})`
+        : defExpressions.length > 0
+          ? defExpressions.join(operator)
+          : initDefExpression;
+    this._selectedLayer.definitionExpression = combinedExpressions;
+  }
+
+  /**
+   * Sets the initial definition expressions for all the feature layers
+   * @protected
+   */
+  protected setInitExpressions(): void {
+    this._initDefExpressions = {};
+    if (this.mapView == null) {
+      return;
+    }
+
+    const map = this.mapView.map as __esri.WebMap | __esri.WebScene;
+
+    map.allLayers.concat(map.allTables).forEach(layer => {
+      if (layer.type !== "feature") { 
+        return;
+      }
+
+      const fl = layer as __esri.FeatureLayer;
+      this._initDefExpressions[fl.id] = fl.definitionExpression;
+    });
   }
 }
