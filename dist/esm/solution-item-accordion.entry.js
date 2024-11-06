@@ -4,7 +4,8 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, g as getElement, h, H as Host } from './index-904bc599.js';
-import { g as getLocaleComponentStrings } from './locale-0d06fca0.js';
+import { g as getLocaleComponentStrings } from './locale-73a5dc26.js';
+import './loadModules-d4210846.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 
@@ -117,7 +118,7 @@ const SolutionItemAccordion = class {
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: '3fd8de4658f18f1719282fabc3ca9299fa1a6952' }, this._getAccordion()));
+        return (h(Host, { key: 'a978580fe8735f8cd574e44136c371cd6a9c3811' }, this._getAccordion()));
     }
     //--------------------------------------------------------------------------
     //

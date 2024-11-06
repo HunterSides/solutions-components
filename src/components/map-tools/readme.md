@@ -30,10 +30,6 @@
 
 ## Dependencies
 
-### Used by
-
- - [map-card](../map-card)
-
 ### Depends on
 
 - [basemap-gallery](../basemap-gallery)
@@ -58,7 +54,6 @@ graph TD;
   map-tools --> calcite-tooltip
   calcite-action --> calcite-loader
   calcite-action --> calcite-icon
-  map-card --> map-tools
   style map-tools fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

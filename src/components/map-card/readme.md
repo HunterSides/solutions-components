@@ -26,7 +26,6 @@
 | `homeZoomIndex`           | `home-zoom-index`            | number: The placement index of the home and zoom components. This index shows where to place the component relative to other components. For example a value of 0 would place it topmost when position is top-*, leftmost for bottom-left and right most for bottom-right.                      | `number`                                                                                                                                               | `3`           |
 | `homeZoomPosition`        | `home-zoom-position`         | __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition The position details for the Home and Zoom tools                                                                                                                              | `"bottom-leading" \| "bottom-left" \| "bottom-right" \| "bottom-trailing" \| "manual" \| "top-leading" \| "top-left" \| "top-right" \| "top-trailing"` | `"top-left"`  |
 | `homeZoomToolsSize`       | `home-zoom-tools-size`       | "s" \| "m" \| "l": Used for Zoom and Home tools                                                                                                                                                                                                                                                 | `"l" \| "m" \| "s"`                                                                                                                                    | `"m"`         |
-| `isMapLayout`             | `is-map-layout`              | boolean: When true map will shown is full screen                                                                                                                                                                                                                                                | `boolean`                                                                                                                                              | `undefined`   |
 | `isMobile`                | `is-mobile`                  | When true the component will render an optimized view for mobile devices                                                                                                                                                                                                                        | `boolean`                                                                                                                                              | `undefined`   |
 | `locale`                  | `locale`                     | string: Locale to use for translation of stings in the UI                                                                                                                                                                                                                                       | `string`                                                                                                                                               | `undefined`   |
 | `mapInfo`                 | --                           | IMapInfo: key configuration details about the current map                                                                                                                                                                                                                                       | `IMapInfo`                                                                                                                                             | `undefined`   |
@@ -103,53 +102,16 @@ Type: `Promise<void>`
 
 ### Depends on
 
-- calcite-progress
-- [map-tools](../map-tools)
-- calcite-action-bar
 - [map-picker](../map-picker)
 - [map-layer-picker](../map-layer-picker)
-- calcite-dropdown
-- calcite-action
-- calcite-button
-- calcite-dropdown-group
-- calcite-dropdown-item
-- calcite-loader
-- instant-apps-social-share
-- calcite-tooltip
+- calcite-progress
 
 ### Graph
 ```mermaid
 graph TD;
-  map-card --> calcite-progress
-  map-card --> map-tools
-  map-card --> calcite-action-bar
   map-card --> map-picker
   map-card --> map-layer-picker
-  map-card --> calcite-dropdown
-  map-card --> calcite-action
-  map-card --> calcite-button
-  map-card --> calcite-dropdown-group
-  map-card --> calcite-dropdown-item
-  map-card --> calcite-loader
-  map-card --> instant-apps-social-share
-  map-card --> calcite-tooltip
-  map-tools --> basemap-gallery
-  map-tools --> map-search
-  map-tools --> map-legend
-  map-tools --> map-fullscreen
-  map-tools --> floor-filter
-  map-tools --> calcite-action
-  map-tools --> calcite-icon
-  map-tools --> calcite-tooltip
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-action-bar --> calcite-action-group
-  calcite-action-group --> calcite-action-menu
-  calcite-action-group --> calcite-action
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
+  map-card --> calcite-progress
   map-picker --> calcite-button
   map-picker --> calcite-tooltip
   map-picker --> calcite-action-bar
@@ -157,6 +119,15 @@ graph TD;
   map-picker --> calcite-list-item
   calcite-button --> calcite-loader
   calcite-button --> calcite-icon
+  calcite-action-bar --> calcite-action-group
+  calcite-action-group --> calcite-action-menu
+  calcite-action-group --> calcite-action
+  calcite-action-menu --> calcite-action
+  calcite-action-menu --> calcite-popover
+  calcite-action --> calcite-loader
+  calcite-action --> calcite-icon
+  calcite-popover --> calcite-action
+  calcite-popover --> calcite-icon
   calcite-list --> calcite-scrim
   calcite-list --> calcite-stack
   calcite-list --> calcite-filter
@@ -189,10 +160,6 @@ graph TD;
   calcite-combobox-item --> calcite-icon
   calcite-chip --> calcite-icon
   calcite-dropdown-item --> calcite-icon
-  instant-apps-social-share --> calcite-popover
-  instant-apps-social-share --> calcite-button
-  instant-apps-social-share --> calcite-icon
-  instant-apps-social-share --> calcite-action
   crowdsource-manager --> map-card
   style map-card fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -9,10 +9,11 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-4b68e4b4.js');
 const interfaces = require('./interfaces-09c4c40e.js');
-const locale = require('./locale-339b55f0.js');
+const loadModules = require('./loadModules-9937e8ae.js');
 const mapViewUtils = require('./mapViewUtils-18c46b84.js');
 const publicNotificationStore = require('./publicNotificationStore-570204c1.js');
-const downloadUtils = require('./downloadUtils-76bc7e30.js');
+const locale = require('./locale-0de58457.js');
+const downloadUtils = require('./downloadUtils-aaa3356a.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./index-2b13a4d5.js');
@@ -267,7 +268,7 @@ const PublicNotification = class {
      */
     render() {
         const headerSlot = this._isMobile ? "footer" : "header";
-        return (index.h(index.Host, { key: '0d4380d143c98ca5a3d2ddf0cf4ab2396eb2fd2a' }, index.h("calcite-shell", { key: '2768c18a968d0c1ec655dfe59fa6e9d1386e9aa3' }, index.h("calcite-action-bar", { key: 'a9f5ad4a339e0a6b729c753dfb7841bbedba6624', class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: headerSlot }, this._getActionGroup("list-check", interfaces.EPageType.LIST, this._translations.myLists), this.showRefineSelection ? this._getActionGroup("test-data", interfaces.EPageType.REFINE, this._translations.refineSelection) : null, this._getActionGroup("export", interfaces.EPageType.EXPORT, this._translations.export)), this._getPage(this._pageType))));
+        return (index.h(index.Host, { key: '3c66fb8662bf736f26e287b6969d34b9197f7afb' }, index.h("calcite-shell", { key: '1e8eb432455e5a14b199169ed38dd1e0e6d977bf' }, index.h("calcite-action-bar", { key: '8288278f39b9db13d546d724d87a759b60b5e76f', class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: headerSlot }, this._getActionGroup("list-check", interfaces.EPageType.LIST, this._translations.myLists), this.showRefineSelection ? this._getActionGroup("test-data", interfaces.EPageType.REFINE, this._translations.refineSelection) : null, this._getActionGroup("export", interfaces.EPageType.EXPORT, this._translations.export)), this._getPage(this._pageType))));
     }
     /**
      * StencilJS: Called once just after the component is first loaded.
@@ -294,7 +295,7 @@ const PublicNotification = class {
      * @protected
      */
     async _initModules() {
-        const [geometryEngine, jsonUtils, graphic] = await locale.loadModules([
+        const [geometryEngine, jsonUtils, graphic] = await loadModules.loadModules([
             "esri/geometry/geometryEngine",
             "esri/symbols/support/jsonUtils",
             "esri/Graphic"

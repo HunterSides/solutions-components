@@ -87,7 +87,7 @@ const SolutionItem = /*@__PURE__*/ proxyCustomElement(class SolutionItem extends
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: '721f488604e2d9ad7a063d0776e11587baca4d3d' }, h("div", { key: '32b1a71eddf54a139b62cc68b5acdd5e5cc53e7a', class: "configuration-container" }, h("div", { key: '9064802d85a4f77faec0bbc6c17b303c7b9bdf16', class: "configuration" }, this._showGroupTabs(this.itemType === "Group"), this._showItemTabs(this.itemType !== "Group")))));
+        return (h(Host, { key: 'b4860de14f1e0811a049c81f2e9a5f0d5becc5d6' }, h("div", { key: 'df6a739713477c1a45e843789e7d2ff060b73cd9', class: "configuration-container" }, h("div", { key: '675ccd32e39248f30cba90ff6c7295c2337c778a', class: "configuration" }, this._showGroupTabs(this.itemType === "Group"), this._showItemTabs(this.itemType !== "Group")))));
     }
     //--------------------------------------------------------------------------
     //

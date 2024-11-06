@@ -284,4 +284,4 @@ async function goToSelection(ids, layerView, mapView, flashFeatures = true, feat
     }
 }
 
-export { getAllLayers as a, getFeatureLayerView as b, goToSelection as c, getMapLayerHash as d, getMapTableHash as e, getAllTables as f, getLayerOrTable as g, highlightFeatures as h, getIdSets as i, highlightAllFeatures as j };
+export { getAllLayers as a, getMapLayerHash as b, getMapTableHash as c, getAllTables as d, getFeatureLayerView as e, goToSelection as f, getLayerOrTable as g, highlightFeatures as h, getIdSets as i, highlightAllFeatures as j };

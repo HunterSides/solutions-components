@@ -4,8 +4,9 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { g as getElement, r as registerInstance, c as createEvent, h, H as Host } from './index-904bc599.js';
-import { g as getLocaleComponentStrings } from './locale-0d06fca0.js';
+import { g as getLocaleComponentStrings } from './locale-73a5dc26.js';
 import { n as nodeListToArray } from './common-c3bbba83.js';
+import './loadModules-d4210846.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 import './solution-resource-f5809979.js';
@@ -21115,7 +21116,7 @@ const SpatialRef = class {
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: 'eb35e40b48e51b151b8c3d9a0ea818c27f01cfbb' }, h("div", { key: '98e5acd4ff7b5abd11479bccb9b250632b10451e' }, h("calcite-input", { key: '3573bce155e5c476bdcdd2eb2e855f75b924461f', disabled: this.disabled, id: "calcite-sr-search", onKeyUp: (evt) => this._searchInputKeyDown(evt), placeholder: this._translations.spatialReferencePlaceholder }), h("calcite-tree", { key: '016c8cb7439f8834467c5e960f8df64261ced9cb', id: "calcite-sr-tree", slot: "children" }, this._getTreeContent()))));
+        return (h(Host, { key: 'dcb184eae7b34f67247e3472df1e83f9cd91da2c' }, h("div", { key: '5f00adb329a3ed3d1f2eb17c01476779a3d7fbe1' }, h("calcite-input", { key: '29daec8f82c5a4735a4d076fd9111366a96952d4', disabled: this.disabled, id: "calcite-sr-search", onKeyUp: (evt) => this._searchInputKeyDown(evt), placeholder: this._translations.spatialReferencePlaceholder }), h("calcite-tree", { key: '6495d6598391d3098c9496a51ec2b97e10ce229a', id: "calcite-sr-tree", slot: "children" }, this._getTreeContent()))));
     }
     _lastHighlightedSref;
     //--------------------------------------------------------------------------

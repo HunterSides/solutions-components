@@ -6,11 +6,12 @@
 import { r as registerInstance, h, F as Fragment, g as getElement, c as createEvent, H as Host } from './index-904bc599.js';
 import { c as connectConditionalSlotComponent, d as disconnectConditionalSlotComponent } from './conditionalSlot-8a0b08ef.js';
 import { s as slotChangeHasAssignedElement, e as slotChangeGetAssignedElements } from './dom-75c641a7.js';
-import { g as getLocaleComponentStrings } from './locale-0d06fca0.js';
+import { g as getLocaleComponentStrings } from './locale-73a5dc26.js';
 import './observers-c83631e8.js';
 import './browser-b67d8df6.js';
 import './guid-b0fb1de3.js';
 import './resources-8e2ed936.js';
+import './loadModules-d4210846.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 

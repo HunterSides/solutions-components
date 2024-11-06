@@ -17,9 +17,10 @@ const t9n = require('./t9n-ed5c03a7.js');
 const resources = require('./resources-f9ab74c4.js');
 const interactive = require('./interactive-a128ac30.js');
 const resources$1 = require('./resources-535f936c.js');
-const locale$1 = require('./locale-339b55f0.js');
+const loadModules = require('./loadModules-9937e8ae.js');
 const mapViewUtils = require('./mapViewUtils-18c46b84.js');
-const popupUtils = require('./popupUtils-bc762034.js');
+const locale$1 = require('./locale-0de58457.js');
+const popupUtils = require('./popupUtils-5cbfa526.js');
 require('./guid-e84a8375.js');
 require('./resources-18f799c7.js');
 require('./browser-333a21c5.js');
@@ -28,7 +29,7 @@ require('./observers-18d87cb5.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./interfaces-09c4c40e.js');
-require('./downloadUtils-76bc7e30.js');
+require('./downloadUtils-aaa3356a.js');
 require('./index-f052f656.js');
 require('./solution-resource-40e70253.js');
 require('./restHelpersGet-5c2245a3.js');
@@ -872,7 +873,7 @@ const CreateFeature = class {
      * @protected
      */
     async initModules() {
-        const [Editor, reactiveUtils, Search, ExpressionInfo, FieldElement, FormTemplate, MapView] = await locale$1.loadModules([
+        const [Editor, reactiveUtils, Search, ExpressionInfo, FieldElement, FormTemplate, MapView] = await loadModules.loadModules([
             "esri/widgets/Editor",
             "esri/core/reactiveUtils",
             "esri/widgets/Search",
@@ -1306,7 +1307,7 @@ const EditCard = class {
     closeEdit;
     async componentWillLoad() {
         console.log("componentWillLoad");
-        const [Editor, reactiveUtils] = await locale$1.loadModules([
+        const [Editor, reactiveUtils] = await loadModules.loadModules([
             "esri/widgets/Editor",
             "esri/core/reactiveUtils"
         ]);
@@ -1604,7 +1605,7 @@ const InfoCard = class {
      * @protected
      */
     async _initModules() {
-        const [Features, reactiveUtils] = await locale$1.loadModules([
+        const [Features, reactiveUtils] = await loadModules.loadModules([
             "esri/widgets/Features",
             "esri/core/reactiveUtils"
         ]);

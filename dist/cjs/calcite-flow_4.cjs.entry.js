@@ -10,7 +10,8 @@ Object.defineProperty(exports, '__esModule', { value: true });
 const index = require('./index-4b68e4b4.js');
 const observers = require('./observers-18d87cb5.js');
 const loadable = require('./loadable-1c888c87.js');
-const locale = require('./locale-339b55f0.js');
+const loadModules = require('./loadModules-9937e8ae.js');
+const locale = require('./locale-0de58457.js');
 const mapViewUtils = require('./mapViewUtils-18c46b84.js');
 require('./browser-333a21c5.js');
 require('./esri-loader-08dc41bd.js');
@@ -300,7 +301,7 @@ const CreateRelatedFeature = class {
      * @protected
      */
     async initModules() {
-        const [Editor, reactiveUtils] = await locale.loadModules([
+        const [Editor, reactiveUtils] = await loadModules.loadModules([
             "esri/widgets/Editor",
             "esri/core/reactiveUtils"
         ]);
@@ -682,7 +683,7 @@ const FeatureDetails = class {
      * @protected
      */
     async _initModules() {
-        const [RelationshipQuery, Graphic] = await locale.loadModules([
+        const [RelationshipQuery, Graphic] = await loadModules.loadModules([
             "esri/rest/support/RelationshipQuery",
             "esri/Graphic"
         ]);

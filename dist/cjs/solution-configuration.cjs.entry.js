@@ -12,11 +12,12 @@ const templates = require('./templates-0b7f886f.js');
 const solutionStore = require('./solution-store-4de89072.js');
 require('./solution-resource-40e70253.js');
 require('./index-f052f656.js');
-const locale = require('./locale-339b55f0.js');
+const locale = require('./locale-0de58457.js');
 const restHelpersGet = require('./restHelpersGet-5c2245a3.js');
 require('./interfaces-09c4c40e.js');
 require('./index-2b13a4d5.js');
 require('./_commonjsHelpers-baf43783.js');
+require('./loadModules-9937e8ae.js');
 require('./esri-loader-08dc41bd.js');
 
 /*! *****************************************************************************
@@ -1178,11 +1179,11 @@ const SolutionConfiguration = class {
         const solutionData = solutionStore.state.getStoreInfo("solutionData");
         this._solutionVariables = JSON.stringify(templates.getSolutionVariables(solutionData.templates, this._translations));
         this._organizationVariables = JSON.stringify(templates.getOrganizationVariables(this._translations));
-        return (index.h(index.Host, { key: '809b0a719774c3b51ad151982f297b287691d0cc' }, !this._solutionIsLoaded
+        return (index.h(index.Host, { key: 'd561943e6fd30384ec1e05ccca1f84dcd97b115f' }, !this._solutionIsLoaded
             ? index.h("calcite-loader", { label: '' })
-            : null, index.h("div", { key: '2544740bc686d7fe363bed2db65cdbe43bf4d5bd', class: "configuration-container" }, index.h("div", { key: '408a760b71313eb7e9eac8f6a678dc91e4638d6c', class: "configuration" }, index.h("calcite-tabs", { key: 'dd7305e5a4e9fa71a4ed3b1847fed522db9aab93', class: "config-tabs" }, index.h("calcite-tab-nav", { key: '86ed45d74d5ec71424c55647c3d2be6b26ecff64', slot: "tab-nav" }, index.h("calcite-tab-title", { key: '5c994072f82dad7c7a96dad36588590ee878bfe7' }, this._translations.definitionTab), hasServices ?
+            : null, index.h("div", { key: 'f81617ffa71fc4507beeb5b6d3f38c1ae055c4aa', class: "configuration-container" }, index.h("div", { key: '75271dd8da21092be89a6a29e68015c84f17b262', class: "configuration" }, index.h("calcite-tabs", { key: '600f0f997eb59fee9b875b35045b41d07cfbf34d', class: "config-tabs" }, index.h("calcite-tab-nav", { key: '9da8de918265a2ccdf0852fa03286dd992d4f5b6', slot: "tab-nav" }, index.h("calcite-tab-title", { key: '4a15bdd26d563da92b3da1b5295bad295bc9ff74' }, this._translations.definitionTab), hasServices ?
             index.h("calcite-tab-title", null, this._translations.spatialReferenceTab) :
-            null), index.h("calcite-tab", { key: 'cbbcb55de04b43bd373adac942980c11532af4d5', class: "config-tab", selected: true }, index.h("div", { key: '23fa5d4811faeeb74af221d1c1ed10a49c9c6ef5', class: "config-solution" }, index.h("div", { key: 'b633743e464284e99dca1f80c93bf1ff5cb18870', class: this._treeOpen ? "config-inventory" : "config-inventory-hide" }, index.h("solution-contents", { id: "configInventory", key: `${this.solutionItemId}-contents`, ref: (el) => (this._solutionContentsComponent = el) })), index.h("calcite-button", { key: 'e415661d2902e809c6ce805e5e0ed26b6f4c29c0', appearance: "transparent", class: "collapse-btn", "icon-start": this._treeOpen ? "chevrons-left" : "chevrons-right", id: "collapse-vars", onClick: () => this._toggleTree(), scale: "s", title: this._treeOpen ? this._translations.collapse : this._translations.expand }), index.h("div", { key: 'a3968cb69c45376a0cbf2127e1c5126b4f34af54', class: "config-item" }, index.h("solution-item", { authentication: this.authentication, "item-id": this._currentEditItemId, key: `${this.solutionItemId}-item`, locale: this.locale, "organization-variables": this._organizationVariables, "solution-item-id": this.solutionItemId, "solution-variables": this._solutionVariables })))), hasServices
+            null), index.h("calcite-tab", { key: '4f6ce88d3c4a8589a781a306492cd4cd0b67b22b', class: "config-tab", selected: true }, index.h("div", { key: 'c1b55324e925dc7dfe5285cca7a8c5422332a28a', class: "config-solution" }, index.h("div", { key: 'f5abcdbc4a09981373badf682b4d65313b8bea00', class: this._treeOpen ? "config-inventory" : "config-inventory-hide" }, index.h("solution-contents", { id: "configInventory", key: `${this.solutionItemId}-contents`, ref: (el) => (this._solutionContentsComponent = el) })), index.h("calcite-button", { key: '62d6f8f814bfb122dd614fee4c51c0ea824a9569', appearance: "transparent", class: "collapse-btn", "icon-start": this._treeOpen ? "chevrons-left" : "chevrons-right", id: "collapse-vars", onClick: () => this._toggleTree(), scale: "s", title: this._treeOpen ? this._translations.collapse : this._translations.expand }), index.h("div", { key: 'e5cab91718b59be7c4761f381b48cdcdc3600c4d', class: "config-item" }, index.h("solution-item", { authentication: this.authentication, "item-id": this._currentEditItemId, key: `${this.solutionItemId}-item`, locale: this.locale, "organization-variables": this._organizationVariables, "solution-item-id": this.solutionItemId, "solution-variables": this._solutionVariables })))), hasServices
             ? index.h("calcite-tab", { class: "config-tab" }, index.h("div", { class: "config-solution" }, index.h("solution-spatial-ref", { enableDefault: !!spatialReferenceInfo.default, enabled: spatialReferenceInfo?.enabled, featureServices: solutionStore.state.getStoreInfo("featureServices").map(fs => fs.name), id: "configure-solution-spatial-ref", key: `${this.solutionItemId}-spatial-ref`, locale: this.locale })))
             : null)))));
     }

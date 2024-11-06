@@ -8,7 +8,8 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-4b68e4b4.js');
-const locale = require('./locale-339b55f0.js');
+const locale = require('./locale-0de58457.js');
+const loadModules = require('./loadModules-9937e8ae.js');
 const mapViewUtils = require('./mapViewUtils-18c46b84.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
@@ -340,7 +341,7 @@ const CrowdsourceReporter = class {
      * @protected
      */
     async _initModules() {
-        const [reactiveUtils, FeatureFilter] = await locale.loadModules([
+        const [reactiveUtils, FeatureFilter] = await loadModules.loadModules([
             "esri/core/reactiveUtils",
             "esri/layers/support/FeatureFilter"
         ]);

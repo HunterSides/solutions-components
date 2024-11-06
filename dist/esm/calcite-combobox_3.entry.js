@@ -23,11 +23,12 @@ import { V as Validation } from './Validation-cf136c56.js';
 import { i as isSingleLike, h as hasActiveChildren, C as CSS$1, b as ComboboxChildSelector, c as getLabel, d as getItemAncestors, e as getItemChildren, f as ComboboxItem, j as ComboboxItemGroup, I as IDS } from './utils-b5a6dbcd.js';
 import { d as debounce } from './debounce-6e9ade8c.js';
 import { C as CSS$2 } from './resources-c1a8d628.js';
-import { g as getLocaleComponentStrings } from './locale-0d06fca0.js';
+import { g as getLocaleComponentStrings } from './locale-73a5dc26.js';
 import { g as getLayerOrTable, d as getMapLayerHash, p as getMapTableHash } from './mapViewUtils-f54edae3.js';
 import { s as state } from './publicNotificationStore-8f6b0f93.js';
 import './browser-b67d8df6.js';
 import './key-e6b442de.js';
+import './loadModules-d4210846.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 import './interfaces-659e3836.js';
@@ -1350,7 +1351,7 @@ const MapLayerPicker = class {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: '47d80c20f364f6d4f1a247f7f84d25ca4ff5cd7b' }, h("div", { key: '16ecc0c3dad51b0707304e003861e419796f3fba', class: "map-layer-picker-container", style: style }, h("div", { key: '56a3d93b9f91afd753952a0e86fe9ee426c529f5', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: 'be02280f9926af61ba3de0d8534a860e105d6ee1' }, h("div", { key: '7d4249d04ae2721caa9937f13b2f5638736580c1', class: "map-layer-picker-container", style: style }, h("div", { key: '07e0f841ab4831c6002f9d8959133367acc02099', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));

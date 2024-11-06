@@ -4,7 +4,8 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, g as getElement, h, H as Host, F as Fragment } from './index-904bc599.js';
-import { l as loadModules, g as getLocaleComponentStrings } from './locale-0d06fca0.js';
+import { g as getLocaleComponentStrings } from './locale-73a5dc26.js';
+import { l as loadModules } from './loadModules-d4210846.js';
 import { g as getLayerOrTable, a as getAllLayers, b as getAllTables, c as getFeatureLayerView, h as highlightFeatures, d as getMapLayerHash, q as queryFeaturesByID } from './mapViewUtils-f54edae3.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';

@@ -8,9 +8,10 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-4b68e4b4.js');
-const locale = require('./locale-339b55f0.js');
+const loadModules = require('./loadModules-9937e8ae.js');
+const locale = require('./locale-0de58457.js');
 const mapViewUtils = require('./mapViewUtils-18c46b84.js');
-const downloadUtils = require('./downloadUtils-76bc7e30.js');
+const downloadUtils = require('./downloadUtils-aaa3356a.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./interfaces-09c4c40e.js');
@@ -570,7 +571,7 @@ const LayerTable = class {
      * @protected
      */
     async _initModules() {
-        const [FeatureTable, reactiveUtils, TableTemplate] = await locale.loadModules([
+        const [FeatureTable, reactiveUtils, TableTemplate] = await loadModules.loadModules([
             "esri/widgets/FeatureTable",
             "esri/core/reactiveUtils",
             "esri/widgets/FeatureTable/support/TableTemplate"

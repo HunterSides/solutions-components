@@ -1019,10 +1019,6 @@ export namespace Components {
          */
         "homeZoomToolsSize": "s" | "m" | "l";
         /**
-          * boolean: When true map will shown is full screen
-         */
-        "isMapLayout": boolean;
-        /**
           * When true the component will render an optimized view for mobile devices
          */
         "isMobile": boolean;
@@ -3783,10 +3779,6 @@ declare namespace LocalJSX {
           * "s" | "m" | "l": Used for Zoom and Home tools
          */
         "homeZoomToolsSize"?: "s" | "m" | "l";
-        /**
-          * boolean: When true map will shown is full screen
-         */
-        "isMapLayout"?: boolean;
         /**
           * When true the component will render an optimized view for mobile devices
          */

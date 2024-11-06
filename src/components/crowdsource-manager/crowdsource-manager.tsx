@@ -882,7 +882,6 @@ export class CrowdsourceManager {
           homeZoomIndex={3}
           homeZoomPosition={"top-left"}
           homeZoomToolsSize={"s"}
-          isMapLayout={isMapLayout}
           isMobile={this._isMobile}
           locale={this.locale}
           mapInfo={this._mapInfo}

@@ -8,7 +8,8 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-4b68e4b4.js');
-const locale = require('./locale-339b55f0.js');
+const loadModules = require('./loadModules-9937e8ae.js');
+const locale = require('./locale-0de58457.js');
 const dom = require('./dom-795d4a33.js');
 const interfaces = require('./interfaces-09c4c40e.js');
 const publicNotificationStore = require('./publicNotificationStore-570204c1.js');
@@ -162,7 +163,7 @@ const BufferTools = class {
      * @protected
      */
     async _initModules() {
-        const [geometryEngine] = await locale.loadModules([
+        const [geometryEngine] = await loadModules.loadModules([
             "esri/geometry/geometryEngine"
         ]);
         this._geometryEngine = geometryEngine;
@@ -534,7 +535,7 @@ const MapDrawTools = class {
             "border" : "border esri-widget esri-sketch__panel";
         const undoRedoClass = this.drawMode === interfaces.EDrawMode.SKETCH ?
             "display-none" : "esri-widget esri-sketch__panel border-left esri-sketch__section";
-        return (index.h(index.Host, { key: '253db0399bab5d5fc6f4232bb537ddeec81fec2c' }, index.h("div", { key: 'bbac53da8b8b1196cc3a7aedf5479cd4e33ab3ea', class: containerClass }, index.h("div", { key: '8d3dae2c2f82f7e4d7aae92d4a4c6050d2a96478', ref: (el) => { this._sketchElement = el; } }), index.h("div", { key: 'd635374374ebdff26157a1258ba84932d491e36a', class: undoRedoClass }, index.h("calcite-action", { key: 'fb437fec19fa7ffc57459e426ba988fd4d50c1e6', disabled: !this.undoEnabled, icon: "undo", onClick: () => this._undo(), scale: "s", text: this._translations.undo }), index.h("calcite-action", { key: 'fd3f4f3e8b722b95c0b7aad1fc6b909a97787b86', disabled: !this.redoEnabled, icon: "redo", onClick: () => this._redo(), scale: "s", text: this._translations.redo })))));
+        return (index.h(index.Host, { key: 'da7ef0973544c8b88ced49ef8c5a89b5d5cf48ea' }, index.h("div", { key: '6cf3a4276a2a319c6f1a74d2824b0bb3003c9f9b', class: containerClass }, index.h("div", { key: 'dade38f4d01fa7c28915a4fce879f9383d5892b9', ref: (el) => { this._sketchElement = el; } }), index.h("div", { key: '6e2fbb2dcfb2e4e51f35aa615c0003a65fa3bd66', class: undoRedoClass }, index.h("calcite-action", { key: '8156802d2740aaa483e4f312cadadc5744f13486', disabled: !this.undoEnabled, icon: "undo", onClick: () => this._undo(), scale: "s", text: this._translations.undo }), index.h("calcite-action", { key: 'cd05845f66e187a317215e18d6a18696328960bf', disabled: !this.redoEnabled, icon: "redo", onClick: () => this._redo(), scale: "s", text: this._translations.redo })))));
     }
     //--------------------------------------------------------------------------
     //
@@ -549,7 +550,7 @@ const MapDrawTools = class {
      * @protected
      */
     async _initModules() {
-        const [GraphicsLayer, Sketch, SketchViewModel] = await locale.loadModules([
+        const [GraphicsLayer, Sketch, SketchViewModel] = await loadModules.loadModules([
             "esri/layers/GraphicsLayer",
             "esri/widgets/Sketch",
             "esri/widgets/Sketch/SketchViewModel"

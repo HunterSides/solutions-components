@@ -56,7 +56,7 @@ const SolutionItemSharing = /*@__PURE__*/ proxyCustomElement(class SolutionItemS
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: 'eca66b743e748d9f915c6d356ea84075ab21709a' }, h("div", { key: 'b0765e14cc9de5a81afa5d20bc41e7f78913a37e', class: "container-border" }, h("calcite-label", { key: '36cbf3b48a2641bcb2107e61609c2ec6c9f18991' }, this._translations.groupInfo), this._renderItems(this.sharing))));
+        return (h(Host, { key: '75876c9c71a07eb64766fdb9963941c90706d903' }, h("div", { key: '908e3bcd4ef0be73377b545d5b4e9119da535bd1', class: "container-border" }, h("calcite-label", { key: '48aa4b5bebc5315cec0fec828b2492e420835cad' }, this._translations.groupInfo), this._renderItems(this.sharing))));
     }
     //--------------------------------------------------------------------------
     //

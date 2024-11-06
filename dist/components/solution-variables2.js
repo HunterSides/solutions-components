@@ -56,7 +56,7 @@ const SolutionVariables = /*@__PURE__*/ proxyCustomElement(class SolutionVariabl
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: 'a9354a1d3b3d91b9b9522bec945726e106487b78' }, h("div", { key: 'd38d0151ba9f8421e3ec863ce90b234964cb7f21' }, h("h4", { key: '3d10129c3327e803e38b4fc21976764f9ac91693', class: "org-var-header" }, this._translations.solVariables)), h("div", { key: '8b79cef63c5b8f5f66b0e11a4b94021f6a025fc3', class: "container-border" }, h("calcite-tree", { key: '7f69edec6e35a65e45b461d69e92d0e163563bee', id: "variable-label" }, this._renderHierarchy(this._solutionVariables)))));
+        return (h(Host, { key: '38f7c43afdab2a241ef321d35b4bb591410c3672' }, h("div", { key: '88bb22a5697faff9616314ade4353dff3d2e5789' }, h("h4", { key: '352440e4c2efb4989d5df4838b08b4af89fe636e', class: "org-var-header" }, this._translations.solVariables)), h("div", { key: '70dcabb19ef0305b8f34fa33efa869f6e528fb15', class: "container-border" }, h("calcite-tree", { key: '002a05654d2f47f9be8fecf4fe4fb49a9cce72d3', id: "variable-label" }, this._renderHierarchy(this._solutionVariables)))));
     }
     //--------------------------------------------------------------------------
     //

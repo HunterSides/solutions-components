@@ -25,7 +25,7 @@ const SolutionItemIcon = class {
      * Renders the component.
      */
     render() {
-        return h("div", { key: 'e14a2bed4b4c74b5959d7b12f73f9c8a1b374e6d', title: this.type }, h("img", { key: 'd7a7eccc3361946b2641e8499af21b199792a223', class: "item-type-icon item-type-icon-margin", height: "16", src: this._getIconUrl(this.type, this.typeKeywords), width: "16" }));
+        return h("div", { key: '71626851df2c187ab6263937ce8777ee63bdcbb3', title: this.type }, h("img", { key: 'e7ef09bb90681d838fde168e37167ddf74609576', class: "item-type-icon item-type-icon-margin", height: "16", src: this._getIconUrl(this.type, this.typeKeywords), width: "16" }));
     }
     //--------------------------------------------------------------------------
     //

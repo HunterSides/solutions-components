@@ -1,0 +1,217 @@
+/*!
+ * Copyright 2022 Esri
+ * Licensed under the Apache License, Version 2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
+ */
+'use strict';
+
+Object.defineProperty(exports, '__esModule', { value: true });
+
+const index = require('./index-4b68e4b4.js');
+const locale = require('./locale-0de58457.js');
+require('./loadModules-9937e8ae.js');
+require('./esri-loader-08dc41bd.js');
+require('./_commonjsHelpers-baf43783.js');
+
+const mapPickerCss = ":host{display:block;--solutions-theme-foreground-color:var(--calcite-color-foreground-1)}.width-full{width:100%}.width-26{width:26% !important}.height-full{height:100%}.display-flex{display:flex}.border-bottom-1{border-width:0px;border-bottom-width:1px;border-style:solid;border-color:var(--calcite-color-border-3)}.border-right{border-right:1px solid var(--calcite-color-border-3)}.action-bar-size{height:51px;width:100%}.map-list{position:absolute;display:flex;flex-direction:column;animation:calcite-scrim-fade-in var(--calcite-internal-animation-timing-medium) ease-in-out;background-color:var(--calcite-color-background);z-index:1000;width:100%;height:-moz-fit-content;height:fit-content}.display-none{display:none}.align-center{align-items:center}.adjusted-height{max-height:calc(100% - 52px);overflow-y:auto}";
+const MapPickerStyle0 = mapPickerCss;
+
+const MapPicker = class {
+    constructor(hostRef) {
+        index.registerInstance(this, hostRef);
+        this.mapInfoChange = index.createEvent(this, "mapInfoChange", 7);
+        this.locale = undefined;
+        this.mapInfos = [];
+        this.isMapLayout = undefined;
+        this._mapListExpanded = false;
+        this._translations = undefined;
+        this._webMapInfo = undefined;
+    }
+    get el() { return index.getElement(this); }
+    //--------------------------------------------------------------------------
+    //
+    //  Properties (protected)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * HTMLCalciteListElement: this list of map names
+     */
+    _list;
+    /**
+     * string: the id of map currently displayed
+     */
+    _loadedId = "";
+    //--------------------------------------------------------------------------
+    //
+    //  Watch handlers
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Called each time the _webMapInfo prop is changed.
+     */
+    _webMapInfoWatchHandler(v, oldV) {
+        if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
+            this._loadedId = v?.id;
+            this.mapInfoChange.emit(v);
+        }
+    }
+    /**
+     * Fetch translations when the locale is updated
+     */
+    async localeWatchHandler() {
+        // to support url param and language switcher
+        this.el.lang = this.locale;
+        await this._getTranslations();
+    }
+    /**
+     * Called each time the mapInfos prop is changed.
+     */
+    async mapInfosWatchHandler(v, oldV) {
+        if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
+            this._webMapSelected(v[0]);
+        }
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Methods (public)
+    //
+    //--------------------------------------------------------------------------
+    async setMapByID(id) {
+        const mapInfos = this.mapInfos?.filter(i => i.id === id);
+        if (id && mapInfos?.length > 0) {
+            this._webMapSelected(mapInfos[0]);
+        }
+    }
+    /**
+     * Closes the list
+     */
+    async close() {
+        if (this._mapListExpanded) {
+            this._mapListExpanded = false;
+        }
+    }
+    /**
+     * Expands the list
+     */
+    async toggle(mapListExpanded) {
+        this._mapListExpanded = mapListExpanded;
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Events (public)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Emitted when a new map is loaded
+     */
+    mapInfoChange;
+    //--------------------------------------------------------------------------
+    //
+    //  Functions (lifecycle)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * StencilJS: Called once just after the component is first connected to the DOM.
+     *
+     * @returns Promise when complete
+     */
+    async componentWillLoad() {
+        await this._getTranslations();
+    }
+    /**
+     * Renders the component.
+     */
+    render() {
+        return (index.h(index.Host, { key: 'ddd5aff5a5009bfdb81e14b86e37113f98347f12' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
+    }
+    /**
+     * Called once after the component has loaded
+     */
+    async componentDidLoad() {
+        const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;
+        if (webMapInfo) {
+            this._webMapSelected(webMapInfo);
+        }
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Functions (protected)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Get a calcite action group for the map list
+     * Actions do not support multiple icons so this uses a block
+     *
+     * @returns the dom node for the action group
+     *
+     * @protected
+     */
+    _getMapPicker() {
+        const id = "map-picker-expand-toggle";
+        const mapListIcon = this._mapListExpanded ? "chevron-up" : "chevron-down";
+        return (index.h("div", { class: "width-full" }, index.h("calcite-button", { alignment: "icon-end-space-between", appearance: "transparent", class: "width-full height-full", iconEnd: mapListIcon, iconStart: "map", id: id, kind: "neutral", onClick: () => this._chooseMap(), width: "full" }, this._webMapInfo?.name), index.h("calcite-tooltip", { placement: "bottom", "reference-element": id }, index.h("span", null, this._translations.switchMap))));
+    }
+    /**
+     * Create the toolbar (controls used for map and app interactions)
+     *
+     * @returns The dom node with the toolbar
+     *
+     * @protected
+     */
+    _getToolbar() {
+        return (index.h("div", { class: "display-flex border-right" }, index.h("calcite-action-bar", { class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: "header" }, this._getMapPicker())));
+    }
+    /**
+     * Get a pick list for all maps in mapInfos
+     *
+     * @param show boolean to indicate if the list should be shown or hidden
+     *
+     * @returns the dom node for the list of maps
+     *
+     * @protected
+     */
+    _getMapNameList(show) {
+        const width = this.isMapLayout ? "width-26" : "width-full";
+        const listClass = show ? `map-list border-bottom-1 adjusted-height ${width}` : "display-none";
+        return (index.h("div", { class: listClass }, index.h("calcite-list", { id: "mapList", ref: (el) => this._list = el, selectionAppearance: "border", selectionMode: "single" }, this.mapInfos.map(mapInfo => {
+            return (index.h("calcite-list-item", { label: mapInfo.name, onClick: () => this._webMapSelected(mapInfo), selected: mapInfo.id === this._loadedId, value: mapInfo.id }));
+        }))));
+    }
+    /**
+     * Fired when the user clicks on the map list
+     *
+     * @param webMapInfo the web map id and name selected from the list
+     */
+    _webMapSelected(webMapInfo) {
+        this._mapListExpanded = false;
+        this._webMapInfo = webMapInfo;
+    }
+    /**
+     * Toggles the open/close state of the map list
+     *
+     * @returns the dom node for the action group
+     *
+     * @protected
+     */
+    _chooseMap() {
+        this._mapListExpanded = !this._mapListExpanded;
+    }
+    /**
+     * Fetches the component's translations
+     *
+     * @returns Promise when complete
+     * @protected
+     */
+    async _getTranslations() {
+        const messages = await locale.getLocaleComponentStrings(this.el);
+        this._translations = messages[0];
+    }
+    static get watchers() { return {
+        "_webMapInfo": ["_webMapInfoWatchHandler"],
+        "locale": ["localeWatchHandler"],
+        "mapInfos": ["mapInfosWatchHandler"]
+    }; }
+};
+MapPicker.style = MapPickerStyle0;
+
+exports.map_picker = MapPicker;

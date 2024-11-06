@@ -10,11 +10,12 @@ Object.defineProperty(exports, '__esModule', { value: true });
 const index = require('./index-4b68e4b4.js');
 const conditionalSlot = require('./conditionalSlot-37ff4832.js');
 const dom = require('./dom-795d4a33.js');
-const locale = require('./locale-339b55f0.js');
+const locale = require('./locale-0de58457.js');
 require('./observers-18d87cb5.js');
 require('./browser-333a21c5.js');
 require('./guid-e84a8375.js');
 require('./resources-18f799c7.js');
+require('./loadModules-9937e8ae.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 

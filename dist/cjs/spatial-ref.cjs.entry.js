@@ -8,8 +8,9 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-4b68e4b4.js');
-const locale = require('./locale-339b55f0.js');
+const locale = require('./locale-0de58457.js');
 const common = require('./common-eee0c33f.js');
+require('./loadModules-9937e8ae.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./solution-resource-40e70253.js');
@@ -21119,7 +21120,7 @@ const SpatialRef = class {
      * Renders the component.
      */
     render() {
-        return (index.h(index.Host, { key: 'eb35e40b48e51b151b8c3d9a0ea818c27f01cfbb' }, index.h("div", { key: '98e5acd4ff7b5abd11479bccb9b250632b10451e' }, index.h("calcite-input", { key: '3573bce155e5c476bdcdd2eb2e855f75b924461f', disabled: this.disabled, id: "calcite-sr-search", onKeyUp: (evt) => this._searchInputKeyDown(evt), placeholder: this._translations.spatialReferencePlaceholder }), index.h("calcite-tree", { key: '016c8cb7439f8834467c5e960f8df64261ced9cb', id: "calcite-sr-tree", slot: "children" }, this._getTreeContent()))));
+        return (index.h(index.Host, { key: 'dcb184eae7b34f67247e3472df1e83f9cd91da2c' }, index.h("div", { key: '5f00adb329a3ed3d1f2eb17c01476779a3d7fbe1' }, index.h("calcite-input", { key: '29daec8f82c5a4735a4d076fd9111366a96952d4', disabled: this.disabled, id: "calcite-sr-search", onKeyUp: (evt) => this._searchInputKeyDown(evt), placeholder: this._translations.spatialReferencePlaceholder }), index.h("calcite-tree", { key: '6495d6598391d3098c9496a51ec2b97e10ce229a', id: "calcite-sr-tree", slot: "children" }, this._getTreeContent()))));
     }
     _lastHighlightedSref;
     //--------------------------------------------------------------------------

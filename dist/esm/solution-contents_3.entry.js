@@ -5,7 +5,7 @@
  */
 import { r as registerInstance, c as createEvent, g as getElement, h, H as Host } from './index-904bc599.js';
 import { s as state } from './solution-store-ff13861b.js';
-import { g as getLocaleComponentStrings } from './locale-0d06fca0.js';
+import { g as getLocaleComponentStrings } from './locale-73a5dc26.js';
 import { n as nodeListToArray } from './common-c3bbba83.js';
 import { C as CSpatialRefCustomizingPrefix, g as CSpatialRefCustomizingSuffix } from './interfaces-659e3836.js';
 import './index-39bc2e6d.js';
@@ -13,6 +13,7 @@ import './solution-resource-f5809979.js';
 import './_commonjsHelpers-089957fe.js';
 import './index-e14fade9.js';
 import './restHelpersGet-48113381.js';
+import './loadModules-d4210846.js';
 import './esri-loader-c6842c6b.js';
 
 const solutionContentsCss = ".icon-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
@@ -43,7 +44,7 @@ const SolutionContents = class {
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: 'd91cfec3e955e635a3196043c935733a7f4c726d' }, h("calcite-tree", { key: '6fcf281c5f61578b8d343893367ab1bd97315387' }, this.renderHierarchy(this.templateHierarchy))));
+        return (h(Host, { key: 'c4e2e1918c181b0ef2aaf5e644b94b29578651cd' }, h("calcite-tree", { key: 'abdf7ccece17521e984827a4d5f07c8dc75bac55' }, this.renderHierarchy(this.templateHierarchy))));
     }
     renderHierarchy(objs) {
         return objs.map((obj) => {
@@ -154,7 +155,7 @@ const SolutionItem = class {
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: '721f488604e2d9ad7a063d0776e11587baca4d3d' }, h("div", { key: '32b1a71eddf54a139b62cc68b5acdd5e5cc53e7a', class: "configuration-container" }, h("div", { key: '9064802d85a4f77faec0bbc6c17b303c7b9bdf16', class: "configuration" }, this._showGroupTabs(this.itemType === "Group"), this._showItemTabs(this.itemType !== "Group")))));
+        return (h(Host, { key: 'b4860de14f1e0811a049c81f2e9a5f0d5becc5d6' }, h("div", { key: 'df6a739713477c1a45e843789e7d2ff060b73cd9', class: "configuration-container" }, h("div", { key: '675ccd32e39248f30cba90ff6c7295c2337c778a', class: "configuration" }, this._showGroupTabs(this.itemType === "Group"), this._showItemTabs(this.itemType !== "Group")))));
     }
     //--------------------------------------------------------------------------
     //
@@ -261,7 +262,7 @@ const SolutionSpatialRef = class {
     }
     render() {
         this._updateUIFromStore();
-        return (h(Host, { key: '1badb0e90bbc64684ca6954c0d9122933ee894ce' }, h("label", { key: '3977294c964c895b537c709efe7b822d32a50239', class: "switch-label" }, h("calcite-switch", { key: '5e72cb2f635e584046cddcbd772a0fa5e729d6e8', checked: this.enabled, class: "spatial-ref-switch", onCalciteSwitchChange: (event) => this.enabled = event.target.checked, scale: "m" }), this._translations.enableSpatialReference), h("br", { key: 'c952c9e94b4e1bfd65a2c01b469bfc799bed669b' }), h("div", { key: 'd4c63008954968f5e78e9383b27419b95a18b6be', class: "spatial-ref-component", id: "spatialRefDefn" }, this._renderFeatureServicesList(this.featureServices)), h("label", { key: 'f49057d234fbc45d821b4da5971542f32ad845b7', class: "switch-label spatial-ref-component" }, h("calcite-switch", { key: '91754097e35a9218d6ce4412bc2d10ebc28e8518', checked: this.enableDefault, class: "spatial-ref-switch", disabled: !this.enabled, onCalciteSwitchChange: (event) => this.enableDefault = event.target.checked, scale: "m" }), this._translations.enableDefaultSpatialReference)));
+        return (h(Host, { key: 'cb8481f3eca5832a0a081b4659e2b09710e4b81a' }, h("label", { key: '77f023b58dd318b0509007029d4e5e5490ab5f96', class: "switch-label" }, h("calcite-switch", { key: '6e197971eafcde74cb9b445cbfdb5253ccfae3ef', checked: this.enabled, class: "spatial-ref-switch", onCalciteSwitchChange: (event) => this.enabled = event.target.checked, scale: "m" }), this._translations.enableSpatialReference), h("br", { key: 'acde2e559da8c8704f16686d71f9dbfd1af80e69' }), h("div", { key: '7c2a977d090ac9532a864735c069934c35c90b11', class: "spatial-ref-component", id: "spatialRefDefn" }, this._renderFeatureServicesList(this.featureServices)), h("label", { key: '14e0fc3b2a0ec49061ba53fe80ccb0076c9e8d18', class: "switch-label spatial-ref-component" }, h("calcite-switch", { key: 'bb24209a8b23ef2b5e65139878c918ef899bccb0', checked: this.enableDefault, class: "spatial-ref-switch", disabled: !this.enabled, onCalciteSwitchChange: (event) => this.enableDefault = event.target.checked, scale: "m" }), this._translations.enableDefaultSpatialReference)));
     }
     //--------------------------------------------------------------------------
     //

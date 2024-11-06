@@ -8,12 +8,13 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-4b68e4b4.js');
-const locale = require('./locale-339b55f0.js');
-const popupUtils = require('./popupUtils-bc762034.js');
+const loadModules = require('./loadModules-9937e8ae.js');
+const popupUtils = require('./popupUtils-5cbfa526.js');
 const mapViewUtils = require('./mapViewUtils-18c46b84.js');
+const locale = require('./locale-0de58457.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
-require('./downloadUtils-76bc7e30.js');
+require('./downloadUtils-aaa3356a.js');
 require('./index-f052f656.js');
 require('./solution-resource-40e70253.js');
 require('./restHelpersGet-5c2245a3.js');
@@ -207,7 +208,7 @@ const FeatureList = class {
      * @protected
      */
     async initModules() {
-        const [Color, esriConfig, symbolUtils] = await locale.loadModules([
+        const [Color, esriConfig, symbolUtils] = await loadModules.loadModules([
             "esri/Color",
             "esri/config",
             "esri/symbols/support/symbolUtils"

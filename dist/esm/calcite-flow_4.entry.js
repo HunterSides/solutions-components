@@ -6,7 +6,8 @@
 import { r as registerInstance, h, g as getElement, c as createEvent, F as Fragment } from './index-904bc599.js';
 import { c as createObserver } from './observers-c83631e8.js';
 import { c as componentFocusable, s as setUpLoadableComponent, a as setComponentLoaded } from './loadable-7cb2fc6f.js';
-import { l as loadModules, g as getLocaleComponentStrings, f as formatNumber } from './locale-0d06fca0.js';
+import { l as loadModules } from './loadModules-d4210846.js';
+import { g as getLocaleComponentStrings, f as formatNumber } from './locale-73a5dc26.js';
 import { b as getAllTables, d as getMapLayerHash, a as getAllLayers, c as getFeatureLayerView } from './mapViewUtils-f54edae3.js';
 import './browser-b67d8df6.js';
 import './esri-loader-c6842c6b.js';
