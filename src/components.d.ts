@@ -950,154 +950,18 @@ export namespace Components {
         "zoomToScale": number;
     }
     interface MapCard {
-        /**
-          * AppLayout: the current app layout
-         */
-        "appLayout": AppLayout;
-        /**
-          * Array of objects containing proxy information for premium platform services.
-         */
         "appProxies": any;
-        /**
-          * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-         */
-        "basemapConfig": IBasemapConfig;
-        /**
-          * string: when provided this layer ID will be used when the app loads
-         */
         "defaultLayerId": string;
-        /**
-          * string: Item ID of the web map that should be selected by default when the app loads
-         */
         "defaultWebmapId": string;
-        /**
-          * boolean: when true the basemap widget will be available
-         */
-        "enableBasemap": boolean;
-        /**
-          * boolean: when true the floor filter widget will be available
-         */
-        "enableFloorFilter": boolean;
-        /**
-          * boolean: when true the fullscreen widget will be available
-         */
-        "enableFullscreen": boolean;
-        /**
-          * boolean: when true the home widget will be available
-         */
-        "enableHome": boolean;
-        /**
-          * boolean: when true the legend widget will be available
-         */
-        "enableLegend": boolean;
-        /**
-          * boolean: when true the search widget will be available
-         */
-        "enableSearch": boolean;
-        /**
-          * boolean: when true the share widget will be available
-         */
-        "enableShare": boolean;
-        /**
-          * boolean: when true map tools will be displayed within a single expand/collapse widget when false widgets will be loaded individually into expand widgets
-         */
-        "enableSingleExpand": boolean;
-        /**
-          * boolean: When true the map display will be hidden
-         */
         "hidden": boolean;
-        /**
-          * number: The placement index of the home and zoom components. This index shows where to place the component relative to other components. For example a value of 0 would place it topmost when position is top-*, leftmost for bottom-left and right most for bottom-right.
-         */
-        "homeZoomIndex": number;
-        /**
-          * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition The position details for the Home and Zoom tools
-         */
-        "homeZoomPosition": __esri.UIPosition;
-        /**
-          * "s" | "m" | "l": Used for Zoom and Home tools
-         */
-        "homeZoomToolsSize": "s" | "m" | "l";
-        /**
-          * When true the component will render an optimized view for mobile devices
-         */
-        "isMobile": boolean;
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
-        "locale": string;
-        /**
-          * IMapInfo: key configuration details about the current map
-         */
         "mapInfo": IMapInfo;
-        /**
-          * IMapInfo[]: array of map infos (name and id)
-         */
         "mapInfos": IMapInfo[];
-        /**
-          * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView": __esri.MapView;
-        /**
-          * number: The placement index of the map widgets (legend, basemap, fullscreen etc). This index shows where to place the component relative to other components. For example a value of 0 would place it topmost when position is top-*, leftmost for bottom-left and right most for bottom-right.
-         */
         "mapWidgetsIndex": number;
-        /**
-          * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition The position details for the Home and Zoom tools
-         */
-        "mapWidgetsPosition": __esri.UIPosition;
-        /**
-          * "s" | "m" | "l": Used for optional map tool widget
-         */
-        "mapWidgetsSize": "s" | "m" | "l";
-        /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
         "onlyShowUpdatableLayers": boolean;
-        /**
-          * Reset the filter
-         */
-        "resetFilter": () => Promise<void>;
-        /**
-          * number[]: A list of ids that are currently selected
-         */
         "selectedFeaturesIds": number[];
-        /**
-          * __esri.FeatureLayer: Selected layer
-         */
         "selectedLayer": __esri.FeatureLayer;
-        /**
-          * boolean: When true the share options will include embed option
-         */
-        "shareIncludeEmbed": boolean;
-        /**
-          * boolean: When true the share options will include social media sharing
-         */
-        "shareIncludeSocial": boolean;
-        /**
-          * boolean: When true the map widget tools will have no margin between them. When false the map widget tools will have a margin between them.
-         */
-        "stackTools": boolean;
-        /**
-          * theme: "light" | "dark" theme to be used
-         */
-        "theme": theme;
-        /**
-          * Valid tools: "legend", "search", "fullscreen", "basemap", "floorfilter"
-         */
-        "toolOrder": string[];
-        /**
-          * updates the filter
-         */
-        "updateFilterState": (active: boolean) => Promise<void>;
-        /**
-          * updates the layer in map layer picker
-         */
         "updateLayer": () => Promise<void>;
-        /**
-          * number: default scale to zoom to when zooming to a single point feature
-         */
-        "zoomToScale": number;
     }
     interface MapDrawTools {
         /**
@@ -2345,8 +2209,6 @@ declare global {
     interface HTMLMapCardElementEventMap {
         "mapChanged": IMapChange;
         "beforeMapChanged": void;
-        "toggleFilter": void;
-        "clearSelection": void;
     }
     interface HTMLMapCardElement extends Components.MapCard, HTMLStencilElement {
         addEventListener<K extends keyof HTMLMapCardElementEventMap>(type: K, listener: (this: HTMLMapCardElement, ev: MapCardCustomEvent<HTMLMapCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -3711,158 +3573,19 @@ declare namespace LocalJSX {
         "zoomToScale"?: number;
     }
     interface MapCard {
-        /**
-          * AppLayout: the current app layout
-         */
-        "appLayout"?: AppLayout;
-        /**
-          * Array of objects containing proxy information for premium platform services.
-         */
         "appProxies"?: any;
-        /**
-          * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-         */
-        "basemapConfig"?: IBasemapConfig;
-        /**
-          * string: when provided this layer ID will be used when the app loads
-         */
         "defaultLayerId"?: string;
-        /**
-          * string: Item ID of the web map that should be selected by default when the app loads
-         */
         "defaultWebmapId"?: string;
-        /**
-          * boolean: when true the basemap widget will be available
-         */
-        "enableBasemap"?: boolean;
-        /**
-          * boolean: when true the floor filter widget will be available
-         */
-        "enableFloorFilter"?: boolean;
-        /**
-          * boolean: when true the fullscreen widget will be available
-         */
-        "enableFullscreen"?: boolean;
-        /**
-          * boolean: when true the home widget will be available
-         */
-        "enableHome"?: boolean;
-        /**
-          * boolean: when true the legend widget will be available
-         */
-        "enableLegend"?: boolean;
-        /**
-          * boolean: when true the search widget will be available
-         */
-        "enableSearch"?: boolean;
-        /**
-          * boolean: when true the share widget will be available
-         */
-        "enableShare"?: boolean;
-        /**
-          * boolean: when true map tools will be displayed within a single expand/collapse widget when false widgets will be loaded individually into expand widgets
-         */
-        "enableSingleExpand"?: boolean;
-        /**
-          * boolean: When true the map display will be hidden
-         */
         "hidden"?: boolean;
-        /**
-          * number: The placement index of the home and zoom components. This index shows where to place the component relative to other components. For example a value of 0 would place it topmost when position is top-*, leftmost for bottom-left and right most for bottom-right.
-         */
-        "homeZoomIndex"?: number;
-        /**
-          * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition The position details for the Home and Zoom tools
-         */
-        "homeZoomPosition"?: __esri.UIPosition;
-        /**
-          * "s" | "m" | "l": Used for Zoom and Home tools
-         */
-        "homeZoomToolsSize"?: "s" | "m" | "l";
-        /**
-          * When true the component will render an optimized view for mobile devices
-         */
-        "isMobile"?: boolean;
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
-        "locale"?: string;
-        /**
-          * IMapInfo: key configuration details about the current map
-         */
         "mapInfo"?: IMapInfo;
-        /**
-          * IMapInfo[]: array of map infos (name and id)
-         */
         "mapInfos"?: IMapInfo[];
-        /**
-          * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView"?: __esri.MapView;
-        /**
-          * number: The placement index of the map widgets (legend, basemap, fullscreen etc). This index shows where to place the component relative to other components. For example a value of 0 would place it topmost when position is top-*, leftmost for bottom-left and right most for bottom-right.
-         */
         "mapWidgetsIndex"?: number;
-        /**
-          * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition The position details for the Home and Zoom tools
-         */
-        "mapWidgetsPosition"?: __esri.UIPosition;
-        /**
-          * "s" | "m" | "l": Used for optional map tool widget
-         */
-        "mapWidgetsSize"?: "s" | "m" | "l";
-        /**
-          * Emitted before a new map is loaded
-         */
         "onBeforeMapChanged"?: (event: MapCardCustomEvent<void>) => void;
-        /**
-          * Emitted on demand when clear selection button is clicked
-         */
-        "onClearSelection"?: (event: MapCardCustomEvent<void>) => void;
-        /**
-          * Emitted when a new map is loaded
-         */
         "onMapChanged"?: (event: MapCardCustomEvent<IMapChange>) => void;
-        /**
-          * Emitted on demand when filter action is clicked
-         */
-        "onToggleFilter"?: (event: MapCardCustomEvent<void>) => void;
-        /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
         "onlyShowUpdatableLayers"?: boolean;
-        /**
-          * number[]: A list of ids that are currently selected
-         */
         "selectedFeaturesIds"?: number[];
-        /**
-          * __esri.FeatureLayer: Selected layer
-         */
         "selectedLayer"?: __esri.FeatureLayer;
-        /**
-          * boolean: When true the share options will include embed option
-         */
-        "shareIncludeEmbed"?: boolean;
-        /**
-          * boolean: When true the share options will include social media sharing
-         */
-        "shareIncludeSocial"?: boolean;
-        /**
-          * boolean: When true the map widget tools will have no margin between them. When false the map widget tools will have a margin between them.
-         */
-        "stackTools"?: boolean;
-        /**
-          * theme: "light" | "dark" theme to be used
-         */
-        "theme"?: theme;
-        /**
-          * Valid tools: "legend", "search", "fullscreen", "basemap", "floorfilter"
-         */
-        "toolOrder"?: string[];
-        /**
-          * number: default scale to zoom to when zooming to a single point feature
-         */
-        "zoomToScale"?: number;
     }
     interface MapDrawTools {
         /**

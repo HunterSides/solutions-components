@@ -728,11 +728,9 @@ declare module "preact/src/jsx" {
         "ontoggleFilter"?: (event: CustomEvent<any>) => void;
       }
 
-      "map-card": Omit<JSX.SolutionsMapCard, "onMapChanged" | "onBeforeMapChanged" | "onToggleFilter" | "onClearSelection"> & JSXInternal.HTMLAttributes<HTMLSolutionsMapCardElement> & {
+      "map-card": Omit<JSX.SolutionsMapCard, "onMapChanged" | "onBeforeMapChanged"> & JSXInternal.HTMLAttributes<HTMLSolutionsMapCardElement> & {
         "onmapChanged"?: (event: CustomEvent<any>) => void;
         "onbeforeMapChanged"?: (event: CustomEvent<any>) => void;
-        "ontoggleFilter"?: (event: CustomEvent<any>) => void;
-        "onclearSelection"?: (event: CustomEvent<any>) => void;
       }
 
       "map-draw-tools": Omit<JSX.SolutionsMapDrawTools, "onSelectionLoadingChange" | "onSketchGraphicsChange" | "onDrawUndo" | "onDrawRedo"> & JSXInternal.HTMLAttributes<HTMLSolutionsMapDrawToolsElement> & {

@@ -864,42 +864,18 @@ export class CrowdsourceManager {
     return (
       <div class={`${mapContainerClass} overflow-hidden`} id="card-mapView">
         <map-card
-          appLayout={this.appLayout}
           appProxies={this.appProxies}
-          basemapConfig={this.basemapConfig}
           class="width-full"
           defaultLayerId={hasMapAndLayer ? this.defaultLayer : ""}
           defaultWebmapId={this.defaultWebmap}
-          enableBasemap={this.enableBasemap}
-          enableFloorFilter={this.enableFloorFilter}
-          enableFullscreen={this.enableFullscreen}
-          enableHome={this.enableHome}
-          enableLegend={this.enableLegend}
-          enableSearch={this.enableSearch}
-          enableShare={this.enableShare}
-          enableSingleExpand={true}
           hidden={!this._isPortraitMobile && isTableLayout}
-          homeZoomIndex={3}
-          homeZoomPosition={"top-left"}
-          homeZoomToolsSize={"s"}
-          isMobile={this._isMobile}
-          locale={this.locale}
           mapInfo={this._mapInfo}
           mapInfos={this.mapInfos?.filter(mapInfo => mapInfo.visible !== false)}
           mapWidgetsIndex={0}
-          mapWidgetsPosition={"top-right"}
-          mapWidgetsSize={"m"}
-          onToggleFilter={this._toggleFilter.bind(this)}
           onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
           ref={(el) => this._mapCard = el}
           selectedFeaturesIds={this?.selectedIds}
           selectedLayer={this._layer}
-          shareIncludeEmbed={this.shareIncludeEmbed}
-          shareIncludeSocial={this.shareIncludeSocial}
-          stackTools={true}
-          theme={this.theme}
-          toolOrder={["legend", "search", "fullscreen", "basemap", "floorfilter"]}
-          zoomToScale={this.zoomToScale}
         />
       </div>
     );
@@ -1135,14 +1111,9 @@ export class CrowdsourceManager {
             closeBtnOnClick={async () => this._closeFilter()}
             comboboxOverlayPositioning="fixed"
             layerExpressions={this._layerExpressions}
-            onFilterListReset={() => {
-              this._handleFilterListReset();
-              void this._mapCard.resetFilter();
-            }}
             onFilterUpdate={async () => {
               const active = this._filterList.filterCount > 0;
               await this._layerTable?.filterUpdate(active);
-              await this._mapCard.updateFilterState(active);
             }}
             ref={(el) => this._filterList = el}
             view={this._mapView}

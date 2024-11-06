@@ -263,291 +263,62 @@ const MapCard = class {
         index.registerInstance(this, hostRef);
         this.mapChanged = index.createEvent(this, "mapChanged", 7);
         this.beforeMapChanged = index.createEvent(this, "beforeMapChanged", 7);
-        this.toggleFilter = index.createEvent(this, "toggleFilter", 7);
-        this.clearSelection = index.createEvent(this, "clearSelection", 7);
-        this.appLayout = undefined;
         this.appProxies = undefined;
         this.defaultWebmapId = "";
         this.defaultLayerId = undefined;
-        this.enableHome = undefined;
-        this.enableLegend = undefined;
-        this.enableFloorFilter = undefined;
-        this.enableFullscreen = undefined;
-        this.enableShare = false;
-        this.enableSingleExpand = true;
-        this.enableSearch = undefined;
-        this.enableBasemap = undefined;
-        this.basemapConfig = undefined;
         this.hidden = undefined;
-        this.homeZoomIndex = 3;
-        this.homeZoomPosition = "top-left";
-        this.homeZoomToolsSize = "m";
-        this.locale = undefined;
         this.mapInfos = [];
         this.mapWidgetsIndex = 0;
-        this.mapWidgetsPosition = "top-right";
-        this.mapWidgetsSize = "m";
         this.mapView = undefined;
-        this.stackTools = true;
-        this.theme = undefined;
-        this.toolOrder = undefined;
-        this.shareIncludeEmbed = undefined;
-        this.shareIncludeSocial = undefined;
         this.selectedFeaturesIds = undefined;
         this.selectedLayer = undefined;
-        this.zoomToScale = undefined;
         this.onlyShowUpdatableLayers = undefined;
-        this.isMobile = undefined;
         this.mapInfo = undefined;
         this._translations = undefined;
-        this._searchConfiguration = undefined;
         this._webMapInfo = undefined;
-        this._showHideOpen = false;
-        this._toolInfos = undefined;
-        this._controlsThatFit = undefined;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/config: https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html
-     */
     esriConfig;
-    /**
-     * esri/widgets/Home: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Home.html
-     */
     Home;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
     MapView;
-    /**
-     * esri/WebMap: https://developers.arcgis.com/javascript/latest/api-reference/esri-WebMap.html
-     */
     WebMap;
-    /**
-     * boolean: When true the default map provided via url params has been loaded and should no longer override other maps
-     */
     _defaultWebmapHonored = false;
-    /**
-     * esri/widgets/Home: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Home.html
-     */
-    _homeWidget;
-    /**
-     * string: the id of map currently displayed
-     */
     _loadedId = "";
-    /**
-     * HTMLDivElement: the container div for the map
-     */
     _mapDiv;
-    /**
-     * HTMLMapPickerElement: map layer picker element
-     */
     _mapPicker;
-    /**
-     * HTMLMapToolsElement: the container div for the map tools
-     */
-    _mapTools;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support overflow tools that won't fit in the current display
-     */
-    _moreDropdown;
-    /**
-     * boolean: When true the show/hide fields list is forced open
-     */
     _mapListExpanded = false;
-    /**
-     * boolean: When true an indicator will be shown on the action
-     */
-    _filterActive = false;
-    /**
-     * string: The current layers definition expression
-     */
     _definitionExpression;
-    /**
-     * HTMLMapLayerPickerElement: The Map layer picker refrence element
-     */
     _mapLayerPicker;
-    /**
-     * ResizeObserver: The observer that watches for toolbar size changes
-     */
-    _resizeObserver;
-    /**
-     * HTMLInstantAppsSocialShareElement: Element to support app sharing to social media
-     */
-    _shareNode;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support show/hide of table columns
-     */
-    _showHideDropdown;
-    /**
-     * HTMLDivElement: The toolbars containing node
-     */
-    _toolbar;
-    /**
-     * any: Timeout used to limit redundancy for toolbar resizing
-     */
     _timeout;
-    /**
-     * IToolSizeInfo[]: Id and Width for the current tools
-     */
-    _toolbarSizeInfos;
-    /**
-     * IToolSizeInfo[]: The default list of tool size info for tools that should display outside of the dropdown
-     */
     _defaultVisibleToolSizeInfos;
-    /**
-     * boolean: When true the observer has been set and we don't need to set it again
-     */
-    _observerSet = false;
-    //--------------------------------------------------------------------------
-    //
-    //  Watch handlers
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Fetch translations when the locale is updated
-     */
-    async localeWatchHandler() {
-        // to support url param and language switcher
-        this.el.lang = this.locale;
-        await this._getTranslations();
-    }
-    /**
-     * watch for changes in layer view and verify if it has editing enabled
-     */
     async selectedLayerWatchHandler() {
         await this.selectedLayer?.when(async () => {
             this._definitionExpression = this.selectedLayer.definitionExpression;
         });
     }
-    /**
-     * watch for changes to the list of controls that will currently fit in the display
-     */
-    _controlsThatFitWatchHandler() {
-        const ids = this._controlsThatFit ? this._controlsThatFit.reduce((prev, cur) => {
-            prev.push(cur.id);
-            return prev;
-        }, []) : [];
-        this._toolInfos = this._toolInfos?.map(ti => {
-            if (ti && this._controlsThatFit) {
-                const id = this._getId(ti.icon);
-                ti.isOverflow = ids.indexOf(id) < 0;
-                return ti;
-            }
-        });
-    }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Reset the filter
-     */
-    async resetFilter() {
-        this._filterActive = false;
-    }
-    /**
-     * updates the filter
-     */
-    async updateFilterState(active) {
-        console.log(`oldthis._definitionExpression !== this.selectedLayer.definitionExpression}`);
-        this._filterActive = active;
-    }
-    /**
-     * updates the layer in map layer picker
-     */
     async updateLayer() {
         void this._mapLayerPicker.updateLayer();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted when a new map is loaded
-     */
     mapChanged;
-    /**
-     * Emitted before a new map is loaded
-     */
     beforeMapChanged;
-    /**
-     * Emitted on demand when filter action is clicked
-     */
-    toggleFilter;
-    /**
-     * Emitted on demand when clear selection button is clicked
-     */
-    clearSelection;
-    /**
-     * Listen for changes to map info and load the appropriate map
-     */
     async mapInfoChange(evt) {
         await this._loadMap(evt.detail);
     }
-    /**
-     * Listen for change when mapview doesn't contain any layer
-     */
     noLayersFound() {
         this.selectedLayer = undefined;
         this.selectedFeaturesIds = [];
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Functions (lifecycle)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * StencilJS: Called once just after the component is first connected to the DOM.
-     */
     async componentWillLoad() {
         await this._getTranslations();
         await this._initModules();
     }
-    /**
-     * Renders the component.
-     */
     render() {
         const mapContainerClass = "";
         const mapClass = this.hidden ? "visibility-hidden-1" : "";
         const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
         const progressClass = "display-none";
-        return (index.h(index.Host, { key: 'dfb3336498e2fa9f30f23eb8fe29a09a7353bb9a' }, index.h("div", { key: '0160466dbefe31b83647371ab363d8b7260766dc', class: `${mapContainerClass} width-full`, ref: (el) => this._toolbar = el }, index.h("map-picker", { key: '02e00d883b875c1b5b084c8d86a1c0537e6edd21', isMapLayout: false, locale: this.locale, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), index.h("div", { key: '483562965c8cda7eb84820e8d547dfacaa2eea41', class: `mapView-header display-flex display-none` }, index.h("div", { key: 'fcd58db49cf528d9826e8ce7d0af79843051de20', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && index.h("map-layer-picker", { key: 'f40dea25499255b1158556a2faf21d36344ca72a', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), index.h("calcite-progress", { key: '52567e1d3ff79fa25bb2de102db7eec7b25e35b6', class: progressClass, value: 0 }), index.h("div", { key: '681dbb5f92781fd9af3dc7283a697bfba25d4c27', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
+        return (index.h(index.Host, { key: '249b3edee65d5f2bf2476f6848240e5c71ea5a09' }, index.h("div", { key: 'd8dbcbac71fc75be7aaf8910eda7cee71b02831b', class: `${mapContainerClass} width-full` }, index.h("map-picker", { key: 'a55846b176488ad295d98e14faccbd311b0ba16a', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), index.h("div", { key: '80c9b8dc91b86cbe476a656b9c0e7f089c1a6301', class: `mapView-header display-flex display-none` }, index.h("div", { key: '8c0be5061fff106907dc86808562729c0b6011f1', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && index.h("map-layer-picker", { key: 'e2dd5e63d1548d36644dba7e71b1044dde989f81', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), index.h("calcite-progress", { key: '605090976eeb0defe2872dc05e197f212b0dfa50', class: progressClass, value: 0 }), index.h("div", { key: '31c1baf667238d149bace681f28e9657121a7ab0', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
     }
-    /**
-     * Called each time after the component is loaded
-     */
-    async componentDidRender() {
-        document.onclick = (e) => this._handleDocumentClick(e);
-    }
-    /**
-     * Called once after the component is loaded
-     */
-    async componentDidLoad() {
-        if (!this.isMobile && !this._observerSet) {
-            this._resizeObserver.observe(this._toolbar);
-            this._observerSet = true;
-        }
-    }
-    //--------------------------------------------------------------------------
-    //
-    //  Functions (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Load esri javascript api modules
-     *
-     * @returns Promise resolving when function is done
-     *
-     * @protected
-     */
     async _initModules() {
         const [WebMap, MapView, Home, esriConfig] = await loadModules.loadModules([
             "esri/WebMap",
@@ -560,11 +331,6 @@ const MapCard = class {
         this.Home = Home;
         this.esriConfig = esriConfig;
     }
-    /**
-     * Load the webmap for the provided webMapInfo
-     *
-     * @param webMapInfo the webmap id and name to load
-     */
     async _loadMap(webMapInfo) {
         // on the first render use the default webmap id if provided otherwise use the first child of the provided mapInfos
         const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
@@ -588,10 +354,8 @@ const MapCard = class {
                 resizeAlign: "center"
             });
             this._loadedId = id;
-            this._searchConfiguration = this._webMapInfo.searchConfiguration;
             this.beforeMapChanged.emit();
             await this.mapView.when(() => {
-                this.mapView.ui.add(this._mapTools, { position: this.mapWidgetsPosition, index: this.mapWidgetsIndex });
                 this._defaultWebmapHonored = isDefaultMap ? true : this._defaultWebmapHonored;
                 this.mapChanged.emit({
                     id: id,
@@ -604,8 +368,6 @@ const MapCard = class {
             void this._mapPicker.setMapByID(id);
         }
         else if (mapConfigChanged) {
-            // Map is the same so no need to reload but we need to update for any changes from the config
-            this._searchConfiguration = this._webMapInfo.searchConfiguration;
             this.beforeMapChanged.emit();
             this.mapChanged.emit({
                 id: id,
@@ -613,48 +375,12 @@ const MapCard = class {
             });
         }
     }
-    /**
-     * Close show/hide dropdown when the user clicks outside of it
-     */
-    _handleDocumentClick(e) {
-        const id = e.target?.id;
-        if (id === "solutions-subset-list") {
-            this._moreDropdown.open = true;
-        }
-        else if (this._showHideOpen && id !== "solutions-subset-list" && id !== "solutions-more" && id !== "chevron-down") {
-            if (this._moreDropdown) {
-                this._showHideOpen = false;
-                this._moreDropdown.open = false;
-            }
-        }
-        // if clicked on map picker then toggle the dropdown
-        if (e.target.tagName === 'MAP-PICKER') {
-            this._mapListExpanded = !this._mapListExpanded;
-            void this._mapPicker.toggle(this._mapListExpanded);
-        }
-        // if clicked on other place then just close the dropdown
-        if (e.target.tagName !== 'MAP-PICKER') {
-            this._mapListExpanded = false;
-            void this._mapPicker.close();
-        }
-    }
-    _getId(id) {
-        return `solutions-action-${id}`;
-    }
-    /**
-   * Fetches the component's translations
-   *
-   * @returns Promise when complete
-   * @protected
-   */
     async _getTranslations() {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
     static get watchers() { return {
-        "locale": ["localeWatchHandler"],
-        "selectedLayer": ["selectedLayerWatchHandler"],
-        "_controlsThatFit": ["_controlsThatFitWatchHandler"]
+        "selectedLayer": ["selectedLayerWatchHandler"]
     }; }
 };
 MapCard.style = MapCardStyle0;
