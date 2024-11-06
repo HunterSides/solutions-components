@@ -245,4 +245,4 @@ function setEndOfDay(date) {
     return date;
 }
 
-export { dateToISO as a, dateFromRange as b, sameDate as c, dateFromISO as d, getOrder as e, formatCalendarYear as f, getDaysDiff as g, parseCalendarYear as h, inRange as i, datePartsFromISO as j, datePartsFromLocalizedString as k, dateFromLocalizedString as l, nextMonth as n, prevMonth as p, setEndOfDay as s };
+export { dateToISO as a, dateFromRange as b, datePartsFromISO as c, dateFromISO as d, datePartsFromLocalizedString as e, dateFromLocalizedString as f, getDaysDiff as g, sameDate as h, inRange as i, getOrder as j, formatCalendarYear as k, parseCalendarYear as l, nextMonth as n, prevMonth as p, setEndOfDay as s };

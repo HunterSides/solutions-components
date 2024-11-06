@@ -5,7 +5,7 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules.js';
-import { b as getAllTables } from './mapViewUtils.js';
+import { f as getAllTables } from './mapViewUtils.js';
 import { d as defineCustomElement$s } from './action.js';
 import { d as defineCustomElement$r } from './action-menu.js';
 import { d as defineCustomElement$q } from './alert.js';

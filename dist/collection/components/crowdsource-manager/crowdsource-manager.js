@@ -78,7 +78,6 @@ export class CrowdsourceManager {
         this._filterOpen = false;
         this._showInformationHeader = true;
         this._layerIds = undefined;
-        this._isLoading = true;
         this.selectedIds = [];
     }
     //--------------------------------------------------------------------------
@@ -244,7 +243,6 @@ export class CrowdsourceManager {
             }
             this._layer = layer;
             this._initLayerExpressions();
-            this._isLoading = false;
         });
     }
     /**
@@ -274,7 +272,7 @@ export class CrowdsourceManager {
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h(Host, { key: '5be10f099790bcf9e9c0f16866592516a15f8ee9' }, h("calcite-shell", { key: '09e2fb0c1a050dd3dd3b67c8edb9e9fb789683ea', class: "position-relative" }, h("calcite-panel", { key: 'bd1220336ccf7f2d57b21d8a5b2cf58a736b6d67', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal()));
+        return (h(Host, { key: 'd48e4ea538d13e4240eedb10623c16d3ad8c43eb' }, h("calcite-shell", { key: '24cfd7291c80baf29ec9b1e3389dbdc4da13bddc', class: "position-relative" }, h("calcite-panel", { key: 'f88b2b1fe13f5915122d4adb3a0c1cb26ee60e74', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal()));
     }
     /**
      * Called after each render
@@ -1474,7 +1472,6 @@ export class CrowdsourceManager {
             "_filterOpen": {},
             "_showInformationHeader": {},
             "_layerIds": {},
-            "_isLoading": {},
             "selectedIds": {}
         };
     }

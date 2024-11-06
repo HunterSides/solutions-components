@@ -17,6 +17,7 @@ const loadable = require('./loadable-1c888c87.js');
 const observers = require('./observers-18d87cb5.js');
 const openCloseComponent = require('./openCloseComponent-3c540d25.js');
 const component = require('./component-5d190962.js');
+const resources = require('./resources-eeda5acf.js');
 require('./resources-18f799c7.js');
 require('./browser-333a21c5.js');
 require('./debounce-7f1e04d6.js');
@@ -414,90 +415,6 @@ const Dropdown = class {
 };
 Dropdown.style = CalciteDropdownStyle0;
 
-/*!
- * All material copyright ESRI, All Rights Reserved, unless otherwise specified.
- * See https://github.com/Esri/calcite-design-system/blob/dev/LICENSE.md for details.
- * v2.13.0
- */
-const CSS = {
-    container: "container",
-    containerNone: "container--none-selection",
-    icon: "dropdown-item-icon",
-    iconEnd: "dropdown-item-icon--end",
-    iconStart: "dropdown-item-icon--start",
-    itemContent: "dropdown-item-content",
-    link: "dropdown-link",
-};
-
-const dropdownGroupCss = ":host{position:relative;display:block}.container{text-align:start}.dropdown-title{margin-block-end:-1px;display:block;cursor:default;overflow-wrap:break-word;border-width:0px;border-block-end-width:1px;border-style:solid;border-color:var(--calcite-color-border-3);font-weight:var(--calcite-font-weight-bold);color:var(--calcite-color-text-2)}.dropdown-separator{display:block;block-size:1px;background-color:var(--calcite-color-border-3)}:host([scale=s]){font-size:var(--calcite-font-size--2);line-height:1rem}:host([scale=s]) .dropdown-title{padding:0.5rem}:host([scale=m]){font-size:var(--calcite-font-size--1);line-height:1rem}:host([scale=m]) .dropdown-title{padding:0.75rem}:host([scale=l]){font-size:var(--calcite-font-size-0);line-height:1.25rem}:host([scale=l]) .dropdown-title{padding:1rem}:host([hidden]){display:none}[hidden]{display:none}";
-const CalciteDropdownGroupStyle0 = dropdownGroupCss;
-
-const DropdownGroup = class {
-    constructor(hostRef) {
-        index.registerInstance(this, hostRef);
-        this.calciteInternalDropdownItemChange = index.createEvent(this, "calciteInternalDropdownItemChange", 6);
-        this.updateItems = () => {
-            Array.from(this.el.querySelectorAll("calcite-dropdown-item")).forEach((item) => (item.selectionMode = this.selectionMode));
-        };
-        this.mutationObserver = observers.createObserver("mutation", () => this.updateItems());
-        this.groupTitle = undefined;
-        this.scale = "m";
-        this.selectionMode = "single";
-    }
-    handlePropsChange() {
-        this.updateItems();
-    }
-    //--------------------------------------------------------------------------
-    //
-    //  Lifecycle
-    //
-    //--------------------------------------------------------------------------
-    connectedCallback() {
-        this.updateItems();
-        this.mutationObserver?.observe(this.el, { childList: true });
-    }
-    componentWillLoad() {
-        this.groupPosition = this.getGroupPosition();
-    }
-    disconnectedCallback() {
-        this.mutationObserver?.disconnect();
-    }
-    render() {
-        const groupTitle = this.groupTitle ? (index.h("span", { "aria-hidden": "true", class: "dropdown-title" }, this.groupTitle)) : null;
-        const dropdownSeparator = this.groupPosition > 0 ? index.h("div", { class: "dropdown-separator", role: "separator" }) : null;
-        return (index.h(index.Host, { key: 'f41943751aefdb17d4f5d5bd8778c219cfd01a00', "aria-label": this.groupTitle, role: "group" }, index.h("div", { key: '87b78040b93c06081ca8282a785d466ed8fcf334', class: {
-                [CSS.container]: true,
-            } }, dropdownSeparator, groupTitle, index.h("slot", { key: 'f635a5bdbe439315eba6292a4858cbd8519d23d1' }))));
-    }
-    //--------------------------------------------------------------------------
-    //
-    //  Event Listeners
-    //
-    //--------------------------------------------------------------------------
-    updateActiveItemOnChange(event) {
-        this.requestedDropdownGroup = event.detail.requestedDropdownGroup;
-        this.requestedDropdownItem = event.detail.requestedDropdownItem;
-        this.calciteInternalDropdownItemChange.emit({
-            requestedDropdownGroup: this.requestedDropdownGroup,
-            requestedDropdownItem: this.requestedDropdownItem,
-        });
-    }
-    //--------------------------------------------------------------------------
-    //
-    //  Private Methods
-    //
-    //--------------------------------------------------------------------------
-    getGroupPosition() {
-        return Array.prototype.indexOf.call(this.el.parentElement.querySelectorAll("calcite-dropdown-group"), this.el);
-    }
-    static get delegatesFocus() { return true; }
-    get el() { return index.getElement(this); }
-    static get watchers() { return {
-        "selectionMode": ["handlePropsChange"]
-    }; }
-};
-DropdownGroup.style = CalciteDropdownGroupStyle0;
-
 const dropdownItemCss = ":host([disabled]){cursor:default;-webkit-user-select:none;-moz-user-select:none;user-select:none;opacity:var(--calcite-opacity-disabled)}:host([disabled]) *,:host([disabled]) ::slotted(*){pointer-events:none}:host{position:relative;display:flex;flex-grow:1;align-items:center;outline-color:transparent}.container{position:relative;display:flex;flex-grow:1;cursor:pointer;align-items:center;color:var(--calcite-color-text-3);text-decoration-line:none;transition-duration:150ms;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);text-align:start}.container a{position:relative;display:flex;flex-grow:1;cursor:pointer;align-items:center;color:var(--calcite-color-text-3);text-decoration-line:none;transition-duration:150ms;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);outline-color:transparent}.dropdown-item-content{flex:1 1 auto;padding-block:0.125rem}.dropdown-item-icon{position:relative;opacity:0;transition-duration:150ms;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transform:scale(0.9)}:host([scale=s]) .container{padding-block:0.25rem;padding-inline:0.5rem;font-size:var(--calcite-font-size--2);line-height:1rem}:host([scale=s]) .dropdown-item-icon,:host([scale=s]) .dropdown-item-icon--start{padding-inline-end:var(--calcite-spacing-sm)}:host([scale=s]) .dropdown-item-icon--end{padding-inline-start:var(--calcite-spacing-sm)}:host([scale=m]) .container{padding-block:0.5rem;padding-inline:0.75rem;font-size:var(--calcite-font-size--1);line-height:1rem}:host([scale=m]) .dropdown-item-icon,:host([scale=m]) .dropdown-item-icon--start{padding-inline-end:var(--calcite-spacing-md)}:host([scale=m]) .dropdown-item-icon--end{padding-inline-start:var(--calcite-spacing-md)}:host([scale=l]) .container{padding-block:0.625rem;padding-inline:1rem;font-size:var(--calcite-font-size-0);line-height:1.25rem}:host([scale=l]) .dropdown-item-icon,:host([scale=l]) .dropdown-item-icon--start{padding-inline-end:var(--calcite-spacing-xl)}:host([scale=l]) .dropdown-item-icon--end{padding-inline-start:var(--calcite-spacing-xl)}:host(:focus){outline:2px solid transparent;outline-offset:2px;outline:2px solid var(--calcite-ui-focus-color, var(--calcite-color-brand));outline-offset:calc(\n            -2px *\n            calc(\n              1 -\n              2 * clamp(\n                0,\n                var(--calcite-offset-invert-focus),\n                1\n              )\n            )\n          )}:host(:focus) .container{color:var(--calcite-color-text-1);text-decoration-line:none}:host(:hover:not([disabled])) .container,:host(:active:not([disabled])) .container{background-color:var(--calcite-color-foreground-2);color:var(--calcite-color-text-1);text-decoration-line:none}:host(:hover:not([disabled])) .dropdown-link,:host(:active:not([disabled])) .dropdown-link{color:var(--calcite-color-text-1)}:host(:active:not([disabled])) .container{background-color:var(--calcite-color-foreground-3)}:host([selected]) .container:not(.container--none-selection),:host([selected]) .dropdown-link{font-weight:var(--calcite-font-weight-medium);color:var(--calcite-color-text-1)}:host([selected]) .container:not(.container--none-selection) calcite-icon,:host([selected]) .dropdown-link calcite-icon{color:var(--calcite-color-brand)}:host(:hover:not([disabled])) .dropdown-item-icon{color:var(--calcite-color-border-1);opacity:1}:host([selected]) .dropdown-item-icon{color:var(--calcite-color-brand);opacity:1}:host([hidden]){display:none}[hidden]{display:none}:host([disabled]) ::slotted([calcite-hydrated][disabled]),:host([disabled]) [calcite-hydrated][disabled]{opacity:1}.interaction-container{display:contents}";
 const CalciteDropdownItemStyle0 = dropdownItemCss;
 
@@ -550,9 +467,9 @@ const DropdownItem = class {
     }
     render() {
         const { href, selectionMode, label, iconFlipRtl } = this;
-        const iconStartEl = (index.h("calcite-icon", { key: '1ec1c941651dda8f39fa15427592141f04180f3e', class: CSS.iconStart, flipRtl: iconFlipRtl === "start" || iconFlipRtl === "both", icon: this.iconStart, scale: component.getIconScale(this.scale) }));
-        const contentNode = (index.h("span", { key: '3ab167ed4054ca34b4e13e72b752af6cf25522ae', class: CSS.itemContent }, index.h("slot", { key: '88cf44809fb48450c66cc8f105bbda008a78157d' })));
-        const iconEndEl = (index.h("calcite-icon", { key: '32fb27182943a032c0037f1f878a95c194d2dff1', class: CSS.iconEnd, flipRtl: iconFlipRtl === "end" || iconFlipRtl === "both", icon: this.iconEnd, scale: component.getIconScale(this.scale) }));
+        const iconStartEl = (index.h("calcite-icon", { key: '1ec1c941651dda8f39fa15427592141f04180f3e', class: resources.CSS.iconStart, flipRtl: iconFlipRtl === "start" || iconFlipRtl === "both", icon: this.iconStart, scale: component.getIconScale(this.scale) }));
+        const contentNode = (index.h("span", { key: '3ab167ed4054ca34b4e13e72b752af6cf25522ae', class: resources.CSS.itemContent }, index.h("slot", { key: '88cf44809fb48450c66cc8f105bbda008a78157d' })));
+        const iconEndEl = (index.h("calcite-icon", { key: '32fb27182943a032c0037f1f878a95c194d2dff1', class: resources.CSS.iconEnd, flipRtl: iconFlipRtl === "end" || iconFlipRtl === "both", icon: this.iconEnd, scale: component.getIconScale(this.scale) }));
         const slottedContent = this.iconStart && this.iconEnd
             ? [iconStartEl, contentNode, iconEndEl]
             : this.iconStart
@@ -560,7 +477,7 @@ const DropdownItem = class {
                 : this.iconEnd
                     ? [contentNode, iconEndEl]
                     : contentNode;
-        const contentEl = !href ? (slottedContent) : (index.h("a", { "aria-label": label, class: CSS.link, href: href, ref: (el) => (this.childLink = el), rel: this.rel, tabIndex: -1, target: this.target }, slottedContent));
+        const contentEl = !href ? (slottedContent) : (index.h("a", { "aria-label": label, class: resources.CSS.link, href: href, ref: (el) => (this.childLink = el), rel: this.rel, tabIndex: -1, target: this.target }, slottedContent));
         const itemRole = href
             ? null
             : selectionMode === "single"
@@ -571,9 +488,9 @@ const DropdownItem = class {
         const itemAria = selectionMode !== "none" ? dom.toAriaBoolean(this.selected) : null;
         const { disabled } = this;
         return (index.h(index.Host, { key: 'beec8e51bf18bdcab1928181828b372cc70bb7ee', "aria-checked": itemAria, "aria-label": !href ? label : "", role: itemRole, tabIndex: disabled ? -1 : 0 }, index.h(interactive.InteractiveContainer, { key: '5cbbd1074d6c571f4cac3a99e4a2c09bf113db55', disabled: disabled }, index.h("div", { key: 'bff025aeb280c9d0d829e5cf4d94e9392604e607', class: {
-                [CSS.container]: true,
-                [CSS.containerNone]: selectionMode === "none",
-            } }, selectionMode !== "none" ? (index.h("calcite-icon", { class: CSS.icon, icon: selectionMode === "multiple" ? "check" : "bullet-point", scale: component.getIconScale(this.scale) })) : null, contentEl))));
+                [resources.CSS.container]: true,
+                [resources.CSS.containerNone]: selectionMode === "none",
+            } }, selectionMode !== "none" ? (index.h("calcite-icon", { class: resources.CSS.icon, icon: selectionMode === "multiple" ? "check" : "bullet-point", scale: component.getIconScale(this.scale) })) : null, contentEl))));
     }
     //--------------------------------------------------------------------------
     //
@@ -661,5 +578,4 @@ const DropdownItem = class {
 DropdownItem.style = CalciteDropdownItemStyle0;
 
 exports.calcite_dropdown = Dropdown;
-exports.calcite_dropdown_group = DropdownGroup;
 exports.calcite_dropdown_item = DropdownItem;

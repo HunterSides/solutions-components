@@ -326,11 +326,6 @@ export class CrowdsourceManager {
    */
   @State() _layerIds: string[];
 
-  /**
-   * boolean: if true panel will be in loading state
-   */
-  @State() _isLoading: boolean = true;
-
   //--------------------------------------------------------------------------
   //
   //  Properties (protected)
@@ -526,7 +521,6 @@ export class CrowdsourceManager {
       }
       this._layer = layer;
       this._initLayerExpressions();
-      this._isLoading = false;
     });
   }
 
@@ -568,7 +562,7 @@ export class CrowdsourceManager {
         <calcite-shell class="position-relative">
           <calcite-panel
             class={`width-full height-full ${borderClass}`}
-            loading={this._isLoading}
+            loading={false}
           >
             {this._getBody(this._layoutMode, this._panelOpen, this._hideTable)}
           </calcite-panel>

@@ -240,10 +240,6 @@ export declare class CrowdsourceManager {
      */
     _layerIds: string[];
     /**
-     * boolean: if true panel will be in loading state
-     */
-    _isLoading: boolean;
-    /**
      * boolean: When true the default appLayout has been applied and should no longer override
      */
     protected _defaultAppLayoutHonored: boolean;
