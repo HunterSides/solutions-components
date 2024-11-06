@@ -467,7 +467,7 @@ export class InfoCard {
           </div>
           <edit-card
             class={editClass}
-            enableEditGeometry={this.enableEditGeometry}
+            //enableEditGeometry={this.enableEditGeometry}
             graphicIndex={this._features?.selectedFeatureIndex}
             graphics={this.graphics}
             locale={this.locale}

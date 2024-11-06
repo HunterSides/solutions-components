@@ -16,7 +16,6 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
         super();
         this.__registerHost();
         this.closeEdit = createEvent(this, "closeEdit", 7);
-        this.enableEditGeometry = false;
         this.graphics = undefined;
         this.locale = undefined;
         this.mapView = undefined;
@@ -44,9 +43,7 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
         if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
             await this._initEditorWidget();
             if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
-                setTimeout(() => {
-                    void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
-                }, 1000);
+                void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
             }
         }
         if (!v) {
@@ -54,13 +51,6 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
         }
     }
     closeEdit;
-    // @Listen("featureSelectionChange", { target: "window" })
-    // async featureSelectionChange(): Promise<void> {
-    //   console.log("featureSelectionChange")
-    //   if (this.open) {
-    //     await this._closeEdit(false);
-    //   }
-    // }
     async componentWillLoad() {
         console.log("componentWillLoad");
         const [Editor, reactiveUtils] = await loadModules([
@@ -72,12 +62,9 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
-    // async componentWillRender(): Promise<void> {
-    //   console.log("componentWillRender")
-    // }
     render() {
         console.log("render");
-        return (h(Host, { key: 'aead92c3d21abc41efa539ef3e1eb5cc50e68475' }, h("div", { key: '6d0ca6a48de6d1e2bed2b56adc8781f009fd2dad', class: "position-absolute" }, h("div", { key: '5aaca196faf76e69c07d1f0fe978c5174d22a844', class: "position-absolute" }, h("div", { key: '0a49c990ff738377f3159baa0d164e47e221add9', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
+        return (h(Host, { key: 'd256fb63c53654630eddb736db8657c0b9857323' }, h("div", { key: 'f228a884db4a2de3474013564204f40910ee5114', class: "position-absolute" }, h("div", { key: 'ebbfe80209106c004c8d2f99f0ec4e532e367c8d', class: "position-absolute" }, h("div", { key: '25d2be6c4500c90e42408c9b2eb50a5fe0de2e8f', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
     }
     async _initEditorWidget() {
         console.log("_initEditorWidget");
@@ -90,7 +77,7 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
             const layerInfos = layers.map(layer => {
                 return {
                     layer,
-                    geometryUpdatesEnabled: this.enableEditGeometry
+                    geometryUpdatesEnabled: true
                 };
             });
             this._editor = new this.Editor({
@@ -109,6 +96,7 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
     async _closeEdit(destroyOnClose) {
         console.log(`_closeEdit: ${destroyOnClose}`);
         if (destroyOnClose && this._editor?.activeWorkflow) {
+            console.log("DESTROY");
             this._editor.destroy();
         }
         this.closeEdit.emit();
@@ -119,7 +107,6 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
     }; }
     static get style() { return EditCardStyle0; }
 }, [0, "edit-card", {
-        "enableEditGeometry": [4, "enable-edit-geometry"],
         "graphics": [1040],
         "locale": [1],
         "mapView": [16],

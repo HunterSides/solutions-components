@@ -54,6 +54,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [crowdsource-manager](../crowdsource-manager)
  - [layer-table](../layer-table)
  - [map-card](../map-card)
  - [map-select-tools](../map-select-tools)
@@ -103,6 +104,7 @@ graph TD;
   calcite-button --> calcite-loader
   calcite-button --> calcite-icon
   calcite-dropdown-item --> calcite-icon
+  crowdsource-manager --> map-layer-picker
   layer-table --> map-layer-picker
   map-card --> map-layer-picker
   map-select-tools --> map-layer-picker

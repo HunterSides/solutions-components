@@ -13,8 +13,6 @@ export class EditCard {
 
   @Element() el: HTMLEditCardElement;
 
-  @Prop() enableEditGeometry = false;
-
   @Prop({ mutable: true }) graphics: __esri.Graphic[];
 
   @Prop() locale: string;
@@ -55,9 +53,7 @@ export class EditCard {
     if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
       await this._initEditorWidget();
       if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
-        setTimeout(() => {
-          void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
-        }, 1000)
+        void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
       }
     }
     if (!v) {
@@ -66,15 +62,6 @@ export class EditCard {
   }
 
   @Event() closeEdit: EventEmitter<void>;
-
-  // @Listen("featureSelectionChange", { target: "window" })
-  // async featureSelectionChange(): Promise<void> {
-  //   console.log("featureSelectionChange")
-
-  //   if (this.open) {
-  //     await this._closeEdit(false);
-  //   }
-  // }
 
   async componentWillLoad(): Promise<void> {
     console.log("componentWillLoad")
@@ -87,11 +74,6 @@ export class EditCard {
     const messages = await getLocaleComponentStrings(this.el);
     this._translations = messages[0] as typeof EditCard_T9n;
   }
-
-  // async componentWillRender(): Promise<void> {
-  //   console.log("componentWillRender")
-
-  // }
 
   render() {
     console.log("render")
@@ -122,7 +104,7 @@ export class EditCard {
       const layerInfos = layers.map(layer => {
         return {
           layer,
-          geometryUpdatesEnabled: this.enableEditGeometry
+          geometryUpdatesEnabled: true
         } as __esri.LayerInfo
       });
       this._editor = new this.Editor({
@@ -145,6 +127,7 @@ export class EditCard {
   ): Promise<void> {
     console.log(`_closeEdit: ${destroyOnClose}`)
     if (destroyOnClose && this._editor?.activeWorkflow) {
+      console.log("DESTROY")
       this._editor.destroy();
     }
     this.closeEdit.emit();

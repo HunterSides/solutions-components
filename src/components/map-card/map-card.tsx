@@ -459,6 +459,7 @@ export class MapCard {
    */
   @Watch("selectedFeaturesIds")
   async selectedFeaturesIdsWatchHandler(): Promise<void> {
+    console.log("selectedFeaturesIdsWatchHandler")
     this._updateShareUrl();
     this._validateEnabledActions();
   }

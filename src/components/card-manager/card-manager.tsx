@@ -187,6 +187,7 @@ export class CardManager {
   async featureSelectionChange(
     evt: CustomEvent
   ): Promise<void> {
+    console.log("featureSelectionChange")
     if (this._showCreateFeatureComponent && !this._isFeatureCreated) {
       void this._backFromCreateFeature();
     }
@@ -304,6 +305,7 @@ export class CardManager {
  * @returns Node
  */
   protected getEditorComponent(): Node {
+    console.log("getEditorComponent")
     return (
       <div>
         {this._showCreateFeatureComponent && <create-feature

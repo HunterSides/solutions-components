@@ -1265,7 +1265,6 @@ const EditCard = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.closeEdit = createEvent(this, "closeEdit", 7);
-        this.enableEditGeometry = false;
         this.graphics = undefined;
         this.locale = undefined;
         this.mapView = undefined;
@@ -1293,9 +1292,7 @@ const EditCard = class {
         if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
             await this._initEditorWidget();
             if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
-                setTimeout(() => {
-                    void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
-                }, 1000);
+                void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
             }
         }
         if (!v) {
@@ -1303,13 +1300,6 @@ const EditCard = class {
         }
     }
     closeEdit;
-    // @Listen("featureSelectionChange", { target: "window" })
-    // async featureSelectionChange(): Promise<void> {
-    //   console.log("featureSelectionChange")
-    //   if (this.open) {
-    //     await this._closeEdit(false);
-    //   }
-    // }
     async componentWillLoad() {
         console.log("componentWillLoad");
         const [Editor, reactiveUtils] = await loadModules([
@@ -1321,12 +1311,9 @@ const EditCard = class {
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
-    // async componentWillRender(): Promise<void> {
-    //   console.log("componentWillRender")
-    // }
     render() {
         console.log("render");
-        return (h(Host, { key: 'aead92c3d21abc41efa539ef3e1eb5cc50e68475' }, h("div", { key: '6d0ca6a48de6d1e2bed2b56adc8781f009fd2dad', class: "position-absolute" }, h("div", { key: '5aaca196faf76e69c07d1f0fe978c5174d22a844', class: "position-absolute" }, h("div", { key: '0a49c990ff738377f3159baa0d164e47e221add9', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
+        return (h(Host, { key: 'd256fb63c53654630eddb736db8657c0b9857323' }, h("div", { key: 'f228a884db4a2de3474013564204f40910ee5114', class: "position-absolute" }, h("div", { key: 'ebbfe80209106c004c8d2f99f0ec4e532e367c8d', class: "position-absolute" }, h("div", { key: '25d2be6c4500c90e42408c9b2eb50a5fe0de2e8f', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
     }
     async _initEditorWidget() {
         console.log("_initEditorWidget");
@@ -1339,7 +1326,7 @@ const EditCard = class {
             const layerInfos = layers.map(layer => {
                 return {
                     layer,
-                    geometryUpdatesEnabled: this.enableEditGeometry
+                    geometryUpdatesEnabled: true
                 };
             });
             this._editor = new this.Editor({
@@ -1358,6 +1345,7 @@ const EditCard = class {
     async _closeEdit(destroyOnClose) {
         console.log(`_closeEdit: ${destroyOnClose}`);
         if (destroyOnClose && this._editor?.activeWorkflow) {
+            console.log("DESTROY");
             this._editor.destroy();
         }
         this.closeEdit.emit();
@@ -1595,7 +1583,9 @@ const InfoCard = class {
         const ids = parseInt(id?.toString(), 10) > -1 ? [id] : [];
         const deleteEnabled = this._layer?.editingEnabled && this._layer?.capabilities?.operations?.supportsDelete;
         return (h(Host, { key: 'e51a1d24dbe12f2de53ba0c579be5923becc7e00' }, h("calcite-shell", { key: '77a54f2706efaefe11bab6cc372e92cab4cc01c5', style: { position: this.position } }, this._getHeader(), h("calcite-loader", { key: 'd20452cc27b4f8aa6464b18b4c8d2185c0a1f749', class: loadingClass, label: this._translations.fetchingData }), h("div", { key: '77b96bee78c14bb1439f928a03717014ba10980c', class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h("div", { key: 'dbfba8372e6da0fd8e804c79f768d32936601321', class: `${editButtonClass} width-100`, slot: "footer" }, this.allowEditing &&
-            h("div", { key: '5a29623cbe8335e598f5422de848151a9a3b6ea3', class: "display-flex top-border padding-1-2" }, h("calcite-button", { key: '8440498f4d674c2ed0b476190435b6510560ffd7', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, this._translations.edit), this.isMobile && deleteEnabled ? (h("delete-button", { class: "padding-inline-start-1 width-100", id: "solutions-delete", ids: ids, layer: this._layer, locale: this.locale, onEditsComplete: () => this._closePopup() })) : undefined, h("calcite-tooltip", { key: '4ba779677424e9a10ebc65bd6b720b0368c16a7b', placement: "bottom", "reference-element": "solutions-edit" }, h("span", { key: '5c292f3dae46f1628688d81043cd9cd79c0a9f56' }, this._translations.edit)), this.isMobile ? (h("calcite-tooltip", { placement: "bottom", "reference-element": "solutions-delete" }, h("span", null, this._translations.delete))) : undefined), this.paginationEnabled && !nextBackDisabled && h("div", { key: 'f77244d04d4d0c1e9a8843e63c3b5d67a6398407', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` }, h("div", { key: 'cd537b8c76b45d35879c1ba4cb862d848b9af6d3' }, h("calcite-button", { key: '32c30c6b00a011a212a69c1f3c2d362a3dd4ebe5', appearance: 'transparent', disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-left", id: "solutions-back", onClick: () => this._back(), width: "full" }), h("calcite-tooltip", { key: 'a784c26a19f109af52e6a374bae22fec15679254', placement: "top", "reference-element": "solutions-back" }, h("span", { key: '14960523692ed3c0c6586751df9f25d668f0f5ca' }, this._translations.back))), h("calcite-action", { key: 'd834e7616d5205621900c24c09b4af2a048b00a7', class: 'pagination-action', iconFlipRtl: true, onClick: () => this._toggleListView(), scale: "s", text: "", textEnabled: true }, h("span", { key: '75bc99279e8d13fe9a0fd6f0c937b3d82e833734', class: "pagination-count" }, this._count)), h("div", { key: '8d4572b3600b64ec92301befde962fe9c8e36bfe' }, h("calcite-button", { key: '1ada8ba704806c2a52a64dfae302b1fad920ae1a', appearance: "transparent", disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-right", id: "solutions-next", onClick: () => this._next(), width: "full" }), h("calcite-tooltip", { key: '1fd8126fcfd162fb91ad9447b97d5f61b69eb165', placement: "top", "reference-element": "solutions-next" }, h("span", { key: 'c6b32e1a49f2e7d11f7ae4c56314c81f2aa9935e' }, this._translations.next))))), h("edit-card", { key: 'ab9f442566d8004b7faa2e8671404ad4ddc3218b', class: editClass, enableEditGeometry: this.enableEditGeometry, graphicIndex: this._features?.selectedFeatureIndex, graphics: this.graphics, locale: this.locale, mapView: this.mapView, open: this._editRecordOpen }), h("calcite-alert", { key: '776915a91bf64c2dbb6e6c71fa9014941333e6ff', icon: "layer-broken", kind: "warning", label: "", onCalciteAlertClose: () => this._alertClosed(), open: this._alertOpen, placement: "top" }, h("div", { key: '5a09c1b7ee9787ac38b786aa686f90c98f6da870', slot: "title" }, this._translations.editDisabled), h("div", { key: '8f0ea2517ec6f52c5792afb0721fd719bbdcc8bd', slot: "message" }, this._translations.enableEditing)))));
+            h("div", { key: '5a29623cbe8335e598f5422de848151a9a3b6ea3', class: "display-flex top-border padding-1-2" }, h("calcite-button", { key: '8440498f4d674c2ed0b476190435b6510560ffd7', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, this._translations.edit), this.isMobile && deleteEnabled ? (h("delete-button", { class: "padding-inline-start-1 width-100", id: "solutions-delete", ids: ids, layer: this._layer, locale: this.locale, onEditsComplete: () => this._closePopup() })) : undefined, h("calcite-tooltip", { key: '4ba779677424e9a10ebc65bd6b720b0368c16a7b', placement: "bottom", "reference-element": "solutions-edit" }, h("span", { key: '5c292f3dae46f1628688d81043cd9cd79c0a9f56' }, this._translations.edit)), this.isMobile ? (h("calcite-tooltip", { placement: "bottom", "reference-element": "solutions-delete" }, h("span", null, this._translations.delete))) : undefined), this.paginationEnabled && !nextBackDisabled && h("div", { key: 'f77244d04d4d0c1e9a8843e63c3b5d67a6398407', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` }, h("div", { key: 'cd537b8c76b45d35879c1ba4cb862d848b9af6d3' }, h("calcite-button", { key: '32c30c6b00a011a212a69c1f3c2d362a3dd4ebe5', appearance: 'transparent', disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-left", id: "solutions-back", onClick: () => this._back(), width: "full" }), h("calcite-tooltip", { key: 'a784c26a19f109af52e6a374bae22fec15679254', placement: "top", "reference-element": "solutions-back" }, h("span", { key: '14960523692ed3c0c6586751df9f25d668f0f5ca' }, this._translations.back))), h("calcite-action", { key: 'd834e7616d5205621900c24c09b4af2a048b00a7', class: 'pagination-action', iconFlipRtl: true, onClick: () => this._toggleListView(), scale: "s", text: "", textEnabled: true }, h("span", { key: '75bc99279e8d13fe9a0fd6f0c937b3d82e833734', class: "pagination-count" }, this._count)), h("div", { key: '8d4572b3600b64ec92301befde962fe9c8e36bfe' }, h("calcite-button", { key: '1ada8ba704806c2a52a64dfae302b1fad920ae1a', appearance: "transparent", disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-right", id: "solutions-next", onClick: () => this._next(), width: "full" }), h("calcite-tooltip", { key: '1fd8126fcfd162fb91ad9447b97d5f61b69eb165', placement: "top", "reference-element": "solutions-next" }, h("span", { key: 'c6b32e1a49f2e7d11f7ae4c56314c81f2aa9935e' }, this._translations.next))))), h("edit-card", { key: '2cc7477f6f07e09d3a4a1071954797149c64b0e8', class: editClass,
+            //enableEditGeometry={this.enableEditGeometry}
+            graphicIndex: this._features?.selectedFeatureIndex, graphics: this.graphics, locale: this.locale, mapView: this.mapView, open: this._editRecordOpen }), h("calcite-alert", { key: '67dce970facb5553bf2dbd65dcecb73e5bc77fa7', icon: "layer-broken", kind: "warning", label: "", onCalciteAlertClose: () => this._alertClosed(), open: this._alertOpen, placement: "top" }, h("div", { key: 'fd80be21ee9ac30985c2368fe20fe56fc7526221', slot: "title" }, this._translations.editDisabled), h("div", { key: '47b1998a68080c3af6e29c355e319e787ed95ae1', slot: "message" }, this._translations.enableEditing)))));
     }
     //--------------------------------------------------------------------------
     //

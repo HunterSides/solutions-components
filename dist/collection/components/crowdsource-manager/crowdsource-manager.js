@@ -22,6 +22,7 @@ import { Host, h, Fragment } from "@stencil/core";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { ELayoutMode } from "../../utils/interfaces";
 import { getLayerOrTable } from "../../utils/mapViewUtils";
+import { loadModules } from "../../utils/loadModules";
 export class CrowdsourceManager {
     constructor() {
         this.appLayout = undefined;
@@ -78,6 +79,7 @@ export class CrowdsourceManager {
         this._showInformationHeader = true;
         this._layerIds = undefined;
         this._isLoading = true;
+        this.selectedIds = [];
     }
     //--------------------------------------------------------------------------
     //
@@ -85,6 +87,12 @@ export class CrowdsourceManager {
     //
     //--------------------------------------------------------------------------
     el;
+    async _initModules() {
+        const [reactiveUtils] = await loadModules([
+            "esri/core/reactiveUtils"
+        ]);
+        this.reactiveUtils = reactiveUtils;
+    }
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -193,9 +201,13 @@ export class CrowdsourceManager {
     /**
      * Listen for changes in feature selection and show or hide the map, popup, and table
      */
-    async featureSelectionChange(evt) {
+    async _featureSelectionChange(evt) {
         this._numSelected = evt.detail?.length;
     }
+    /**
+   * Emitted on demand when a layer is selected
+   */
+    featureSelectionChange;
     /**
      * Listen for when the popup is closed in mobile mode and hide the appropriate UI elements
      */
@@ -253,6 +265,7 @@ export class CrowdsourceManager {
      */
     async componentWillLoad() {
         await this._getTranslations();
+        await this._initModules();
         this._resizeObserver = new ResizeObserver(() => this._onResize());
     }
     /**
@@ -261,7 +274,7 @@ export class CrowdsourceManager {
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h(Host, { key: '8fd887051b4437477f1413843dfc6d938304364a' }, h("calcite-shell", { key: 'a9989a1698b268db75cdbcadcd3956d944daa25c', class: "position-relative" }, h("calcite-panel", { key: '88c5631e21b5ccb6a958e016c274e3aa746a6af1', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal()));
+        return (h(Host, { key: '5be10f099790bcf9e9c0f16866592516a15f8ee9' }, h("calcite-shell", { key: '09e2fb0c1a050dd3dd3b67c8edb9e9fb789683ea', class: "position-relative" }, h("calcite-panel", { key: 'bd1220336ccf7f2d57b21d8a5b2cf58a736b6d67', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal()));
     }
     /**
      * Called after each render
@@ -410,6 +423,7 @@ export class CrowdsourceManager {
      * @protected
      */
     _getBody(layoutMode, panelOpen, hideTable) {
+        console.log("getBody");
         const contentClass = layoutMode === ELayoutMode.HORIZONTAL ? "" : "display-flex";
         const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
         return (h("calcite-panel", { class: "width-full height-full position-absolute" }, h("div", { class: `width-full height-full overflow-hidden ${contentClass}` }, this._getMapAndCard(layoutMode, panelOpen, hideTable), this._getTable(layoutMode, panelOpen, hideTable)), this.coverPageEnabled &&
@@ -457,7 +471,7 @@ export class CrowdsourceManager {
         const isTableLayout = this.appLayout === 'tableView';
         const mapContainerClass = (isMapLayout || isTableLayout) ? "position-absolute-0" : this._layoutMode === ELayoutMode.HORIZONTAL && (!this._isPortraitMobile || panelOpen) ? "" : "adjusted-height-50";
         const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
-        return (h("div", { class: `${mapContainerClass} overflow-hidden`, id: "card-mapView" }, h("map-card", { appLayout: this.appLayout, appProxies: this.appProxies, basemapConfig: this.basemapConfig, class: "width-full", defaultLayerId: hasMapAndLayer ? this.defaultLayer : "", defaultWebmapId: this.defaultWebmap, enableBasemap: this.enableBasemap, enableFloorFilter: this.enableFloorFilter, enableFullscreen: this.enableFullscreen, enableHome: this.enableHome, enableLegend: this.enableLegend, enableSearch: this.enableSearch, enableShare: this.enableShare, enableSingleExpand: true, hidden: !this._isPortraitMobile && isTableLayout, homeZoomIndex: 3, homeZoomPosition: "top-left", homeZoomToolsSize: "s", isMapLayout: isMapLayout, isMobile: this._isMobile, locale: this.locale, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, mapWidgetsPosition: "top-right", mapWidgetsSize: "m", onToggleFilter: this._toggleFilter.bind(this), onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._mapCard = el, selectedFeaturesIds: this._layerTable?.selectedIds, selectedLayer: this._layer, shareIncludeEmbed: this.shareIncludeEmbed, shareIncludeSocial: this.shareIncludeSocial, stackTools: true, theme: this.theme, toolOrder: ["legend", "search", "fullscreen", "basemap", "floorfilter"], zoomToScale: this.zoomToScale })));
+        return (h("div", { class: `${mapContainerClass} overflow-hidden`, id: "card-mapView" }, h("map-card", { appLayout: this.appLayout, appProxies: this.appProxies, basemapConfig: this.basemapConfig, class: "width-full", defaultLayerId: hasMapAndLayer ? this.defaultLayer : "", defaultWebmapId: this.defaultWebmap, enableBasemap: this.enableBasemap, enableFloorFilter: this.enableFloorFilter, enableFullscreen: this.enableFullscreen, enableHome: this.enableHome, enableLegend: this.enableLegend, enableSearch: this.enableSearch, enableShare: this.enableShare, enableSingleExpand: true, hidden: !this._isPortraitMobile && isTableLayout, homeZoomIndex: 3, homeZoomPosition: "top-left", homeZoomToolsSize: "s", isMapLayout: isMapLayout, isMobile: this._isMobile, locale: this.locale, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, mapWidgetsPosition: "top-right", mapWidgetsSize: "m", onToggleFilter: this._toggleFilter.bind(this), onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._mapCard = el, selectedFeaturesIds: this?.selectedIds, selectedLayer: this._layer, shareIncludeEmbed: this.shareIncludeEmbed, shareIncludeSocial: this.shareIncludeSocial, stackTools: true, theme: this.theme, toolOrder: ["legend", "search", "fullscreen", "basemap", "floorfilter"], zoomToScale: this.zoomToScale })));
     }
     /**
      * Get the expand node for the popup information
@@ -486,6 +500,7 @@ export class CrowdsourceManager {
      * @protected
      */
     _getCardNode() {
+        console.log("_getCardNode");
         const isMapLayout = this.appLayout === 'mapView';
         const isTableLayout = this.appLayout === 'tableView';
         const cardManagerHeight = isTableLayout && this.mapInfos?.length > 1 ? "adjusted-height-100-51" : isMapLayout || isTableLayout ? "height-full" : (this._numSelected > 0 && !this._isMobile) ? "height-50" : !this._showInformationHeader ? "adjusted-height-50_25" : !this._isPortraitMobile ? "height-50" : "height-full";
@@ -495,7 +510,7 @@ export class CrowdsourceManager {
             }, onCreateWorkFlowStarted: () => {
                 this.appLayout = this._layer.isTable ? "tableView" : "mapView";
                 this._showInformationHeader = false;
-            }, onFeatureOrRecordSubmitted: () => void this._layerTable.refresh(), selectedFeaturesIds: this._layerTable?.selectedIds, selectingFeatureFromMap: this.appLayout === "mapView", zoomAndScrollToSelected: this.zoomAndScrollToSelected })));
+            }, onFeatureOrRecordSubmitted: () => void this._layerTable.refresh(), selectedFeaturesIds: this.selectedIds, selectingFeatureFromMap: this.appLayout === "mapView", zoomAndScrollToSelected: this.zoomAndScrollToSelected })));
     }
     /**
      * Get the table node based for the current layout
@@ -508,18 +523,20 @@ export class CrowdsourceManager {
      */
     _getTable(layoutMode, panelOpen, hideTable) {
         const isMapLayout = this.appLayout === 'mapView';
-        const isTableLayout = this.appLayout === 'tableView';
+        // const isTableLayout = this.appLayout === 'tableView';
         const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
         const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
         const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen);
         const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
         const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
-        const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
-        const globalId = !this.defaultGlobalId ? undefined :
-            this.defaultGlobalId?.indexOf(",") > -1 ? this.defaultGlobalId.split(",") : [this.defaultGlobalId];
-        const defaultOid = !this.defaultOid ? undefined :
-            this.defaultOid?.indexOf(",") > -1 ? this.defaultOid.split(",").map(o => parseInt(o, 10)) : [parseInt(this.defaultOid, 10)];
-        return (h("calcite-shell", { class: `${tableSizeClass} border-bottom` }, !this._isMobile ? (h("calcite-action-bar", { class: "border-sides", expandDisabled: true, layout: toggleLayout, slot: toggleSlot }, this.getActions(layoutMode, panelOpen))) : undefined, h("div", { class: `width-full height-full position-relative z-index-0 ${tableClass}` }, h("layer-table", { appLayout: this.appLayout, createFilterModal: false, defaultGlobalId: hasMapAndLayer ? globalId : undefined, defaultLayerId: hasMapAndLayer ? this.defaultLayer : "", defaultOid: hasMapAndLayer && !globalId ? defaultOid : undefined, enableAutoRefresh: this.enableAutoRefresh, enableCSV: this.enableCSV, enableColumnReorder: this.enableColumnReorder, enableInlineEdit: this?._mapInfo?.enableInlineEdit, enableShare: this.enableShare, isMobile: this._isPortraitMobile, locale: this.locale, mapHidden: isTableLayout, mapInfo: this._mapInfo, mapView: this?._mapView, onToggleFilter: this._toggleFilter.bind(this), onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._layerTable = el, shareIncludeEmbed: this.shareIncludeEmbed, shareIncludeSocial: this.shareIncludeSocial, showNewestFirst: this.showNewestFirst, zoomAndScrollToSelected: this.zoomAndScrollToSelected, zoomToScale: this.zoomToScale })), h("div", { class: mapClass, id: "full-map-view" })));
+        // const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
+        // const globalId = !this.defaultGlobalId ? undefined :
+        //   this.defaultGlobalId?.indexOf(",") > -1 ? this.defaultGlobalId.split(",") : [this.defaultGlobalId];
+        // const defaultOid = !this.defaultOid ? undefined :
+        //   this.defaultOid?.indexOf(",") > -1 ? this.defaultOid.split(",").map(o => parseInt(o, 10)) : [parseInt(this.defaultOid, 10)];
+        return (h("calcite-shell", { class: `${tableSizeClass} border-bottom` }, !this._isMobile ? (h("calcite-action-bar", { class: "border-sides", expandDisabled: true, layout: toggleLayout, slot: toggleSlot }, this.getActions(layoutMode, panelOpen))) : undefined, h("div", { class: `width-full height-full position-relative z-index-0 ${tableClass}` }, h("map-layer-picker", { appearance: "transparent",
+            //defaultLayerId={}
+            display: "inline-flex", height: 50, isMobile: false, locale: this.locale, mapView: this._mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", scale: "l", selectedIds: this._layer ? [this._layer?.id] : [], showSingleLayerAsLabel: true, showTables: true, type: "dropdown" })), h("div", { class: mapClass, id: "full-map-view" })));
     }
     /**
      * Returns the Actions for table's node
@@ -674,6 +691,7 @@ export class CrowdsourceManager {
         });
         return { ...mapInfo };
     }
+    reactiveUtils;
     /**
      * Set the current map info when maps change
      *
@@ -684,7 +702,7 @@ export class CrowdsourceManager {
         this._enableCreateFeatures = this._mapInfo.enableCreateFeatures;
         this._mapView = this._mapChange.mapView;
         this._initMapZoom();
-        this._mapView.popupEnabled = false;
+        this._mapView.popupEnabled = true;
         const center = !this.defaultCenter || this._defaultCenterHonored ?
             undefined : this.defaultCenter?.split(";").map(v => parseFloat(v));
         const zoom = !this.defaultLevel || this._defaultLevelHonored ?
@@ -697,6 +715,14 @@ export class CrowdsourceManager {
             this._defaultCenterHonored = true;
             this._defaultLevelHonored = true;
         }
+        await this._mapView.when(() => {
+            this.reactiveUtils.watch(() => this._mapView.popup?.visible, (open) => {
+                setTimeout(() => {
+                    this.selectedIds = open ? [this._mapView.popup.selectedFeature?.getObjectId()] : [];
+                    this.featureSelectionChange.emit(this.selectedIds);
+                }, 500);
+            });
+        });
     }
     /**
      * Add/remove zoom tools based on enableZoom prop
@@ -1456,7 +1482,8 @@ export class CrowdsourceManager {
             "_filterOpen": {},
             "_showInformationHeader": {},
             "_layerIds": {},
-            "_isLoading": {}
+            "_isLoading": {},
+            "selectedIds": {}
         };
     }
     static get events() {
@@ -1490,6 +1517,21 @@ export class CrowdsourceManager {
                     "resolved": "void",
                     "references": {}
                 }
+            }, {
+                "method": "featureSelectionChange",
+                "name": "featureSelectionChange",
+                "bubbles": true,
+                "cancelable": true,
+                "composed": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Emitted on demand when a layer is selected"
+                },
+                "complexType": {
+                    "original": "number[]",
+                    "resolved": "number[]",
+                    "references": {}
+                }
             }];
     }
     static get elementRef() { return "el"; }
@@ -1508,7 +1550,7 @@ export class CrowdsourceManager {
     static get listeners() {
         return [{
                 "name": "featureSelectionChange",
-                "method": "featureSelectionChange",
+                "method": "_featureSelectionChange",
                 "target": "window",
                 "capture": false,
                 "passive": false

@@ -7,59 +7,59 @@ import { proxyCustomElement, HTMLElement, createEvent, h, Host, Fragment } from 
 import { g as getLocaleComponentStrings } from './locale.js';
 import { a as ELayoutMode } from './interfaces.js';
 import { g as getLayerOrTable } from './mapViewUtils.js';
-import { d as defineCustomElement$Z } from './basemap-gallery2.js';
-import { d as defineCustomElement$Y } from './action.js';
-import { d as defineCustomElement$X } from './action-bar.js';
-import { d as defineCustomElement$W } from './action-group.js';
-import { d as defineCustomElement$V } from './action-menu.js';
-import { d as defineCustomElement$U } from './alert.js';
-import { d as defineCustomElement$T } from './block.js';
-import { d as defineCustomElement$S } from './button.js';
-import { d as defineCustomElement$R } from './checkbox.js';
-import { d as defineCustomElement$Q } from './chip.js';
-import { d as defineCustomElement$P } from './combobox.js';
-import { d as defineCustomElement$O } from './combobox-item.js';
-import { d as defineCustomElement$N } from './date-picker.js';
-import { d as defineCustomElement$M } from './date-picker-day.js';
-import { d as defineCustomElement$L } from './date-picker-month.js';
-import { d as defineCustomElement$K } from './date-picker-month-header.js';
-import { d as defineCustomElement$J } from './dropdown.js';
-import { d as defineCustomElement$I } from './dropdown-group.js';
-import { d as defineCustomElement$H } from './dropdown-item.js';
-import { d as defineCustomElement$G } from './filter2.js';
-import { d as defineCustomElement$F } from './flow-item.js';
-import { d as defineCustomElement$E } from './graph.js';
-import { d as defineCustomElement$D } from './handle.js';
-import { d as defineCustomElement$C } from './icon.js';
-import { d as defineCustomElement$B } from './input.js';
-import { d as defineCustomElement$A } from './input-date-picker.js';
-import { d as defineCustomElement$z } from './input-text.js';
-import { d as defineCustomElement$y } from './label2.js';
-import { d as defineCustomElement$x } from './list.js';
-import { d as defineCustomElement$w } from './list-item.js';
-import { d as defineCustomElement$v } from './loader.js';
-import { d as defineCustomElement$u } from './modal.js';
-import { d as defineCustomElement$t } from './notice.js';
-import { d as defineCustomElement$s } from './option.js';
-import { d as defineCustomElement$r } from './panel.js';
-import { d as defineCustomElement$q } from './popover.js';
-import { d as defineCustomElement$p } from './progress.js';
-import { d as defineCustomElement$o } from './scrim.js';
-import { d as defineCustomElement$n } from './select.js';
-import { d as defineCustomElement$m } from './shell.js';
-import { d as defineCustomElement$l } from './slider.js';
-import { d as defineCustomElement$k } from './stack.js';
-import { d as defineCustomElement$j } from './tooltip.js';
-import { d as defineCustomElement$i } from './card-manager2.js';
-import { d as defineCustomElement$h } from './create-feature2.js';
-import { d as defineCustomElement$g } from './delete-button2.js';
-import { d as defineCustomElement$f } from './delete-dialog2.js';
-import { d as defineCustomElement$e } from './edit-card2.js';
-import { d as defineCustomElement$d } from './floor-filter2.js';
-import { d as defineCustomElement$c } from './info-card2.js';
-import { d as defineCustomElement$b } from './instant-apps-filter-list2.js';
-import { d as defineCustomElement$a } from './instant-apps-social-share2.js';
-import { d as defineCustomElement$9 } from './layer-table2.js';
+import { l as loadModules } from './loadModules.js';
+import { d as defineCustomElement$Y } from './basemap-gallery2.js';
+import { d as defineCustomElement$X } from './action.js';
+import { d as defineCustomElement$W } from './action-bar.js';
+import { d as defineCustomElement$V } from './action-group.js';
+import { d as defineCustomElement$U } from './action-menu.js';
+import { d as defineCustomElement$T } from './alert.js';
+import { d as defineCustomElement$S } from './block.js';
+import { d as defineCustomElement$R } from './button.js';
+import { d as defineCustomElement$Q } from './checkbox.js';
+import { d as defineCustomElement$P } from './chip.js';
+import { d as defineCustomElement$O } from './combobox.js';
+import { d as defineCustomElement$N } from './combobox-item.js';
+import { d as defineCustomElement$M } from './date-picker.js';
+import { d as defineCustomElement$L } from './date-picker-day.js';
+import { d as defineCustomElement$K } from './date-picker-month.js';
+import { d as defineCustomElement$J } from './date-picker-month-header.js';
+import { d as defineCustomElement$I } from './dropdown.js';
+import { d as defineCustomElement$H } from './dropdown-group.js';
+import { d as defineCustomElement$G } from './dropdown-item.js';
+import { d as defineCustomElement$F } from './filter2.js';
+import { d as defineCustomElement$E } from './flow-item.js';
+import { d as defineCustomElement$D } from './graph.js';
+import { d as defineCustomElement$C } from './handle.js';
+import { d as defineCustomElement$B } from './icon.js';
+import { d as defineCustomElement$A } from './input.js';
+import { d as defineCustomElement$z } from './input-date-picker.js';
+import { d as defineCustomElement$y } from './input-text.js';
+import { d as defineCustomElement$x } from './label2.js';
+import { d as defineCustomElement$w } from './list.js';
+import { d as defineCustomElement$v } from './list-item.js';
+import { d as defineCustomElement$u } from './loader.js';
+import { d as defineCustomElement$t } from './modal.js';
+import { d as defineCustomElement$s } from './notice.js';
+import { d as defineCustomElement$r } from './option.js';
+import { d as defineCustomElement$q } from './panel.js';
+import { d as defineCustomElement$p } from './popover.js';
+import { d as defineCustomElement$o } from './progress.js';
+import { d as defineCustomElement$n } from './scrim.js';
+import { d as defineCustomElement$m } from './select.js';
+import { d as defineCustomElement$l } from './shell.js';
+import { d as defineCustomElement$k } from './slider.js';
+import { d as defineCustomElement$j } from './stack.js';
+import { d as defineCustomElement$i } from './tooltip.js';
+import { d as defineCustomElement$h } from './card-manager2.js';
+import { d as defineCustomElement$g } from './create-feature2.js';
+import { d as defineCustomElement$f } from './delete-button2.js';
+import { d as defineCustomElement$e } from './delete-dialog2.js';
+import { d as defineCustomElement$d } from './edit-card2.js';
+import { d as defineCustomElement$c } from './floor-filter2.js';
+import { d as defineCustomElement$b } from './info-card2.js';
+import { d as defineCustomElement$a } from './instant-apps-filter-list2.js';
+import { d as defineCustomElement$9 } from './instant-apps-social-share2.js';
 import { d as defineCustomElement$8 } from './map-card2.js';
 import { d as defineCustomElement$7 } from './map-fullscreen2.js';
 import { d as defineCustomElement$6 } from './map-layer-picker2.js';
@@ -77,6 +77,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this.__registerHost();
         this.showIntroductionWindow = createEvent(this, "showIntroductionWindow", 7);
         this.showCoverPage = createEvent(this, "showCoverPage", 7);
+        this.featureSelectionChange = createEvent(this, "featureSelectionChange", 7);
         this.appLayout = undefined;
         this.appProxies = undefined;
         this.basemapConfig = undefined;
@@ -131,8 +132,15 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this._showInformationHeader = true;
         this._layerIds = undefined;
         this._isLoading = true;
+        this.selectedIds = [];
     }
     get el() { return this; }
+    async _initModules() {
+        const [reactiveUtils] = await loadModules([
+            "esri/core/reactiveUtils"
+        ]);
+        this.reactiveUtils = reactiveUtils;
+    }
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -241,9 +249,13 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     /**
      * Listen for changes in feature selection and show or hide the map, popup, and table
      */
-    async featureSelectionChange(evt) {
+    async _featureSelectionChange(evt) {
         this._numSelected = evt.detail?.length;
     }
+    /**
+   * Emitted on demand when a layer is selected
+   */
+    featureSelectionChange;
     /**
      * Listen for when the popup is closed in mobile mode and hide the appropriate UI elements
      */
@@ -301,6 +313,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
      */
     async componentWillLoad() {
         await this._getTranslations();
+        await this._initModules();
         this._resizeObserver = new ResizeObserver(() => this._onResize());
     }
     /**
@@ -309,7 +322,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h(Host, { key: '8fd887051b4437477f1413843dfc6d938304364a' }, h("calcite-shell", { key: 'a9989a1698b268db75cdbcadcd3956d944daa25c', class: "position-relative" }, h("calcite-panel", { key: '88c5631e21b5ccb6a958e016c274e3aa746a6af1', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal()));
+        return (h(Host, { key: '5be10f099790bcf9e9c0f16866592516a15f8ee9' }, h("calcite-shell", { key: '09e2fb0c1a050dd3dd3b67c8edb9e9fb789683ea', class: "position-relative" }, h("calcite-panel", { key: 'bd1220336ccf7f2d57b21d8a5b2cf58a736b6d67', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal()));
     }
     /**
      * Called after each render
@@ -458,6 +471,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
      * @protected
      */
     _getBody(layoutMode, panelOpen, hideTable) {
+        console.log("getBody");
         const contentClass = layoutMode === ELayoutMode.HORIZONTAL ? "" : "display-flex";
         const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
         return (h("calcite-panel", { class: "width-full height-full position-absolute" }, h("div", { class: `width-full height-full overflow-hidden ${contentClass}` }, this._getMapAndCard(layoutMode, panelOpen, hideTable), this._getTable(layoutMode, panelOpen, hideTable)), this.coverPageEnabled &&
@@ -505,7 +519,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         const isTableLayout = this.appLayout === 'tableView';
         const mapContainerClass = (isMapLayout || isTableLayout) ? "position-absolute-0" : this._layoutMode === ELayoutMode.HORIZONTAL && (!this._isPortraitMobile || panelOpen) ? "" : "adjusted-height-50";
         const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
-        return (h("div", { class: `${mapContainerClass} overflow-hidden`, id: "card-mapView" }, h("map-card", { appLayout: this.appLayout, appProxies: this.appProxies, basemapConfig: this.basemapConfig, class: "width-full", defaultLayerId: hasMapAndLayer ? this.defaultLayer : "", defaultWebmapId: this.defaultWebmap, enableBasemap: this.enableBasemap, enableFloorFilter: this.enableFloorFilter, enableFullscreen: this.enableFullscreen, enableHome: this.enableHome, enableLegend: this.enableLegend, enableSearch: this.enableSearch, enableShare: this.enableShare, enableSingleExpand: true, hidden: !this._isPortraitMobile && isTableLayout, homeZoomIndex: 3, homeZoomPosition: "top-left", homeZoomToolsSize: "s", isMapLayout: isMapLayout, isMobile: this._isMobile, locale: this.locale, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, mapWidgetsPosition: "top-right", mapWidgetsSize: "m", onToggleFilter: this._toggleFilter.bind(this), onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._mapCard = el, selectedFeaturesIds: this._layerTable?.selectedIds, selectedLayer: this._layer, shareIncludeEmbed: this.shareIncludeEmbed, shareIncludeSocial: this.shareIncludeSocial, stackTools: true, theme: this.theme, toolOrder: ["legend", "search", "fullscreen", "basemap", "floorfilter"], zoomToScale: this.zoomToScale })));
+        return (h("div", { class: `${mapContainerClass} overflow-hidden`, id: "card-mapView" }, h("map-card", { appLayout: this.appLayout, appProxies: this.appProxies, basemapConfig: this.basemapConfig, class: "width-full", defaultLayerId: hasMapAndLayer ? this.defaultLayer : "", defaultWebmapId: this.defaultWebmap, enableBasemap: this.enableBasemap, enableFloorFilter: this.enableFloorFilter, enableFullscreen: this.enableFullscreen, enableHome: this.enableHome, enableLegend: this.enableLegend, enableSearch: this.enableSearch, enableShare: this.enableShare, enableSingleExpand: true, hidden: !this._isPortraitMobile && isTableLayout, homeZoomIndex: 3, homeZoomPosition: "top-left", homeZoomToolsSize: "s", isMapLayout: isMapLayout, isMobile: this._isMobile, locale: this.locale, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, mapWidgetsPosition: "top-right", mapWidgetsSize: "m", onToggleFilter: this._toggleFilter.bind(this), onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._mapCard = el, selectedFeaturesIds: this?.selectedIds, selectedLayer: this._layer, shareIncludeEmbed: this.shareIncludeEmbed, shareIncludeSocial: this.shareIncludeSocial, stackTools: true, theme: this.theme, toolOrder: ["legend", "search", "fullscreen", "basemap", "floorfilter"], zoomToScale: this.zoomToScale })));
     }
     /**
      * Get the expand node for the popup information
@@ -534,6 +548,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
      * @protected
      */
     _getCardNode() {
+        console.log("_getCardNode");
         const isMapLayout = this.appLayout === 'mapView';
         const isTableLayout = this.appLayout === 'tableView';
         const cardManagerHeight = isTableLayout && this.mapInfos?.length > 1 ? "adjusted-height-100-51" : isMapLayout || isTableLayout ? "height-full" : (this._numSelected > 0 && !this._isMobile) ? "height-50" : !this._showInformationHeader ? "adjusted-height-50_25" : !this._isPortraitMobile ? "height-50" : "height-full";
@@ -543,7 +558,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             }, onCreateWorkFlowStarted: () => {
                 this.appLayout = this._layer.isTable ? "tableView" : "mapView";
                 this._showInformationHeader = false;
-            }, onFeatureOrRecordSubmitted: () => void this._layerTable.refresh(), selectedFeaturesIds: this._layerTable?.selectedIds, selectingFeatureFromMap: this.appLayout === "mapView", zoomAndScrollToSelected: this.zoomAndScrollToSelected })));
+            }, onFeatureOrRecordSubmitted: () => void this._layerTable.refresh(), selectedFeaturesIds: this.selectedIds, selectingFeatureFromMap: this.appLayout === "mapView", zoomAndScrollToSelected: this.zoomAndScrollToSelected })));
     }
     /**
      * Get the table node based for the current layout
@@ -556,18 +571,20 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
      */
     _getTable(layoutMode, panelOpen, hideTable) {
         const isMapLayout = this.appLayout === 'mapView';
-        const isTableLayout = this.appLayout === 'tableView';
+        // const isTableLayout = this.appLayout === 'tableView';
         const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
         const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
         const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen);
         const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
         const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
-        const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
-        const globalId = !this.defaultGlobalId ? undefined :
-            this.defaultGlobalId?.indexOf(",") > -1 ? this.defaultGlobalId.split(",") : [this.defaultGlobalId];
-        const defaultOid = !this.defaultOid ? undefined :
-            this.defaultOid?.indexOf(",") > -1 ? this.defaultOid.split(",").map(o => parseInt(o, 10)) : [parseInt(this.defaultOid, 10)];
-        return (h("calcite-shell", { class: `${tableSizeClass} border-bottom` }, !this._isMobile ? (h("calcite-action-bar", { class: "border-sides", expandDisabled: true, layout: toggleLayout, slot: toggleSlot }, this.getActions(layoutMode, panelOpen))) : undefined, h("div", { class: `width-full height-full position-relative z-index-0 ${tableClass}` }, h("layer-table", { appLayout: this.appLayout, createFilterModal: false, defaultGlobalId: hasMapAndLayer ? globalId : undefined, defaultLayerId: hasMapAndLayer ? this.defaultLayer : "", defaultOid: hasMapAndLayer && !globalId ? defaultOid : undefined, enableAutoRefresh: this.enableAutoRefresh, enableCSV: this.enableCSV, enableColumnReorder: this.enableColumnReorder, enableInlineEdit: this?._mapInfo?.enableInlineEdit, enableShare: this.enableShare, isMobile: this._isPortraitMobile, locale: this.locale, mapHidden: isTableLayout, mapInfo: this._mapInfo, mapView: this?._mapView, onToggleFilter: this._toggleFilter.bind(this), onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._layerTable = el, shareIncludeEmbed: this.shareIncludeEmbed, shareIncludeSocial: this.shareIncludeSocial, showNewestFirst: this.showNewestFirst, zoomAndScrollToSelected: this.zoomAndScrollToSelected, zoomToScale: this.zoomToScale })), h("div", { class: mapClass, id: "full-map-view" })));
+        // const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
+        // const globalId = !this.defaultGlobalId ? undefined :
+        //   this.defaultGlobalId?.indexOf(",") > -1 ? this.defaultGlobalId.split(",") : [this.defaultGlobalId];
+        // const defaultOid = !this.defaultOid ? undefined :
+        //   this.defaultOid?.indexOf(",") > -1 ? this.defaultOid.split(",").map(o => parseInt(o, 10)) : [parseInt(this.defaultOid, 10)];
+        return (h("calcite-shell", { class: `${tableSizeClass} border-bottom` }, !this._isMobile ? (h("calcite-action-bar", { class: "border-sides", expandDisabled: true, layout: toggleLayout, slot: toggleSlot }, this.getActions(layoutMode, panelOpen))) : undefined, h("div", { class: `width-full height-full position-relative z-index-0 ${tableClass}` }, h("map-layer-picker", { appearance: "transparent",
+            //defaultLayerId={}
+            display: "inline-flex", height: 50, isMobile: false, locale: this.locale, mapView: this._mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", scale: "l", selectedIds: this._layer ? [this._layer?.id] : [], showSingleLayerAsLabel: true, showTables: true, type: "dropdown" })), h("div", { class: mapClass, id: "full-map-view" })));
     }
     /**
      * Returns the Actions for table's node
@@ -722,6 +739,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         });
         return { ...mapInfo };
     }
+    reactiveUtils;
     /**
      * Set the current map info when maps change
      *
@@ -732,7 +750,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this._enableCreateFeatures = this._mapInfo.enableCreateFeatures;
         this._mapView = this._mapChange.mapView;
         this._initMapZoom();
-        this._mapView.popupEnabled = false;
+        this._mapView.popupEnabled = true;
         const center = !this.defaultCenter || this._defaultCenterHonored ?
             undefined : this.defaultCenter?.split(";").map(v => parseFloat(v));
         const zoom = !this.defaultLevel || this._defaultLevelHonored ?
@@ -745,6 +763,14 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             this._defaultCenterHonored = true;
             this._defaultLevelHonored = true;
         }
+        await this._mapView.when(() => {
+            this.reactiveUtils.watch(() => this._mapView.popup?.visible, (open) => {
+                setTimeout(() => {
+                    this.selectedIds = open ? [this._mapView.popup.selectedFeature?.getObjectId()] : [];
+                    this.featureSelectionChange.emit(this.selectedIds);
+                }, 500);
+            });
+        });
     }
     /**
      * Add/remove zoom tools based on enableZoom prop
@@ -833,8 +859,9 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         "_filterOpen": [32],
         "_showInformationHeader": [32],
         "_layerIds": [32],
-        "_isLoading": [32]
-    }, [[8, "featureSelectionChange", "featureSelectionChange"], [8, "popupClosed", "popupClosed"], [8, "layoutChanged", "layoutChanged"], [8, "mapChanged", "mapChanged"], [8, "layerSelectionChange", "layerSelectionChange"], [8, "idsFound", "idsFound"]], {
+        "_isLoading": [32],
+        "selectedIds": [32]
+    }, [[8, "featureSelectionChange", "_featureSelectionChange"], [8, "popupClosed", "popupClosed"], [8, "layoutChanged", "layoutChanged"], [8, "mapChanged", "mapChanged"], [8, "layerSelectionChange", "layerSelectionChange"], [8, "idsFound", "idsFound"]], {
         "appLayout": ["appLayoutWatchHandler"],
         "enableZoom": ["enableZoomWatchHandler"],
         "locale": ["localeWatchHandler"]
@@ -843,7 +870,7 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["crowdsource-manager", "basemap-gallery", "calcite-action", "calcite-action-bar", "calcite-action-group", "calcite-action-menu", "calcite-alert", "calcite-block", "calcite-button", "calcite-checkbox", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-date-picker", "calcite-date-picker-day", "calcite-date-picker-month", "calcite-date-picker-month-header", "calcite-dropdown", "calcite-dropdown-group", "calcite-dropdown-item", "calcite-filter", "calcite-flow-item", "calcite-graph", "calcite-handle", "calcite-icon", "calcite-input", "calcite-input-date-picker", "calcite-input-text", "calcite-label", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-option", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-select", "calcite-shell", "calcite-slider", "calcite-stack", "calcite-tooltip", "card-manager", "create-feature", "delete-button", "delete-dialog", "edit-card", "floor-filter", "info-card", "instant-apps-filter-list", "instant-apps-social-share", "layer-table", "map-card", "map-fullscreen", "map-layer-picker", "map-legend", "map-picker", "map-search", "map-tools"];
+    const components = ["crowdsource-manager", "basemap-gallery", "calcite-action", "calcite-action-bar", "calcite-action-group", "calcite-action-menu", "calcite-alert", "calcite-block", "calcite-button", "calcite-checkbox", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-date-picker", "calcite-date-picker-day", "calcite-date-picker-month", "calcite-date-picker-month-header", "calcite-dropdown", "calcite-dropdown-group", "calcite-dropdown-item", "calcite-filter", "calcite-flow-item", "calcite-graph", "calcite-handle", "calcite-icon", "calcite-input", "calcite-input-date-picker", "calcite-input-text", "calcite-label", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-option", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-select", "calcite-shell", "calcite-slider", "calcite-stack", "calcite-tooltip", "card-manager", "create-feature", "delete-button", "delete-dialog", "edit-card", "floor-filter", "info-card", "instant-apps-filter-list", "instant-apps-social-share", "map-card", "map-fullscreen", "map-layer-picker", "map-legend", "map-picker", "map-search", "map-tools"];
     components.forEach(tagName => { switch (tagName) {
         case "crowdsource-manager":
             if (!customElements.get(tagName)) {
@@ -852,265 +879,260 @@ function defineCustomElement$1() {
             break;
         case "basemap-gallery":
             if (!customElements.get(tagName)) {
-                defineCustomElement$Z();
+                defineCustomElement$Y();
             }
             break;
         case "calcite-action":
             if (!customElements.get(tagName)) {
-                defineCustomElement$Y();
+                defineCustomElement$X();
             }
             break;
         case "calcite-action-bar":
             if (!customElements.get(tagName)) {
-                defineCustomElement$X();
+                defineCustomElement$W();
             }
             break;
         case "calcite-action-group":
             if (!customElements.get(tagName)) {
-                defineCustomElement$W();
+                defineCustomElement$V();
             }
             break;
         case "calcite-action-menu":
             if (!customElements.get(tagName)) {
-                defineCustomElement$V();
+                defineCustomElement$U();
             }
             break;
         case "calcite-alert":
             if (!customElements.get(tagName)) {
-                defineCustomElement$U();
+                defineCustomElement$T();
             }
             break;
         case "calcite-block":
             if (!customElements.get(tagName)) {
-                defineCustomElement$T();
+                defineCustomElement$S();
             }
             break;
         case "calcite-button":
             if (!customElements.get(tagName)) {
-                defineCustomElement$S();
+                defineCustomElement$R();
             }
             break;
         case "calcite-checkbox":
             if (!customElements.get(tagName)) {
-                defineCustomElement$R();
+                defineCustomElement$Q();
             }
             break;
         case "calcite-chip":
             if (!customElements.get(tagName)) {
-                defineCustomElement$Q();
+                defineCustomElement$P();
             }
             break;
         case "calcite-combobox":
             if (!customElements.get(tagName)) {
-                defineCustomElement$P();
+                defineCustomElement$O();
             }
             break;
         case "calcite-combobox-item":
             if (!customElements.get(tagName)) {
-                defineCustomElement$O();
+                defineCustomElement$N();
             }
             break;
         case "calcite-date-picker":
             if (!customElements.get(tagName)) {
-                defineCustomElement$N();
+                defineCustomElement$M();
             }
             break;
         case "calcite-date-picker-day":
             if (!customElements.get(tagName)) {
-                defineCustomElement$M();
+                defineCustomElement$L();
             }
             break;
         case "calcite-date-picker-month":
             if (!customElements.get(tagName)) {
-                defineCustomElement$L();
+                defineCustomElement$K();
             }
             break;
         case "calcite-date-picker-month-header":
             if (!customElements.get(tagName)) {
-                defineCustomElement$K();
+                defineCustomElement$J();
             }
             break;
         case "calcite-dropdown":
             if (!customElements.get(tagName)) {
-                defineCustomElement$J();
+                defineCustomElement$I();
             }
             break;
         case "calcite-dropdown-group":
             if (!customElements.get(tagName)) {
-                defineCustomElement$I();
+                defineCustomElement$H();
             }
             break;
         case "calcite-dropdown-item":
             if (!customElements.get(tagName)) {
-                defineCustomElement$H();
+                defineCustomElement$G();
             }
             break;
         case "calcite-filter":
             if (!customElements.get(tagName)) {
-                defineCustomElement$G();
+                defineCustomElement$F();
             }
             break;
         case "calcite-flow-item":
             if (!customElements.get(tagName)) {
-                defineCustomElement$F();
+                defineCustomElement$E();
             }
             break;
         case "calcite-graph":
             if (!customElements.get(tagName)) {
-                defineCustomElement$E();
+                defineCustomElement$D();
             }
             break;
         case "calcite-handle":
             if (!customElements.get(tagName)) {
-                defineCustomElement$D();
+                defineCustomElement$C();
             }
             break;
         case "calcite-icon":
             if (!customElements.get(tagName)) {
-                defineCustomElement$C();
+                defineCustomElement$B();
             }
             break;
         case "calcite-input":
             if (!customElements.get(tagName)) {
-                defineCustomElement$B();
+                defineCustomElement$A();
             }
             break;
         case "calcite-input-date-picker":
             if (!customElements.get(tagName)) {
-                defineCustomElement$A();
+                defineCustomElement$z();
             }
             break;
         case "calcite-input-text":
             if (!customElements.get(tagName)) {
-                defineCustomElement$z();
+                defineCustomElement$y();
             }
             break;
         case "calcite-label":
             if (!customElements.get(tagName)) {
-                defineCustomElement$y();
+                defineCustomElement$x();
             }
             break;
         case "calcite-list":
             if (!customElements.get(tagName)) {
-                defineCustomElement$x();
+                defineCustomElement$w();
             }
             break;
         case "calcite-list-item":
             if (!customElements.get(tagName)) {
-                defineCustomElement$w();
+                defineCustomElement$v();
             }
             break;
         case "calcite-loader":
             if (!customElements.get(tagName)) {
-                defineCustomElement$v();
+                defineCustomElement$u();
             }
             break;
         case "calcite-modal":
             if (!customElements.get(tagName)) {
-                defineCustomElement$u();
+                defineCustomElement$t();
             }
             break;
         case "calcite-notice":
             if (!customElements.get(tagName)) {
-                defineCustomElement$t();
+                defineCustomElement$s();
             }
             break;
         case "calcite-option":
             if (!customElements.get(tagName)) {
-                defineCustomElement$s();
+                defineCustomElement$r();
             }
             break;
         case "calcite-panel":
             if (!customElements.get(tagName)) {
-                defineCustomElement$r();
+                defineCustomElement$q();
             }
             break;
         case "calcite-popover":
             if (!customElements.get(tagName)) {
-                defineCustomElement$q();
+                defineCustomElement$p();
             }
             break;
         case "calcite-progress":
             if (!customElements.get(tagName)) {
-                defineCustomElement$p();
+                defineCustomElement$o();
             }
             break;
         case "calcite-scrim":
             if (!customElements.get(tagName)) {
-                defineCustomElement$o();
+                defineCustomElement$n();
             }
             break;
         case "calcite-select":
             if (!customElements.get(tagName)) {
-                defineCustomElement$n();
+                defineCustomElement$m();
             }
             break;
         case "calcite-shell":
             if (!customElements.get(tagName)) {
-                defineCustomElement$m();
+                defineCustomElement$l();
             }
             break;
         case "calcite-slider":
             if (!customElements.get(tagName)) {
-                defineCustomElement$l();
+                defineCustomElement$k();
             }
             break;
         case "calcite-stack":
             if (!customElements.get(tagName)) {
-                defineCustomElement$k();
+                defineCustomElement$j();
             }
             break;
         case "calcite-tooltip":
             if (!customElements.get(tagName)) {
-                defineCustomElement$j();
+                defineCustomElement$i();
             }
             break;
         case "card-manager":
             if (!customElements.get(tagName)) {
-                defineCustomElement$i();
+                defineCustomElement$h();
             }
             break;
         case "create-feature":
             if (!customElements.get(tagName)) {
-                defineCustomElement$h();
+                defineCustomElement$g();
             }
             break;
         case "delete-button":
             if (!customElements.get(tagName)) {
-                defineCustomElement$g();
+                defineCustomElement$f();
             }
             break;
         case "delete-dialog":
             if (!customElements.get(tagName)) {
-                defineCustomElement$f();
+                defineCustomElement$e();
             }
             break;
         case "edit-card":
             if (!customElements.get(tagName)) {
-                defineCustomElement$e();
+                defineCustomElement$d();
             }
             break;
         case "floor-filter":
             if (!customElements.get(tagName)) {
-                defineCustomElement$d();
+                defineCustomElement$c();
             }
             break;
         case "info-card":
             if (!customElements.get(tagName)) {
-                defineCustomElement$c();
+                defineCustomElement$b();
             }
             break;
         case "instant-apps-filter-list":
             if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "instant-apps-social-share":
-            if (!customElements.get(tagName)) {
                 defineCustomElement$a();
             }
             break;
-        case "layer-table":
+        case "instant-apps-social-share":
             if (!customElements.get(tagName)) {
                 defineCustomElement$9();
             }

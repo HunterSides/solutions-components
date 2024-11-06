@@ -3,63 +3,29 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
-import { l as loadModules } from './loadModules.js';
-import { g as getLocaleComponentStrings } from './locale.js';
-import { b as goToSelection, c as getFeatureLayerView, g as getLayerOrTable } from './mapViewUtils.js';
-import { b as queryAllIds, c as queryAllOidsWithQueryFeatures, d as queryFeaturesByGlobalID } from './queryUtils.js';
-import { d as downloadCSV } from './downloadUtils.js';
-import { d as defineCustomElement$F } from './action.js';
-import { d as defineCustomElement$E } from './action-bar.js';
-import { d as defineCustomElement$D } from './action-group.js';
-import { d as defineCustomElement$C } from './action-menu.js';
-import { d as defineCustomElement$B } from './block.js';
-import { d as defineCustomElement$A } from './button.js';
-import { d as defineCustomElement$z } from './checkbox.js';
-import { d as defineCustomElement$y } from './chip.js';
-import { d as defineCustomElement$x } from './combobox.js';
-import { d as defineCustomElement$w } from './combobox-item.js';
-import { d as defineCustomElement$v } from './date-picker.js';
-import { d as defineCustomElement$u } from './date-picker-day.js';
-import { d as defineCustomElement$t } from './date-picker-month.js';
-import { d as defineCustomElement$s } from './date-picker-month-header.js';
-import { d as defineCustomElement$r } from './dropdown.js';
-import { d as defineCustomElement$q } from './dropdown-group.js';
-import { d as defineCustomElement$p } from './dropdown-item.js';
-import { d as defineCustomElement$o } from './graph.js';
-import { d as defineCustomElement$n } from './handle.js';
-import { d as defineCustomElement$m } from './icon.js';
-import { d as defineCustomElement$l } from './input.js';
-import { d as defineCustomElement$k } from './input-date-picker.js';
-import { d as defineCustomElement$j } from './input-text.js';
-import { d as defineCustomElement$i } from './label2.js';
-import { d as defineCustomElement$h } from './loader.js';
-import { d as defineCustomElement$g } from './modal.js';
-import { d as defineCustomElement$f } from './notice.js';
-import { d as defineCustomElement$e } from './option.js';
-import { d as defineCustomElement$d } from './panel.js';
-import { d as defineCustomElement$c } from './popover.js';
-import { d as defineCustomElement$b } from './progress.js';
-import { d as defineCustomElement$a } from './scrim.js';
-import { d as defineCustomElement$9 } from './select.js';
-import { d as defineCustomElement$8 } from './shell.js';
-import { d as defineCustomElement$7 } from './slider.js';
-import { d as defineCustomElement$6 } from './tooltip.js';
-import { d as defineCustomElement$5 } from './delete-button2.js';
-import { d as defineCustomElement$4 } from './delete-dialog2.js';
-import { d as defineCustomElement$3 } from './instant-apps-filter-list2.js';
-import { d as defineCustomElement$2 } from './instant-apps-social-share2.js';
-import { d as defineCustomElement$1 } from './map-layer-picker2.js';
+'use strict';
+
+Object.defineProperty(exports, '__esModule', { value: true });
+
+const index = require('./index-4b68e4b4.js');
+const locale = require('./locale-339b55f0.js');
+const mapViewUtils = require('./mapViewUtils-18c46b84.js');
+const downloadUtils = require('./downloadUtils-76bc7e30.js');
+require('./esri-loader-08dc41bd.js');
+require('./_commonjsHelpers-baf43783.js');
+require('./interfaces-09c4c40e.js');
+require('./index-f052f656.js');
+require('./solution-resource-40e70253.js');
+require('./restHelpersGet-5c2245a3.js');
 
 const layerTableCss = ":host{display:block}.height-full{height:100%}.height-full-adjusted{height:calc(100% - 20px)}.width-full{width:100%}.display-flex{display:flex}.table-border{border:1px solid var(--calcite-color-border-2)}.border-end{border-inline-end:1px solid var(--calcite-color-border-2)}.border-bottom{border-bottom:1px solid var(--calcite-color-border-2)}.padding-5{padding:5px}.padding-end-1{padding-inline-end:1rem}.height-51-px{height:51px}.height-50-px{height:50px}.bottom-left{position:absolute;left:0;bottom:0;padding-left:5px}html[dir=\"rtl\"] .bottom-left{position:absolute;right:0;bottom:0;padding-right:5px}.height-19{height:19px}.background{background-color:var(--calcite-color-background)}.text-color{color:var(--calcite-color-text-1)}.align-center{align-items:center}.danger-color{color:var(--calcite-color-status-danger)}.esri-feature-table vaadin-grid{border:none !important}vaadin-grid-cell-content{font-size:14px !important;color:var(--calcite-color-text-3) !important}.share-action{position:absolute;right:0}html[dir=\"rtl\"] .share-action{left:0}.disabled{cursor:default !important;-webkit-user-select:none;-moz-user-select:none;user-select:none;opacity:var(--calcite-opacity-disabled);pointer-events:none}.instant-app-share{height:50px !important;display:inline-flex}.border-top{border-top:1px solid var(--calcite-color-border-2)}.modal{--calcite-modal-content-padding:0}.esri-feature-table__table-container{height:100%}.search-container{background-color:var(--calcite-color-foreground-1) !important}.search{--calcite-color-border-input:var(--calcite-color-border-3);width:60%;padding:10px}.delete-red{--calcite-icon-color:var(--calcite-color-status-danger);--calcite-color-text-1:var(--calcite-color-status-danger);--calcite-color-text-3:var(--calcite-color-status-danger)}";
 const LayerTableStyle0 = layerTableCss;
 
-const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTMLElement {
-    constructor() {
-        super();
-        this.__registerHost();
-        this.featureSelectionChange = createEvent(this, "featureSelectionChange", 7);
-        this.toggleFilter = createEvent(this, "toggleFilter", 7);
+const LayerTable = class {
+    constructor(hostRef) {
+        index.registerInstance(this, hostRef);
+        this.featureSelectionChange = index.createEvent(this, "featureSelectionChange", 7);
+        this.toggleFilter = index.createEvent(this, "toggleFilter", 7);
         this.appLayout = undefined;
         this.defaultGlobalId = undefined;
         this.defaultLayerId = undefined;
@@ -99,7 +65,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         this._searchPlaceHolder = '';
         this._size = 0;
     }
-    get el() { return this; }
+    get el() { return index.getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -480,7 +446,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
                 }
             });
             if (layerView) {
-                await goToSelection([oid], layerView, this.mapView, true, undefined, this.zoomToScale);
+                await mapViewUtils.goToSelection([oid], layerView, this.mapView, true, undefined, this.zoomToScale);
             }
         }
     }
@@ -498,7 +464,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
     async editsComplete(evt) {
         const editType = evt.detail;
         if (editType === "delete" || editType === "add") {
-            this._allIds = await queryAllIds(this._layer);
+            this._allIds = await mapViewUtils.queryAllIds(this._layer);
         }
         await this._refresh();
     }
@@ -566,10 +532,10 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         const tableHeightClass = this.isMobile ? "height-full" : "height-full-adjusted";
         const showSearch = this._canShowFullTextSearch();
         this._validateActiveActions();
-        return (h(Host, { key: 'd3b82c58243ccc8f7c0ec9aad7a422a6f0a0b16d' }, h("calcite-shell", { key: 'b9c6db0231a1ed7af398abbe7947c2c7e89ae80b' }, this._getTableControlRow("header"), h("div", { key: 'bc79ec7639b8a858612e1316cb873cc1f1c5dd90', class: `width-full ${tableHeightClass}` }, h("calcite-panel", { key: '5e173a9111cbcf224658ffc885f14990772d2fa8', class: "height-full width-full" }, showSearch &&
-            h("div", { key: '48d47e0b7ee0711be82dda8b0c27241769d89ff6', class: "search-container" }, h("calcite-input", { key: 'ccc5ce7c59c2695a3a7655666d8d1883bf1f90aa', class: "search", clearable: true, icon: "search", onCalciteInputChange: (evt) => void this._searchTextChanged(evt), placeholder: this._searchPlaceHolder, title: this._searchPlaceHolder, type: "search" })), h("calcite-loader", { key: 'ba413d14c8ec053f32af5c4df61ea895301c9f48', class: loadingClass, label: this._translations.fetchingData, scale: "l" }), h("div", { key: 'e27fa5e7235c3b8b49d0811844710bbea7d441dd', class: tableNodeClass, ref: this.onTableNodeCreate }))), !this.isMobile ? (h("div", { class: "bottom-left text-color height-19" }, this._translations.recordsSelected
+        return (index.h(index.Host, { key: 'd3b82c58243ccc8f7c0ec9aad7a422a6f0a0b16d' }, index.h("calcite-shell", { key: 'b9c6db0231a1ed7af398abbe7947c2c7e89ae80b' }, this._getTableControlRow("header"), index.h("div", { key: 'bc79ec7639b8a858612e1316cb873cc1f1c5dd90', class: `width-full ${tableHeightClass}` }, index.h("calcite-panel", { key: '5e173a9111cbcf224658ffc885f14990772d2fa8', class: "height-full width-full" }, showSearch &&
+            index.h("div", { key: '48d47e0b7ee0711be82dda8b0c27241769d89ff6', class: "search-container" }, index.h("calcite-input", { key: 'ccc5ce7c59c2695a3a7655666d8d1883bf1f90aa', class: "search", clearable: true, icon: "search", onCalciteInputChange: (evt) => void this._searchTextChanged(evt), placeholder: this._searchPlaceHolder, title: this._searchPlaceHolder, type: "search" })), index.h("calcite-loader", { key: 'ba413d14c8ec053f32af5c4df61ea895301c9f48', class: loadingClass, label: this._translations.fetchingData, scale: "l" }), index.h("div", { key: 'e27fa5e7235c3b8b49d0811844710bbea7d441dd', class: tableNodeClass, ref: this.onTableNodeCreate }))), !this.isMobile ? (index.h("div", { class: "bottom-left text-color height-19" }, this._translations.recordsSelected
             .replace("{{total}}", total)
-            .replace("{{selected}}", selected))) : undefined), this.createFilterModal && this._filterModal(), h("delete-dialog", { key: '8fc4c1ede87a38d1efccd950a010e1f2fa91ee73', id: "deleteDialogId", ids: this._getIds(), layer: this._layer, locale: this.locale, onDeleteDialogClose: () => this._deleteDialogOpen = false, open: this._deleteDialogOpen, ref: (el) => this._deleteDialog = el })));
+            .replace("{{selected}}", selected))) : undefined), this.createFilterModal && this._filterModal(), index.h("delete-dialog", { key: '8fc4c1ede87a38d1efccd950a010e1f2fa91ee73', id: "deleteDialogId", ids: this._getIds(), layer: this._layer, locale: this.locale, onDeleteDialogClose: () => this._deleteDialogOpen = false, open: this._deleteDialogOpen, ref: (el) => this._deleteDialog = el })));
     }
     _deleteDialog;
     /**
@@ -604,7 +570,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @protected
      */
     async _initModules() {
-        const [FeatureTable, reactiveUtils, TableTemplate] = await loadModules([
+        const [FeatureTable, reactiveUtils, TableTemplate] = await locale.loadModules([
             "esri/widgets/FeatureTable",
             "esri/core/reactiveUtils",
             "esri/widgets/FeatureTable/support/TableTemplate"
@@ -733,7 +699,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
     _getTableControlRow(slot) {
         const id = "more-table-options";
         const toolbarClass = this._canShowFullTextSearch() ? "border-bottom" : "";
-        return (h("div", { class: `display-flex height-51-px ${toolbarClass}`, ref: (el) => this._toolbar = el, slot: slot }, this._getActionBar(), !this.isMobile ? this._getDropdown(id) : undefined, this.enableShare && !this.isMobile ? this._getShare("share") : undefined));
+        return (index.h("div", { class: `display-flex height-51-px ${toolbarClass}`, ref: (el) => this._toolbar = el, slot: slot }, this._getActionBar(), !this.isMobile ? this._getDropdown(id) : undefined, this.enableShare && !this.isMobile ? this._getShare("share") : undefined));
     }
     /**
      * Gets a row of controls that can be used for various interactions with the table
@@ -745,7 +711,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
     _getActionBar() {
         const containerClass = this.isMobile ? "width-full" : "";
         const mobileClass = this.isMobile ? "border-top" : "";
-        return (h("calcite-action-bar", { class: containerClass, expandDisabled: true, expanded: true, id: this._getId("bar"), layout: "horizontal" }, h("div", { class: `border-end ${containerClass} ${mobileClass}`, id: "solutions-map-layer-picker-container" }, h("map-layer-picker", { appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", scale: "l", selectedIds: this._layer ? [this._layer?.id] : [], showSingleLayerAsLabel: true, showTables: true, type: "dropdown" })), !this.isMobile ? this._getActions() : undefined));
+        return (index.h("calcite-action-bar", { class: containerClass, expandDisabled: true, expanded: true, id: this._getId("bar"), layout: "horizontal" }, index.h("div", { class: `border-end ${containerClass} ${mobileClass}`, id: "solutions-map-layer-picker-container" }, index.h("map-layer-picker", { appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", scale: "l", selectedIds: this._layer ? [this._layer?.id] : [], showSingleLayerAsLabel: true, showTables: true, type: "dropdown" })), !this.isMobile ? this._getActions() : undefined));
     }
     /**
      * Get the actions that are used for various interactions with the table
@@ -758,7 +724,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
             if (cur && !cur.isOverflow) {
                 prev.push(cur.isDanger ?
                     this._getDangerAction(cur.icon, cur.label, cur.func, cur.disabled) :
-                    cur.isSublist ? (h("calcite-dropdown", { closeOnSelectDisabled: true, id: this._getId(cur.icon), onCalciteDropdownBeforeClose: () => this._forceShowHide(), ref: (el) => this._showHideDropdown = el }, this._getAction(cur.active, this._showHideOpen ? "chevron-down" : cur.icon, cur.indicator, cur.label, cur.func, cur.disabled, cur.loading, "trigger"), this._showHideOpen ? this._getFieldlist() : undefined)) :
+                    cur.isSublist ? (index.h("calcite-dropdown", { closeOnSelectDisabled: true, id: this._getId(cur.icon), onCalciteDropdownBeforeClose: () => this._forceShowHide(), ref: (el) => this._showHideDropdown = el }, this._getAction(cur.active, this._showHideOpen ? "chevron-down" : cur.icon, cur.indicator, cur.label, cur.func, cur.disabled, cur.loading, "trigger"), this._showHideOpen ? this._getFieldlist() : undefined)) :
                         this._getAction(cur.active, cur.icon, cur.indicator, cur.label, cur.func, cur.disabled, cur.loading));
             }
             return prev;
@@ -771,9 +737,9 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @returns Node with the fields as dropdown items
      */
     _getFieldlist() {
-        return this._columnsInfo ? (h("calcite-dropdown-group", { "selection-mode": "multiple" }, Object.keys(this._columnsInfo).map(k => {
+        return this._columnsInfo ? (index.h("calcite-dropdown-group", { "selection-mode": "multiple" }, Object.keys(this._columnsInfo).map(k => {
             const selected = this._columnsInfo[k];
-            return (h("calcite-dropdown-item", { id: `layer-table-${k.toLowerCase().replaceAll(" ", "")}`, label: k, onClick: (e) => {
+            return (index.h("calcite-dropdown-item", { id: `layer-table-${k.toLowerCase().replaceAll(" ", "")}`, label: k, onClick: (e) => {
                     const target = e.target;
                     this._columnsInfo[target.label] = target.selected;
                     if (!target.selected) {
@@ -1113,8 +1079,8 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      */
     _getDropdown(id) {
         const dropdownItems = this._getDropdownItems();
-        return dropdownItems.length > 0 ? (h("calcite-dropdown", { closeOnSelectDisabled: true, disabled: this._layer === undefined, id: "solutions-more", onCalciteDropdownBeforeClose: () => this._forceShowHide(), ref: (el) => this._moreDropdown = el }, h("calcite-action", { appearance: "solid", id: id, label: "", onClick: () => this._closeShowHide(), slot: "trigger", text: "" }, h("calcite-button", { appearance: "transparent", iconEnd: "chevron-down", kind: "neutral" }, this._translations.more)), h("calcite-dropdown-group", { "selection-mode": "none" }, dropdownItems.map(item => {
-            return (h("calcite-dropdown-group", { class: `${item.disabled ? "disabled" : ""} ${item.icon === "trash" ? "delete-red" : ""}`, selectionMode: "none" }, h("calcite-dropdown-item", { disabled: item.loading, iconStart: item.isSublist && this._showHideOpen ? "chevron-down" : item.loading ? "" : item.icon, id: `layer-table-${item.icon}`, onClick: item.func }, item.loading ? (h("div", { class: "display-flex" }, h("calcite-loader", { inline: true, label: item.label, scale: "m" }), item.label)) : item.label)));
+        return dropdownItems.length > 0 ? (index.h("calcite-dropdown", { closeOnSelectDisabled: true, disabled: this._layer === undefined, id: "solutions-more", onCalciteDropdownBeforeClose: () => this._forceShowHide(), ref: (el) => this._moreDropdown = el }, index.h("calcite-action", { appearance: "solid", id: id, label: "", onClick: () => this._closeShowHide(), slot: "trigger", text: "" }, index.h("calcite-button", { appearance: "transparent", iconEnd: "chevron-down", kind: "neutral" }, this._translations.more)), index.h("calcite-dropdown-group", { "selection-mode": "none" }, dropdownItems.map(item => {
+            return (index.h("calcite-dropdown-group", { class: `${item.disabled ? "disabled" : ""} ${item.icon === "trash" ? "delete-red" : ""}`, selectionMode: "none" }, index.h("calcite-dropdown-item", { disabled: item.loading, iconStart: item.isSublist && this._showHideOpen ? "chevron-down" : item.loading ? "" : item.icon, id: `layer-table-${item.icon}`, onClick: item.func }, item.loading ? (index.h("div", { class: "display-flex" }, index.h("calcite-loader", { inline: true, label: item.label, scale: "m" }), item.label)) : item.label)));
         })), this._showHideOpen ? this._getFieldlist() : undefined)) : undefined;
     }
     /**
@@ -1137,7 +1103,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      */
     _getAction(active, icon, indicator, label, func, disabled, loading, slot) {
         const _disabled = this._layer === undefined ? true : disabled;
-        return (h("div", { class: "display-flex", id: this._getId(icon), slot: slot }, h("calcite-action", { active: active, appearance: "solid", disabled: _disabled, icon: icon, id: `layer-table-${icon}`, indicator: indicator, label: label, loading: loading, onClick: func, text: label, textEnabled: true }), this._getToolTip("bottom", icon, label)));
+        return (index.h("div", { class: "display-flex", id: this._getId(icon), slot: slot }, index.h("calcite-action", { active: active, appearance: "solid", disabled: _disabled, icon: icon, id: `layer-table-${icon}`, indicator: indicator, label: label, loading: loading, onClick: func, text: label, textEnabled: true }), this._getToolTip("bottom", icon, label)));
     }
     /**
      * Show the delete dialog
@@ -1156,7 +1122,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @returns VNode The node representing the DOM element that will contain the action
      */
     _getShare(icon) {
-        return (h("div", { class: "share-action", id: this._getId(icon) }, h("instant-apps-social-share", { autoUpdateShareUrl: false, class: "instant-app-share", embed: this.shareIncludeEmbed, popoverButtonIconScale: "s", ref: el => this._shareNode = el, scale: "m", shareButtonColor: "neutral", shareButtonType: "action", socialMedia: this.shareIncludeSocial, view: this.mapView }), this._getToolTip("bottom", icon, this._translations.share)));
+        return (index.h("div", { class: "share-action", id: this._getId(icon) }, index.h("instant-apps-social-share", { autoUpdateShareUrl: false, class: "instant-app-share", embed: this.shareIncludeEmbed, popoverButtonIconScale: "s", ref: el => this._shareNode = el, scale: "m", shareButtonColor: "neutral", shareButtonType: "action", socialMedia: this.shareIncludeSocial, view: this.mapView }), this._getToolTip("bottom", icon, this._translations.share)));
     }
     /**
      * Called each time the values that are used for custom url params change
@@ -1200,7 +1166,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @returns VNode The tooltip node
      */
     _getToolTip(placement, referenceElement, text) {
-        return document.getElementById(referenceElement) ? (h("calcite-tooltip", { placement: placement, "reference-element": referenceElement }, h("span", null, text))) : undefined;
+        return document.getElementById(referenceElement) ? (index.h("calcite-tooltip", { placement: placement, "reference-element": referenceElement }, index.h("span", null, text))) : undefined;
     }
     /**
      * Get an id with a prefix to the user supplied value
@@ -1224,7 +1190,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      */
     _getDangerAction(icon, label, func, disabled) {
         const _disabled = this._layer === undefined ? true : disabled;
-        return (h("div", { class: "display-flex", id: this._getId(icon) }, icon === "trash" ? (h("delete-button", { buttonType: "action", class: "display-flex", disabled: _disabled, icon: icon, id: "solutions-delete", ids: this._getIds(), layer: this._layer, locale: this.locale })) : (h("calcite-action", { appearance: "solid", disabled: _disabled, id: icon, onClick: func, text: label }, h("calcite-button", { appearance: "transparent", iconStart: icon, kind: "danger" }, label))), this._getToolTip("bottom", icon, label)));
+        return (index.h("div", { class: "display-flex", id: this._getId(icon) }, icon === "trash" ? (index.h("delete-button", { buttonType: "action", class: "display-flex", disabled: _disabled, icon: icon, id: "solutions-delete", ids: this._getIds(), layer: this._layer, locale: this.locale })) : (index.h("calcite-action", { appearance: "solid", disabled: _disabled, id: icon, onClick: func, text: label }, index.h("calcite-button", { appearance: "transparent", iconStart: icon, kind: "danger" }, label))), this._getToolTip("bottom", icon, label)));
     }
     /**
      * Return all currently selected IDs from the table
@@ -1320,7 +1286,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
                         prev.push(`${cur.fieldName} ${cur.direction}`);
                         return prev;
                     }, []);
-                    const oids = await queryAllOidsWithQueryFeatures(0, this._layer, [], orderBy);
+                    const oids = await mapViewUtils.queryAllOidsWithQueryFeatures(0, this._layer, [], orderBy);
                     let isBetween = false;
                     const _start = this._table.viewModel.getObjectIdIndex(this._previousCurrentId);
                     const _end = this._table.viewModel.getObjectIdIndex(this._currentId);
@@ -1389,7 +1355,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
     async _resetTable() {
         this._loaded = false;
         this._clearSelection();
-        this._allIds = await queryAllIds(this._layer);
+        this._allIds = await mapViewUtils.queryAllIds(this._layer);
         if (!this._table) {
             const columnTemplates = this._getColumnTemplates(this._layer.id, this._layer?.fields);
             await this._getTable(this._tableNode, columnTemplates);
@@ -1453,7 +1419,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Reset _allIds when the layers data has changed and refresh the selection ids and table
      */
     async _updateAllIds() {
-        this._allIds = await queryAllIds(this._layer);
+        this._allIds = await mapViewUtils.queryAllIds(this._layer);
         this.selectedIds = this.selectedIds.filter(id => this._allIds.indexOf(id) > -1);
         await this._refresh();
     }
@@ -1469,7 +1435,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
             this._toggleShowSelected();
         }
         if (!this._defaultGlobalIdHonored && this.defaultGlobalId?.length > 0 && this._table) {
-            const features = await queryFeaturesByGlobalID(this.defaultGlobalId, this._layer);
+            const features = await mapViewUtils.queryFeaturesByGlobalID(this.defaultGlobalId, this._layer);
             const oids = features?.length > 0 ? features.map(f => f.getObjectId()) : undefined;
             if (oids) {
                 await this._selectDefaultFeature(oids);
@@ -1614,7 +1580,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @protected
      */
     _filterModal() {
-        return (h("calcite-modal", { "aria-labelledby": "modal-title", class: "modal", kind: "brand", onCalciteModalClose: () => void this._closeFilter(), open: this._filterOpen, widthScale: "s" }, h("div", { class: "display-flex align-center", id: "modal-title", slot: "header" }, this._translations?.filter?.replace("{{title}}", this._layer?.title)), h("div", { slot: "content" }, h("instant-apps-filter-list", { autoUpdateUrl: false, closeBtn: true, closeBtnOnClick: async () => this._closeFilter(), comboboxOverlayPositioning: "fixed", layerExpressions: this._layerExpressions, onFilterListReset: () => void this._handleFilterListReset(), onFilterUpdate: () => void this._handleFilterUpdate(this._filterList.filterCount > 0), ref: (el) => this._filterList = el, view: this.mapView, zoomBtn: false }))));
+        return (index.h("calcite-modal", { "aria-labelledby": "modal-title", class: "modal", kind: "brand", onCalciteModalClose: () => void this._closeFilter(), open: this._filterOpen, widthScale: "s" }, index.h("div", { class: "display-flex align-center", id: "modal-title", slot: "header" }, this._translations?.filter?.replace("{{title}}", this._layer?.title)), index.h("div", { slot: "content" }, index.h("instant-apps-filter-list", { autoUpdateUrl: false, closeBtn: true, closeBtnOnClick: async () => this._closeFilter(), comboboxOverlayPositioning: "fixed", layerExpressions: this._layerExpressions, onFilterListReset: () => void this._handleFilterListReset(), onFilterUpdate: () => void this._handleFilterUpdate(this._filterList.filterCount > 0), ref: (el) => this._filterList = el, view: this.mapView, zoomBtn: false }))));
     }
     /**
      * Reset the filter active prop
@@ -1648,7 +1614,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
     async _closeFilter() {
         if (this._filterOpen) {
             // reset allIds
-            this._allIds = await queryAllIds(this._layer);
+            this._allIds = await mapViewUtils.queryAllIds(this._layer);
             this._filterOpen = false;
         }
     }
@@ -1777,7 +1743,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         }, []);
         this._updateToolInfoLoading("export", true);
         this._csvExporting = true;
-        await downloadCSV(null, //???
+        await downloadUtils.downloadCSV(null, //???
         exportInfos, false, // formatUsingLayerPopup
         false, // removeDuplicates
         true, // addColumnTitle
@@ -1803,7 +1769,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      */
     async _refresh() {
         await this._table.refresh();
-        this._allIds = await queryAllIds(this._layer);
+        this._allIds = await mapViewUtils.queryAllIds(this._layer);
         this.featureSelectionChange.emit(this.selectedIds);
     }
     /**
@@ -1814,8 +1780,8 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      */
     async _zoom() {
         if (this._layer) {
-            const selectedLayerView = await getFeatureLayerView(this.mapView, this._layer.id);
-            await goToSelection(this.selectedIds, selectedLayerView, this.mapView, true, undefined, this.zoomToScale);
+            const selectedLayerView = await mapViewUtils.getFeatureLayerView(this.mapView, this._layer.id);
+            await mapViewUtils.goToSelection(this.selectedIds, selectedLayerView, this.mapView, true, undefined, this.zoomToScale);
         }
     }
     /**
@@ -1830,7 +1796,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         const id = evt.detail[0];
         if (id !== this._layer?.id || this._featuresEmpty()) {
             this._fetchingData = true;
-            const layer = await getLayerOrTable(this.mapView, id);
+            const layer = await mapViewUtils.getLayerOrTable(this.mapView, id);
             layer && await layer.when(() => {
                 this._layer = layer;
                 this._getFullTextSearchInfo();
@@ -1926,7 +1892,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @protected
      */
     async _getTranslations() {
-        const messages = await getLocaleComponentStrings(this.el);
+        const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
     static get watchers() { return {
@@ -1945,284 +1911,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         "_layer": ["_layerWatchHandler"],
         "selectedIds": ["selectedIdsWatchHandler"]
     }; }
-    static get style() { return LayerTableStyle0; }
-}, [0, "layer-table", {
-        "appLayout": [1, "app-layout"],
-        "defaultGlobalId": [16],
-        "defaultLayerId": [1, "default-layer-id"],
-        "defaultOid": [16],
-        "enableAutoRefresh": [4, "enable-auto-refresh"],
-        "enableColumnReorder": [4, "enable-column-reorder"],
-        "enableCSV": [4, "enable-c-s-v"],
-        "enableInlineEdit": [4, "enable-inline-edit"],
-        "enableShare": [4, "enable-share"],
-        "isMobile": [4, "is-mobile"],
-        "locale": [1],
-        "mapHidden": [4, "map-hidden"],
-        "mapInfo": [16],
-        "mapView": [16],
-        "onlyShowUpdatableLayers": [4, "only-show-updatable-layers"],
-        "selectedIds": [16],
-        "shareIncludeEmbed": [4, "share-include-embed"],
-        "shareIncludeSocial": [4, "share-include-social"],
-        "showNewestFirst": [4, "show-newest-first"],
-        "zoomAndScrollToSelected": [4, "zoom-and-scroll-to-selected"],
-        "zoomToScale": [2, "zoom-to-scale"],
-        "createFilterModal": [4, "create-filter-modal"],
-        "_allIds": [32],
-        "_controlsThatFit": [32],
-        "_csvExporting": [32],
-        "_fetchingData": [32],
-        "_filterActive": [32],
-        "_filterOpen": [32],
-        "_layer": [32],
-        "_selectAllActive": [32],
-        "_deleteDialogOpen": [32],
-        "_showHideOpen": [32],
-        "_showOnlySelected": [32],
-        "_toolInfos": [32],
-        "_translations": [32],
-        "_fullTextSearchInfo": [32],
-        "_searchPlaceHolder": [32],
-        "_size": [32],
-        "filterReset": [64],
-        "filterUpdate": [64],
-        "closeFilter": [64],
-        "refresh": [64]
-    }, [[8, "selectionChanged", "selectionChanged"], [8, "layerSelectionChange", "layerSelectionChange"], [8, "editsComplete", "editsComplete"], [8, "facilityChanged", "facilityChanged"], [8, "levelChanged", "levelChanged"], [8, "siteChanged", "siteChanged"], [8, "noLayersFound", "noLayersFound"], [8, "clearSelection", "clearSelection"]], {
-        "appLayout": ["appLayoutWatchHandler"],
-        "defaultOid": ["defaultOidWatchHandler"],
-        "defaultGlobalId": ["defaultGlobalIdWatchHandler"],
-        "enableCSV": ["enableCSVWatchHandler"],
-        "enableInlineEdit": ["enableInlineEditWatchHandler"],
-        "enableShare": ["enableShareWatchHandler"],
-        "_controlsThatFit": ["_controlsThatFitWatchHandler"],
-        "locale": ["localeWatchHandler"],
-        "mapHidden": ["mapHiddenWatchHandler"],
-        "isMobile": ["isMobileWatchHandler"],
-        "mapInfo": ["mapInfoWatchHandler"],
-        "mapView": ["mapViewWatchHandler"],
-        "_layer": ["_layerWatchHandler"],
-        "selectedIds": ["selectedIdsWatchHandler"]
-    }]);
-function defineCustomElement() {
-    if (typeof customElements === "undefined") {
-        return;
-    }
-    const components = ["layer-table", "calcite-action", "calcite-action-bar", "calcite-action-group", "calcite-action-menu", "calcite-block", "calcite-button", "calcite-checkbox", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-date-picker", "calcite-date-picker-day", "calcite-date-picker-month", "calcite-date-picker-month-header", "calcite-dropdown", "calcite-dropdown-group", "calcite-dropdown-item", "calcite-graph", "calcite-handle", "calcite-icon", "calcite-input", "calcite-input-date-picker", "calcite-input-text", "calcite-label", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-option", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-select", "calcite-shell", "calcite-slider", "calcite-tooltip", "delete-button", "delete-dialog", "instant-apps-filter-list", "instant-apps-social-share", "map-layer-picker"];
-    components.forEach(tagName => { switch (tagName) {
-        case "layer-table":
-            if (!customElements.get(tagName)) {
-                customElements.define(tagName, LayerTable);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$F();
-            }
-            break;
-        case "calcite-action-bar":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$E();
-            }
-            break;
-        case "calcite-action-group":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$D();
-            }
-            break;
-        case "calcite-action-menu":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$C();
-            }
-            break;
-        case "calcite-block":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$B();
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$A();
-            }
-            break;
-        case "calcite-checkbox":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$z();
-            }
-            break;
-        case "calcite-chip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$y();
-            }
-            break;
-        case "calcite-combobox":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$x();
-            }
-            break;
-        case "calcite-combobox-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$w();
-            }
-            break;
-        case "calcite-date-picker":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$v();
-            }
-            break;
-        case "calcite-date-picker-day":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$u();
-            }
-            break;
-        case "calcite-date-picker-month":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$t();
-            }
-            break;
-        case "calcite-date-picker-month-header":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$s();
-            }
-            break;
-        case "calcite-dropdown":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$r();
-            }
-            break;
-        case "calcite-dropdown-group":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$q();
-            }
-            break;
-        case "calcite-dropdown-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$p();
-            }
-            break;
-        case "calcite-graph":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$o();
-            }
-            break;
-        case "calcite-handle":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$n();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$m();
-            }
-            break;
-        case "calcite-input":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$l();
-            }
-            break;
-        case "calcite-input-date-picker":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$k();
-            }
-            break;
-        case "calcite-input-text":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$j();
-            }
-            break;
-        case "calcite-label":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$i();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$h();
-            }
-            break;
-        case "calcite-modal":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$g();
-            }
-            break;
-        case "calcite-notice":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$f();
-            }
-            break;
-        case "calcite-option":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$e();
-            }
-            break;
-        case "calcite-panel":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$d();
-            }
-            break;
-        case "calcite-popover":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$c();
-            }
-            break;
-        case "calcite-progress":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "calcite-scrim":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$a();
-            }
-            break;
-        case "calcite-select":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$9();
-            }
-            break;
-        case "calcite-shell":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "calcite-slider":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-tooltip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "delete-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "delete-dialog":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "instant-apps-filter-list":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
-            }
-            break;
-        case "instant-apps-social-share":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$2();
-            }
-            break;
-        case "map-layer-picker":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$1();
-            }
-            break;
-    } });
-}
-defineCustomElement();
+};
+LayerTable.style = LayerTableStyle0;
 
-export { LayerTable as L, defineCustomElement as d };
+exports.layer_table = LayerTable;

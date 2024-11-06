@@ -2,7 +2,6 @@ import { EventEmitter } from "../../stencil-public-runtime";
 import EditCard_T9n from "../../assets/t9n/edit-card/resources.json";
 export declare class EditCard {
     el: HTMLEditCardElement;
-    enableEditGeometry: boolean;
     graphics: __esri.Graphic[];
     locale: string;
     mapView: __esri.MapView;

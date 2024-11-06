@@ -7,14 +7,13 @@
 
 ## Properties
 
-| Property             | Attribute              | Description | Type        | Default     |
-| -------------------- | ---------------------- | ----------- | ----------- | ----------- |
-| `enableEditGeometry` | `enable-edit-geometry` |             | `boolean`   | `false`     |
-| `graphicIndex`       | `graphic-index`        |             | `number`    | `0`         |
-| `graphics`           | --                     |             | `Graphic[]` | `undefined` |
-| `locale`             | `locale`               |             | `string`    | `undefined` |
-| `mapView`            | --                     |             | `MapView`   | `undefined` |
-| `open`               | `open`                 |             | `boolean`   | `false`     |
+| Property       | Attribute       | Description | Type        | Default     |
+| -------------- | --------------- | ----------- | ----------- | ----------- |
+| `graphicIndex` | `graphic-index` |             | `number`    | `0`         |
+| `graphics`     | --              |             | `Graphic[]` | `undefined` |
+| `locale`       | `locale`        |             | `string`    | `undefined` |
+| `mapView`      | --              |             | `MapView`   | `undefined` |
+| `open`         | `open`          |             | `boolean`   | `false`     |
 
 
 ## Events

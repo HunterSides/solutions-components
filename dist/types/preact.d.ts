@@ -564,9 +564,10 @@ declare module "preact/src/jsx" {
         "onformReady"?: (event: CustomEvent<any>) => void;
       }
 
-      "crowdsource-manager": Omit<JSX.SolutionsCrowdsourceManager, "onShowIntroductionWindow" | "onShowCoverPage"> & JSXInternal.HTMLAttributes<HTMLSolutionsCrowdsourceManagerElement> & {
+      "crowdsource-manager": Omit<JSX.SolutionsCrowdsourceManager, "onShowIntroductionWindow" | "onShowCoverPage" | "onFeatureSelectionChange"> & JSXInternal.HTMLAttributes<HTMLSolutionsCrowdsourceManagerElement> & {
         "onshowIntroductionWindow"?: (event: CustomEvent<any>) => void;
         "onshowCoverPage"?: (event: CustomEvent<any>) => void;
+        "onfeatureSelectionChange"?: (event: CustomEvent<any>) => void;
       }
 
       "crowdsource-reporter": Omit<JSX.SolutionsCrowdsourceReporter, "onTogglePanel"> & JSXInternal.HTMLAttributes<HTMLSolutionsCrowdsourceReporterElement> & {

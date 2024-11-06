@@ -567,7 +567,6 @@ export namespace Components {
         "open": boolean;
     }
     interface EditCard {
-        "enableEditGeometry": boolean;
         "graphicIndex": number;
         "graphics": __esri.Graphic[];
         "locale": string;
@@ -2128,6 +2127,7 @@ declare global {
     interface HTMLCrowdsourceManagerElementEventMap {
         "showIntroductionWindow": void;
         "showCoverPage": void;
+        "featureSelectionChange": number[];
     }
     interface HTMLCrowdsourceManagerElement extends Components.CrowdsourceManager, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCrowdsourceManagerElementEventMap>(type: K, listener: (this: HTMLCrowdsourceManagerElement, ev: CrowdsourceManagerCustomEvent<HTMLCrowdsourceManagerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -3092,6 +3092,10 @@ declare namespace LocalJSX {
          */
         "mapInfos"?: IMapInfo[];
         /**
+          * Emitted on demand when a layer is selected
+         */
+        "onFeatureSelectionChange"?: (event: CrowdsourceManagerCustomEvent<number[]>) => void;
+        /**
           * Emitted on demand when a cover page button is clicked
          */
         "onShowCoverPage"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
@@ -3357,7 +3361,6 @@ declare namespace LocalJSX {
         "open"?: boolean;
     }
     interface EditCard {
-        "enableEditGeometry"?: boolean;
         "graphicIndex"?: number;
         "graphics"?: __esri.Graphic[];
         "locale"?: string;

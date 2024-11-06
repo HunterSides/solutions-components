@@ -51,10 +51,11 @@
 
 ## Events
 
-| Event                    | Description                                           | Type                |
-| ------------------------ | ----------------------------------------------------- | ------------------- |
-| `showCoverPage`          | Emitted on demand when a cover page button is clicked | `CustomEvent<void>` |
-| `showIntroductionWindow` | Emitted on demand when a info button is clicked       | `CustomEvent<void>` |
+| Event                    | Description                                           | Type                    |
+| ------------------------ | ----------------------------------------------------- | ----------------------- |
+| `featureSelectionChange` | Emitted on demand when a layer is selected            | `CustomEvent<number[]>` |
+| `showCoverPage`          | Emitted on demand when a cover page button is clicked | `CustomEvent<void>`     |
+| `showIntroductionWindow` | Emitted on demand when a info button is clicked       | `CustomEvent<void>`     |
 
 
 ## Dependencies
@@ -69,7 +70,7 @@
 - calcite-icon
 - [card-manager](../card-manager)
 - calcite-action-bar
-- [layer-table](../layer-table)
+- [map-layer-picker](../map-layer-picker)
 - calcite-action
 - calcite-tooltip
 - calcite-modal
@@ -86,7 +87,7 @@ graph TD;
   crowdsource-manager --> calcite-icon
   crowdsource-manager --> card-manager
   crowdsource-manager --> calcite-action-bar
-  crowdsource-manager --> layer-table
+  crowdsource-manager --> map-layer-picker
   crowdsource-manager --> calcite-action
   crowdsource-manager --> calcite-tooltip
   crowdsource-manager --> calcite-modal
@@ -198,23 +199,6 @@ graph TD;
   calcite-flow-item --> calcite-panel
   create-feature --> calcite-notice
   create-feature --> calcite-loader
-  layer-table --> calcite-shell
-  layer-table --> calcite-panel
-  layer-table --> calcite-input
-  layer-table --> calcite-loader
-  layer-table --> delete-dialog
-  layer-table --> calcite-action-bar
-  layer-table --> map-layer-picker
-  layer-table --> calcite-dropdown
-  layer-table --> calcite-dropdown-group
-  layer-table --> calcite-dropdown-item
-  layer-table --> calcite-action
-  layer-table --> calcite-button
-  layer-table --> instant-apps-social-share
-  layer-table --> calcite-tooltip
-  layer-table --> delete-button
-  layer-table --> calcite-modal
-  layer-table --> instant-apps-filter-list
   instant-apps-filter-list --> calcite-panel
   instant-apps-filter-list --> calcite-loader
   instant-apps-filter-list --> calcite-checkbox

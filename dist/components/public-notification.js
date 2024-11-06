@@ -6,7 +6,7 @@
 import { proxyCustomElement, HTMLElement, createEvent, getAssetPath, h, Host } from '@stencil/core/internal/client';
 import { c as EExportType, d as EPageType, E as EWorkflowType } from './interfaces.js';
 import { l as loadModules } from './loadModules.js';
-import { b as goToSelection, h as highlightFeatures } from './mapViewUtils.js';
+import { c as goToSelection, h as highlightFeatures } from './mapViewUtils.js';
 import { s as state } from './publicNotificationStore.js';
 import { g as getLocaleComponentStrings } from './locale.js';
 import { c as consolidateLabels, r as removeDuplicateLabels } from './downloadUtils.js';

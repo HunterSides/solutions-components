@@ -20,6 +20,7 @@ import { getLocaleComponentStrings } from "../../utils/locale";
 import { AppLayout, ELayoutMode, IBasemapConfig, IMapChange, IMapInfo, ISearchConfiguration, theme } from "../../utils/interfaces";
 import { getLayerOrTable } from "../../utils/mapViewUtils";
 import { LayerExpression } from "@esri/instant-apps-components";
+import { loadModules } from "../../utils/loadModules";
 
 @Component({
   tag: "crowdsource-manager",
@@ -62,6 +63,13 @@ export class CrowdsourceManager {
    * will emit an event when clicked that the consuming application can respond to that will open the cover page.
    */
   @Prop() coverPageEnabled: boolean;
+
+  protected async _initModules(): Promise<void> {
+    const [reactiveUtils] = await loadModules([
+      "esri/core/reactiveUtils"
+    ]);
+    this.reactiveUtils = reactiveUtils;
+  }
 
   /**
    * string: custom notification text to display in the card manager
@@ -458,11 +466,16 @@ export class CrowdsourceManager {
    * Listen for changes in feature selection and show or hide the map, popup, and table
    */
   @Listen("featureSelectionChange", { target: "window" })
-  async featureSelectionChange(
+  async _featureSelectionChange(
     evt: CustomEvent
   ): Promise<void> {
     this._numSelected = evt.detail?.length;
   }
+
+    /**
+   * Emitted on demand when a layer is selected
+   */
+    @Event() featureSelectionChange: EventEmitter<number[]>;
 
   /**
    * Listen for when the popup is closed in mobile mode and hide the appropriate UI elements
@@ -540,6 +553,7 @@ export class CrowdsourceManager {
    */
   async componentWillLoad(): Promise<void> {
     await this._getTranslations();
+    await this._initModules();
     this._resizeObserver = new ResizeObserver(() => this._onResize());
   }
 
@@ -757,6 +771,7 @@ export class CrowdsourceManager {
     panelOpen: boolean,
     hideTable: boolean
   ): VNode {
+    console.log("getBody")
     const contentClass = layoutMode === ELayoutMode.HORIZONTAL ? "" : "display-flex";
     const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
     return (
@@ -884,7 +899,7 @@ export class CrowdsourceManager {
           onToggleFilter={this._toggleFilter.bind(this)}
           onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
           ref={(el) => this._mapCard = el}
-          selectedFeaturesIds={this._layerTable?.selectedIds}
+          selectedFeaturesIds={this?.selectedIds}
           selectedLayer={this._layer}
           shareIncludeEmbed={this.shareIncludeEmbed}
           shareIncludeSocial={this.shareIncludeSocial}
@@ -945,6 +960,7 @@ export class CrowdsourceManager {
    * @protected
    */
   protected _getCardNode(): VNode {
+    console.log("_getCardNode")
     const isMapLayout = this.appLayout === 'mapView';
     const isTableLayout = this.appLayout === 'tableView';
     const cardManagerHeight = isTableLayout && this.mapInfos?.length > 1 ? "adjusted-height-100-51" : isMapLayout || isTableLayout ? "height-full" : (this._numSelected > 0 && !this._isMobile) ? "height-50" : !this._showInformationHeader ? "adjusted-height-50_25" : !this._isPortraitMobile ? "height-50" : "height-full";
@@ -968,7 +984,7 @@ export class CrowdsourceManager {
             this._showInformationHeader = false;
           }}
           onFeatureOrRecordSubmitted={() => void this._layerTable.refresh()}
-          selectedFeaturesIds={this._layerTable?.selectedIds}
+          selectedFeaturesIds={this.selectedIds}
           selectingFeatureFromMap={this.appLayout === "mapView"}
           zoomAndScrollToSelected={this.zoomAndScrollToSelected}
         />
@@ -991,17 +1007,17 @@ export class CrowdsourceManager {
     hideTable: boolean
   ): VNode {
     const isMapLayout = this.appLayout === 'mapView';
-    const isTableLayout = this.appLayout === 'tableView';
+    // const isTableLayout = this.appLayout === 'tableView';
     const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
     const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
     const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen)
     const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
     const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
-    const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
-    const globalId = !this.defaultGlobalId ? undefined :
-      this.defaultGlobalId?.indexOf(",") > -1 ? this.defaultGlobalId.split(",") : [this.defaultGlobalId];
-    const defaultOid = !this.defaultOid ? undefined :
-      this.defaultOid?.indexOf(",") > -1 ? this.defaultOid.split(",").map(o => parseInt(o, 10)) : [parseInt(this.defaultOid, 10)];
+    // const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
+    // const globalId = !this.defaultGlobalId ? undefined :
+    //   this.defaultGlobalId?.indexOf(",") > -1 ? this.defaultGlobalId.split(",") : [this.defaultGlobalId];
+    // const defaultOid = !this.defaultOid ? undefined :
+    //   this.defaultOid?.indexOf(",") > -1 ? this.defaultOid.split(",").map(o => parseInt(o, 10)) : [parseInt(this.defaultOid, 10)];
     return (
       <calcite-shell class={`${tableSizeClass} border-bottom`}>
         {
@@ -1017,7 +1033,7 @@ export class CrowdsourceManager {
           ) : undefined
         }
         <div class={`width-full height-full position-relative z-index-0 ${tableClass}`}>
-          <layer-table
+          {/* <layer-table
             appLayout={this.appLayout}
             createFilterModal={false}
             defaultGlobalId={hasMapAndLayer ? globalId : undefined}
@@ -1041,6 +1057,22 @@ export class CrowdsourceManager {
             showNewestFirst={this.showNewestFirst}
             zoomAndScrollToSelected={this.zoomAndScrollToSelected}
             zoomToScale={this.zoomToScale}
+          /> */}
+          <map-layer-picker
+            appearance="transparent"
+            //defaultLayerId={}
+            display="inline-flex"
+            height={50}
+            isMobile={false}
+            locale={this.locale}
+            mapView={this._mapView}
+            onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
+            placeholderIcon="layers"
+            scale="l"
+            selectedIds={this._layer ? [this._layer?.id] : []}
+            showSingleLayerAsLabel={true}
+            showTables={true}
+            type="dropdown"
           />
         </div>
         <div class={mapClass} id="full-map-view" />
@@ -1315,6 +1347,8 @@ export class CrowdsourceManager {
     return { ...mapInfo };
   }
 
+  protected reactiveUtils: typeof import("esri/core/reactiveUtils");
+
   /**
    * Set the current map info when maps change
    *
@@ -1325,7 +1359,7 @@ export class CrowdsourceManager {
     this._enableCreateFeatures = this._mapInfo.enableCreateFeatures;
     this._mapView = this._mapChange.mapView;
     this._initMapZoom();
-    this._mapView.popupEnabled = false;
+    this._mapView.popupEnabled = true;
     const center = !this.defaultCenter || this._defaultCenterHonored ?
       undefined : this.defaultCenter?.split(";").map(v => parseFloat(v));
     const zoom = !this.defaultLevel || this._defaultLevelHonored ?
@@ -1338,7 +1372,22 @@ export class CrowdsourceManager {
       this._defaultCenterHonored = true;
       this._defaultLevelHonored = true;
     }
+
+    await this._mapView.when(() => {
+      this.reactiveUtils.watch(
+        () => this._mapView.popup?.visible,
+        (open) => {
+          setTimeout(() => {
+            this.selectedIds = open ? [this._mapView.popup.selectedFeature?.getObjectId()] : [];
+            this.featureSelectionChange.emit(this.selectedIds)
+          }, 500)
+
+        }
+      );
+    });
   }
+
+  @State() selectedIds = [];
 
   /**
    * Add/remove zoom tools based on enableZoom prop

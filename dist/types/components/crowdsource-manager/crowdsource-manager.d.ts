@@ -38,6 +38,7 @@ export declare class CrowdsourceManager {
      * will emit an event when clicked that the consuming application can respond to that will open the cover page.
      */
     coverPageEnabled: boolean;
+    protected _initModules(): Promise<void>;
     /**
      * string: custom notification text to display in the card manager
      */
@@ -312,7 +313,11 @@ export declare class CrowdsourceManager {
     /**
      * Listen for changes in feature selection and show or hide the map, popup, and table
      */
-    featureSelectionChange(evt: CustomEvent): Promise<void>;
+    _featureSelectionChange(evt: CustomEvent): Promise<void>;
+    /**
+   * Emitted on demand when a layer is selected
+   */
+    featureSelectionChange: EventEmitter<number[]>;
     /**
      * Listen for when the popup is closed in mobile mode and hide the appropriate UI elements
      */
@@ -539,12 +544,14 @@ export declare class CrowdsourceManager {
      * @protected
      */
     protected _getMapInfo(id: string): IMapInfo;
+    protected reactiveUtils: typeof import("esri/core/reactiveUtils");
     /**
      * Set the current map info when maps change
      *
      * @protected
      */
     protected _setMapView(): Promise<void>;
+    selectedIds: any[];
     /**
      * Add/remove zoom tools based on enableZoom prop
      *

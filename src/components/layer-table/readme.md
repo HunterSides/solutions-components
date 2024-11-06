@@ -92,10 +92,6 @@ Type: `Promise<void>`
 
 ## Dependencies
 
-### Used by
-
- - [crowdsource-manager](../crowdsource-manager)
-
 ### Depends on
 
 - calcite-shell
@@ -212,7 +208,6 @@ graph TD;
   calcite-date-picker --> calcite-date-picker-month
   calcite-date-picker-month-header --> calcite-icon
   calcite-date-picker-month --> calcite-date-picker-day
-  crowdsource-manager --> layer-table
   style layer-table fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
