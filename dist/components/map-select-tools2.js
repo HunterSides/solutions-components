@@ -5,7 +5,7 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules.js';
-import { c as goToSelection, h as highlightFeatures, b as getFeatureLayerView } from './mapViewUtils.js';
+import { e as goToSelection, h as highlightFeatures, c as getFeatureLayerView } from './mapViewUtils.js';
 import { e as queryObjectIds, g as getQueryGeoms, f as queryFeaturesByGeometry } from './queryUtils.js';
 import { E as EWorkflowType } from './interfaces.js';
 import { s as state } from './publicNotificationStore.js';

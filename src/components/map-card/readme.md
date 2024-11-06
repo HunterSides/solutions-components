@@ -9,16 +9,16 @@
 
 | Property                  | Attribute                    | Description                                                                                                                                                                                                                                                                                     | Type                                                                                                                                                   | Default       |
 | ------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
-| `appLayout`               | `app-layout`                 | AppLayout: the current app layout                                                                                                                                                                                                                                                               | `"mapView" \| "splitView" \| "tableView"`                                                                                                              | `undefined`   |
-| `appProxies`              | `app-proxies`                | Array of objects containing proxy information for premium platform services.                                                                                                                                                                                                                    | `any`                                                                                                                                                  | `undefined`   |
+| `appLayout`               | `app-layout`                 |                                                                                                                                                                                                                                                                                                 | `"mapView" \| "splitView" \| "tableView"`                                                                                                              | `undefined`   |
+| `appProxies`              | `app-proxies`                |                                                                                                                                                                                                                                                                                                 | `any`                                                                                                                                                  | `undefined`   |
 | `basemapConfig`           | --                           | IBasemapConfig: List of any basemaps to filter out from the basemap widget                                                                                                                                                                                                                      | `IBasemapConfig`                                                                                                                                       | `undefined`   |
-| `defaultLayerId`          | `default-layer-id`           | string: when provided this layer ID will be used when the app loads                                                                                                                                                                                                                             | `string`                                                                                                                                               | `undefined`   |
-| `defaultWebmapId`         | `default-webmap-id`          | string: Item ID of the web map that should be selected by default when the app loads                                                                                                                                                                                                            | `string`                                                                                                                                               | `""`          |
+| `defaultLayerId`          | `default-layer-id`           |                                                                                                                                                                                                                                                                                                 | `string`                                                                                                                                               | `undefined`   |
+| `defaultWebmapId`         | `default-webmap-id`          |                                                                                                                                                                                                                                                                                                 | `string`                                                                                                                                               | `""`          |
 | `enableBasemap`           | `enable-basemap`             | boolean: when true the basemap widget will be available                                                                                                                                                                                                                                         | `boolean`                                                                                                                                              | `undefined`   |
 | `enableFloorFilter`       | `enable-floor-filter`        | boolean: when true the floor filter widget will be available                                                                                                                                                                                                                                    | `boolean`                                                                                                                                              | `undefined`   |
 | `enableFullscreen`        | `enable-fullscreen`          | boolean: when true the fullscreen widget will be available                                                                                                                                                                                                                                      | `boolean`                                                                                                                                              | `undefined`   |
-| `enableHome`              | `enable-home`                | boolean: when true the home widget will be available                                                                                                                                                                                                                                            | `boolean`                                                                                                                                              | `undefined`   |
-| `enableLegend`            | `enable-legend`              | boolean: when true the legend widget will be available                                                                                                                                                                                                                                          | `boolean`                                                                                                                                              | `undefined`   |
+| `enableHome`              | `enable-home`                |                                                                                                                                                                                                                                                                                                 | `boolean`                                                                                                                                              | `undefined`   |
+| `enableLegend`            | `enable-legend`              |                                                                                                                                                                                                                                                                                                 | `boolean`                                                                                                                                              | `undefined`   |
 | `enableSearch`            | `enable-search`              | boolean: when true the search widget will be available                                                                                                                                                                                                                                          | `boolean`                                                                                                                                              | `undefined`   |
 | `enableShare`             | `enable-share`               | boolean: when true the share widget will be available                                                                                                                                                                                                                                           | `boolean`                                                                                                                                              | `false`       |
 | `enableSingleExpand`      | `enable-single-expand`       | boolean: when true map tools will be displayed within a single expand/collapse widget when false widgets will be loaded individually into expand widgets                                                                                                                                        | `boolean`                                                                                                                                              | `true`        |
@@ -107,15 +107,6 @@ Type: `Promise<void>`
 - [map-tools](../map-tools)
 - calcite-action-bar
 - [map-picker](../map-picker)
-- [map-layer-picker](../map-layer-picker)
-- calcite-dropdown
-- calcite-action
-- calcite-button
-- calcite-dropdown-group
-- calcite-dropdown-item
-- calcite-loader
-- instant-apps-social-share
-- calcite-tooltip
 
 ### Graph
 ```mermaid
@@ -124,15 +115,6 @@ graph TD;
   map-card --> map-tools
   map-card --> calcite-action-bar
   map-card --> map-picker
-  map-card --> map-layer-picker
-  map-card --> calcite-dropdown
-  map-card --> calcite-action
-  map-card --> calcite-button
-  map-card --> calcite-dropdown-group
-  map-card --> calcite-dropdown-item
-  map-card --> calcite-loader
-  map-card --> instant-apps-social-share
-  map-card --> calcite-tooltip
   map-tools --> basemap-gallery
   map-tools --> map-search
   map-tools --> map-legend
@@ -168,31 +150,6 @@ graph TD;
   calcite-list-item --> calcite-handle
   calcite-list-item --> calcite-action
   calcite-handle --> calcite-icon
-  map-layer-picker --> calcite-notice
-  map-layer-picker --> calcite-tooltip
-  map-layer-picker --> calcite-icon
-  map-layer-picker --> calcite-label
-  map-layer-picker --> calcite-select
-  map-layer-picker --> calcite-combobox
-  map-layer-picker --> calcite-dropdown
-  map-layer-picker --> calcite-dropdown-group
-  map-layer-picker --> calcite-action
-  map-layer-picker --> calcite-button
-  map-layer-picker --> calcite-combobox-item
-  map-layer-picker --> calcite-option
-  map-layer-picker --> calcite-dropdown-item
-  calcite-notice --> calcite-icon
-  calcite-select --> calcite-icon
-  calcite-combobox --> calcite-combobox-item
-  calcite-combobox --> calcite-chip
-  calcite-combobox --> calcite-icon
-  calcite-combobox-item --> calcite-icon
-  calcite-chip --> calcite-icon
-  calcite-dropdown-item --> calcite-icon
-  instant-apps-social-share --> calcite-popover
-  instant-apps-social-share --> calcite-button
-  instant-apps-social-share --> calcite-icon
-  instant-apps-social-share --> calcite-action
   crowdsource-manager --> map-card
   style map-card fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -70,7 +70,6 @@
 - calcite-icon
 - [card-manager](../card-manager)
 - calcite-action-bar
-- [map-layer-picker](../map-layer-picker)
 - calcite-action
 - calcite-tooltip
 - calcite-modal
@@ -87,7 +86,6 @@ graph TD;
   crowdsource-manager --> calcite-icon
   crowdsource-manager --> card-manager
   crowdsource-manager --> calcite-action-bar
-  crowdsource-manager --> map-layer-picker
   crowdsource-manager --> calcite-action
   crowdsource-manager --> calcite-tooltip
   crowdsource-manager --> calcite-modal
@@ -116,15 +114,6 @@ graph TD;
   map-card --> map-tools
   map-card --> calcite-action-bar
   map-card --> map-picker
-  map-card --> map-layer-picker
-  map-card --> calcite-dropdown
-  map-card --> calcite-action
-  map-card --> calcite-button
-  map-card --> calcite-dropdown-group
-  map-card --> calcite-dropdown-item
-  map-card --> calcite-loader
-  map-card --> instant-apps-social-share
-  map-card --> calcite-tooltip
   map-tools --> basemap-gallery
   map-tools --> map-search
   map-tools --> map-legend
@@ -151,31 +140,6 @@ graph TD;
   calcite-list-item --> calcite-handle
   calcite-list-item --> calcite-action
   calcite-handle --> calcite-icon
-  map-layer-picker --> calcite-notice
-  map-layer-picker --> calcite-tooltip
-  map-layer-picker --> calcite-icon
-  map-layer-picker --> calcite-label
-  map-layer-picker --> calcite-select
-  map-layer-picker --> calcite-combobox
-  map-layer-picker --> calcite-dropdown
-  map-layer-picker --> calcite-dropdown-group
-  map-layer-picker --> calcite-action
-  map-layer-picker --> calcite-button
-  map-layer-picker --> calcite-combobox-item
-  map-layer-picker --> calcite-option
-  map-layer-picker --> calcite-dropdown-item
-  calcite-notice --> calcite-icon
-  calcite-select --> calcite-icon
-  calcite-combobox --> calcite-combobox-item
-  calcite-combobox --> calcite-chip
-  calcite-combobox --> calcite-icon
-  calcite-combobox-item --> calcite-icon
-  calcite-chip --> calcite-icon
-  calcite-dropdown-item --> calcite-icon
-  instant-apps-social-share --> calcite-popover
-  instant-apps-social-share --> calcite-button
-  instant-apps-social-share --> calcite-icon
-  instant-apps-social-share --> calcite-action
   card-manager --> calcite-shell
   card-manager --> info-card
   card-manager --> calcite-flow-item
@@ -195,8 +159,10 @@ graph TD;
   info-card --> calcite-panel
   calcite-alert --> calcite-icon
   calcite-alert --> calcite-chip
+  calcite-chip --> calcite-icon
   calcite-flow-item --> calcite-action
   calcite-flow-item --> calcite-panel
+  calcite-notice --> calcite-icon
   create-feature --> calcite-notice
   create-feature --> calcite-loader
   instant-apps-filter-list --> calcite-panel
@@ -214,6 +180,10 @@ graph TD;
   calcite-block --> calcite-icon
   calcite-block --> calcite-handle
   calcite-block --> calcite-action-menu
+  calcite-combobox --> calcite-combobox-item
+  calcite-combobox --> calcite-chip
+  calcite-combobox --> calcite-icon
+  calcite-combobox-item --> calcite-icon
   calcite-slider --> calcite-graph
   calcite-input-date-picker --> calcite-input-text
   calcite-input-date-picker --> calcite-date-picker

@@ -6,7 +6,7 @@
 import { proxyCustomElement, HTMLElement, createEvent, h } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules.js';
 import { P as PopupUtils } from './popupUtils.js';
-import { g as getLayerOrTable, b as getFeatureLayerView, h as highlightFeatures } from './mapViewUtils.js';
+import { g as getLayerOrTable, c as getFeatureLayerView, h as highlightFeatures } from './mapViewUtils.js';
 import { g as getLocaleComponentStrings } from './locale.js';
 import { d as defineCustomElement$i } from './action.js';
 import { d as defineCustomElement$h } from './action-menu.js';

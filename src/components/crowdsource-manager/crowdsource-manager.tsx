@@ -1007,17 +1007,11 @@ export class CrowdsourceManager {
     hideTable: boolean
   ): VNode {
     const isMapLayout = this.appLayout === 'mapView';
-    // const isTableLayout = this.appLayout === 'tableView';
     const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
     const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
     const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen)
     const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
     const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
-    // const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
-    // const globalId = !this.defaultGlobalId ? undefined :
-    //   this.defaultGlobalId?.indexOf(",") > -1 ? this.defaultGlobalId.split(",") : [this.defaultGlobalId];
-    // const defaultOid = !this.defaultOid ? undefined :
-    //   this.defaultOid?.indexOf(",") > -1 ? this.defaultOid.split(",").map(o => parseInt(o, 10)) : [parseInt(this.defaultOid, 10)];
     return (
       <calcite-shell class={`${tableSizeClass} border-bottom`}>
         {
@@ -1032,49 +1026,7 @@ export class CrowdsourceManager {
             </calcite-action-bar>
           ) : undefined
         }
-        <div class={`width-full height-full position-relative z-index-0 ${tableClass}`}>
-          {/* <layer-table
-            appLayout={this.appLayout}
-            createFilterModal={false}
-            defaultGlobalId={hasMapAndLayer ? globalId : undefined}
-            defaultLayerId={hasMapAndLayer ? this.defaultLayer : ""}
-            defaultOid={hasMapAndLayer && !globalId ? defaultOid : undefined}
-            enableAutoRefresh={this.enableAutoRefresh}
-            enableCSV={this.enableCSV}
-            enableColumnReorder={this.enableColumnReorder}
-            enableInlineEdit={this?._mapInfo?.enableInlineEdit}
-            enableShare={this.enableShare}
-            isMobile={this._isPortraitMobile}
-            locale={this.locale}
-            mapHidden={isTableLayout}
-            mapInfo={this._mapInfo}
-            mapView={this?._mapView}
-            onToggleFilter={this._toggleFilter.bind(this)}
-            onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
-            ref={(el) => this._layerTable = el}
-            shareIncludeEmbed={this.shareIncludeEmbed}
-            shareIncludeSocial={this.shareIncludeSocial}
-            showNewestFirst={this.showNewestFirst}
-            zoomAndScrollToSelected={this.zoomAndScrollToSelected}
-            zoomToScale={this.zoomToScale}
-          /> */}
-          <map-layer-picker
-            appearance="transparent"
-            //defaultLayerId={}
-            display="inline-flex"
-            height={50}
-            isMobile={false}
-            locale={this.locale}
-            mapView={this._mapView}
-            onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
-            placeholderIcon="layers"
-            scale="l"
-            selectedIds={this._layer ? [this._layer?.id] : []}
-            showSingleLayerAsLabel={true}
-            showTables={true}
-            type="dropdown"
-          />
-        </div>
+        <div class={`width-full height-full position-relative z-index-0 ${tableClass}`}/>
         <div class={mapClass} id="full-map-view" />
       </calcite-shell>
     );

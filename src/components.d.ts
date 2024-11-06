@@ -950,25 +950,13 @@ export namespace Components {
         "zoomToScale": number;
     }
     interface MapCard {
-        /**
-          * AppLayout: the current app layout
-         */
         "appLayout": AppLayout;
-        /**
-          * Array of objects containing proxy information for premium platform services.
-         */
         "appProxies": any;
         /**
           * IBasemapConfig: List of any basemaps to filter out from the basemap widget
          */
         "basemapConfig": IBasemapConfig;
-        /**
-          * string: when provided this layer ID will be used when the app loads
-         */
         "defaultLayerId": string;
-        /**
-          * string: Item ID of the web map that should be selected by default when the app loads
-         */
         "defaultWebmapId": string;
         /**
           * boolean: when true the basemap widget will be available
@@ -982,13 +970,7 @@ export namespace Components {
           * boolean: when true the fullscreen widget will be available
          */
         "enableFullscreen": boolean;
-        /**
-          * boolean: when true the home widget will be available
-         */
         "enableHome": boolean;
-        /**
-          * boolean: when true the legend widget will be available
-         */
         "enableLegend": boolean;
         /**
           * boolean: when true the search widget will be available
@@ -3715,25 +3697,13 @@ declare namespace LocalJSX {
         "zoomToScale"?: number;
     }
     interface MapCard {
-        /**
-          * AppLayout: the current app layout
-         */
         "appLayout"?: AppLayout;
-        /**
-          * Array of objects containing proxy information for premium platform services.
-         */
         "appProxies"?: any;
         /**
           * IBasemapConfig: List of any basemaps to filter out from the basemap widget
          */
         "basemapConfig"?: IBasemapConfig;
-        /**
-          * string: when provided this layer ID will be used when the app loads
-         */
         "defaultLayerId"?: string;
-        /**
-          * string: Item ID of the web map that should be selected by default when the app loads
-         */
         "defaultWebmapId"?: string;
         /**
           * boolean: when true the basemap widget will be available
@@ -3747,13 +3717,7 @@ declare namespace LocalJSX {
           * boolean: when true the fullscreen widget will be available
          */
         "enableFullscreen"?: boolean;
-        /**
-          * boolean: when true the home widget will be available
-         */
         "enableHome"?: boolean;
-        /**
-          * boolean: when true the legend widget will be available
-         */
         "enableLegend"?: boolean;
         /**
           * boolean: when true the search widget will be available

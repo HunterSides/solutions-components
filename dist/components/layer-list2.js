@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Fragment } from '@stencil/core/internal/client';
-import { d as getMapLayerHash, a as getAllLayers, b as getFeatureLayerView } from './mapViewUtils.js';
+import { d as getMapLayerHash, a as getAllLayers, c as getFeatureLayerView } from './mapViewUtils.js';
 import { f as formatNumber, g as getLocaleComponentStrings } from './locale.js';
 import { d as defineCustomElement$c } from './action.js';
 import { d as defineCustomElement$b } from './filter2.js';
