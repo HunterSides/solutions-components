@@ -5,8 +5,6 @@
  */
 import { Host, h } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
-import { joinAppProxies } from "templates-common-library-esm/functionality/proxy";
-import { getLocaleComponentStrings } from "../../utils/locale";
 import "@esri/instant-apps-components/dist/components/instant-apps-social-share";
 export class MapCard {
     constructor() {
@@ -21,7 +19,6 @@ export class MapCard {
         this.selectedLayer = undefined;
         this.onlyShowUpdatableLayers = undefined;
         this.mapInfo = undefined;
-        this._translations = undefined;
         this._webMapInfo = undefined;
     }
     el;
@@ -49,40 +46,11 @@ export class MapCard {
     mapChanged;
     beforeMapChanged;
     async mapInfoChange(evt) {
-        await this._loadMap(evt.detail);
-    }
-    noLayersFound() {
-        this.selectedLayer = undefined;
-        this.selectedFeaturesIds = [];
-    }
-    async componentWillLoad() {
-        await this._getTranslations();
-        await this._initModules();
-    }
-    render() {
-        const mapContainerClass = "";
-        const mapClass = this.hidden ? "visibility-hidden-1" : "";
-        const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
-        const progressClass = "display-none";
-        return (h(Host, { key: '249b3edee65d5f2bf2476f6848240e5c71ea5a09' }, h("div", { key: 'd8dbcbac71fc75be7aaf8910eda7cee71b02831b', class: `${mapContainerClass} width-full` }, h("map-picker", { key: 'a55846b176488ad295d98e14faccbd311b0ba16a', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), h("div", { key: '80c9b8dc91b86cbe476a656b9c0e7f089c1a6301', class: `mapView-header display-flex display-none` }, h("div", { key: '8c0be5061fff106907dc86808562729c0b6011f1', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && h("map-layer-picker", { key: 'e2dd5e63d1548d36644dba7e71b1044dde989f81', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), h("calcite-progress", { key: '605090976eeb0defe2872dc05e197f212b0dfa50', class: progressClass, value: 0 }), h("div", { key: '31c1baf667238d149bace681f28e9657121a7ab0', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
-    }
-    async _initModules() {
-        const [WebMap, MapView, Home, esriConfig] = await loadModules([
-            "esri/WebMap",
-            "esri/views/MapView",
-            "esri/widgets/Home",
-            "esri/config"
-        ]);
-        this.WebMap = WebMap;
-        this.MapView = MapView;
-        this.Home = Home;
-        this.esriConfig = esriConfig;
-    }
-    async _loadMap(webMapInfo) {
+        const webMapInfo = evt.detail;
         // on the first render use the default webmap id if provided otherwise use the first child of the provided mapInfos
         const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
         const defaultMap = this.mapInfos?.filter(i => i.id === this.defaultWebmapId);
-        const mapConfigChanged = JSON.stringify(webMapInfo) !== JSON.stringify(this._webMapInfo);
+        //const mapConfigChanged = JSON.stringify(webMapInfo) !== JSON.stringify(this._webMapInfo);
         this._webMapInfo = loadDefaultMap && defaultMap ? defaultMap[0] :
             !webMapInfo?.id && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
         const id = this._webMapInfo.id;
@@ -91,10 +59,10 @@ export class MapCard {
             const webMap = new this.WebMap({
                 portalItem: { id }
             });
-            if (this.appProxies) {
-                await webMap.load();
-                await joinAppProxies(webMap, this.esriConfig, this.appProxies);
-            }
+            // if (this.appProxies) {
+            //   await webMap.load();
+            //   await joinAppProxies(webMap, this.esriConfig, this.appProxies);
+            // }
             this.mapView = new this.MapView({
                 container: this._mapDiv,
                 map: webMap,
@@ -110,21 +78,42 @@ export class MapCard {
                 });
             });
         }
-        else if (loadDefaultMap) {
-            this._defaultWebmapHonored = true;
-            void this._mapPicker.setMapByID(id);
-        }
-        else if (mapConfigChanged) {
-            this.beforeMapChanged.emit();
-            this.mapChanged.emit({
-                id: id,
-                mapView: this.mapView
-            });
-        }
+        // else if (loadDefaultMap) {
+        //   this._defaultWebmapHonored = true;
+        //   void this._mapPicker.setMapByID(id);
+        // } else if (mapConfigChanged) {
+        //   this.beforeMapChanged.emit();
+        //   this.mapChanged.emit({
+        //     id: id,
+        //     mapView: this.mapView
+        //   });
+        // }
     }
-    async _getTranslations() {
-        const messages = await getLocaleComponentStrings(this.el);
-        this._translations = messages[0];
+    noLayersFound() {
+        this.selectedLayer = undefined;
+        this.selectedFeaturesIds = [];
+    }
+    async componentWillLoad() {
+        await this._initModules();
+    }
+    render() {
+        const mapContainerClass = "";
+        const mapClass = this.hidden ? "visibility-hidden-1" : "";
+        const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
+        const progressClass = "display-none";
+        return (h(Host, { key: '0711b24e100016366357202c097c057415e5c4ad' }, h("div", { key: '366fdec3d4d4f10aab3c5b9ef7a5b93ad6c27c99', class: `${mapContainerClass} width-full` }, h("map-picker", { key: '88a03ba432aa20a5c793a0fb32f6514081c157ba', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), h("div", { key: 'a8ed3b451149ea0e4d6733205bd1c71296028d1e', class: `mapView-header display-flex display-none` }, h("div", { key: 'b058801366f0650937d659ace9508d3ff352a4d7', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && h("map-layer-picker", { key: 'bf5f479a36c107f5159fff62dda342c23353edfc', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), h("calcite-progress", { key: 'f681438af5400942e09730ed4b7c721eccbb6e3c', class: progressClass, value: 0 }), h("div", { key: '98897912a79293c61fc3b6d6de2ab60d67bef03d', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
+    }
+    async _initModules() {
+        const [WebMap, MapView, Home, esriConfig] = await loadModules([
+            "esri/WebMap",
+            "esri/views/MapView",
+            "esri/widgets/Home",
+            "esri/config"
+        ]);
+        this.WebMap = WebMap;
+        this.MapView = MapView;
+        this.Home = Home;
+        this.esriConfig = esriConfig;
     }
     static get is() { return "map-card"; }
     static get originalStyleUrls() {
@@ -345,7 +334,6 @@ export class MapCard {
     }
     static get states() {
         return {
-            "_translations": {},
             "_webMapInfo": {}
         };
     }

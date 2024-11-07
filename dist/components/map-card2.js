@@ -5,7 +5,6 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules.js';
-import { g as getLocaleComponentStrings } from './locale.js';
 import { d as defineCustomElement$t } from './action.js';
 import { d as defineCustomElement$s } from './action-bar.js';
 import { d as defineCustomElement$r } from './action-group.js';
@@ -36,45 +35,6 @@ import { d as defineCustomElement$3 } from './tooltip.js';
 import { d as defineCustomElement$2 } from './map-layer-picker2.js';
 import { d as defineCustomElement$1 } from './map-picker2.js';
 
-function isHTTP(url) {
-    return url?.indexOf("http://") !== -1;
-}
-function upgradeToHttps(url) {
-    return isHTTP(url) ? url.replace(/^http:\/\//, "https://") : url;
-}
-
-function joinAppProxies(map, config, appProxies) {
-    if (appProxies) {
-        appProxies.forEach((proxy) => {
-            map.allLayers.forEach((layer) => {
-                if (layer && layer.url === proxy.sourceUrl) {
-                    // directly change the layer url to the proxy url
-                    layer.url = upgradeToHttps(proxy.proxyUrl);
-                    // Replace the layer's portalItem's url with the proxy url too, otherwise anonymous viewers get a sign-in prompt.
-                    if (layer.portalItem) {
-                        layer.portalItem.when(() => {
-                            // layer.portalItem exists, see above. Not sure why typescript thinks it could be undefined here.
-                            layer.portalItem.url = upgradeToHttps(proxy.proxyUrl);
-                        });
-                    }
-                    // also add a request interceptor in case we missed any requests to the original url, or the jsapi team adds new requests in the future.
-                    config.request?.interceptors?.push({
-                        // this interceptor only applies to requests made to this proxy's sourceUrl (the layer's original url).
-                        urls: proxy.sourceUrl,
-                        before: (params) => {
-                            // change requests from the original url to the proxy url
-                            if (params.url && params.url === proxy.sourceUrl) {
-                                params.url = upgradeToHttps(proxy.proxyUrl);
-                            }
-                        },
-                    });
-                }
-            });
-        });
-    }
-    return map;
-}
-
 const mapCardCss = ":host{display:block;--calcite-label-margin-bottom:0;--calcite-block-padding:0}.map-height{height:calc(100% - 53px)}.height-full{height:100%}.height-49-px{height:49px}.box-shadow{box-shadow:none !important}.visibility-hidden-1{visibility:hidden;height:1px;}.display-none{display:none}.display-block{display:block}";
 const MapCardStyle0 = mapCardCss;
 
@@ -95,7 +55,6 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
         this.selectedLayer = undefined;
         this.onlyShowUpdatableLayers = undefined;
         this.mapInfo = undefined;
-        this._translations = undefined;
         this._webMapInfo = undefined;
     }
     get el() { return this; }
@@ -123,40 +82,11 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
     mapChanged;
     beforeMapChanged;
     async mapInfoChange(evt) {
-        await this._loadMap(evt.detail);
-    }
-    noLayersFound() {
-        this.selectedLayer = undefined;
-        this.selectedFeaturesIds = [];
-    }
-    async componentWillLoad() {
-        await this._getTranslations();
-        await this._initModules();
-    }
-    render() {
-        const mapContainerClass = "";
-        const mapClass = this.hidden ? "visibility-hidden-1" : "";
-        const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
-        const progressClass = "display-none";
-        return (h(Host, { key: '249b3edee65d5f2bf2476f6848240e5c71ea5a09' }, h("div", { key: 'd8dbcbac71fc75be7aaf8910eda7cee71b02831b', class: `${mapContainerClass} width-full` }, h("map-picker", { key: 'a55846b176488ad295d98e14faccbd311b0ba16a', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), h("div", { key: '80c9b8dc91b86cbe476a656b9c0e7f089c1a6301', class: `mapView-header display-flex display-none` }, h("div", { key: '8c0be5061fff106907dc86808562729c0b6011f1', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && h("map-layer-picker", { key: 'e2dd5e63d1548d36644dba7e71b1044dde989f81', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), h("calcite-progress", { key: '605090976eeb0defe2872dc05e197f212b0dfa50', class: progressClass, value: 0 }), h("div", { key: '31c1baf667238d149bace681f28e9657121a7ab0', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
-    }
-    async _initModules() {
-        const [WebMap, MapView, Home, esriConfig] = await loadModules([
-            "esri/WebMap",
-            "esri/views/MapView",
-            "esri/widgets/Home",
-            "esri/config"
-        ]);
-        this.WebMap = WebMap;
-        this.MapView = MapView;
-        this.Home = Home;
-        this.esriConfig = esriConfig;
-    }
-    async _loadMap(webMapInfo) {
+        const webMapInfo = evt.detail;
         // on the first render use the default webmap id if provided otherwise use the first child of the provided mapInfos
         const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
         const defaultMap = this.mapInfos?.filter(i => i.id === this.defaultWebmapId);
-        const mapConfigChanged = JSON.stringify(webMapInfo) !== JSON.stringify(this._webMapInfo);
+        //const mapConfigChanged = JSON.stringify(webMapInfo) !== JSON.stringify(this._webMapInfo);
         this._webMapInfo = loadDefaultMap && defaultMap ? defaultMap[0] :
             !webMapInfo?.id && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
         const id = this._webMapInfo.id;
@@ -165,10 +95,10 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
             const webMap = new this.WebMap({
                 portalItem: { id }
             });
-            if (this.appProxies) {
-                await webMap.load();
-                await joinAppProxies(webMap, this.esriConfig, this.appProxies);
-            }
+            // if (this.appProxies) {
+            //   await webMap.load();
+            //   await joinAppProxies(webMap, this.esriConfig, this.appProxies);
+            // }
             this.mapView = new this.MapView({
                 container: this._mapDiv,
                 map: webMap,
@@ -184,21 +114,42 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
                 });
             });
         }
-        else if (loadDefaultMap) {
-            this._defaultWebmapHonored = true;
-            void this._mapPicker.setMapByID(id);
-        }
-        else if (mapConfigChanged) {
-            this.beforeMapChanged.emit();
-            this.mapChanged.emit({
-                id: id,
-                mapView: this.mapView
-            });
-        }
+        // else if (loadDefaultMap) {
+        //   this._defaultWebmapHonored = true;
+        //   void this._mapPicker.setMapByID(id);
+        // } else if (mapConfigChanged) {
+        //   this.beforeMapChanged.emit();
+        //   this.mapChanged.emit({
+        //     id: id,
+        //     mapView: this.mapView
+        //   });
+        // }
     }
-    async _getTranslations() {
-        const messages = await getLocaleComponentStrings(this.el);
-        this._translations = messages[0];
+    noLayersFound() {
+        this.selectedLayer = undefined;
+        this.selectedFeaturesIds = [];
+    }
+    async componentWillLoad() {
+        await this._initModules();
+    }
+    render() {
+        const mapContainerClass = "";
+        const mapClass = this.hidden ? "visibility-hidden-1" : "";
+        const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
+        const progressClass = "display-none";
+        return (h(Host, { key: '0711b24e100016366357202c097c057415e5c4ad' }, h("div", { key: '366fdec3d4d4f10aab3c5b9ef7a5b93ad6c27c99', class: `${mapContainerClass} width-full` }, h("map-picker", { key: '88a03ba432aa20a5c793a0fb32f6514081c157ba', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), h("div", { key: 'a8ed3b451149ea0e4d6733205bd1c71296028d1e', class: `mapView-header display-flex display-none` }, h("div", { key: 'b058801366f0650937d659ace9508d3ff352a4d7', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && h("map-layer-picker", { key: 'bf5f479a36c107f5159fff62dda342c23353edfc', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), h("calcite-progress", { key: 'f681438af5400942e09730ed4b7c721eccbb6e3c', class: progressClass, value: 0 }), h("div", { key: '98897912a79293c61fc3b6d6de2ab60d67bef03d', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
+    }
+    async _initModules() {
+        const [WebMap, MapView, Home, esriConfig] = await loadModules([
+            "esri/WebMap",
+            "esri/views/MapView",
+            "esri/widgets/Home",
+            "esri/config"
+        ]);
+        this.WebMap = WebMap;
+        this.MapView = MapView;
+        this.Home = Home;
+        this.esriConfig = esriConfig;
     }
     static get watchers() { return {
         "selectedLayer": ["selectedLayerWatchHandler"]
@@ -216,7 +167,6 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
         "selectedLayer": [16],
         "onlyShowUpdatableLayers": [4, "only-show-updatable-layers"],
         "mapInfo": [16],
-        "_translations": [32],
         "_webMapInfo": [32],
         "updateLayer": [64]
     }, [[8, "mapInfoChange", "mapInfoChange"], [8, "noLayersFound", "noLayersFound"]], {

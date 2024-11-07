@@ -1,9 +1,6 @@
 import { Component, Element, Event, EventEmitter, Host, h, Listen, Prop, State, Watch, Method } from "@stencil/core";
-import MapCard_T9n from "../../assets/t9n/map-card/resources.json"
 import { loadModules } from "../../utils/loadModules";
 import { IMapChange, IMapInfo, IToolSizeInfo } from "../../utils/interfaces";
-import { joinAppProxies } from "templates-common-library-esm/functionality/proxy";
-import { getLocaleComponentStrings } from "../../utils/locale";
 import "@esri/instant-apps-components/dist/components/instant-apps-social-share";
 
 @Component({
@@ -36,8 +33,6 @@ export class MapCard {
   @Prop() onlyShowUpdatableLayers: boolean;
 
   @Prop() mapInfo: IMapInfo;
-
-  @State() _translations: typeof MapCard_T9n;
 
   @State() _webMapInfo: IMapInfo;
 
@@ -87,7 +82,56 @@ export class MapCard {
   async mapInfoChange(
     evt: CustomEvent
   ): Promise<void> {
-    await this._loadMap(evt.detail);
+    const webMapInfo = evt.detail as IMapInfo;
+    // on the first render use the default webmap id if provided otherwise use the first child of the provided mapInfos
+    const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
+    const defaultMap = this.mapInfos?.filter(i => i.id === this.defaultWebmapId);
+
+    //const mapConfigChanged = JSON.stringify(webMapInfo) !== JSON.stringify(this._webMapInfo);
+
+    this._webMapInfo = loadDefaultMap && defaultMap ? defaultMap[0] :
+      !webMapInfo?.id && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
+
+    const id = this._webMapInfo.id;
+    const isDefaultMap = loadDefaultMap && webMapInfo?.id === this.defaultWebmapId;
+
+    if ((this._loadedId !== id && !loadDefaultMap) || isDefaultMap) {
+      const webMap = new this.WebMap({
+        portalItem: { id }
+      });
+
+      // if (this.appProxies) {
+      //   await webMap.load();
+      //   await joinAppProxies(webMap, this.esriConfig, this.appProxies);
+      // }
+
+      this.mapView = new this.MapView({
+        container: this._mapDiv,
+        map: webMap,
+        resizeAlign: "center"
+      });
+
+      this._loadedId = id;
+      this.beforeMapChanged.emit();
+
+      await this.mapView.when(() => {
+        this._defaultWebmapHonored = isDefaultMap ? true : this._defaultWebmapHonored;
+        this.mapChanged.emit({
+          id: id,
+          mapView: this.mapView
+        });
+      });
+    }
+    // else if (loadDefaultMap) {
+    //   this._defaultWebmapHonored = true;
+    //   void this._mapPicker.setMapByID(id);
+    // } else if (mapConfigChanged) {
+    //   this.beforeMapChanged.emit();
+    //   this.mapChanged.emit({
+    //     id: id,
+    //     mapView: this.mapView
+    //   });
+    // }
   }
 
   @Listen("noLayersFound", { target: "window" })
@@ -97,7 +141,6 @@ export class MapCard {
   }
 
   async componentWillLoad(): Promise<void> {
-    await this._getTranslations();
     await this._initModules();
   }
 
@@ -153,63 +196,5 @@ export class MapCard {
     this.MapView = MapView;
     this.Home = Home;
     this.esriConfig = esriConfig;
-  }
-
-  protected async _loadMap(
-    webMapInfo: IMapInfo
-  ): Promise<void> {
-    // on the first render use the default webmap id if provided otherwise use the first child of the provided mapInfos
-    const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
-    const defaultMap = this.mapInfos?.filter(i => i.id === this.defaultWebmapId);
-
-    const mapConfigChanged = JSON.stringify(webMapInfo) !== JSON.stringify(this._webMapInfo);
-
-    this._webMapInfo = loadDefaultMap && defaultMap ? defaultMap[0] :
-      !webMapInfo?.id && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
-
-    const id = this._webMapInfo.id;
-    const isDefaultMap = loadDefaultMap && webMapInfo?.id === this.defaultWebmapId;
-
-    if ((this._loadedId !== id && !loadDefaultMap) || isDefaultMap) {
-      const webMap = new this.WebMap({
-        portalItem: { id }
-      });
-
-      if (this.appProxies) {
-        await webMap.load();
-        await joinAppProxies(webMap, this.esriConfig, this.appProxies);
-      }
-
-      this.mapView = new this.MapView({
-        container: this._mapDiv,
-        map: webMap,
-        resizeAlign: "center"
-      });
-
-      this._loadedId = id;
-      this.beforeMapChanged.emit();
-
-      await this.mapView.when(() => {
-        this._defaultWebmapHonored = isDefaultMap ? true : this._defaultWebmapHonored;
-        this.mapChanged.emit({
-          id: id,
-          mapView: this.mapView
-        });
-      });
-    } else if (loadDefaultMap) {
-      this._defaultWebmapHonored = true;
-      void this._mapPicker.setMapByID(id);
-    } else if (mapConfigChanged) {
-      this.beforeMapChanged.emit();
-      this.mapChanged.emit({
-        id: id,
-        mapView: this.mapView
-      });
-    }
-  }
-
-  protected async _getTranslations(): Promise<void> {
-    const messages = await getLocaleComponentStrings(this.el);
-    this._translations = messages[0] as typeof MapCard_T9n;
   }
 }

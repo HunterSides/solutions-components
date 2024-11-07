@@ -1,5 +1,4 @@
 import { EventEmitter } from "../../stencil-public-runtime";
-import MapCard_T9n from "../../assets/t9n/map-card/resources.json";
 import { IMapChange, IMapInfo, IToolSizeInfo } from "../../utils/interfaces";
 import "@esri/instant-apps-components/dist/components/instant-apps-social-share";
 export declare class MapCard {
@@ -15,7 +14,6 @@ export declare class MapCard {
     selectedLayer: __esri.FeatureLayer;
     onlyShowUpdatableLayers: boolean;
     mapInfo: IMapInfo;
-    _translations: typeof MapCard_T9n;
     _webMapInfo: IMapInfo;
     protected esriConfig: typeof import("esri/config");
     protected Home: typeof import("esri/widgets/Home");
@@ -39,6 +37,4 @@ export declare class MapCard {
     componentWillLoad(): Promise<void>;
     render(): any;
     protected _initModules(): Promise<void>;
-    protected _loadMap(webMapInfo: IMapInfo): Promise<void>;
-    protected _getTranslations(): Promise<void>;
 }
