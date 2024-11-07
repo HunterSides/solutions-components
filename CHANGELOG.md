@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.10.44] - November 7th 2024
+Delivery for Manager Instant app - AGOl-2024.R03 - UAT
+
 ## [0.10.43] - November 6th 2024
 Filter fix and IAC update
 
@@ -894,4 +897,5 @@ Recover from test releases
 [0.10.41]: https://github.com/Esri/solution.js/compare/v0.10.40...v0.10.41 "v0.10.41"
 [0.10.42]: https://github.com/Esri/solution.js/compare/v0.10.41...v0.10.42 "v0.10.42"
 [0.10.43]: https://github.com/Esri/solution.js/compare/v0.10.42...v0.10.43 "v0.10.43"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.43...HEAD "Unreleased Changes"
+[0.10.44]: https://github.com/Esri/solution.js/compare/v0.10.43...v0.10.44 "v0.10.44"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.44...HEAD "Unreleased Changes"
