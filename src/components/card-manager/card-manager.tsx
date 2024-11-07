@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, Host, h, Listen, Prop, State, Event, EventEmitter, Watch } from "@stencil/core";
+import { Component, Element, Host, h, Listen, Prop, State, Event, EventEmitter } from "@stencil/core";
 import CardManager_T9n from "../../assets/t9n/card-manager/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { queryFeaturesByID } from "../../utils/queryUtils";
@@ -26,163 +26,49 @@ import { getLayerOrTable } from "../../utils/mapViewUtils";
   shadow: false,
 })
 export class CardManager {
-  //--------------------------------------------------------------------------
-  //
-  //  Host element access
-  //
-  //--------------------------------------------------------------------------
+
   @Element() el: HTMLCardManagerElement;
 
-  //--------------------------------------------------------------------------
-  //
-  //  Properties (public)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * string: custom notice text to display
-   */
   @Prop() customInfoText: string;
 
-  /**
-   * When true the geometry of the current feature will be editable
-   */
   @Prop() enableEditGeometry = false;
 
-  /**
-   * When true the component will render an optimized view for mobile devices
-   */
   @Prop() isMobile: boolean;
 
-  /**
-   * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-   */
   @Prop({ mutable: true }) layer: __esri.FeatureLayer;
 
-  /**
-   * string: Locale to use for translation of stings in the UI
-   */
   @Prop() locale: string;
 
-  /**
-   * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-   */
   @Prop() mapView: __esri.MapView;
 
-  /**
-   * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
-   */
   @Prop() zoomAndScrollToSelected: boolean;
 
-  /**
-   * A list of ids that are currently selected
-   */
   @Prop() selectedFeaturesIds: number[];
 
-  /**
-   * boolean: when true the users can have the option to create features
-   */
   @Prop() enableCreateFeatures = true;
 
-  /**
-   * boolean: When select feature from map message will shown
-   */
   @Prop() selectingFeatureFromMap: boolean
 
-  //--------------------------------------------------------------------------
-  //
-  //  State (internal)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * When true a loading indicator will be shown in the current card
-   */
   @State() _cardLoading = false;
 
-  /**
-   * The current selected graphics
-   */
   @State() _graphics: __esri.Graphic[];
 
-  /**
-   * When true feature component is shown
-   */
   @State() _showCreateFeatureComponent = false;
 
-  /**
-   * boolean: When true show the create button
-   */
   @State() _showSubmitBtn = false;
 
-  /**
-   * Contains the translations for this component.
-   * All UI strings should be defined here.
-   */
   @State() _translations: typeof CardManager_T9n;
 
-  /**
-   * boolean: Flag to maintain if recently any feature has been created
-   */
   protected _isFeatureCreated: boolean = false;
 
-  //--------------------------------------------------------------------------
-  //
-  //  Properties (protected)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * HTMLCreateFeatureElement: Create Feature component instance
-   */
   protected _createFeature: HTMLCreateFeatureElement;
 
-  //--------------------------------------------------------------------------
-  //
-  //  Watch handlers
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * Fetch translations when the locale is updated
-   */
-  @Watch("locale")
-  async localeWatchHandler(): Promise<void> {
-    // to support url param and language switcher
-    this.el.lang = this.locale;
-    await this._getTranslations();
-  }
-
-  //--------------------------------------------------------------------------
-  //
-  //  Methods (public)
-  //
-  //--------------------------------------------------------------------------
-
-  //--------------------------------------------------------------------------
-  //
-  //  Events (public)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * Emits when create work flow started
-   */
   @Event() createWorkFlowStarted: EventEmitter<void>;
 
-  /**
-   * Emits when back from create work flow
-   */
   @Event() backFromCreateWorkFlow: EventEmitter<void>;
 
-  /**
-   * Emits when feature/record is submitted
-   */
   @Event() featureOrRecordSubmitted: EventEmitter<void>;
 
-  /**
-   * Query the layer for the provided ids and store the result graphics
-   */
   @Listen("featureSelectionChange", { target: "window" })
   async featureSelectionChange(
     evt: CustomEvent
@@ -195,9 +81,6 @@ export class CardManager {
     this._graphics = await this._getFeaturesByIds(ids);
   }
 
-  /**
-   * Get the layer view for the provided layer id
-   */
   @Listen("layerSelectionChange", { target: "window" })
   async layerSelectionChange(
     evt: CustomEvent
@@ -209,17 +92,6 @@ export class CardManager {
     this.layer = await getLayerOrTable(this.mapView, id);
   }
 
-  //--------------------------------------------------------------------------
-  //
-  //  Functions (lifecycle)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
-   *
-   * @returns Promise when complete
-   */
   async componentWillLoad(): Promise<void> {
     await this._getTranslations();
     if (this.selectedFeaturesIds?.length > 0) {
@@ -227,9 +99,6 @@ export class CardManager {
     }
   }
 
-  /**
-   * Renders the component.
-   */
   render() {
     const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
     const createFeatureClass = this._graphics?.length === 0 && this._showCreateFeatureComponent ? "" : "display-none";
@@ -300,10 +169,6 @@ export class CardManager {
     );
   }
 
-  /**
- * Returns the editor component for adding feature
- * @returns Node
- */
   protected getEditorComponent(): Node {
     console.log("getEditorComponent")
     return (
@@ -328,18 +193,6 @@ export class CardManager {
     )
   }
 
-  //--------------------------------------------------------------------------
-  //
-  //  Functions (protected)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * Gets the Feature using its ids
-   * @param ids list of ids that are currently selected
-   * @returns Promise when complete
-   * @protected
-   */
   protected async _getFeaturesByIds(ids: number[]): Promise<__esri.Graphic[]> {
     // only query if we have some ids...query with no ids will result in all features being returned
     const featureSet = ids.length > 0 ? await queryFeaturesByID(ids, this.layer, [], true, this.mapView.spatialReference) : [];
@@ -347,19 +200,11 @@ export class CardManager {
     return featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
   }
 
-  /**
-   * Displays the feature creation functionality and changes the layout
-   * @protected
-   */
   protected _createFeatureBtnClicked(): void {
     this._showCreateFeatureComponent = true;
     this.createWorkFlowStarted.emit();
   }
 
-  /**
-   * Closes the Create feature component
-   * @protected
-   */
   protected async _backFromCreateFeature(): Promise<void> {
     if (this._createFeature) {
       this._showCreateFeatureComponent = false;
@@ -368,10 +213,6 @@ export class CardManager {
     this._showSubmitBtn = false;
   }
 
-  /**
-   * On Submitting the form show the creator feature again
-   * @protected
-   */
   protected _featureCreated(): void {
     this._showCreateFeatureComponent = false;
     this._showSubmitBtn = false;
@@ -382,12 +223,6 @@ export class CardManager {
     }, 50);
   }
 
-  /**
-   * Fetches the component's translations
-   *
-   * @returns Promise when complete
-   * @protected
-   */
   protected async _getTranslations(): Promise<void> {
     const messages = await getLocaleComponentStrings(this.el);
     this._translations = messages[0] as typeof CardManager_T9n;
