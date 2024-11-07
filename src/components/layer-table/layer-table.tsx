@@ -1851,6 +1851,7 @@ export class LayerTable {
           highlightEnabled: true,
           multiSortEnabled: false,
           visibleElements: {
+            columnDescriptions: false,
             header: false,
             menu: false
           },
