@@ -106,3 +106,59 @@
   border-bottom: 1px solid var(--calcite-color-brand);
   font-weight: bold;
 }
+
+.padding-bottom-1 {
+  padding-bottom: 1rem;
+}
+
+.font-bold {
+  font-weight: var(--calcite-font-weight-bold);
+}
+
+.font-500 {
+  font-weight: var(--calcite-font-weight-medium);
+}
+
+.font-italic {
+  font-style: italic;
+}
+
+#feature-form {
+  padding-top: 0px;
+}
+
+.padding-sides-bottom-1 {
+  padding: 0 1rem 1rem 1rem;
+}
+
+.position-relative {
+  position: relative;
+}
+
+.esri-editor__prompt--danger {
+  position: relative !important;
+  width: 100% !important;
+  background-color: var(--calcite-color-foreground-1) !important;
+}
+
+.esri-feature__content-node {
+  background-color: var(--calcite-color-foreground-1) !important;
+}
+
+.esri-editor__panel-toolbar {
+  display: none !important;
+}
+
+.position-absolute {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: auto;
+}
+
+/* override the padding of the feature form */
+.esri-editor__panel-content {
+  padding-block: 10px !important;
+}

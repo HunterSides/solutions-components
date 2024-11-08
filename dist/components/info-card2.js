@@ -7,7 +7,7 @@ import { proxyCustomElement, HTMLElement, createEvent, h as h$1, Host } from '@s
 import { l as loadModules } from './loadModules.js';
 import { g as getDefaultExportFromCjs, c as commonjsGlobal, a as commonjsRequire } from './esri-loader.js';
 import './index2.js';
-import { d as defineCustomElement$1 } from './edit-card2.js';
+import { a as getAllLayers } from './mapViewUtils.js';
 
 /* @preserve
 * arcgis-pdf-creator v0.0.1
@@ -1514,7 +1514,7 @@ class PopupUtils {
     }
 }
 
-const infoCardCss = ":host{display:block;--calcite-label-margin-bottom:0}.padding-1-2{padding:0.5rem}.display-none{display:none !important}.display-flex{display:flex}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.feature-node{position:relative !important}.feature-node .esri-features__footer{display:none !important}.button-container{justify-content:center;align-items:center}.top-border{border-top:1px solid var(--calcite-color-border-1)}.width-100{width:100%}.esri-features__container{padding:0.5rem !important;background-color:var(--calcite-color-foreground-1) !important;height:100% !important}.overflow-hidden{overflow:hidden}.height-40{height:40px}.end-border{border-inline-end:1px solid var(--calcite-color-border-1)}.font-bold{font-weight:bold}.visibility-hidden{visibility:hidden;height:0px}.padding-inline-start-1{padding-inline-start:1rem}.border-width-0{border-width:0px}.pagination-action{position:relative;left:3px}.pagination-count{color:var(--calcite-color-brand);border-bottom:1px solid var(--calcite-color-brand);font-weight:bold}";
+const infoCardCss = ":host{display:block;--calcite-label-margin-bottom:0}.padding-1-2{padding:0.5rem}.display-none{display:none !important}.display-flex{display:flex}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.feature-node{position:relative !important}.feature-node .esri-features__footer{display:none !important}.button-container{justify-content:center;align-items:center}.top-border{border-top:1px solid var(--calcite-color-border-1)}.width-100{width:100%}.esri-features__container{padding:0.5rem !important;background-color:var(--calcite-color-foreground-1) !important;height:100% !important}.overflow-hidden{overflow:hidden}.height-40{height:40px}.end-border{border-inline-end:1px solid var(--calcite-color-border-1)}.font-bold{font-weight:bold}.visibility-hidden{visibility:hidden;height:0px}.padding-inline-start-1{padding-inline-start:1rem}.border-width-0{border-width:0px}.pagination-action{position:relative;left:3px}.pagination-count{color:var(--calcite-color-brand);border-bottom:1px solid var(--calcite-color-brand);font-weight:bold}.padding-bottom-1{padding-bottom:1rem}.font-bold{font-weight:var(--calcite-font-weight-bold)}.font-500{font-weight:var(--calcite-font-weight-medium)}.font-italic{font-style:italic}#feature-form{padding-top:0px}.padding-sides-bottom-1{padding:0 1rem 1rem 1rem}.position-relative{position:relative}.esri-editor__prompt--danger{position:relative !important;width:100% !important;background-color:var(--calcite-color-foreground-1) !important}.esri-feature__content-node{background-color:var(--calcite-color-foreground-1) !important}.esri-editor__panel-toolbar{display:none !important}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.esri-editor__panel-content{padding-block:10px !important}";
 const InfoCardStyle0 = infoCardCss;
 
 const InfoCard = /*@__PURE__*/ proxyCustomElement(class InfoCard extends HTMLElement {
@@ -1534,6 +1534,8 @@ const InfoCard = /*@__PURE__*/ proxyCustomElement(class InfoCard extends HTMLEle
         this._mobileTitle = "";
         this._showListView = false;
         this.isLoading = undefined;
+        this.open = false;
+        this.graphicIndex = 0;
     }
     Features;
     _editEnabled;
@@ -1544,6 +1546,9 @@ const InfoCard = /*@__PURE__*/ proxyCustomElement(class InfoCard extends HTMLEle
     reactiveUtils;
     async graphicsWatchHandler() {
         await this.setGraphics();
+        if (this.graphics.length === 0 && this.open) {
+            await this._closeEdit();
+        }
     }
     async mapViewWatchHandler() {
         return await this._initFeaturesWidget();
@@ -1574,20 +1579,64 @@ const InfoCard = /*@__PURE__*/ proxyCustomElement(class InfoCard extends HTMLEle
         console.log(`=================${this.isLoading}=================`);
         console.log(`=================${this.paginationEnabled}=================`);
         const featureNodeClass = this.isLoading || this._editRecordOpen ? "visibility-hidden" : "position-absolute";
-        const editClass = !this.isLoading && this._editRecordOpen ? "position-absolute" : "display-none";
         const editButtonClass = (!this.isLoading && this._editRecordOpen) || this._showListView ? "display-none" : "";
         const nextBackDisabled = this._features?.features?.length < 2;
         const nextBackClass = "";
-        return (h$1(Host, { key: 'b6a88a103342d5eb1ec6517745eeff20b9fdc807' }, h$1("calcite-shell", { key: 'a7a87585a1163bdbd8ea5b92d409d5ffa20fc890', style: { position: this.position } }, h$1("div", { key: '9002d8b03a9474d511a15e16f243d16fe0db754b', class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h$1("div", { key: '90eeaed51e7c6c0c5691e1bdef1a8ae4bf85f9b9', class: `${editButtonClass} width-100`, slot: "footer" }, this.allowEditing &&
-            h$1("div", { key: '4756f5856b1cc0c9eab9ba75ed82cf793f7ac8ac', class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { key: '1ffe20953be0ab57ea4cc87f533932b33a76aed8', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, "edit")), this.paginationEnabled && !nextBackDisabled && h$1("div", { key: '94e6093a10cee22f37512b6cc76aedf57fe5463d', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("edit-card", { key: 'c443198ec3c5d2c0a7ac797420c12096b55b505b', class: editClass, graphicIndex: this._features?.selectedFeatureIndex, graphics: this.graphics, mapView: this.mapView, open: this._editRecordOpen }))));
+        return (h$1(Host, { key: 'eee2c40b649cabda8a4ff10da2003dc15561ffe6' }, h$1("calcite-shell", { key: 'a69639cddbb0ca896ddb2767c11a83dfc683a923', style: { position: this.position } }, h$1("div", { key: 'd33269d11197131bb0e4b1b2c68c44fd0156a937', class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h$1("div", { key: '47351fb974779da983ee1b4120962afba7a9cdae', class: `${editButtonClass} width-100`, slot: "footer" }, this.allowEditing &&
+            h$1("div", { key: '34ddf10ba3d5a3b08a784adc068e465493ccfb73', class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { key: '64c249114814b84565eb4792fa277c5ec31c6e19', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, "edit")), this.paginationEnabled && !nextBackDisabled && h$1("div", { key: '59ff8e08ec1b0bfba48a2b3f2f69ce0ed05fa74e', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("div", { key: '0d6588439629e4dd30cacf37e075b8919c5f0fb3', class: "position-absolute", style: { 'width': "500", "height": "500" } }, h$1("div", { key: '26c416442e7d737f36a62f34d52f91745664c92a', class: "position-absolute" }, h$1("div", { key: 'eb932461f5642d5fbbe724449753be2daa55a0ab', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el }))))));
+    }
+    async _closeEdit() {
+        if (this._editor?.activeWorkflow) {
+            this._editor.destroy();
+        }
+        await this.closeEdit();
     }
     async _initModules() {
-        const [Features, reactiveUtils] = await loadModules([
+        const [Features, reactiveUtils, Editor] = await loadModules([
             "esri/widgets/Features",
-            "esri/core/reactiveUtils"
+            "esri/core/reactiveUtils",
+            "esri/widgets/Editor"
         ]);
         this.Features = Features;
         this.reactiveUtils = reactiveUtils;
+        this.Editor = Editor;
+    }
+    Editor;
+    _editor;
+    _editContainer;
+    async openWatchHandler(v) {
+        if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
+            if (this.mapView && this.graphics && this.graphics.length > 0 && this.graphics[0]) {
+                if (this._editor) {
+                    this._editor.destroy();
+                }
+                const container = document.createElement("div");
+                const layers = await getAllLayers(this.mapView);
+                const layerInfos = layers.map(layer => {
+                    return {
+                        layer,
+                        geometryUpdatesEnabled: true
+                    };
+                });
+                this._editor = new this.Editor({
+                    allowedWorkflows: "update",
+                    view: this.mapView,
+                    layerInfos,
+                    visibleElements: {
+                        snappingControls: false
+                    },
+                    container
+                });
+                // had issues with destroy before adding like this
+                this._editContainer.appendChild(container);
+            }
+            if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
+                void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
+            }
+        }
+        if (!v) {
+            await this._closeEdit();
+        }
     }
     async setGraphics() {
         if (!this._features) {
@@ -1636,6 +1685,7 @@ const InfoCard = /*@__PURE__*/ proxyCustomElement(class InfoCard extends HTMLEle
     _openEditRecord() {
         if (this._editEnabled) {
             this._editRecordOpen = true;
+            this.open = true;
         }
         else {
             this._alertOpen = true;
@@ -1643,7 +1693,8 @@ const InfoCard = /*@__PURE__*/ proxyCustomElement(class InfoCard extends HTMLEle
     }
     static get watchers() { return {
         "graphics": ["graphicsWatchHandler"],
-        "mapView": ["mapViewWatchHandler"]
+        "mapView": ["mapViewWatchHandler"],
+        "open": ["openWatchHandler"]
     }; }
     static get style() { return InfoCardStyle0; }
 }, [0, "info-card", {
@@ -1654,28 +1705,26 @@ const InfoCard = /*@__PURE__*/ proxyCustomElement(class InfoCard extends HTMLEle
         "paginationEnabled": [4, "pagination-enabled"],
         "position": [1],
         "isLoading": [4, "is-loading"],
+        "open": [1028],
+        "graphicIndex": [2, "graphic-index"],
         "_alertOpen": [32],
         "_editRecordOpen": [32],
         "_mobileTitle": [32],
         "_showListView": [32]
     }, [[8, "closeEdit", "closeEdit"], [8, "layerSelectionChange", "layerSelectionChange"]], {
         "graphics": ["graphicsWatchHandler"],
-        "mapView": ["mapViewWatchHandler"]
+        "mapView": ["mapViewWatchHandler"],
+        "open": ["openWatchHandler"]
     }]);
 function defineCustomElement() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["info-card", "edit-card"];
+    const components = ["info-card"];
     components.forEach(tagName => { switch (tagName) {
         case "info-card":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InfoCard);
-            }
-            break;
-        case "edit-card":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$1();
             }
             break;
     } });

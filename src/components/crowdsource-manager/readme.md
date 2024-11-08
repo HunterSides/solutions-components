@@ -73,7 +73,6 @@ graph TD;
   map-card --> map-picker
   map-card --> map-layer-picker
   card-manager --> info-card
-  info-card --> edit-card
   style crowdsource-manager fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

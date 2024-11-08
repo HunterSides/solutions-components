@@ -81,11 +81,6 @@ export class CardManager {
     console.log(`this._showSubmitBtn: ${this._showSubmitBtn}`)
 
     const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
-    const createFeatureClass = this._graphics?.length === 0 && this._showCreateFeatureComponent ? "" : "display-none";
-    const messageClass = this._graphics?.length > 0 || this._showCreateFeatureComponent ? "display-none" : "";
-    const heading = "createFeature";
-    const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? "selectFeaturesFromMapToStart" : "selectFeaturesToStart"
-    const showCreateFeatureOrRecordBtn = this.enableCreateFeatures && this.layer?.capabilities?.operations?.supportsAdd;
     return (
       <Host>
         <div class="overflow-auto height-full">
@@ -98,39 +93,6 @@ export class CardManager {
               />
             </div>
           </calcite-shell >
-          <calcite-shell class={"position-relative " + messageClass}>
-            <calcite-flow-item>
-              <calcite-panel>
-                <div class={"padding-1"}>
-                  <calcite-notice icon={this.selectingFeatureFromMap ? "map" : "table"} iconFlipRtl open>
-                    <div slot="message">{guideMsg}</div>
-                  </calcite-notice>
-                </div>
-                {!this.isMobile && showCreateFeatureOrRecordBtn && <calcite-button
-                  disabled={!this.layer}
-                  onClick={() => this._createFeatureBtnClicked()}
-                  slot="footer"
-                  width="full">
-                  {"createFeature"}
-                </calcite-button>}
-              </calcite-panel>
-            </calcite-flow-item>
-          </calcite-shell>
-
-          <calcite-shell class={"position-relative " + createFeatureClass}>
-            <calcite-flow-item>
-              <calcite-panel
-                heading={heading}>
-                <calcite-action
-                  class="back-button hydrated"
-                  icon="chevron-left"
-                  onClick={this._backFromCreateFeature.bind(this)}
-                  scale="s"
-                  slot="header-actions-start"
-                  text="" />
-              </calcite-panel>
-            </calcite-flow-item>
-          </calcite-shell>
         </div>
       </Host>
     );

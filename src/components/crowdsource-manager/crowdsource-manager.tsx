@@ -248,7 +248,7 @@ export class CrowdsourceManager {
     const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
     return (
       <Host>
-        <calcite-shell class="position-relative">
+        <calcite-shell class="position-relative height-full width-full">
           <calcite-panel
             class={`width-full height-full ${borderClass}`}
             loading={false}

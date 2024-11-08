@@ -31,7 +31,14 @@ export declare class InfoCard {
     componentWillLoad(): Promise<void>;
     componentDidLoad(): Promise<void>;
     render(): any;
+    protected _closeEdit(): Promise<void>;
     protected _initModules(): Promise<void>;
+    open: boolean;
+    graphicIndex: number;
+    protected Editor: typeof import("esri/widgets/Editor");
+    protected _editor: __esri.Editor;
+    protected _editContainer: HTMLDivElement;
+    openWatchHandler(v: boolean): Promise<void>;
     protected setGraphics(): Promise<void>;
     protected _initFeaturesWidget(): Promise<void>;
     protected _openEditRecord(): void;

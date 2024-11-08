@@ -5,86 +5,9 @@
  */
 import { r as registerInstance, c as createEvent, h as h$1, H as Host } from './index-6f2db318.js';
 import { l as loadModules } from './loadModules-30acaee1.js';
-import { a as getAllLayers } from './mapViewUtils-dfaf3827.js';
 import { g as getDefaultExportFromCjs, c as commonjsGlobal, a as commonjsRequire } from './esri-loader-3080dcc0.js';
 import './index-e14fade9.js';
-
-const editCardCss = ":host{display:block}.padding-bottom-1{padding-bottom:1rem}.font-bold{font-weight:var(--calcite-font-weight-bold)}.font-500{font-weight:var(--calcite-font-weight-medium)}.font-italic{font-style:italic}#feature-form{padding-top:0px}.padding-sides-bottom-1{padding:0 1rem 1rem 1rem}.position-relative{position:relative}.esri-editor__prompt--danger{position:relative !important;width:100% !important;background-color:var(--calcite-color-foreground-1) !important}.esri-feature__content-node{background-color:var(--calcite-color-foreground-1) !important}.esri-editor__panel-toolbar{display:none !important}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.esri-editor__panel-content{padding-block:10px !important}";
-const EditCardStyle0 = editCardCss;
-
-const EditCard = class {
-    constructor(hostRef) {
-        registerInstance(this, hostRef);
-        this.closeEdit = createEvent(this, "closeEdit", 7);
-        this.graphics = undefined;
-        this.mapView = undefined;
-        this.open = false;
-        this.graphicIndex = 0;
-    }
-    Editor;
-    _editor;
-    _editContainer;
-    async graphicsWatchHandler() {
-        if (this.graphics.length === 0 && this.open) {
-            await this._closeEdit();
-        }
-    }
-    async openWatchHandler(v) {
-        if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
-            if (this.mapView && this.graphics && this.graphics.length > 0 && this.graphics[0]) {
-                if (this._editor) {
-                    this._editor.destroy();
-                }
-                const container = document.createElement("div");
-                const layers = await getAllLayers(this.mapView);
-                const layerInfos = layers.map(layer => {
-                    return {
-                        layer,
-                        geometryUpdatesEnabled: true
-                    };
-                });
-                this._editor = new this.Editor({
-                    allowedWorkflows: "update",
-                    view: this.mapView,
-                    layerInfos,
-                    visibleElements: {
-                        snappingControls: false
-                    },
-                    container
-                });
-                // had issues with destroy before adding like this
-                this._editContainer.appendChild(container);
-            }
-            if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
-                void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
-            }
-        }
-        if (!v) {
-            await this._closeEdit();
-        }
-    }
-    closeEdit;
-    async componentWillLoad() {
-        const [Editor] = await loadModules([
-            "esri/widgets/Editor"
-        ]);
-        this.Editor = Editor;
-    }
-    render() {
-        return (h$1(Host, { key: '822dd0aae239c46417ca033623394de1f6d70ec4' }, h$1("div", { key: 'df1e3c62c59018f6f8d07c8c173c3369114cb677', class: "position-absolute" }, h$1("div", { key: '9ff56c3d3ddcc4ac06cc76f40672d7a48a75b083', class: "position-absolute" }, h$1("div", { key: '1690cc168567978ea99e0a8793a62f39e791ed11', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
-    }
-    async _closeEdit() {
-        if (this._editor?.activeWorkflow) {
-            this._editor.destroy();
-        }
-        this.closeEdit.emit();
-    }
-    static get watchers() { return {
-        "graphics": ["graphicsWatchHandler"],
-        "open": ["openWatchHandler"]
-    }; }
-};
-EditCard.style = EditCardStyle0;
+import { a as getAllLayers } from './mapViewUtils-dfaf3827.js';
 
 /* @preserve
 * arcgis-pdf-creator v0.0.1
@@ -1220,7 +1143,7 @@ function(t){var e=function(t){for(var e=t.length,r=new Uint8Array(e),n=0;n<e;n++
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  * ====================================================================
  */
-function(t){function e(){return (n.canvg?Promise.resolve(n.canvg):import('./index.es-873d30b9.js')).catch((function(t){return Promise.reject(new Error("Could not load canvg: "+t))})).then((function(t){return t.default?t.default:t}))}E.API.addSvgAsImage=function(t,r,n,i,o,s,c,u){if(isNaN(r)||isNaN(n))throw a.error("jsPDF.addSvgAsImage: Invalid coordinates",arguments),new Error("Invalid coordinates passed to jsPDF.addSvgAsImage");if(isNaN(i)||isNaN(o))throw a.error("jsPDF.addSvgAsImage: Invalid measurements",arguments),new Error("Invalid measurements (width and/or height) passed to jsPDF.addSvgAsImage");var h=document.createElement("canvas");h.width=i,h.height=o;var l=h.getContext("2d");l.fillStyle="#fff",l.fillRect(0,0,h.width,h.height);var f={ignoreMouse:!0,ignoreAnimation:!0,ignoreDimensions:!0},d=this;return e().then((function(e){return e.fromString(l,t,f)}),(function(){return Promise.reject(new Error("Could not load canvg."))})).then((function(t){return t.render(f)})).then((function(){d.addImage(h.toDataURL("image/jpeg",1),r,n,i,o,c,u);}))};}(),E.API.putTotalPages=function(t){var e,r=0;parseInt(this.internal.getFont().id.substr(1),10)<15?(e=new RegExp(t,"g"),r=this.internal.getNumberOfPages()):(e=new RegExp(this.pdfEscape16(t,this.internal.getFont()),"g"),r=this.pdfEscape16(this.internal.getNumberOfPages()+"",this.internal.getFont()));for(var n=1;n<=this.internal.getNumberOfPages();n++)for(var i=0;i<this.internal.pages[n].length;i++)this.internal.pages[n][i]=this.internal.pages[n][i].replace(e,r);return this},E.API.viewerPreferences=function(e,r){var n;e=e||{},r=r||!1;var i,a,o,s={HideToolbar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideMenubar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideWindowUI:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},FitWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},CenterWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},DisplayDocTitle:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.4},NonFullScreenPageMode:{defaultValue:"UseNone",value:"UseNone",type:"name",explicitSet:!1,valueSet:["UseNone","UseOutlines","UseThumbs","UseOC"],pdfVersion:1.3},Direction:{defaultValue:"L2R",value:"L2R",type:"name",explicitSet:!1,valueSet:["L2R","R2L"],pdfVersion:1.3},ViewArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},ViewClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintScaling:{defaultValue:"AppDefault",value:"AppDefault",type:"name",explicitSet:!1,valueSet:["AppDefault","None"],pdfVersion:1.6},Duplex:{defaultValue:"",value:"none",type:"name",explicitSet:!1,valueSet:["Simplex","DuplexFlipShortEdge","DuplexFlipLongEdge","none"],pdfVersion:1.7},PickTrayByPDFSize:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.7},PrintPageRange:{defaultValue:"",value:"",type:"array",explicitSet:!1,valueSet:null,pdfVersion:1.7},NumCopies:{defaultValue:1,value:1,type:"integer",explicitSet:!1,valueSet:null,pdfVersion:1.7}},c=Object.keys(s),u=[],h=0,l=0,f=0;function d(t,e){var r,n=!1;for(r=0;r<t.length;r+=1)t[r]===e&&(n=!0);return n}if(void 0===this.internal.viewerpreferences&&(this.internal.viewerpreferences={},this.internal.viewerpreferences.configuration=JSON.parse(JSON.stringify(s)),this.internal.viewerpreferences.isSubscribed=!1),n=this.internal.viewerpreferences.configuration,"reset"===e||!0===r){var p=c.length;for(f=0;f<p;f+=1)n[c[f]].value=n[c[f]].defaultValue,n[c[f]].explicitSet=!1;}if("object"===t(e))for(a in e)if(o=e[a],d(c,a)&&void 0!==o){if("boolean"===n[a].type&&"boolean"==typeof o)n[a].value=o;else if("name"===n[a].type&&d(n[a].valueSet,o))n[a].value=o;else if("integer"===n[a].type&&Number.isInteger(o))n[a].value=o;else if("array"===n[a].type){for(h=0;h<o.length;h+=1)if(i=!0,1===o[h].length&&"number"==typeof o[h][0])u.push(String(o[h]-1));else if(o[h].length>1){for(l=0;l<o[h].length;l+=1)"number"!=typeof o[h][l]&&(i=!1);!0===i&&u.push([o[h][0]-1,o[h][1]-1].join(" "));}n[a].value="["+u.join(" ")+"]";}else n[a].value=n[a].defaultValue;n[a].explicitSet=!0;}return !1===this.internal.viewerpreferences.isSubscribed&&(this.internal.events.subscribe("putCatalog",(function(){var t,e=[];for(t in n)!0===n[t].explicitSet&&("name"===n[t].type?e.push("/"+t+" /"+n[t].value):e.push("/"+t+" "+n[t].value));0!==e.length&&this.internal.write("/ViewerPreferences\n<<\n"+e.join("\n")+"\n>>");})),this.internal.viewerpreferences.isSubscribed=!0),this.internal.viewerpreferences.configuration=n,this},
+function(t){function e(){return (n.canvg?Promise.resolve(n.canvg):import('./index.es-04b91f99.js')).catch((function(t){return Promise.reject(new Error("Could not load canvg: "+t))})).then((function(t){return t.default?t.default:t}))}E.API.addSvgAsImage=function(t,r,n,i,o,s,c,u){if(isNaN(r)||isNaN(n))throw a.error("jsPDF.addSvgAsImage: Invalid coordinates",arguments),new Error("Invalid coordinates passed to jsPDF.addSvgAsImage");if(isNaN(i)||isNaN(o))throw a.error("jsPDF.addSvgAsImage: Invalid measurements",arguments),new Error("Invalid measurements (width and/or height) passed to jsPDF.addSvgAsImage");var h=document.createElement("canvas");h.width=i,h.height=o;var l=h.getContext("2d");l.fillStyle="#fff",l.fillRect(0,0,h.width,h.height);var f={ignoreMouse:!0,ignoreAnimation:!0,ignoreDimensions:!0},d=this;return e().then((function(e){return e.fromString(l,t,f)}),(function(){return Promise.reject(new Error("Could not load canvg."))})).then((function(t){return t.render(f)})).then((function(){d.addImage(h.toDataURL("image/jpeg",1),r,n,i,o,c,u);}))};}(),E.API.putTotalPages=function(t){var e,r=0;parseInt(this.internal.getFont().id.substr(1),10)<15?(e=new RegExp(t,"g"),r=this.internal.getNumberOfPages()):(e=new RegExp(this.pdfEscape16(t,this.internal.getFont()),"g"),r=this.pdfEscape16(this.internal.getNumberOfPages()+"",this.internal.getFont()));for(var n=1;n<=this.internal.getNumberOfPages();n++)for(var i=0;i<this.internal.pages[n].length;i++)this.internal.pages[n][i]=this.internal.pages[n][i].replace(e,r);return this},E.API.viewerPreferences=function(e,r){var n;e=e||{},r=r||!1;var i,a,o,s={HideToolbar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideMenubar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideWindowUI:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},FitWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},CenterWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},DisplayDocTitle:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.4},NonFullScreenPageMode:{defaultValue:"UseNone",value:"UseNone",type:"name",explicitSet:!1,valueSet:["UseNone","UseOutlines","UseThumbs","UseOC"],pdfVersion:1.3},Direction:{defaultValue:"L2R",value:"L2R",type:"name",explicitSet:!1,valueSet:["L2R","R2L"],pdfVersion:1.3},ViewArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},ViewClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintScaling:{defaultValue:"AppDefault",value:"AppDefault",type:"name",explicitSet:!1,valueSet:["AppDefault","None"],pdfVersion:1.6},Duplex:{defaultValue:"",value:"none",type:"name",explicitSet:!1,valueSet:["Simplex","DuplexFlipShortEdge","DuplexFlipLongEdge","none"],pdfVersion:1.7},PickTrayByPDFSize:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.7},PrintPageRange:{defaultValue:"",value:"",type:"array",explicitSet:!1,valueSet:null,pdfVersion:1.7},NumCopies:{defaultValue:1,value:1,type:"integer",explicitSet:!1,valueSet:null,pdfVersion:1.7}},c=Object.keys(s),u=[],h=0,l=0,f=0;function d(t,e){var r,n=!1;for(r=0;r<t.length;r+=1)t[r]===e&&(n=!0);return n}if(void 0===this.internal.viewerpreferences&&(this.internal.viewerpreferences={},this.internal.viewerpreferences.configuration=JSON.parse(JSON.stringify(s)),this.internal.viewerpreferences.isSubscribed=!1),n=this.internal.viewerpreferences.configuration,"reset"===e||!0===r){var p=c.length;for(f=0;f<p;f+=1)n[c[f]].value=n[c[f]].defaultValue,n[c[f]].explicitSet=!1;}if("object"===t(e))for(a in e)if(o=e[a],d(c,a)&&void 0!==o){if("boolean"===n[a].type&&"boolean"==typeof o)n[a].value=o;else if("name"===n[a].type&&d(n[a].valueSet,o))n[a].value=o;else if("integer"===n[a].type&&Number.isInteger(o))n[a].value=o;else if("array"===n[a].type){for(h=0;h<o.length;h+=1)if(i=!0,1===o[h].length&&"number"==typeof o[h][0])u.push(String(o[h]-1));else if(o[h].length>1){for(l=0;l<o[h].length;l+=1)"number"!=typeof o[h][l]&&(i=!1);!0===i&&u.push([o[h][0]-1,o[h][1]-1].join(" "));}n[a].value="["+u.join(" ")+"]";}else n[a].value=n[a].defaultValue;n[a].explicitSet=!0;}return !1===this.internal.viewerpreferences.isSubscribed&&(this.internal.events.subscribe("putCatalog",(function(){var t,e=[];for(t in n)!0===n[t].explicitSet&&("name"===n[t].type?e.push("/"+t+" /"+n[t].value):e.push("/"+t+" "+n[t].value));0!==e.length&&this.internal.write("/ViewerPreferences\n<<\n"+e.join("\n")+"\n>>");})),this.internal.viewerpreferences.isSubscribed=!0),this.internal.viewerpreferences.configuration=n,this},
 /** ====================================================================
  * @license
  * jsPDF XMP metadata plugin
@@ -1591,7 +1514,7 @@ class PopupUtils {
     }
 }
 
-const infoCardCss = ":host{display:block;--calcite-label-margin-bottom:0}.padding-1-2{padding:0.5rem}.display-none{display:none !important}.display-flex{display:flex}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.feature-node{position:relative !important}.feature-node .esri-features__footer{display:none !important}.button-container{justify-content:center;align-items:center}.top-border{border-top:1px solid var(--calcite-color-border-1)}.width-100{width:100%}.esri-features__container{padding:0.5rem !important;background-color:var(--calcite-color-foreground-1) !important;height:100% !important}.overflow-hidden{overflow:hidden}.height-40{height:40px}.end-border{border-inline-end:1px solid var(--calcite-color-border-1)}.font-bold{font-weight:bold}.visibility-hidden{visibility:hidden;height:0px}.padding-inline-start-1{padding-inline-start:1rem}.border-width-0{border-width:0px}.pagination-action{position:relative;left:3px}.pagination-count{color:var(--calcite-color-brand);border-bottom:1px solid var(--calcite-color-brand);font-weight:bold}";
+const infoCardCss = ":host{display:block;--calcite-label-margin-bottom:0}.padding-1-2{padding:0.5rem}.display-none{display:none !important}.display-flex{display:flex}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.feature-node{position:relative !important}.feature-node .esri-features__footer{display:none !important}.button-container{justify-content:center;align-items:center}.top-border{border-top:1px solid var(--calcite-color-border-1)}.width-100{width:100%}.esri-features__container{padding:0.5rem !important;background-color:var(--calcite-color-foreground-1) !important;height:100% !important}.overflow-hidden{overflow:hidden}.height-40{height:40px}.end-border{border-inline-end:1px solid var(--calcite-color-border-1)}.font-bold{font-weight:bold}.visibility-hidden{visibility:hidden;height:0px}.padding-inline-start-1{padding-inline-start:1rem}.border-width-0{border-width:0px}.pagination-action{position:relative;left:3px}.pagination-count{color:var(--calcite-color-brand);border-bottom:1px solid var(--calcite-color-brand);font-weight:bold}.padding-bottom-1{padding-bottom:1rem}.font-bold{font-weight:var(--calcite-font-weight-bold)}.font-500{font-weight:var(--calcite-font-weight-medium)}.font-italic{font-style:italic}#feature-form{padding-top:0px}.padding-sides-bottom-1{padding:0 1rem 1rem 1rem}.position-relative{position:relative}.esri-editor__prompt--danger{position:relative !important;width:100% !important;background-color:var(--calcite-color-foreground-1) !important}.esri-feature__content-node{background-color:var(--calcite-color-foreground-1) !important}.esri-editor__panel-toolbar{display:none !important}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.esri-editor__panel-content{padding-block:10px !important}";
 const InfoCardStyle0 = infoCardCss;
 
 const InfoCard = class {
@@ -1610,6 +1533,8 @@ const InfoCard = class {
         this._mobileTitle = "";
         this._showListView = false;
         this.isLoading = undefined;
+        this.open = false;
+        this.graphicIndex = 0;
     }
     Features;
     _editEnabled;
@@ -1620,6 +1545,9 @@ const InfoCard = class {
     reactiveUtils;
     async graphicsWatchHandler() {
         await this.setGraphics();
+        if (this.graphics.length === 0 && this.open) {
+            await this._closeEdit();
+        }
     }
     async mapViewWatchHandler() {
         return await this._initFeaturesWidget();
@@ -1650,20 +1578,64 @@ const InfoCard = class {
         console.log(`=================${this.isLoading}=================`);
         console.log(`=================${this.paginationEnabled}=================`);
         const featureNodeClass = this.isLoading || this._editRecordOpen ? "visibility-hidden" : "position-absolute";
-        const editClass = !this.isLoading && this._editRecordOpen ? "position-absolute" : "display-none";
         const editButtonClass = (!this.isLoading && this._editRecordOpen) || this._showListView ? "display-none" : "";
         const nextBackDisabled = this._features?.features?.length < 2;
         const nextBackClass = "";
-        return (h$1(Host, { key: 'b6a88a103342d5eb1ec6517745eeff20b9fdc807' }, h$1("calcite-shell", { key: 'a7a87585a1163bdbd8ea5b92d409d5ffa20fc890', style: { position: this.position } }, h$1("div", { key: '9002d8b03a9474d511a15e16f243d16fe0db754b', class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h$1("div", { key: '90eeaed51e7c6c0c5691e1bdef1a8ae4bf85f9b9', class: `${editButtonClass} width-100`, slot: "footer" }, this.allowEditing &&
-            h$1("div", { key: '4756f5856b1cc0c9eab9ba75ed82cf793f7ac8ac', class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { key: '1ffe20953be0ab57ea4cc87f533932b33a76aed8', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, "edit")), this.paginationEnabled && !nextBackDisabled && h$1("div", { key: '94e6093a10cee22f37512b6cc76aedf57fe5463d', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("edit-card", { key: 'c443198ec3c5d2c0a7ac797420c12096b55b505b', class: editClass, graphicIndex: this._features?.selectedFeatureIndex, graphics: this.graphics, mapView: this.mapView, open: this._editRecordOpen }))));
+        return (h$1(Host, { key: 'eee2c40b649cabda8a4ff10da2003dc15561ffe6' }, h$1("calcite-shell", { key: 'a69639cddbb0ca896ddb2767c11a83dfc683a923', style: { position: this.position } }, h$1("div", { key: 'd33269d11197131bb0e4b1b2c68c44fd0156a937', class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h$1("div", { key: '47351fb974779da983ee1b4120962afba7a9cdae', class: `${editButtonClass} width-100`, slot: "footer" }, this.allowEditing &&
+            h$1("div", { key: '34ddf10ba3d5a3b08a784adc068e465493ccfb73', class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { key: '64c249114814b84565eb4792fa277c5ec31c6e19', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, "edit")), this.paginationEnabled && !nextBackDisabled && h$1("div", { key: '59ff8e08ec1b0bfba48a2b3f2f69ce0ed05fa74e', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("div", { key: '0d6588439629e4dd30cacf37e075b8919c5f0fb3', class: "position-absolute", style: { 'width': "500", "height": "500" } }, h$1("div", { key: '26c416442e7d737f36a62f34d52f91745664c92a', class: "position-absolute" }, h$1("div", { key: 'eb932461f5642d5fbbe724449753be2daa55a0ab', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el }))))));
+    }
+    async _closeEdit() {
+        if (this._editor?.activeWorkflow) {
+            this._editor.destroy();
+        }
+        await this.closeEdit();
     }
     async _initModules() {
-        const [Features, reactiveUtils] = await loadModules([
+        const [Features, reactiveUtils, Editor] = await loadModules([
             "esri/widgets/Features",
-            "esri/core/reactiveUtils"
+            "esri/core/reactiveUtils",
+            "esri/widgets/Editor"
         ]);
         this.Features = Features;
         this.reactiveUtils = reactiveUtils;
+        this.Editor = Editor;
+    }
+    Editor;
+    _editor;
+    _editContainer;
+    async openWatchHandler(v) {
+        if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
+            if (this.mapView && this.graphics && this.graphics.length > 0 && this.graphics[0]) {
+                if (this._editor) {
+                    this._editor.destroy();
+                }
+                const container = document.createElement("div");
+                const layers = await getAllLayers(this.mapView);
+                const layerInfos = layers.map(layer => {
+                    return {
+                        layer,
+                        geometryUpdatesEnabled: true
+                    };
+                });
+                this._editor = new this.Editor({
+                    allowedWorkflows: "update",
+                    view: this.mapView,
+                    layerInfos,
+                    visibleElements: {
+                        snappingControls: false
+                    },
+                    container
+                });
+                // had issues with destroy before adding like this
+                this._editContainer.appendChild(container);
+            }
+            if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
+                void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
+            }
+        }
+        if (!v) {
+            await this._closeEdit();
+        }
     }
     async setGraphics() {
         if (!this._features) {
@@ -1712,6 +1684,7 @@ const InfoCard = class {
     _openEditRecord() {
         if (this._editEnabled) {
             this._editRecordOpen = true;
+            this.open = true;
         }
         else {
             this._alertOpen = true;
@@ -1719,9 +1692,10 @@ const InfoCard = class {
     }
     static get watchers() { return {
         "graphics": ["graphicsWatchHandler"],
-        "mapView": ["mapViewWatchHandler"]
+        "mapView": ["mapViewWatchHandler"],
+        "open": ["openWatchHandler"]
     }; }
 };
 InfoCard.style = InfoCardStyle0;
 
-export { EditCard as E, InfoCard as I, _typeof as _ };
+export { InfoCard as I, _typeof as _ };

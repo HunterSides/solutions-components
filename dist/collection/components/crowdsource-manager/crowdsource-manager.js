@@ -145,7 +145,7 @@ export class CrowdsourceManager {
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h(Host, { key: '9e03ede872715797eb68db44960d6e82b967e0e1' }, h("calcite-shell", { key: '232a5554decbf76ba6a5de2db757c74800fc1ad2', class: "position-relative" }, h("calcite-panel", { key: 'd431e1bb0298aed7874d8574dceb68428c264364', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter())));
+        return (h(Host, { key: 'aa318a24e39cd2d176fe2912288f9efe3eef574c' }, h("calcite-shell", { key: '690324658ee08681bef91d30a06ed0248260d9c7', class: "position-relative height-full width-full" }, h("calcite-panel", { key: '1233e2bcf8ee55ba1b0064bf6fd2a4d09b8bfae3', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter())));
     }
     async componentDidRender() {
         if (this._shouldSetMapView) {

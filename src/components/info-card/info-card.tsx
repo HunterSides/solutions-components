@@ -2,6 +2,7 @@ import { Component, Event, EventEmitter, Host, h, Listen, Prop, State, Watch } f
 import { loadModules } from "../../utils/loadModules";
 import { PopupUtils } from "../../utils/popupUtils";
 import { IPopupUtils } from "../../utils/interfaces";
+import { getAllLayers } from "../../utils/mapViewUtils";
 
 @Component({
   tag: "info-card",
@@ -49,6 +50,9 @@ export class InfoCard {
   @Watch("graphics")
   async graphicsWatchHandler(): Promise<void> {
     await this.setGraphics()
+    if (this.graphics.length === 0 && this.open) {
+      await this._closeEdit();
+    }
   }
 
   @Watch("mapView")
@@ -90,7 +94,6 @@ export class InfoCard {
     console.log(`=================${this.isLoading}=================`)
     console.log(`=================${this.paginationEnabled}=================`)
     const featureNodeClass = this.isLoading || this._editRecordOpen ? "visibility-hidden" : "position-absolute";
-    const editClass = !this.isLoading && this._editRecordOpen ? "position-absolute" : "display-none";
     const editButtonClass = (!this.isLoading && this._editRecordOpen) || this._showListView ? "display-none" : "";
     const nextBackDisabled = this._features?.features?.length < 2;
     const nextBackClass = "";
@@ -115,25 +118,83 @@ export class InfoCard {
               </div>}
             {this.paginationEnabled && !nextBackDisabled && <div class={`display-flex padding-1-2 button-container top-border ${nextBackClass}`}/>}
           </div>
-          <edit-card
-            class={editClass}
-            graphicIndex={this._features?.selectedFeatureIndex}
-            graphics={this.graphics}
-            mapView={this.mapView}
-            open={this._editRecordOpen}
-          />
+          <div class="position-absolute" style={{'width': "500", "height": "500"}}>
+          <div class="position-absolute">
+            <div
+              class="position-absolute"
+              id="feature-form"
+              ref={(el) => this._editContainer = el}
+            />
+          </div>
+        </div>
         </calcite-shell>
       </Host>
     );
   }
 
+  protected async _closeEdit(): Promise<void> {
+    if (this._editor?.activeWorkflow) {
+      this._editor.destroy();
+    }
+    await this.closeEdit();
+  }
+
   protected async _initModules(): Promise<void> {
-    const [Features, reactiveUtils] = await loadModules([
+    const [Features, reactiveUtils, Editor] = await loadModules([
       "esri/widgets/Features",
-      "esri/core/reactiveUtils"
+      "esri/core/reactiveUtils",
+      "esri/widgets/Editor"
     ]);
     this.Features = Features;
     this.reactiveUtils = reactiveUtils;
+    this.Editor = Editor;
+  }
+
+  @Prop({ mutable: true }) open = false;
+
+  @Prop() graphicIndex = 0;
+
+  protected Editor: typeof import("esri/widgets/Editor");
+
+  protected _editor: __esri.Editor;
+
+  protected _editContainer: HTMLDivElement;
+
+  @Watch("open")
+  async openWatchHandler(v: boolean): Promise<void> {
+    if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
+      if (this.mapView && this.graphics && this.graphics.length > 0 && this.graphics[0]) {
+        if (this._editor) {
+          this._editor.destroy();
+        }
+        const container = document.createElement("div");
+        const layers = await getAllLayers(this.mapView)
+        const layerInfos = layers.map(layer => {
+          return {
+            layer,
+            geometryUpdatesEnabled: true
+          } as __esri.LayerInfo
+        });
+        this._editor = new this.Editor({
+          allowedWorkflows: "update",
+          view: this.mapView,
+          layerInfos,
+          visibleElements: {
+            snappingControls: false
+          },
+          container
+        });
+
+        // had issues with destroy before adding like this
+        this._editContainer.appendChild(container);
+      }
+      if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
+        void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
+      }
+    }
+    if (!v) {
+      await this._closeEdit();
+    }
   }
 
   protected async setGraphics(): Promise<void> {
@@ -186,6 +247,7 @@ export class InfoCard {
   protected _openEditRecord(): void {
     if (this._editEnabled) {
       this._editRecordOpen = true;
+      this.open = true
     } else {
       this._alertOpen = true;
     }

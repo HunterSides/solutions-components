@@ -44,7 +44,6 @@
 ```mermaid
 graph TD;
   card-manager --> info-card
-  info-card --> edit-card
   crowdsource-manager --> card-manager
   style card-manager fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -59,7 +59,7 @@ const MapPicker = /*@__PURE__*/ proxyCustomElement(class MapPicker extends HTMLE
         await this._getTranslations();
     }
     render() {
-        return (h(Host, { key: '229488ac7dc91f0c7db3e60a1b012d3999b759ac' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
+        return (h(Host, { key: 'b71d32c41ef5b7accb24658dda7ac3478219e933' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
     }
     async componentDidLoad() {
         const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;

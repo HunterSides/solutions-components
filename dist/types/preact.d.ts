@@ -18,10 +18,6 @@ declare module "preact/src/jsx" {
         "onfeatureSelectionChange"?: (event: CustomEvent<any>) => void;
       }
 
-      "edit-card": Omit<JSX.SolutionsEditCard, "onCloseEdit"> & JSXInternal.HTMLAttributes<HTMLSolutionsEditCardElement> & {
-        "oncloseEdit"?: (event: CustomEvent<any>) => void;
-      }
-
       "info-card": Omit<JSX.SolutionsInfoCard, "onPopupClosed" | "onSelectionChanged"> & JSXInternal.HTMLAttributes<HTMLSolutionsInfoCardElement> & {
         "onpopupClosed"?: (event: CustomEvent<any>) => void;
         "onselectionChanged"?: (event: CustomEvent<any>) => void;
