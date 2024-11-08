@@ -75,45 +75,15 @@ export namespace Components {
         "unit": DistanceUnit;
     }
     interface CardManager {
-        /**
-          * string: custom notice text to display
-         */
         "customInfoText": string;
-        /**
-          * boolean: when true the users can have the option to create features
-         */
         "enableCreateFeatures": boolean;
-        /**
-          * When true the geometry of the current feature will be editable
-         */
         "enableEditGeometry": boolean;
-        /**
-          * When true the component will render an optimized view for mobile devices
-         */
         "isMobile": boolean;
-        /**
-          * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-         */
         "layer": __esri.FeatureLayer;
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
         "locale": string;
-        /**
-          * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView": __esri.MapView;
-        /**
-          * A list of ids that are currently selected
-         */
         "selectedFeaturesIds": number[];
-        /**
-          * boolean: When select feature from map message will shown
-         */
         "selectingFeatureFromMap": boolean;
-        /**
-          * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
-         */
         "zoomAndScrollToSelected": boolean;
     }
     interface ConsentManager {
@@ -2657,57 +2627,18 @@ declare namespace LocalJSX {
         "unit"?: DistanceUnit;
     }
     interface CardManager {
-        /**
-          * string: custom notice text to display
-         */
         "customInfoText"?: string;
-        /**
-          * boolean: when true the users can have the option to create features
-         */
         "enableCreateFeatures"?: boolean;
-        /**
-          * When true the geometry of the current feature will be editable
-         */
         "enableEditGeometry"?: boolean;
-        /**
-          * When true the component will render an optimized view for mobile devices
-         */
         "isMobile"?: boolean;
-        /**
-          * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-         */
         "layer"?: __esri.FeatureLayer;
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
         "locale"?: string;
-        /**
-          * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView"?: __esri.MapView;
-        /**
-          * Emits when back from create work flow
-         */
         "onBackFromCreateWorkFlow"?: (event: CardManagerCustomEvent<void>) => void;
-        /**
-          * Emits when create work flow started
-         */
         "onCreateWorkFlowStarted"?: (event: CardManagerCustomEvent<void>) => void;
-        /**
-          * Emits when feature/record is submitted
-         */
         "onFeatureOrRecordSubmitted"?: (event: CardManagerCustomEvent<void>) => void;
-        /**
-          * A list of ids that are currently selected
-         */
         "selectedFeaturesIds"?: number[];
-        /**
-          * boolean: When select feature from map message will shown
-         */
         "selectingFeatureFromMap"?: boolean;
-        /**
-          * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
-         */
         "zoomAndScrollToSelected"?: boolean;
     }
     interface ConsentManager {
