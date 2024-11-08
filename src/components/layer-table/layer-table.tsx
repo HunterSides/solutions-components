@@ -21,7 +21,7 @@ import { getLocaleComponentStrings } from "../../utils/locale";
 import { getFeatureLayerView, getLayerOrTable, goToSelection } from "../../utils/mapViewUtils";
 import { queryAllIds, queryAllOidsWithQueryFeatures, queryFeaturesByGlobalID } from "../../utils/queryUtils";
 import * as downloadUtils from "../../utils/downloadUtils";
-import { AppLayout, EditType, IColumnsInfo, IExportInfos, ILayerDef, IMapClick, IMapInfo, IToolInfo, IToolSizeInfo, TooltipPlacement } from "../../utils/interfaces";
+import { AppLayout, EditType, IColumnsInfo, IDeleteIds, IExportInfos, ILayerDef, IMapClick, IMapInfo, IToolInfo, IToolSizeInfo, TooltipPlacement } from "../../utils/interfaces";
 import "@esri/instant-apps-components/dist/components/instant-apps-social-share";
 import { LayerExpression } from "@esri/instant-apps-components";
 
@@ -199,11 +199,6 @@ export class LayerTable {
    * boolean: When true the select all will be displayed in an active state
    */
   @State() _selectAllActive = false;
-
-  /**
-   * boolean: When true the delete dialog will be shown
-   */
-  @State() _deleteDialogOpen = false;
 
   /**
    * boolean: When true the show/hide fields list is forced open
@@ -687,6 +682,11 @@ export class LayerTable {
   @Event() toggleFilter: EventEmitter<void>;
 
   /**
+   * Emitted on demand when when the delete dialog should be shown
+   */
+  @Event() showDelete: EventEmitter<IDeleteIds>;
+
+  /**
    * Scroll and zoom to the selected feature from the Features widget.
    *
    * @param evt CustomEvent the graphic for the current selection
@@ -872,15 +872,6 @@ export class LayerTable {
           }
         </calcite-shell>
         {this.createFilterModal && this._filterModal()}
-        <delete-dialog
-          id={"deleteDialogId"}
-          ids={this._getIds()}
-          layer={this._layer}
-          locale={this.locale}
-          onDeleteDialogClose={() => this._deleteDialogOpen = false}
-          open={this._deleteDialogOpen}
-          ref={(el) => this._deleteDialog = el}
-        />
       </Host>
     );
   }
@@ -1676,7 +1667,9 @@ export class LayerTable {
    *
    */
   protected _showDelete(): void {
-    this._deleteDialogOpen = true;
+    this.showDelete.emit({
+      ids: this._getIds()
+    })
   }
 
   /**
@@ -1800,24 +1793,14 @@ export class LayerTable {
     const _disabled = this._layer === undefined ? true : disabled;
     return (
       <div class="display-flex" id={this._getId(icon)}>
-        {icon === "trash" ? (
-          <delete-button
-            buttonType="action"
-            class="display-flex"
-            disabled={_disabled}
-            icon={icon}
-            id="solutions-delete"
-            ids={this._getIds()}
-            layer={this._layer}
-            locale={this.locale}
-          />
-        ) : (
+        {(
           <calcite-action
             appearance="solid"
+            compact={true}
             disabled={_disabled}
             id={icon}
             onClick={func}
-            text={label}
+            text=""
           >
             <calcite-button
               appearance="transparent"
@@ -1921,7 +1904,7 @@ export class LayerTable {
         } else {
           // https://github.com/Esri/solutions-components/issues/365
           this.selectedIds = ids.reverse();
-          this._tempSelectedIds = [...this.selectedIds];  
+          this._tempSelectedIds = [...this.selectedIds];
         }
       } else if (this._ctrlIsPressed) {
         this.selectedIds = ids.reverse();
