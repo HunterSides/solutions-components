@@ -4,10 +4,10 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, h, g as getElement } from './index-904bc599.js';
-import { c as connectLocalized, d as disconnectLocalized } from './locale-24516fec.js';
-import { u as updateMessages, c as connectMessages, s as setUpMessages, d as disconnectMessages } from './t9n-9a5d28cf.js';
+import { c as connectLocalized, d as disconnectLocalized } from './locale-95c595d5.js';
+import { u as updateMessages, c as connectMessages, s as setUpMessages, d as disconnectMessages } from './t9n-e5c4810f.js';
 import { c as createObserver } from './observers-c83631e8.js';
-import { A as slotChangeHasContent } from './dom-75c641a7.js';
+import { A as slotChangeHasContent } from './dom-540ebcea.js';
 import './key-e6b442de.js';
 import './browser-b67d8df6.js';
 import './guid-b0fb1de3.js';

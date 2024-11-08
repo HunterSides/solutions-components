@@ -64,7 +64,7 @@ export class SolutionVariables {
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: '38f7c43afdab2a241ef321d35b4bb591410c3672' }, h("div", { key: '88bb22a5697faff9616314ade4353dff3d2e5789' }, h("h4", { key: '352440e4c2efb4989d5df4838b08b4af89fe636e', class: "org-var-header" }, this._translations.solVariables)), h("div", { key: '70dcabb19ef0305b8f34fa33efa869f6e528fb15', class: "container-border" }, h("calcite-tree", { key: '002a05654d2f47f9be8fecf4fe4fb49a9cce72d3', id: "variable-label" }, this._renderHierarchy(this._solutionVariables)))));
+        return (h(Host, { key: 'cca8874a5e39928ad2ea31c585b6c9ce2fc75652' }, h("div", { key: '15469c9be1d7a7e779a50fe117d477d3c072ff45' }, h("h4", { key: 'c99ccc78db748d5472f95e71cad28b4e1d88125f', class: "org-var-header" }, this._translations.solVariables)), h("div", { key: 'eb097c5480d343d4337e61bb2c0a1ba1346eed54', class: "container-border" }, h("calcite-tree", { key: 'ecbc863fcb16f48dc6b6ec392438e50a237de1dc', id: "variable-label" }, this._renderHierarchy(this._solutionVariables)))));
     }
     //--------------------------------------------------------------------------
     //

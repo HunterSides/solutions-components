@@ -5,7 +5,7 @@
  */
 import { r as registerInstance, h, g as getElement, F as Fragment } from './index-904bc599.js';
 import { c as connectConditionalSlotComponent, d as disconnectConditionalSlotComponent } from './conditionalSlot-8a0b08ef.js';
-import { o as getSlotted } from './dom-75c641a7.js';
+import { o as getSlotted } from './dom-540ebcea.js';
 import './observers-c83631e8.js';
 import './browser-b67d8df6.js';
 import './guid-b0fb1de3.js';

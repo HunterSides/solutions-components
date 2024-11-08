@@ -8,11 +8,10 @@ import { g as getLocaleComponentStrings } from './locale.js';
 import { a as ELayoutMode } from './interfaces.js';
 import { g as getLayerOrTable } from './mapViewUtils.js';
 import { l as loadModules } from './loadModules.js';
-import { d as defineCustomElement$R } from './action.js';
-import { d as defineCustomElement$Q } from './action-bar.js';
-import { d as defineCustomElement$P } from './action-group.js';
-import { d as defineCustomElement$O } from './action-menu.js';
-import { d as defineCustomElement$N } from './alert.js';
+import { d as defineCustomElement$Q } from './action.js';
+import { d as defineCustomElement$P } from './action-bar.js';
+import { d as defineCustomElement$O } from './action-group.js';
+import { d as defineCustomElement$N } from './action-menu.js';
 import { d as defineCustomElement$M } from './block.js';
 import { d as defineCustomElement$L } from './button.js';
 import { d as defineCustomElement$K } from './checkbox.js';
@@ -848,7 +847,7 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["crowdsource-manager", "calcite-action", "calcite-action-bar", "calcite-action-group", "calcite-action-menu", "calcite-alert", "calcite-block", "calcite-button", "calcite-checkbox", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-date-picker", "calcite-date-picker-day", "calcite-date-picker-month", "calcite-date-picker-month-header", "calcite-dropdown", "calcite-dropdown-group", "calcite-dropdown-item", "calcite-filter", "calcite-flow-item", "calcite-graph", "calcite-handle", "calcite-icon", "calcite-input", "calcite-input-date-picker", "calcite-input-text", "calcite-label", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-option", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-select", "calcite-shell", "calcite-slider", "calcite-stack", "calcite-tooltip", "card-manager", "create-feature", "delete-button", "delete-dialog", "edit-card", "info-card", "instant-apps-filter-list", "map-card", "map-layer-picker", "map-picker"];
+    const components = ["crowdsource-manager", "calcite-action", "calcite-action-bar", "calcite-action-group", "calcite-action-menu", "calcite-block", "calcite-button", "calcite-checkbox", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-date-picker", "calcite-date-picker-day", "calcite-date-picker-month", "calcite-date-picker-month-header", "calcite-dropdown", "calcite-dropdown-group", "calcite-dropdown-item", "calcite-filter", "calcite-flow-item", "calcite-graph", "calcite-handle", "calcite-icon", "calcite-input", "calcite-input-date-picker", "calcite-input-text", "calcite-label", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-option", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-select", "calcite-shell", "calcite-slider", "calcite-stack", "calcite-tooltip", "card-manager", "create-feature", "delete-button", "delete-dialog", "edit-card", "info-card", "instant-apps-filter-list", "map-card", "map-layer-picker", "map-picker"];
     components.forEach(tagName => { switch (tagName) {
         case "crowdsource-manager":
             if (!customElements.get(tagName)) {
@@ -857,25 +856,20 @@ function defineCustomElement$1() {
             break;
         case "calcite-action":
             if (!customElements.get(tagName)) {
-                defineCustomElement$R();
+                defineCustomElement$Q();
             }
             break;
         case "calcite-action-bar":
             if (!customElements.get(tagName)) {
-                defineCustomElement$Q();
+                defineCustomElement$P();
             }
             break;
         case "calcite-action-group":
             if (!customElements.get(tagName)) {
-                defineCustomElement$P();
-            }
-            break;
-        case "calcite-action-menu":
-            if (!customElements.get(tagName)) {
                 defineCustomElement$O();
             }
             break;
-        case "calcite-alert":
+        case "calcite-action-menu":
             if (!customElements.get(tagName)) {
                 defineCustomElement$N();
             }

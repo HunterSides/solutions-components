@@ -5,7 +5,7 @@
  */
 import { r as registerInstance, c as createEvent, h, F as Fragment, g as getElement, H as Host } from './index-904bc599.js';
 import { g as getRoundRobinIndex } from './array-0e780f6f.js';
-import { t as toAriaBoolean, d as focusElement, s as slotChangeHasAssignedElement, e as slotChangeGetAssignedElements, f as focusFirstTabbable } from './dom-75c641a7.js';
+import { t as toAriaBoolean, d as focusElement, s as slotChangeHasAssignedElement, e as slotChangeGetAssignedElements, f as focusFirstTabbable } from './dom-540ebcea.js';
 import { g as guid } from './guid-b0fb1de3.js';
 import { i as isActivationKey } from './key-e6b442de.js';
 import { s as setUpLoadableComponent, a as setComponentLoaded, c as componentFocusable } from './loadable-7cb2fc6f.js';
@@ -13,9 +13,9 @@ import { a as activeAttr, C as CSS, I as ICONS, S as SLOTS } from './resources-2
 import { u as updateHostInteraction, I as InteractiveContainer } from './interactive-98ed6b6f.js';
 import { c as createObserver } from './observers-c83631e8.js';
 import { H as Heading } from './Heading-80b3be96.js';
-import { c as connectLocalized, d as disconnectLocalized } from './locale-24516fec.js';
-import { c as connectMessages, s as setUpMessages, d as disconnectMessages, u as updateMessages } from './t9n-9a5d28cf.js';
-import { d as defaultEndMenuPlacement } from './floating-ui-93b345b1.js';
+import { c as connectLocalized, d as disconnectLocalized } from './locale-95c595d5.js';
+import { c as connectMessages, s as setUpMessages, d as disconnectMessages, u as updateMessages } from './t9n-e5c4810f.js';
+import { d as defaultEndMenuPlacement } from './floating-ui-ea08505b.js';
 import { S as SLOTS$1, C as CSS$1, I as IDS, a as ICONS$1 } from './resources-35208c6c.js';
 import './resources-8e2ed936.js';
 import './browser-b67d8df6.js';

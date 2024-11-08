@@ -8,47 +8,44 @@ import { g as getLocaleComponentStrings } from './locale.js';
 import { l as loadModules } from './loadModules.js';
 import { g as getLayerOrTable, a as getAllLayers, d as getAllTables, e as getFeatureLayerView, h as highlightFeatures, b as getMapLayerHash } from './mapViewUtils.js';
 import { q as queryFeaturesByID } from './queryUtils.js';
-import { d as defineCustomElement$N } from './action.js';
-import { d as defineCustomElement$M } from './action-menu.js';
-import { d as defineCustomElement$L } from './alert.js';
-import { d as defineCustomElement$K } from './avatar.js';
-import { d as defineCustomElement$J } from './block.js';
-import { d as defineCustomElement$I } from './button.js';
-import { d as defineCustomElement$H } from './checkbox.js';
-import { d as defineCustomElement$G } from './chip.js';
-import { d as defineCustomElement$F } from './combobox.js';
-import { d as defineCustomElement$E } from './combobox-item.js';
-import { d as defineCustomElement$D } from './date-picker.js';
-import { d as defineCustomElement$C } from './date-picker-day.js';
-import { d as defineCustomElement$B } from './date-picker-month.js';
-import { d as defineCustomElement$A } from './date-picker-month-header.js';
-import { d as defineCustomElement$z } from './filter2.js';
-import { d as defineCustomElement$y } from './flow.js';
-import { d as defineCustomElement$x } from './flow-item.js';
-import { d as defineCustomElement$w } from './graph.js';
-import { d as defineCustomElement$v } from './handle.js';
-import { d as defineCustomElement$u } from './icon.js';
-import { d as defineCustomElement$t } from './input.js';
-import { d as defineCustomElement$s } from './input-date-picker.js';
-import { d as defineCustomElement$r } from './input-text.js';
-import { d as defineCustomElement$q } from './list.js';
-import { d as defineCustomElement$p } from './list-item.js';
-import { d as defineCustomElement$o } from './loader.js';
-import { d as defineCustomElement$n } from './modal.js';
-import { d as defineCustomElement$m } from './notice.js';
-import { d as defineCustomElement$l } from './pagination.js';
-import { d as defineCustomElement$k } from './panel.js';
-import { d as defineCustomElement$j } from './popover.js';
-import { d as defineCustomElement$i } from './progress.js';
-import { d as defineCustomElement$h } from './scrim.js';
-import { d as defineCustomElement$g } from './shell.js';
-import { d as defineCustomElement$f } from './slider.js';
-import { d as defineCustomElement$e } from './stack.js';
-import { d as defineCustomElement$d } from './tooltip.js';
-import { d as defineCustomElement$c } from './create-feature2.js';
-import { d as defineCustomElement$b } from './create-related-feature2.js';
-import { d as defineCustomElement$a } from './delete-button2.js';
-import { d as defineCustomElement$9 } from './delete-dialog2.js';
+import { d as defineCustomElement$K } from './action.js';
+import { d as defineCustomElement$J } from './action-menu.js';
+import { d as defineCustomElement$I } from './alert.js';
+import { d as defineCustomElement$H } from './avatar.js';
+import { d as defineCustomElement$G } from './block.js';
+import { d as defineCustomElement$F } from './button.js';
+import { d as defineCustomElement$E } from './checkbox.js';
+import { d as defineCustomElement$D } from './chip.js';
+import { d as defineCustomElement$C } from './combobox.js';
+import { d as defineCustomElement$B } from './combobox-item.js';
+import { d as defineCustomElement$A } from './date-picker.js';
+import { d as defineCustomElement$z } from './date-picker-day.js';
+import { d as defineCustomElement$y } from './date-picker-month.js';
+import { d as defineCustomElement$x } from './date-picker-month-header.js';
+import { d as defineCustomElement$w } from './filter2.js';
+import { d as defineCustomElement$v } from './flow.js';
+import { d as defineCustomElement$u } from './flow-item.js';
+import { d as defineCustomElement$t } from './graph.js';
+import { d as defineCustomElement$s } from './handle.js';
+import { d as defineCustomElement$r } from './icon.js';
+import { d as defineCustomElement$q } from './input.js';
+import { d as defineCustomElement$p } from './input-date-picker.js';
+import { d as defineCustomElement$o } from './input-text.js';
+import { d as defineCustomElement$n } from './list.js';
+import { d as defineCustomElement$m } from './list-item.js';
+import { d as defineCustomElement$l } from './loader.js';
+import { d as defineCustomElement$k } from './notice.js';
+import { d as defineCustomElement$j } from './pagination.js';
+import { d as defineCustomElement$i } from './panel.js';
+import { d as defineCustomElement$h } from './popover.js';
+import { d as defineCustomElement$g } from './progress.js';
+import { d as defineCustomElement$f } from './scrim.js';
+import { d as defineCustomElement$e } from './shell.js';
+import { d as defineCustomElement$d } from './slider.js';
+import { d as defineCustomElement$c } from './stack.js';
+import { d as defineCustomElement$b } from './tooltip.js';
+import { d as defineCustomElement$a } from './create-feature2.js';
+import { d as defineCustomElement$9 } from './create-related-feature2.js';
 import { d as defineCustomElement$8 } from './edit-card2.js';
 import { d as defineCustomElement$7 } from './feature-details2.js';
 import { d as defineCustomElement$6 } from './feature-list2.js';
@@ -1349,7 +1346,7 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["crowdsource-reporter", "calcite-action", "calcite-action-menu", "calcite-alert", "calcite-avatar", "calcite-block", "calcite-button", "calcite-checkbox", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-date-picker", "calcite-date-picker-day", "calcite-date-picker-month", "calcite-date-picker-month-header", "calcite-filter", "calcite-flow", "calcite-flow-item", "calcite-graph", "calcite-handle", "calcite-icon", "calcite-input", "calcite-input-date-picker", "calcite-input-text", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-pagination", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-shell", "calcite-slider", "calcite-stack", "calcite-tooltip", "create-feature", "create-related-feature", "delete-button", "delete-dialog", "edit-card", "feature-details", "feature-list", "info-card", "instant-apps-filter-list", "instant-apps-social-share", "layer-list"];
+    const components = ["crowdsource-reporter", "calcite-action", "calcite-action-menu", "calcite-alert", "calcite-avatar", "calcite-block", "calcite-button", "calcite-checkbox", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-date-picker", "calcite-date-picker-day", "calcite-date-picker-month", "calcite-date-picker-month-header", "calcite-filter", "calcite-flow", "calcite-flow-item", "calcite-graph", "calcite-handle", "calcite-icon", "calcite-input", "calcite-input-date-picker", "calcite-input-text", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-notice", "calcite-pagination", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-shell", "calcite-slider", "calcite-stack", "calcite-tooltip", "create-feature", "create-related-feature", "edit-card", "feature-details", "feature-list", "info-card", "instant-apps-filter-list", "instant-apps-social-share", "layer-list"];
     components.forEach(tagName => { switch (tagName) {
         case "crowdsource-reporter":
             if (!customElements.get(tagName)) {
@@ -1358,205 +1355,190 @@ function defineCustomElement$1() {
             break;
         case "calcite-action":
             if (!customElements.get(tagName)) {
-                defineCustomElement$N();
+                defineCustomElement$K();
             }
             break;
         case "calcite-action-menu":
             if (!customElements.get(tagName)) {
-                defineCustomElement$M();
+                defineCustomElement$J();
             }
             break;
         case "calcite-alert":
             if (!customElements.get(tagName)) {
-                defineCustomElement$L();
+                defineCustomElement$I();
             }
             break;
         case "calcite-avatar":
             if (!customElements.get(tagName)) {
-                defineCustomElement$K();
+                defineCustomElement$H();
             }
             break;
         case "calcite-block":
             if (!customElements.get(tagName)) {
-                defineCustomElement$J();
+                defineCustomElement$G();
             }
             break;
         case "calcite-button":
             if (!customElements.get(tagName)) {
-                defineCustomElement$I();
+                defineCustomElement$F();
             }
             break;
         case "calcite-checkbox":
             if (!customElements.get(tagName)) {
-                defineCustomElement$H();
+                defineCustomElement$E();
             }
             break;
         case "calcite-chip":
             if (!customElements.get(tagName)) {
-                defineCustomElement$G();
+                defineCustomElement$D();
             }
             break;
         case "calcite-combobox":
             if (!customElements.get(tagName)) {
-                defineCustomElement$F();
+                defineCustomElement$C();
             }
             break;
         case "calcite-combobox-item":
             if (!customElements.get(tagName)) {
-                defineCustomElement$E();
+                defineCustomElement$B();
             }
             break;
         case "calcite-date-picker":
             if (!customElements.get(tagName)) {
-                defineCustomElement$D();
+                defineCustomElement$A();
             }
             break;
         case "calcite-date-picker-day":
             if (!customElements.get(tagName)) {
-                defineCustomElement$C();
+                defineCustomElement$z();
             }
             break;
         case "calcite-date-picker-month":
             if (!customElements.get(tagName)) {
-                defineCustomElement$B();
+                defineCustomElement$y();
             }
             break;
         case "calcite-date-picker-month-header":
             if (!customElements.get(tagName)) {
-                defineCustomElement$A();
+                defineCustomElement$x();
             }
             break;
         case "calcite-filter":
             if (!customElements.get(tagName)) {
-                defineCustomElement$z();
+                defineCustomElement$w();
             }
             break;
         case "calcite-flow":
             if (!customElements.get(tagName)) {
-                defineCustomElement$y();
+                defineCustomElement$v();
             }
             break;
         case "calcite-flow-item":
             if (!customElements.get(tagName)) {
-                defineCustomElement$x();
+                defineCustomElement$u();
             }
             break;
         case "calcite-graph":
             if (!customElements.get(tagName)) {
-                defineCustomElement$w();
+                defineCustomElement$t();
             }
             break;
         case "calcite-handle":
             if (!customElements.get(tagName)) {
-                defineCustomElement$v();
+                defineCustomElement$s();
             }
             break;
         case "calcite-icon":
             if (!customElements.get(tagName)) {
-                defineCustomElement$u();
+                defineCustomElement$r();
             }
             break;
         case "calcite-input":
             if (!customElements.get(tagName)) {
-                defineCustomElement$t();
+                defineCustomElement$q();
             }
             break;
         case "calcite-input-date-picker":
             if (!customElements.get(tagName)) {
-                defineCustomElement$s();
+                defineCustomElement$p();
             }
             break;
         case "calcite-input-text":
             if (!customElements.get(tagName)) {
-                defineCustomElement$r();
+                defineCustomElement$o();
             }
             break;
         case "calcite-list":
             if (!customElements.get(tagName)) {
-                defineCustomElement$q();
+                defineCustomElement$n();
             }
             break;
         case "calcite-list-item":
             if (!customElements.get(tagName)) {
-                defineCustomElement$p();
+                defineCustomElement$m();
             }
             break;
         case "calcite-loader":
             if (!customElements.get(tagName)) {
-                defineCustomElement$o();
-            }
-            break;
-        case "calcite-modal":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$n();
+                defineCustomElement$l();
             }
             break;
         case "calcite-notice":
             if (!customElements.get(tagName)) {
-                defineCustomElement$m();
+                defineCustomElement$k();
             }
             break;
         case "calcite-pagination":
             if (!customElements.get(tagName)) {
-                defineCustomElement$l();
+                defineCustomElement$j();
             }
             break;
         case "calcite-panel":
             if (!customElements.get(tagName)) {
-                defineCustomElement$k();
+                defineCustomElement$i();
             }
             break;
         case "calcite-popover":
             if (!customElements.get(tagName)) {
-                defineCustomElement$j();
+                defineCustomElement$h();
             }
             break;
         case "calcite-progress":
             if (!customElements.get(tagName)) {
-                defineCustomElement$i();
+                defineCustomElement$g();
             }
             break;
         case "calcite-scrim":
             if (!customElements.get(tagName)) {
-                defineCustomElement$h();
+                defineCustomElement$f();
             }
             break;
         case "calcite-shell":
             if (!customElements.get(tagName)) {
-                defineCustomElement$g();
+                defineCustomElement$e();
             }
             break;
         case "calcite-slider":
             if (!customElements.get(tagName)) {
-                defineCustomElement$f();
+                defineCustomElement$d();
             }
             break;
         case "calcite-stack":
             if (!customElements.get(tagName)) {
-                defineCustomElement$e();
+                defineCustomElement$c();
             }
             break;
         case "calcite-tooltip":
             if (!customElements.get(tagName)) {
-                defineCustomElement$d();
+                defineCustomElement$b();
             }
             break;
         case "create-feature":
             if (!customElements.get(tagName)) {
-                defineCustomElement$c();
-            }
-            break;
-        case "create-related-feature":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "delete-button":
-            if (!customElements.get(tagName)) {
                 defineCustomElement$a();
             }
             break;
-        case "delete-dialog":
+        case "create-related-feature":
             if (!customElements.get(tagName)) {
                 defineCustomElement$9();
             }

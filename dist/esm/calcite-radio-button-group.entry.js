@@ -5,7 +5,7 @@
  */
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-904bc599.js';
 import { c as createObserver } from './observers-c83631e8.js';
-import { t as toAriaBoolean } from './dom-75c641a7.js';
+import { t as toAriaBoolean } from './dom-540ebcea.js';
 import { s as setUpLoadableComponent, a as setComponentLoaded, c as componentFocusable } from './loadable-7cb2fc6f.js';
 import { V as Validation } from './Validation-cf136c56.js';
 import './browser-b67d8df6.js';

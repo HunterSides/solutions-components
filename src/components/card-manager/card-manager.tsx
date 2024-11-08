@@ -1,22 +1,4 @@
-/** @license
- * Copyright 2022 Esri
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *    http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 import { Component, Element, Host, h, Listen, Prop, State, Event, EventEmitter } from "@stencil/core";
-import CardManager_T9n from "../../assets/t9n/card-manager/resources.json";
-import { getLocaleComponentStrings } from "../../utils/locale";
 import { queryFeaturesByID } from "../../utils/queryUtils";
 import { getLayerOrTable } from "../../utils/mapViewUtils";
 
@@ -57,8 +39,6 @@ export class CardManager {
 
   @State() _showSubmitBtn = false;
 
-  @State() _translations: typeof CardManager_T9n;
-
   protected _isFeatureCreated: boolean = false;
 
   protected _createFeature: HTMLCreateFeatureElement;
@@ -93,19 +73,20 @@ export class CardManager {
   }
 
   async componentWillLoad(): Promise<void> {
-    await this._getTranslations();
     if (this.selectedFeaturesIds?.length > 0) {
       this._graphics = await this._getFeaturesByIds(this.selectedFeaturesIds);
     }
   }
 
   render() {
+
+    console.log(`this._showSubmitBtn: ${this._showSubmitBtn}`)
+
     const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
     const createFeatureClass = this._graphics?.length === 0 && this._showCreateFeatureComponent ? "" : "display-none";
     const messageClass = this._graphics?.length > 0 || this._showCreateFeatureComponent ? "display-none" : "";
-    const isTable = this.layer?.isTable;
-    const heading = isTable ? this._translations.createRecord : this._translations.createFeature;
-    const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? this._translations.selectFeaturesFromMapToStart : this._translations.selectFeaturesToStart
+    const heading = "createFeature";
+    const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? "selectFeaturesFromMapToStart" : "selectFeaturesToStart"
     const showCreateFeatureOrRecordBtn = this.enableCreateFeatures && this.layer?.capabilities?.operations?.supportsAdd;
     return (
       <Host>
@@ -113,11 +94,8 @@ export class CardManager {
           <calcite-shell class={"position-relative " + featuresClass}>
             <div class="position-static z-index-500">
               <info-card
-                enableEditGeometry={this.enableEditGeometry}
                 graphics={this._graphics}
                 isLoading={this._cardLoading}
-                isMobile={this.isMobile}
-                locale={this.locale}
                 mapView={this.mapView}
               />
             </div>
@@ -135,7 +113,7 @@ export class CardManager {
                   onClick={() => this._createFeatureBtnClicked()}
                   slot="footer"
                   width="full">
-                  {isTable ? this._translations.createRecord : this._translations.createFeature}
+                  {"createFeature"}
                 </calcite-button>}
               </calcite-panel>
             </calcite-flow-item>
@@ -159,7 +137,7 @@ export class CardManager {
                   onClick={() => void this._createFeature.submit()}
                   slot="footer"
                   width="full">
-                  {this._translations.create}
+                  {"create"}
                 </calcite-button>}
               </calcite-panel>
             </calcite-flow-item>
@@ -221,10 +199,5 @@ export class CardManager {
     setTimeout(() => {
       this._showCreateFeatureComponent = true;
     }, 50);
-  }
-
-  protected async _getTranslations(): Promise<void> {
-    const messages = await getLocaleComponentStrings(this.el);
-    this._translations = messages[0] as typeof CardManager_T9n;
   }
 }

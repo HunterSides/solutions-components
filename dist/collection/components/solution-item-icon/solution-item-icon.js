@@ -40,7 +40,7 @@ export class SolutionItemIcon {
      * Renders the component.
      */
     render() {
-        return h("div", { key: '71626851df2c187ab6263937ce8777ee63bdcbb3', title: this.type }, h("img", { key: 'e7ef09bb90681d838fde168e37167ddf74609576', class: "item-type-icon item-type-icon-margin", height: "16", src: this._getIconUrl(this.type, this.typeKeywords), width: "16" }));
+        return h("div", { key: 'a934cc08c62988125e34f883a1659f42039e7216', title: this.type }, h("img", { key: '03b91de6bf71e5cc6497bf667febb92fd3f62de2', class: "item-type-icon item-type-icon-margin", height: "16", src: this._getIconUrl(this.type, this.typeKeywords), width: "16" }));
     }
     //--------------------------------------------------------------------------
     //

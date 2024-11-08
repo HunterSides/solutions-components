@@ -161,16 +161,8 @@ graph TD;
   card-manager --> calcite-action
   card-manager --> create-feature
   info-card --> calcite-shell
-  info-card --> calcite-loader
   info-card --> calcite-button
-  info-card --> delete-button
-  info-card --> calcite-tooltip
-  info-card --> calcite-action
   info-card --> edit-card
-  info-card --> calcite-alert
-  info-card --> calcite-panel
-  calcite-alert --> calcite-icon
-  calcite-alert --> calcite-chip
   calcite-flow-item --> calcite-action
   calcite-flow-item --> calcite-panel
   create-feature --> calcite-notice

@@ -6,21 +6,21 @@
 import { h, r as registerInstance, c as createEvent, H as Host, g as getElement } from './index-904bc599.js';
 import { d as calciteSize48 } from './core-6a3c13ac.js';
 import { f as filter, e as escapeRegExp } from './filter-c0066fe2.js';
-import { D as getElementWidth, E as getTextWidth, t as toAriaBoolean } from './dom-75c641a7.js';
-import { a as defaultMenuPlacement, f as filterValidFlipPlacements, c as connectFloatingUI, r as reposition, b as disconnectFloatingUI, F as FloatingCSS } from './floating-ui-93b345b1.js';
-import { s as submitForm, c as connectForm, a as afterConnectDefaultValueSet, d as disconnectForm, H as HiddenFormInputSlot } from './form-d45062d8.js';
+import { D as getElementWidth, E as getTextWidth, t as toAriaBoolean } from './dom-540ebcea.js';
+import { a as defaultMenuPlacement, f as filterValidFlipPlacements, c as connectFloatingUI, r as reposition, b as disconnectFloatingUI, F as FloatingCSS } from './floating-ui-ea08505b.js';
+import { s as submitForm, c as connectForm, a as afterConnectDefaultValueSet, d as disconnectForm, H as HiddenFormInputSlot } from './form-690d992f.js';
 import { g as guid } from './guid-b0fb1de3.js';
 import { u as updateHostInteraction, I as InteractiveContainer } from './interactive-98ed6b6f.js';
-import { c as connectLabel, d as disconnectLabel, g as getLabelText } from './label-272c5973.js';
+import { c as connectLabel, d as disconnectLabel, g as getLabelText } from './label-e2861f0b.js';
 import { b as componentLoaded, c as componentFocusable, s as setUpLoadableComponent, a as setComponentLoaded } from './loadable-7cb2fc6f.js';
-import { c as connectLocalized, d as disconnectLocalized } from './locale-24516fec.js';
+import { c as connectLocalized, d as disconnectLocalized } from './locale-95c595d5.js';
 import { c as createObserver } from './observers-c83631e8.js';
-import { o as onToggleOpenCloseComponent } from './openCloseComponent-f642bffd.js';
+import { o as onToggleOpenCloseComponent } from './openCloseComponent-d5c70e6e.js';
 import { D as DEBOUNCE } from './resources-8e2ed936.js';
-import { c as connectMessages, s as setUpMessages, d as disconnectMessages, u as updateMessages } from './t9n-9a5d28cf.js';
+import { c as connectMessages, s as setUpMessages, d as disconnectMessages, u as updateMessages } from './t9n-e5c4810f.js';
 import { g as getIconScale, c as componentOnReady } from './component-83541c88.js';
 import { V as Validation } from './Validation-cf136c56.js';
-import { i as isSingleLike, h as hasActiveChildren, C as CSS$1, b as ComboboxChildSelector, c as getLabel, d as getItemAncestors, e as getItemChildren, f as ComboboxItem, j as ComboboxItemGroup, I as IDS } from './utils-b5a6dbcd.js';
+import { i as isSingleLike, h as hasActiveChildren, C as CSS$1, b as ComboboxChildSelector, c as getLabel, d as getItemAncestors, e as getItemChildren, f as ComboboxItem, j as ComboboxItemGroup, I as IDS } from './utils-204c748a.js';
 import { d as debounce } from './debounce-6e9ade8c.js';
 import { C as CSS$2 } from './resources-c1a8d628.js';
 import { g as getLocaleComponentStrings } from './locale-73a5dc26.js';
@@ -1351,7 +1351,7 @@ const MapLayerPicker = class {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: 'be02280f9926af61ba3de0d8534a860e105d6ee1' }, h("div", { key: '7d4249d04ae2721caa9937f13b2f5638736580c1', class: "map-layer-picker-container", style: style }, h("div", { key: '07e0f841ab4831c6002f9d8959133367acc02099', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: 'b39b36de829c2a67b73f793cfd831b79e764c4c9' }, h("div", { key: 'ab8d80bdec0552fa216ec15dffbd86de6461d318', class: "map-layer-picker-container", style: style }, h("div", { key: '4d8a50d72df1a20a1715a9fab0ec9c7bc50ca057', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));

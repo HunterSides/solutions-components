@@ -122,7 +122,7 @@ const SolutionItemAccordion = class {
      * Renders the component.
      */
     render() {
-        return (index.h(index.Host, { key: 'a978580fe8735f8cd574e44136c371cd6a9c3811' }, this._getAccordion()));
+        return (index.h(index.Host, { key: 'c15651df73accfbabe36ee1352fdf29da081516f' }, this._getAccordion()));
     }
     //--------------------------------------------------------------------------
     //

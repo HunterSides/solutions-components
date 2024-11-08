@@ -7,7 +7,7 @@ import { r as registerInstance, c as createEvent, h, g as getElement } from './i
 import { u as updateHostInteraction, I as InteractiveContainer } from './interactive-98ed6b6f.js';
 import { c as createObserver } from './observers-c83631e8.js';
 import { d as disconnectSortableComponent, c as connectSortableComponent } from './sortableComponent-7f184466.js';
-import { d as focusElement } from './dom-75c641a7.js';
+import { d as focusElement } from './dom-540ebcea.js';
 import './browser-b67d8df6.js';
 import './guid-b0fb1de3.js';
 import './resources-8e2ed936.js';

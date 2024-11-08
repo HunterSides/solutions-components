@@ -1,7 +1,5 @@
-import { Component, Element, Event, EventEmitter, Host, h, Prop, State, Watch } from "@stencil/core";
+import { Component, Element, Event, EventEmitter, Host, h, Prop, Watch } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
-import EditCard_T9n from "../../assets/t9n/edit-card/resources.json"
-import { getLocaleComponentStrings } from "../../utils/locale";
 import { getAllLayers } from "../../utils/mapViewUtils";
 
 @Component({
@@ -15,15 +13,11 @@ export class EditCard {
 
   @Prop({ mutable: true }) graphics: __esri.Graphic[];
 
-  @Prop() locale: string;
-
   @Prop() mapView: __esri.MapView;
 
   @Prop({ mutable: true }) open = false;
 
   @Prop() graphicIndex = 0;
-
-  @State() _translations: typeof EditCard_T9n;
 
   protected Editor: typeof import("esri/widgets/Editor");
 
@@ -32,8 +26,6 @@ export class EditCard {
   protected _layer: __esri.FeatureLayer | __esri.SubtypeSublayer;
 
   protected _editContainer: HTMLDivElement;
-
-  protected reactiveUtils: typeof import("esri/core/reactiveUtils");
 
   @Watch("graphics")
   async graphicsWatchHandler(): Promise<void> {
@@ -51,7 +43,31 @@ export class EditCard {
   async openWatchHandler(v: boolean): Promise<void> {
     console.log("openWatchHandler")
     if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
-      await this._initEditorWidget();
+      if (this.mapView && this.graphics && this.graphics.length > 0 && this.graphics[0]) {
+        if (this._editor) {
+          this._editor.destroy();
+        }
+        const container = document.createElement("div");
+        const layers = await getAllLayers(this.mapView)
+        const layerInfos = layers.map(layer => {
+          return {
+            layer,
+            geometryUpdatesEnabled: true
+          } as __esri.LayerInfo
+        });
+        this._editor = new this.Editor({
+          allowedWorkflows: "update",
+          view: this.mapView,
+          layerInfos,
+          visibleElements: {
+            snappingControls: false
+          },
+          container
+        });
+
+        // had issues with destroy before adding like this
+        this._editContainer.appendChild(container);
+      }
       if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
         void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
       }
@@ -65,14 +81,10 @@ export class EditCard {
 
   async componentWillLoad(): Promise<void> {
     console.log("componentWillLoad")
-    const [Editor, reactiveUtils] = await loadModules([
-      "esri/widgets/Editor",
-      "esri/core/reactiveUtils"
+    const [Editor] = await loadModules([
+      "esri/widgets/Editor"
     ]);
     this.Editor = Editor;
-    this.reactiveUtils = reactiveUtils;
-    const messages = await getLocaleComponentStrings(this.el);
-    this._translations = messages[0] as typeof EditCard_T9n;
   }
 
   render() {
@@ -90,36 +102,6 @@ export class EditCard {
         </div>
       </Host>
     );
-  }
-
-  protected async _initEditorWidget(): Promise<void> {
-    console.log("_initEditorWidget")
-
-    if (this.mapView && this.graphics && this.graphics.length > 0 && this.graphics[0]) {
-      if (this._editor) {
-        this._editor.destroy();
-      }
-      const container = document.createElement("div");
-      const layers = await getAllLayers(this.mapView)
-      const layerInfos = layers.map(layer => {
-        return {
-          layer,
-          geometryUpdatesEnabled: true
-        } as __esri.LayerInfo
-      });
-      this._editor = new this.Editor({
-        allowedWorkflows: "update",
-        view: this.mapView,
-        layerInfos,
-        visibleElements: {
-          snappingControls: false
-        },
-        container
-      });
-
-      // had issues with destroy before adding like this
-      this._editContainer.appendChild(container);
-    }
   }
 
   protected async _closeEdit(

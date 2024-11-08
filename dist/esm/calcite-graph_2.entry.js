@@ -6,13 +6,13 @@
 import { r as registerInstance, f as forceUpdate, h, g as getElement, c as createEvent, H as Host } from './index-904bc599.js';
 import { g as guid } from './guid-b0fb1de3.js';
 import { c as createObserver } from './observers-c83631e8.js';
-import { i as isPrimaryPointerButton, r as intersects } from './dom-75c641a7.js';
-import { c as connectForm, d as disconnectForm, a as afterConnectDefaultValueSet, H as HiddenFormInputSlot } from './form-d45062d8.js';
+import { i as isPrimaryPointerButton, r as intersects } from './dom-540ebcea.js';
+import { c as connectForm, d as disconnectForm, a as afterConnectDefaultValueSet, H as HiddenFormInputSlot } from './form-690d992f.js';
 import { u as updateHostInteraction, I as InteractiveContainer } from './interactive-98ed6b6f.js';
 import { i as isActivationKey } from './key-e6b442de.js';
-import { c as connectLabel, d as disconnectLabel, g as getLabelText } from './label-272c5973.js';
+import { c as connectLabel, d as disconnectLabel, g as getLabelText } from './label-e2861f0b.js';
 import { s as setUpLoadableComponent, a as setComponentLoaded, c as componentFocusable } from './loadable-7cb2fc6f.js';
-import { n as numberStringFormatter, c as connectLocalized, d as disconnectLocalized, B as BigDecimal } from './locale-24516fec.js';
+import { n as numberStringFormatter, c as connectLocalized, d as disconnectLocalized, B as BigDecimal } from './locale-95c595d5.js';
 import { d as decimalPlaces, c as clamp } from './math-d7c8823c.js';
 import './browser-b67d8df6.js';
 import './resources-8e2ed936.js';

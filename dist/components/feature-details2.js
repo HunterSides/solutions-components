@@ -6,31 +6,26 @@
 import { proxyCustomElement, HTMLElement, createEvent, h } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules.js';
 import { d as getAllTables } from './mapViewUtils.js';
-import { d as defineCustomElement$s } from './action.js';
-import { d as defineCustomElement$r } from './action-menu.js';
-import { d as defineCustomElement$q } from './alert.js';
-import { d as defineCustomElement$p } from './avatar.js';
-import { d as defineCustomElement$o } from './button.js';
-import { d as defineCustomElement$n } from './chip.js';
-import { d as defineCustomElement$m } from './filter2.js';
-import { d as defineCustomElement$l } from './handle.js';
-import { d as defineCustomElement$k } from './icon.js';
-import { d as defineCustomElement$j } from './input.js';
-import { d as defineCustomElement$i } from './list.js';
-import { d as defineCustomElement$h } from './list-item.js';
-import { d as defineCustomElement$g } from './loader.js';
-import { d as defineCustomElement$f } from './modal.js';
-import { d as defineCustomElement$e } from './notice.js';
-import { d as defineCustomElement$d } from './pagination.js';
-import { d as defineCustomElement$c } from './panel.js';
-import { d as defineCustomElement$b } from './popover.js';
-import { d as defineCustomElement$a } from './progress.js';
-import { d as defineCustomElement$9 } from './scrim.js';
-import { d as defineCustomElement$8 } from './shell.js';
-import { d as defineCustomElement$7 } from './stack.js';
-import { d as defineCustomElement$6 } from './tooltip.js';
-import { d as defineCustomElement$5 } from './delete-button2.js';
-import { d as defineCustomElement$4 } from './delete-dialog2.js';
+import { d as defineCustomElement$n } from './action.js';
+import { d as defineCustomElement$m } from './action-menu.js';
+import { d as defineCustomElement$l } from './avatar.js';
+import { d as defineCustomElement$k } from './button.js';
+import { d as defineCustomElement$j } from './filter2.js';
+import { d as defineCustomElement$i } from './handle.js';
+import { d as defineCustomElement$h } from './icon.js';
+import { d as defineCustomElement$g } from './input.js';
+import { d as defineCustomElement$f } from './list.js';
+import { d as defineCustomElement$e } from './list-item.js';
+import { d as defineCustomElement$d } from './loader.js';
+import { d as defineCustomElement$c } from './notice.js';
+import { d as defineCustomElement$b } from './pagination.js';
+import { d as defineCustomElement$a } from './panel.js';
+import { d as defineCustomElement$9 } from './popover.js';
+import { d as defineCustomElement$8 } from './progress.js';
+import { d as defineCustomElement$7 } from './scrim.js';
+import { d as defineCustomElement$6 } from './shell.js';
+import { d as defineCustomElement$5 } from './stack.js';
+import { d as defineCustomElement$4 } from './tooltip.js';
 import { d as defineCustomElement$3 } from './edit-card2.js';
 import { d as defineCustomElement$2 } from './feature-list2.js';
 import { d as defineCustomElement$1 } from './info-card2.js';
@@ -505,7 +500,7 @@ function defineCustomElement() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["feature-details", "calcite-action", "calcite-action-menu", "calcite-alert", "calcite-avatar", "calcite-button", "calcite-chip", "calcite-filter", "calcite-handle", "calcite-icon", "calcite-input", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-pagination", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-shell", "calcite-stack", "calcite-tooltip", "delete-button", "delete-dialog", "edit-card", "feature-list", "info-card"];
+    const components = ["feature-details", "calcite-action", "calcite-action-menu", "calcite-avatar", "calcite-button", "calcite-filter", "calcite-handle", "calcite-icon", "calcite-input", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-notice", "calcite-pagination", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-shell", "calcite-stack", "calcite-tooltip", "edit-card", "feature-list", "info-card"];
     components.forEach(tagName => { switch (tagName) {
         case "feature-details":
             if (!customElements.get(tagName)) {
@@ -514,125 +509,100 @@ function defineCustomElement() {
             break;
         case "calcite-action":
             if (!customElements.get(tagName)) {
-                defineCustomElement$s();
+                defineCustomElement$n();
             }
             break;
         case "calcite-action-menu":
             if (!customElements.get(tagName)) {
-                defineCustomElement$r();
-            }
-            break;
-        case "calcite-alert":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$q();
+                defineCustomElement$m();
             }
             break;
         case "calcite-avatar":
             if (!customElements.get(tagName)) {
-                defineCustomElement$p();
+                defineCustomElement$l();
             }
             break;
         case "calcite-button":
             if (!customElements.get(tagName)) {
-                defineCustomElement$o();
-            }
-            break;
-        case "calcite-chip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$n();
+                defineCustomElement$k();
             }
             break;
         case "calcite-filter":
             if (!customElements.get(tagName)) {
-                defineCustomElement$m();
+                defineCustomElement$j();
             }
             break;
         case "calcite-handle":
             if (!customElements.get(tagName)) {
-                defineCustomElement$l();
+                defineCustomElement$i();
             }
             break;
         case "calcite-icon":
             if (!customElements.get(tagName)) {
-                defineCustomElement$k();
+                defineCustomElement$h();
             }
             break;
         case "calcite-input":
             if (!customElements.get(tagName)) {
-                defineCustomElement$j();
+                defineCustomElement$g();
             }
             break;
         case "calcite-list":
             if (!customElements.get(tagName)) {
-                defineCustomElement$i();
+                defineCustomElement$f();
             }
             break;
         case "calcite-list-item":
             if (!customElements.get(tagName)) {
-                defineCustomElement$h();
+                defineCustomElement$e();
             }
             break;
         case "calcite-loader":
             if (!customElements.get(tagName)) {
-                defineCustomElement$g();
-            }
-            break;
-        case "calcite-modal":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$f();
+                defineCustomElement$d();
             }
             break;
         case "calcite-notice":
             if (!customElements.get(tagName)) {
-                defineCustomElement$e();
+                defineCustomElement$c();
             }
             break;
         case "calcite-pagination":
             if (!customElements.get(tagName)) {
-                defineCustomElement$d();
+                defineCustomElement$b();
             }
             break;
         case "calcite-panel":
             if (!customElements.get(tagName)) {
-                defineCustomElement$c();
+                defineCustomElement$a();
             }
             break;
         case "calcite-popover":
             if (!customElements.get(tagName)) {
-                defineCustomElement$b();
+                defineCustomElement$9();
             }
             break;
         case "calcite-progress":
             if (!customElements.get(tagName)) {
-                defineCustomElement$a();
+                defineCustomElement$8();
             }
             break;
         case "calcite-scrim":
             if (!customElements.get(tagName)) {
-                defineCustomElement$9();
+                defineCustomElement$7();
             }
             break;
         case "calcite-shell":
             if (!customElements.get(tagName)) {
-                defineCustomElement$8();
+                defineCustomElement$6();
             }
             break;
         case "calcite-stack":
             if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-tooltip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "delete-button":
-            if (!customElements.get(tagName)) {
                 defineCustomElement$5();
             }
             break;
-        case "delete-dialog":
+        case "calcite-tooltip":
             if (!customElements.get(tagName)) {
                 defineCustomElement$4();
             }

@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-904bc599.js';
-import { b as focusElementInGroup, t as toAriaBoolean } from './dom-75c641a7.js';
+import { b as focusElementInGroup, t as toAriaBoolean } from './dom-540ebcea.js';
 import { i as isActivationKey } from './key-e6b442de.js';
 import { u as updateHostInteraction, I as InteractiveContainer } from './interactive-98ed6b6f.js';
 import { g as getIconScale } from './component-83541c88.js';

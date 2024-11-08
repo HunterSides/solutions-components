@@ -5,13 +5,13 @@
  */
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-904bc599.js';
 import { c as commonjsGlobal } from './_commonjsHelpers-089957fe.js';
-import { t as toAriaBoolean, f as focusFirstTabbable } from './dom-75c641a7.js';
-import { c as connectFocusTrap, d as deactivateFocusTrap, u as updateFocusTrapElements, a as activateFocusTrap } from './focusTrapComponent-35b3348c.js';
+import { t as toAriaBoolean, f as focusFirstTabbable } from './dom-540ebcea.js';
+import { c as connectFocusTrap, d as deactivateFocusTrap, u as updateFocusTrapElements, a as activateFocusTrap } from './focusTrapComponent-3c9e78dc.js';
 import { s as setUpLoadableComponent, a as setComponentLoaded, c as componentFocusable } from './loadable-7cb2fc6f.js';
 import { c as createObserver } from './observers-c83631e8.js';
-import { o as onToggleOpenCloseComponent } from './openCloseComponent-f642bffd.js';
-import { c as connectLocalized, d as disconnectLocalized } from './locale-24516fec.js';
-import { s as setUpMessages, c as connectMessages, d as disconnectMessages, u as updateMessages } from './t9n-9a5d28cf.js';
+import { o as onToggleOpenCloseComponent } from './openCloseComponent-d5c70e6e.js';
+import { c as connectLocalized, d as disconnectLocalized } from './locale-95c595d5.js';
+import { s as setUpMessages, c as connectMessages, d as disconnectMessages, u as updateMessages } from './t9n-e5c4810f.js';
 import { c as componentOnReady } from './component-83541c88.js';
 import { S as SLOTS$1 } from './resources-35208c6c.js';
 import './guid-b0fb1de3.js';

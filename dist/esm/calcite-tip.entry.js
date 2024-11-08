@@ -5,9 +5,9 @@
  */
 import { r as registerInstance, c as createEvent, h, F as Fragment, g as getElement } from './index-904bc599.js';
 import { c as connectConditionalSlotComponent, d as disconnectConditionalSlotComponent } from './conditionalSlot-8a0b08ef.js';
-import { o as getSlotted } from './dom-75c641a7.js';
-import { c as connectLocalized, d as disconnectLocalized } from './locale-24516fec.js';
-import { u as updateMessages, c as connectMessages, s as setUpMessages, d as disconnectMessages } from './t9n-9a5d28cf.js';
+import { o as getSlotted } from './dom-540ebcea.js';
+import { c as connectLocalized, d as disconnectLocalized } from './locale-95c595d5.js';
+import { u as updateMessages, c as connectMessages, s as setUpMessages, d as disconnectMessages } from './t9n-e5c4810f.js';
 import { H as Heading, c as constrainHeadingLevel } from './Heading-80b3be96.js';
 import { l as logger } from './logger-f75712ce.js';
 import './observers-c83631e8.js';

@@ -6,7 +6,7 @@
 import { r as registerInstance, c as createEvent, h, g as getElement } from './index-904bc599.js';
 import { u as updateHostInteraction, I as InteractiveContainer } from './interactive-98ed6b6f.js';
 import { c as createObserver } from './observers-c83631e8.js';
-import { b as focusElementInGroup } from './dom-75c641a7.js';
+import { b as focusElementInGroup } from './dom-540ebcea.js';
 import './browser-b67d8df6.js';
 import './guid-b0fb1de3.js';
 import './resources-8e2ed936.js';

@@ -17,15 +17,8 @@ const observers = require('./observers-18d87cb5.js');
 const component = require('./component-5d190962.js');
 const t9n = require('./t9n-ed5c03a7.js');
 const browser = require('./browser-333a21c5.js');
-const floatingUi = require('./floating-ui-0f85d59c.js');
-const focusTrapComponent = require('./focusTrapComponent-b19fd5d5.js');
-const openCloseComponent = require('./openCloseComponent-3c540d25.js');
-const Heading = require('./Heading-a3e36113.js');
-const FloatingArrow = require('./FloatingArrow-91a71a80.js');
-const key = require('./key-47c9469a.js');
 require('./resources-18f799c7.js');
-require('./debounce-7f1e04d6.js');
-require('./config-e76d9931.js');
+require('./key-47c9469a.js');
 
 /*!
  * All material copyright ESRI, All Rights Reserved, unless otherwise specified.
@@ -193,391 +186,116 @@ Action.style = CalciteActionStyle0;
  * See https://github.com/Esri/calcite-design-system/blob/dev/LICENSE.md for details.
  * v2.13.0
  */
-class PopoverManager {
-    constructor() {
-        // --------------------------------------------------------------------------
-        //
-        //  Private Properties
-        //
-        // --------------------------------------------------------------------------
-        this.registeredElements = new Map();
-        this.registeredElementCount = 0;
-        // --------------------------------------------------------------------------
-        //
-        //  Private Methods
-        //
-        // --------------------------------------------------------------------------
-        this.queryPopover = (composedPath) => {
-            const { registeredElements } = this;
-            const registeredElement = composedPath.find((pathEl) => registeredElements.has(pathEl));
-            return registeredElements.get(registeredElement);
-        };
-        this.togglePopovers = (event) => {
-            const composedPath = event.composedPath();
-            const togglePopover = this.queryPopover(composedPath);
-            if (togglePopover && !togglePopover.triggerDisabled) {
-                togglePopover.open = !togglePopover.open;
-            }
-            Array.from(this.registeredElements.values())
-                .filter((popover) => popover !== togglePopover && popover.autoClose && popover.open && !composedPath.includes(popover))
-                .forEach((popover) => (popover.open = false));
-        };
-        this.keyDownHandler = (event) => {
-            if (event.defaultPrevented) {
-                return;
-            }
-            if (event.key === "Escape") {
-                this.closeAllPopovers();
-            }
-            else if (key.isActivationKey(event.key)) {
-                this.togglePopovers(event);
-            }
-        };
-        this.clickHandler = (event) => {
-            if (dom.isKeyboardTriggeredClick(event)) {
-                return;
-            }
-            this.togglePopovers(event);
-        };
-    }
-    // --------------------------------------------------------------------------
-    //
-    //  Public Methods
-    //
-    // --------------------------------------------------------------------------
-    registerElement(referenceEl, popover) {
-        this.registeredElementCount++;
-        this.registeredElements.set(referenceEl, popover);
-        if (this.registeredElementCount === 1) {
-            this.addListeners();
-        }
-    }
-    unregisterElement(referenceEl) {
-        if (this.registeredElements.delete(referenceEl)) {
-            this.registeredElementCount--;
-        }
-        if (this.registeredElementCount === 0) {
-            this.removeListeners();
-        }
-    }
-    closeAllPopovers() {
-        Array.from(this.registeredElements.values()).forEach((popover) => (popover.open = false));
-    }
-    addListeners() {
-        window.addEventListener("click", this.clickHandler);
-        window.addEventListener("keydown", this.keyDownHandler);
-    }
-    removeListeners() {
-        window.removeEventListener("click", this.clickHandler);
-        window.removeEventListener("keydown", this.keyDownHandler);
-    }
-}
-
-/*!
- * All material copyright ESRI, All Rights Reserved, unless otherwise specified.
- * See https://github.com/Esri/calcite-design-system/blob/dev/LICENSE.md for details.
- * v2.13.0
- */
 const CSS = {
-    container: "container",
-    imageContainer: "image-container",
-    closeButtonContainer: "close-button-container",
-    closeButton: "close-button",
-    content: "content",
-    hasHeader: "has-header",
-    header: "header",
-    headerContainer: "headerContainer",
-    headerContent: "header-content",
-    heading: "heading",
+    loader: "loader",
+    loaderParts: "loader__svgs",
+    loaderPart: "loader__svg",
+    loaderPartId: (partId) => `${CSS.loaderPart}--${partId}`,
+    loaderText: "loader__text",
+    loaderPercentage: "loader__percentage",
 };
-const defaultPopoverPlacement = "auto";
-const ARIA_CONTROLS = "aria-controls";
-const ARIA_EXPANDED = "aria-expanded";
 
-const popoverCss = ":host{--calcite-floating-ui-z-index:var(--calcite-popover-z-index, var(--calcite-z-index-popup));display:block;position:absolute;z-index:var(--calcite-floating-ui-z-index)}.calcite-floating-ui-anim{position:relative;transition:var(--calcite-floating-ui-transition);transition-property:inset, left, opacity;opacity:0;box-shadow:0 0 16px 0 rgba(0, 0, 0, 0.16);z-index:var(--calcite-z-index);border-radius:0.25rem}:host([data-placement^=bottom]) .calcite-floating-ui-anim{inset-block-start:-5px}:host([data-placement^=top]) .calcite-floating-ui-anim{inset-block-start:5px}:host([data-placement^=left]) .calcite-floating-ui-anim{left:5px}:host([data-placement^=right]) .calcite-floating-ui-anim{left:-5px}:host([data-placement]) .calcite-floating-ui-anim--active{opacity:1;inset-block:0;left:0}:host([calcite-hydrated-hidden]){visibility:hidden !important;pointer-events:none}.calcite-floating-ui-arrow{pointer-events:none;position:absolute;z-index:calc(var(--calcite-z-index) * -1);fill:var(--calcite-color-foreground-1)}.calcite-floating-ui-arrow__stroke{stroke:var(--calcite-color-border-3)}:host([scale=s]) .heading{padding-inline:0.75rem;padding-block:0.5rem;font-size:var(--calcite-font-size--1);line-height:1.375}:host([scale=m]) .heading{padding-inline:1rem;padding-block:0.75rem;font-size:var(--calcite-font-size-0);line-height:1.375}:host([scale=l]) .heading{padding-inline:1.25rem;padding-block:1rem;font-size:var(--calcite-font-size-1);line-height:1.375}:host{pointer-events:none}:host([open]){pointer-events:initial}.calcite-floating-ui-anim{border-width:1px;border-style:solid;background-color:var(--calcite-popover-background-color, var(--calcite-color-foreground-1));border-color:var(--calcite-popover-border-color, var(--calcite-color-border-3));border-radius:var(--calcite-popover-corner-radius, var(--calcite-corner-radius-round))}.calcite-floating-ui-arrow{fill:var(--calcite-popover-background-color, var(--calcite-color-foreground-1))}.calcite-floating-ui-arrow__stroke{stroke:var(--calcite-popover-border-color, var(--calcite-color-border-3))}.header{display:flex;flex:1 1 auto;align-items:stretch;justify-content:flex-start;border-width:0px;border-block-end-width:1px;border-style:solid;border-block-end-color:var(--calcite-popover-border-color, var(--calcite-color-border-3))}.heading{margin:0px;display:block;flex:1 1 auto;align-self:center;white-space:normal;font-weight:var(--calcite-font-weight-medium);word-wrap:break-word;word-break:break-word;color:var(--calcite-popover-text-color, var(--calcite-color-text-1))}.headerContainer{position:relative;display:flex;block-size:100%;flex-direction:row;flex-wrap:nowrap;border-radius:0.25rem;color:var(--calcite-popover-text-color, var(--calcite-color-text-1))}.headerContainer.has-header{flex-direction:column}.content{display:flex;block-size:100%;inline-size:100%;flex-direction:column;flex-wrap:nowrap;align-self:center;word-wrap:break-word;word-break:break-word}.close-button-container{display:flex;overflow:hidden;flex:0 0 auto;border-start-end-radius:var(--calcite-popover-corner-radius, var(--calcite-corner-radius-round));border-end-end-radius:var(--calcite-popover-corner-radius, var(--calcite-corner-radius-round));--calcite-action-corner-radius-start-end:var(--calcite-popover-corner-radius, var(--calcite-corner-radius-sharp));--calcite-action-corner-radius-end-end:var(--calcite-popover-corner-radius, var(--calcite-corner-radius-sharp))}::slotted(calcite-panel),::slotted(calcite-flow){block-size:100%}:host([hidden]){display:none}[hidden]{display:none}";
-const CalcitePopoverStyle0 = popoverCss;
+const loaderCss = "@charset \"UTF-8\";@media (prefers-reduced-motion: reduce){:root{--calcite-internal-duration-factor:0}}:host{position:relative;margin-inline:auto;display:none;align-items:center;justify-content:center;opacity:1;min-block-size:var(--calcite-loader-size);font-size:var(--calcite-loader-font-size);stroke:var(--calcite-color-brand);stroke-width:3;fill:none;transform:scale(1, 1);animation:loader-color-shift calc(var(--calcite-internal-animation-timing-slow) / var(--calcite-internal-duration-factor) * 2 / var(--calcite-internal-duration-factor)) alternate-reverse infinite linear;padding-block:var(--calcite-loader-padding, 4rem);will-change:contents}:host([scale=s]){--calcite-loader-font-size:var(--calcite-font-size--3);--calcite-loader-size:2rem;--calcite-loader-size-inline:0.75rem;--calcite-internal-loader-value-line-height:0.625rem}:host([scale=m]){--calcite-loader-font-size:var(--calcite-font-size-0);--calcite-loader-size:4rem;--calcite-loader-size-inline:1rem;--calcite-internal-loader-value-line-height:1.375rem}:host([scale=l]){--calcite-loader-font-size:var(--calcite-font-size-2);--calcite-loader-size:6rem;--calcite-loader-size-inline:1.5rem;--calcite-internal-loader-value-line-height:1.71875rem}:host([no-padding]){padding-block:0px}:host{display:flex}.loader__text{display:block;text-align:center;font-size:var(--calcite-font-size--2);line-height:1rem;color:var(--calcite-color-text-1);margin-block-start:calc(var(--calcite-loader-size) + 1.5rem)}.loader__percentage{display:block;text-align:center;color:var(--calcite-color-text-1);font-size:var(--calcite-loader-font-size);inline-size:var(--calcite-loader-size);line-height:var(--calcite-internal-loader-value-line-height);align-self:center}.loader__svgs{position:absolute;overflow:visible;opacity:1;inline-size:var(--calcite-loader-size);block-size:var(--calcite-loader-size);inset-inline-start:50%;margin-inline-start:calc(var(--calcite-loader-size) / 2 * -1);animation-iteration-count:infinite;animation-timing-function:linear;animation-duration:calc(var(--calcite-internal-animation-timing-slow) / var(--calcite-internal-duration-factor) * 6.66 / var(--calcite-internal-duration-factor));animation-name:loader-clockwise;display:flex}.loader__svg{position:absolute;inset-block-start:0px;transform-origin:center;overflow:visible;inset-inline-start:0;inline-size:var(--calcite-loader-size);block-size:var(--calcite-loader-size);animation-iteration-count:infinite;animation-timing-function:linear}.loader__svg--1{animation-name:loader-offset-1}.loader__svg--2{animation-name:loader-offset-2}.loader__svg--3{animation-name:loader-offset-3}:host([type=determinate]),:host([type=determinate-value]){animation:none;stroke:var(--calcite-color-border-3)}:host([type=determinate]) .loader__svgs,:host([type=determinate-value]) .loader__svgs{animation:none}:host([type=determinate]) .loader__svg--3,:host([type=determinate-value]) .loader__svg--3{animation:none;stroke:var(--calcite-color-brand);stroke-dasharray:150.79632;transform:rotate(-90deg);transition:all var(--calcite-internal-animation-timing-fast) linear}:host([inline]){position:relative;margin:0px;animation:none;stroke:currentColor;stroke-width:2;padding-block:0px;block-size:var(--calcite-loader-size-inline);min-block-size:var(--calcite-loader-size-inline);inline-size:var(--calcite-loader-size-inline);margin-inline-end:calc(var(--calcite-loader-size-inline) * 0.5);vertical-align:calc(var(--calcite-loader-size-inline) * -1 * 0.2)}:host([inline]) .loader__svgs{inset-block-start:0px;margin:0px;inset-inline-start:0;inline-size:var(--calcite-loader-size-inline);block-size:var(--calcite-loader-size-inline)}:host([inline]) .loader__svg{inline-size:var(--calcite-loader-size-inline);block-size:var(--calcite-loader-size-inline)}:host([complete]){opacity:0;transform:scale(0.75, 0.75);transform-origin:center;transition:opacity var(--calcite-internal-animation-timing-medium) linear 1000ms, transform var(--calcite-internal-animation-timing-medium) linear 1000ms}:host([complete]) .loader__svgs{opacity:0;transform:scale(0.75, 0.75);transform-origin:center;transition:opacity calc(180ms * var(--calcite-internal-duration-factor)) linear 800ms, transform calc(180ms * var(--calcite-internal-duration-factor)) linear 800ms}:host([complete]) .loader__percentage{color:var(--calcite-color-brand);transform:scale(1.05, 1.05);transform-origin:center;transition:color var(--calcite-internal-animation-timing-medium) linear, transform var(--calcite-internal-animation-timing-medium) linear}.loader__svg--1{stroke-dasharray:27.9252444444 139.6262222222;animation-duration:calc(var(--calcite-internal-animation-timing-slow) / var(--calcite-internal-duration-factor) * 4.8 / var(--calcite-internal-duration-factor))}@keyframes loader-offset-1{0%{stroke-dasharray:27.9252444444 251.3272;stroke-dashoffset:0}50%{stroke-dasharray:139.6262222222 139.6262222222;stroke-dashoffset:-83.7757333333}100%{stroke-dasharray:27.9252444444 251.3272;stroke-dashoffset:-279.2524444444}}.loader__svg--2{stroke-dasharray:55.8504888889 139.6262222222;animation-duration:calc(var(--calcite-internal-animation-timing-slow) / var(--calcite-internal-duration-factor) * 6.4 / var(--calcite-internal-duration-factor))}@keyframes loader-offset-2{0%{stroke-dasharray:55.8504888889 223.4019555556;stroke-dashoffset:0}50%{stroke-dasharray:139.6262222222 139.6262222222;stroke-dashoffset:-97.7383555556}100%{stroke-dasharray:55.8504888889 223.4019555556;stroke-dashoffset:-279.2524444444}}.loader__svg--3{stroke-dasharray:13.9626222222 139.6262222222;animation-duration:calc(var(--calcite-internal-animation-timing-slow) / var(--calcite-internal-duration-factor) * 7.734 / var(--calcite-internal-duration-factor))}@keyframes loader-offset-3{0%{stroke-dasharray:13.9626222222 265.2898222222;stroke-dashoffset:0}50%{stroke-dasharray:139.6262222222 139.6262222222;stroke-dashoffset:-76.7944222222}100%{stroke-dasharray:13.9626222222 265.2898222222;stroke-dashoffset:-279.2524444444}}@keyframes loader-color-shift{0%{stroke:var(--calcite-color-brand)}33%{stroke:var(--calcite-color-brand-press)}66%{stroke:var(--calcite-color-brand-hover)}100%{stroke:var(--calcite-color-brand)}}@keyframes loader-clockwise{100%{transform:rotate(360deg)}}:host([hidden]){display:none}[hidden]{display:none}";
+const CalciteLoaderStyle0 = loaderCss;
 
-const manager = new PopoverManager();
-const Popover = class {
+const Loader = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.calcitePopoverBeforeClose = index.createEvent(this, "calcitePopoverBeforeClose", 6);
-        this.calcitePopoverClose = index.createEvent(this, "calcitePopoverClose", 6);
-        this.calcitePopoverBeforeOpen = index.createEvent(this, "calcitePopoverBeforeOpen", 6);
-        this.calcitePopoverOpen = index.createEvent(this, "calcitePopoverOpen", 6);
-        this.mutationObserver = observers.createObserver("mutation", () => this.updateFocusTrapElements());
-        this.guid = `calcite-popover-${guid.guid()}`;
-        this.openTransitionProp = "opacity";
-        this.hasLoaded = false;
-        // --------------------------------------------------------------------------
-        //
-        //  Private Methods
-        //
-        // --------------------------------------------------------------------------
-        this.setTransitionEl = (el) => {
-            this.transitionEl = el;
-        };
-        this.setFilteredPlacements = () => {
-            const { el, flipPlacements } = this;
-            this.filteredFlipPlacements = flipPlacements
-                ? floatingUi.filterValidFlipPlacements(flipPlacements, el)
-                : null;
-        };
-        this.setUpReferenceElement = (warn = true) => {
-            this.removeReferences();
-            this.effectiveReferenceElement = this.getReferenceElement();
-            floatingUi.connectFloatingUI(this, this.effectiveReferenceElement, this.el);
-            const { el, referenceElement, effectiveReferenceElement } = this;
-            if (warn && referenceElement && !effectiveReferenceElement) {
-                console.warn(`${el.tagName}: reference-element id "${referenceElement}" was not found.`, {
-                    el,
-                });
+        this.formatValue = () => {
+            if (this.type !== "determinate-value") {
+                return `${this.value}`;
             }
-            this.addReferences();
+            return this.formatter.format(this.value / 100);
         };
-        this.getId = () => {
-            return this.el.id || this.guid;
-        };
-        this.setExpandedAttr = () => {
-            const { effectiveReferenceElement, open } = this;
-            if (!effectiveReferenceElement) {
-                return;
-            }
-            if ("setAttribute" in effectiveReferenceElement) {
-                effectiveReferenceElement.setAttribute(ARIA_EXPANDED, dom.toAriaBoolean(open));
-            }
-        };
-        this.addReferences = () => {
-            const { effectiveReferenceElement } = this;
-            if (!effectiveReferenceElement) {
-                return;
-            }
-            const id = this.getId();
-            if ("setAttribute" in effectiveReferenceElement) {
-                effectiveReferenceElement.setAttribute(ARIA_CONTROLS, id);
-            }
-            manager.registerElement(effectiveReferenceElement, this.el);
-            this.setExpandedAttr();
-        };
-        this.removeReferences = () => {
-            const { effectiveReferenceElement } = this;
-            if (!effectiveReferenceElement) {
-                return;
-            }
-            if ("removeAttribute" in effectiveReferenceElement) {
-                effectiveReferenceElement.removeAttribute(ARIA_CONTROLS);
-                effectiveReferenceElement.removeAttribute(ARIA_EXPANDED);
-            }
-            manager.unregisterElement(effectiveReferenceElement);
-        };
-        this.hide = () => {
-            this.open = false;
-        };
-        this.storeArrowEl = (el) => {
-            this.arrowEl = el;
-            this.reposition(true);
-        };
-        this.autoClose = false;
-        this.closable = false;
-        this.flipDisabled = false;
-        this.focusTrapDisabled = false;
-        this.pointerDisabled = false;
-        this.flipPlacements = undefined;
-        this.heading = undefined;
-        this.headingLevel = undefined;
+        this.complete = false;
+        this.inline = false;
         this.label = undefined;
-        this.messageOverrides = undefined;
-        this.messages = undefined;
-        this.offsetDistance = floatingUi.defaultOffsetDistance;
-        this.offsetSkidding = 0;
-        this.open = false;
-        this.overlayPositioning = "absolute";
-        this.placement = defaultPopoverPlacement;
-        this.referenceElement = undefined;
         this.scale = "m";
-        this.triggerDisabled = false;
+        this.type = "indeterminate";
+        this.value = 0;
+        this.text = "";
         this.effectiveLocale = "";
-        this.floatingLayout = "vertical";
-        this.effectiveReferenceElement = undefined;
-        this.defaultMessages = undefined;
     }
-    handleFocusTrapDisabled(focusTrapDisabled) {
-        if (!this.open) {
-            return;
-        }
-        focusTrapDisabled ? focusTrapComponent.deactivateFocusTrap(this) : focusTrapComponent.activateFocusTrap(this);
+    valueChangeHandler() {
+        this.complete = this.type.startsWith("determinate") && this.value === 100;
     }
-    flipPlacementsHandler() {
-        this.setFilteredPlacements();
-        this.reposition(true);
-    }
-    onMessagesChange() {
-        /* wired up by t9n util */
-    }
-    offsetDistanceOffsetHandler() {
-        this.reposition(true);
-    }
-    offsetSkiddingHandler() {
-        this.reposition(true);
-    }
-    openHandler() {
-        openCloseComponent.onToggleOpenCloseComponent(this);
-        this.reposition(true);
-        this.setExpandedAttr();
-    }
-    overlayPositioningHandler() {
-        this.reposition(true);
-    }
-    placementHandler() {
-        this.reposition(true);
-    }
-    referenceElementHandler() {
-        this.setUpReferenceElement();
-        this.reposition(true);
-    }
-    effectiveLocaleChange() {
-        t9n.updateMessages(this, this.effectiveLocale);
-    }
-    // --------------------------------------------------------------------------
+    //--------------------------------------------------------------------------
     //
     //  Lifecycle
     //
-    // --------------------------------------------------------------------------
+    //--------------------------------------------------------------------------
     connectedCallback() {
-        this.mutationObserver?.observe(this.el, { childList: true, subtree: true });
-        this.setFilteredPlacements();
         locale.connectLocalized(this);
-        t9n.connectMessages(this);
-        focusTrapComponent.connectFocusTrap(this);
-        // we set up the ref element in the next frame to ensure PopoverManager
-        // event handlers are invoked after connect (mainly for `components` output target)
-        requestAnimationFrame(() => this.setUpReferenceElement(this.hasLoaded));
-    }
-    async componentWillLoad() {
-        await t9n.setUpMessages(this);
-        loadable.setUpLoadableComponent(this);
-    }
-    componentDidLoad() {
-        loadable.setComponentLoaded(this);
-        if (this.referenceElement && !this.effectiveReferenceElement) {
-            this.setUpReferenceElement();
-        }
-        if (this.open) {
-            openCloseComponent.onToggleOpenCloseComponent(this);
-        }
-        this.hasLoaded = true;
+        this.updateFormatter();
     }
     disconnectedCallback() {
-        this.mutationObserver?.disconnect();
-        this.removeReferences();
         locale.disconnectLocalized(this);
-        t9n.disconnectMessages(this);
-        floatingUi.disconnectFloatingUI(this, this.effectiveReferenceElement, this.el);
-        focusTrapComponent.deactivateFocusTrap(this);
     }
-    // --------------------------------------------------------------------------
-    //
-    //  Public Methods
-    //
-    // --------------------------------------------------------------------------
-    /**
-     * Updates the position of the component.
-     *
-     * @param delayed
-     */
-    async reposition(delayed = false) {
-        const { el, effectiveReferenceElement, placement, overlayPositioning, flipDisabled, filteredFlipPlacements, offsetDistance, offsetSkidding, arrowEl, } = this;
-        return floatingUi.reposition(this, {
-            floatingEl: el,
-            referenceEl: effectiveReferenceElement,
-            overlayPositioning,
-            placement,
-            flipDisabled,
-            flipPlacements: filteredFlipPlacements,
-            offsetDistance,
-            offsetSkidding,
-            arrowEl,
-            type: "popover",
-        }, delayed);
-    }
-    /**
-     * Sets focus on the component's first focusable element.
-     */
-    async setFocus() {
-        await loadable.componentFocusable(this);
-        index.forceUpdate(this.el);
-        dom.focusFirstTabbable(this.el);
-    }
-    /**
-     * Updates the element(s) that are used within the focus-trap of the component.
-     */
-    async updateFocusTrapElements() {
-        focusTrapComponent.updateFocusTrapElements(this);
-    }
-    getReferenceElement() {
-        const { referenceElement, el } = this;
-        return ((typeof referenceElement === "string"
-            ? dom.queryElementRoots(el, { id: referenceElement })
-            : referenceElement) || null);
-    }
-    onBeforeOpen() {
-        this.calcitePopoverBeforeOpen.emit();
-    }
-    onOpen() {
-        this.calcitePopoverOpen.emit();
-        focusTrapComponent.activateFocusTrap(this);
-    }
-    onBeforeClose() {
-        this.calcitePopoverBeforeClose.emit();
-    }
-    onClose() {
-        this.calcitePopoverClose.emit();
-        focusTrapComponent.deactivateFocusTrap(this);
-    }
-    // --------------------------------------------------------------------------
-    //
-    //  Render Methods
-    //
-    // --------------------------------------------------------------------------
-    renderCloseButton() {
-        const { messages, closable } = this;
-        return closable ? (index.h("div", { class: CSS.closeButtonContainer, key: CSS.closeButtonContainer }, index.h("calcite-action", { appearance: "transparent", class: CSS.closeButton, onClick: this.hide, ref: (closeButtonEl) => (this.closeButtonEl = closeButtonEl), scale: this.scale, text: messages.close }, index.h("calcite-icon", { icon: "x", scale: component.getIconScale(this.scale) })))) : null;
-    }
-    renderHeader() {
-        const { heading, headingLevel } = this;
-        const headingNode = heading ? (index.h(Heading.Heading, { class: CSS.heading, level: headingLevel }, heading)) : null;
-        return headingNode ? (index.h("div", { class: CSS.header, key: CSS.header }, headingNode, this.renderCloseButton())) : null;
+    componentWillLoad() {
+        requestAnimationFrame(() => this.valueChangeHandler());
     }
     render() {
-        const { effectiveReferenceElement, heading, label, open, pointerDisabled, floatingLayout } = this;
-        const displayed = effectiveReferenceElement && open;
-        const hidden = !displayed;
-        const arrowNode = !pointerDisabled ? (index.h(FloatingArrow.FloatingArrow, { floatingLayout: floatingLayout, key: "floating-arrow", ref: this.storeArrowEl })) : null;
-        return (index.h(index.Host, { key: 'a563d48090d6e6c0c138023e169667834f657c4c', "aria-hidden": dom.toAriaBoolean(hidden), "aria-label": label, "aria-live": "polite", "calcite-hydrated-hidden": hidden, id: this.getId(), role: "dialog" }, index.h("div", { key: '73053dbdce2cfc68fcd42667089d611e81010955', class: {
-                [CSS.container]: true,
-                [floatingUi.FloatingCSS.animation]: true,
-                [floatingUi.FloatingCSS.animationActive]: displayed,
-            }, ref: this.setTransitionEl }, arrowNode, index.h("div", { key: '1fbcd45ee42b10a67881ced74db2db051231c94d', class: {
-                [CSS.hasHeader]: !!heading,
-                [CSS.headerContainer]: true,
-            } }, this.renderHeader(), index.h("div", { key: '522abe801b98787863aac14d990b948d2d286156', class: CSS.content }, index.h("slot", { key: '022a8f690288acdbac4ec1b3eccf807ffe382d5d' })), !heading ? this.renderCloseButton() : null))));
+        const { el, inline, label, scale, text, type, value } = this;
+        const id = el.id || guid.guid();
+        const radiusRatio = 0.45;
+        const size = inline ? this.getInlineSize(scale) : this.getSize(scale);
+        const radius = size * radiusRatio;
+        const viewbox = `0 0 ${size} ${size}`;
+        const isDeterminate = type.startsWith("determinate");
+        const circumference = 2 * radius * Math.PI;
+        const progress = (value / 100) * circumference;
+        const remaining = circumference - progress;
+        const valueNow = Math.floor(value);
+        const determinateStyle = { "stroke-dasharray": `${progress} ${remaining}` };
+        return (index.h(index.Host, { key: '8272bdfae9fff51b19ed8fa66197eb93b53feb4c', "aria-label": label, "aria-valuemax": isDeterminate ? "100" : undefined, "aria-valuemin": isDeterminate ? "0" : undefined, "aria-valuenow": isDeterminate ? valueNow.toString() : undefined, id: id, role: "progressbar" }, index.h("div", { key: '3d410c178af39bb57cc478bdd06c0392f6ba71a3', class: CSS.loaderParts }, [1, 2, 3].map((index$1) => (index.h("svg", { "aria-hidden": "true", class: {
+                [CSS.loaderPart]: true,
+                [CSS.loaderPartId(index$1)]: true,
+            }, key: index$1, style: isDeterminate && index$1 === 3 ? determinateStyle : undefined, viewBox: viewbox }, index.h("circle", { cx: size / 2, cy: size / 2, r: radius })))), isDeterminate && index.h("div", { key: '4ccc633930dee031bf769908d712df39e0677bbb', class: CSS.loaderPercentage }, this.formatValue())), text && index.h("div", { key: '6d0d51988bdfafee2a19faed9e14d3bda06d79b5', class: CSS.loaderText }, text)));
     }
-    static get assetsDirs() { return ["assets"]; }
+    formatterPropsChange() {
+        this.updateFormatter();
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Private Methods
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Return the proper sizes based on the scale property
+     *
+     * @param scale
+     */
+    getSize(scale) {
+        return {
+            s: 32,
+            m: 56,
+            l: 80,
+        }[scale];
+    }
+    getInlineSize(scale) {
+        return {
+            s: 12,
+            m: 16,
+            l: 20,
+        }[scale];
+    }
+    updateFormatter() {
+        if (this.type !== "determinate-value" ||
+            this.formatter?.resolvedOptions().locale === this.effectiveLocale) {
+            return;
+        }
+        this.formatter = new Intl.NumberFormat(this.effectiveLocale, {
+            style: "percent",
+        });
+    }
     get el() { return index.getElement(this); }
     static get watchers() { return {
-        "focusTrapDisabled": ["handleFocusTrapDisabled"],
-        "flipPlacements": ["flipPlacementsHandler"],
-        "messageOverrides": ["onMessagesChange"],
-        "offsetDistance": ["offsetDistanceOffsetHandler"],
-        "offsetSkidding": ["offsetSkiddingHandler"],
-        "open": ["openHandler"],
-        "overlayPositioning": ["overlayPositioningHandler"],
-        "placement": ["placementHandler"],
-        "referenceElement": ["referenceElementHandler"],
-        "effectiveLocale": ["effectiveLocaleChange"]
+        "value": ["valueChangeHandler"],
+        "effectiveLocale": ["formatterPropsChange"],
+        "type": ["formatterPropsChange"]
     }; }
 };
-Popover.style = CalcitePopoverStyle0;
+Loader.style = CalciteLoaderStyle0;
 
 exports.calcite_action = Action;
-exports.calcite_popover = Popover;
+exports.calcite_loader = Loader;

@@ -1,19 +1,3 @@
-/** @license
- * Copyright 2022 Esri
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *    http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 import { Component, Element, Host, h, Listen, Prop, State, VNode, Watch, Event, EventEmitter, Fragment } from "@stencil/core";
 import CrowdsourceManager_T9n from "../../assets/t9n/crowdsource-manager/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
@@ -28,40 +12,15 @@ import { loadModules } from "../../utils/loadModules";
   shadow: false,
 })
 export class CrowdsourceManager {
-  //--------------------------------------------------------------------------
-  //
-  //  Host element access
-  //
-  //--------------------------------------------------------------------------
+
   @Element() el: HTMLCrowdsourceManagerElement;
 
-  //--------------------------------------------------------------------------
-  //
-  //  Properties (public)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * AppLayout: The type of layout the application should use.
-   * Valid values: "mapView" or "tableView" or "splitView"
-   */
   @Prop({ mutable: true }) appLayout: AppLayout;
 
-  /**
-   * Array of objects containing proxy information for premium platform services.
-   */
   @Prop() appProxies: any;
 
-  /**
-   * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-   */
   @Prop() basemapConfig: IBasemapConfig;
 
-  /**
-   * boolean: When true a cover page has been enabled in the consuming application.
-   * Also when true a floating button will be shown in the lower right of the window that
-   * will emit an event when clicked that the consuming application can respond to that will open the cover page.
-   */
   @Prop() coverPageEnabled: boolean;
 
   protected async _initModules(): Promise<void> {
@@ -71,334 +30,126 @@ export class CrowdsourceManager {
     this.reactiveUtils = reactiveUtils;
   }
 
-  /**
-   * string: custom notification text to display in the card manager
-   */
   @Prop() customInfoText: string;
 
-  /**
-   * string: default layout the application should use
-   */
   @Prop() defaultAppLayout: AppLayout;
 
-  /**
-   * string: default center point values for the map
-   * ; delimited x;y pair
-   */
   @Prop() defaultCenter = "";
 
-  /**
-   * string: Global ID of the feature to select
-   */
   @Prop() defaultGlobalId = "";
 
-  /**
-   * string: when provided this layer ID will be used when the app loads
-   */
   @Prop() defaultLayer = "";
 
-  /**
-   * string: default zoom level
-   */
   @Prop() defaultLevel = "";
 
-  /**
-   * string: Object ID of feature to select
-   */
   @Prop() defaultOid = "";
 
-  /**
-   * string: Item ID of the web map that should be selected by default
-   */
   @Prop() defaultWebmap = "";
 
-  /**
-   * boolean: When true a introduction window has been enabled in the consuming application.
-   * Also when true a floating button will be shown in the lower right of the window that
-   * will emit an event when clicked that the consuming application can respond to that will open the introduction window.
-   */
   @Prop() introductionWindowEnabled = false;
 
-  /**
-   * boolean: when true the layer table will auto refresh the data
-   */
   @Prop() enableAutoRefresh = false;
 
-  /**
-   * boolean: when true the basemap widget will be available
-   */
   @Prop() enableBasemap = true;
 
-  /**
-   * boolean: when true the layer table will support drag/drop of columns to adjust order
-   */
   @Prop() enableColumnReorder = true;
 
-  /**
-   * boolean: when true the export to csv button will be available
-   */
   @Prop() enableCSV = true;
 
-  /**
-   * boolean: when true the fullscreen widget will be available
-   */
   @Prop() enableFloorFilter = true;
 
-  /**
-   * boolean: when true the fullscreen widget will be available
-   */
   @Prop() enableFullscreen = true;
 
-  /**
-   * boolean: when true the home widget will be available
-   */
   @Prop() enableHome = true;
 
-  /**
-   * boolean: when true the legend widget will be available
-   */
   @Prop() enableLegend = true;
 
-  /**
-   * boolean: when true the search widget will be available
-   */
   @Prop() enableSearch = true;
 
-  /**
-   * boolean: when true the share widget will be available
-   */
   @Prop() enableShare = false;
 
-  /**
-   * boolean: when true the zoom widget will be available
-   */
   @Prop() enableZoom = true;
 
-  /**
-   * string: Locale to use for translation of stings in the UI
-   */
   @Prop() locale: string;
 
-  /**
-   * IMapInfo[]: array of map infos (name and id)
-   */
   @Prop() mapInfos: IMapInfo[] = [];
 
-  /**
-   * boolean: When true only editable layers that support the update capability will be available
-   */
   @Prop() onlyShowUpdatableLayers = true;
 
-  /**
-   * string: The background color to apply to the popup header
-   */
   @Prop() popupHeaderColor: string;
 
-  /**
-   * string: The color that will be displayed on hover when expanding the popup header
-   */
   @Prop() popupHeaderHoverColor: string;
 
-  /**
-   * string: The font color that will be displayed on hover when expanding the popup header
-   */
   @Prop() popupHeaderHoverTextColor: string;
 
-  /**
-   * string: The font color to apply to the popup header
-   */
   @Prop() popupHeaderTextColor: string;
 
-  /**
-   * ISearchConfiguration: Configuration details for the Search widget
-   */
   @Prop() searchConfiguration: ISearchConfiguration;
 
-  /**
-   * boolean: When true the share options will include embed option
-   */
   @Prop() shareIncludeEmbed: boolean;
 
-  /**
-   * boolean: When true the share options will include social media sharing
-   */
   @Prop() shareIncludeSocial: boolean;
 
-  /**
-   * boolean: when true the table will be sorted by objectid in descending order by default
-   */
   @Prop() showNewestFirst = true;
 
-  /**
-   * theme: "light" | "dark" theme to be used
-   */
   @Prop() theme: theme = "light";
 
-  /**
-   * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
-   */
   @Prop() zoomAndScrollToSelected = false;
 
-  /**
-   * number: default scale to zoom to when zooming to a single point feature
-   */
   @Prop() zoomToScale: number;
 
-  //--------------------------------------------------------------------------
-  //
-  //  State (internal)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * boolean: when true the users can have the option to create features
-   */
   @State() _enableCreateFeatures = true;
 
-  /**
-   * When true the mobile footer will be hidden
-   */
   @State() _hideFooter = false;
 
-  /**
-   * When true the table will be hidden
-   */
   @State() _hideTable = false;
 
-  /**
-   * When true the component will render an optimized view for mobile devices
-   */
   @State() _isMobile = false;
 
-  /**
-   * When true the component will render an optimized view for mobile devices
-   */
   @State() _isPortraitMobile = false;
 
-  /**
-   * Contains the translations for this component.
-   * All UI strings should be defined here.
-   */
   @State() _translations: typeof CrowdsourceManager_T9n;
 
-  /**
-   * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-   */
   @State() _layer: __esri.FeatureLayer;
 
-  /**
-   * Controls the layout of the application
-   */
   @State() _layoutMode: ELayoutMode = ELayoutMode.GRID;
 
-  /**
-   * IMapInfo: The current map info stores configuration details
-   */
   @State() _mapInfo: IMapInfo;
 
-  /**
-   * Stores the current map view
-   */
   @State() _mapView: __esri.MapView;
 
-  /**
-   * Controls the layout of the application
-   */
   @State() _panelOpen = true;
 
-  /**
-   * Number of selected features in the table
-   */
   @State() _numSelected = 0;
 
-  /**
-   * boolean: When true the filter component will be displayed
-   */
   @State() _filterOpen = false;
 
-  /**
-   * boolean: When true information header will be displayed
-   */
   @State() _showInformationHeader = true;
 
-  /**
-   * boolean: list of layer ids
-   */
   @State() _layerIds: string[];
 
-  //--------------------------------------------------------------------------
-  //
-  //  Properties (protected)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * boolean: When true the default appLayout has been applied and should no longer override
-   */
   protected _defaultAppLayoutHonored = false;
 
-  /**
-   * boolean: When true the map view will be set after render due to popup obstructing the view
-   * MapView.when is not fired when mapView is not currently visible
-   */
   protected _defaultCenterHonored = false;
 
-  /**
-   * boolean: When true the map view will be set after render due to popup obstructing the view
-   * MapView.when is not fired when mapView is not currently visible
-   */
   protected _defaultLevelHonored = false;
 
-  /**
-   * HTMLLayerTableElement: The layer table element
-   */
   protected _layerTable: HTMLLayerTableElement;
 
-  /**
-   * IMapChange: The current map change details
-   */
   protected _mapChange: IMapChange;
 
-  /**
-   * ResizeObserver: The observer that watches for screen size changes
-   */
   protected _resizeObserver: ResizeObserver;
 
-  /**
-   * boolean: When true the map view will be set after render due to popup obstructing the view
-   * MapView.when is not fired when mapView is not currently visible
-   */
   protected _shouldSetMapView = false;
 
-  /**
-   * LayerExpression[]: All layer expressions from the current filter config for the currently selected layer
-   */
   protected _layerExpressions: LayerExpression[];
 
-  /**
-   * HTMLInstantAppsFilterListElement: Component from Instant Apps that supports interacting with the current filter config
-   */
   protected _filterList: HTMLInstantAppsFilterListElement;
 
-  /**
-   * HTMLMapCardElement: Map card refrence element
-   */
   protected _mapCard: HTMLMapCardElement;
 
-  /**
-   * boolean: True when app is directly rendered to map view layout
-   */
   protected _isMapViewOnLoad = false;
 
-  //--------------------------------------------------------------------------
-  //
-  //  Watch handlers
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * Adjust layout based on current appLayout value
-   */
   @Watch("appLayout")
   appLayoutWatchHandler(
     newAppLayout: AppLayout,
@@ -417,17 +168,11 @@ export class CrowdsourceManager {
     }
   }
 
-  /**
-   * When true the map zoom tools will be available
-   */
   @Watch("enableZoom")
   enableZoomWatchHandler(): void {
     this._initMapZoom();
   }
 
-  /**
-   * Fetch translations when the locale is updated
-   */
   @Watch("locale")
   async localeWatchHandler(): Promise<void> {
     // to support url param and language switcher
@@ -435,31 +180,10 @@ export class CrowdsourceManager {
     await this._getTranslations();
   }
 
-  //--------------------------------------------------------------------------
-  //
-  //  Methods (public)
-  //
-  //--------------------------------------------------------------------------
-
-  //--------------------------------------------------------------------------
-  //
-  //  Events (public)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * Emitted on demand when a info button is clicked
-   */
   @Event() showIntroductionWindow: EventEmitter<void>;
 
-  /**
-   * Emitted on demand when a cover page button is clicked
-   */
   @Event() showCoverPage: EventEmitter<void>;
 
-  /**
-   * Listen for changes in feature selection and show or hide the map, popup, and table
-   */
   @Listen("featureSelectionChange", { target: "window" })
   async _featureSelectionChange(
     evt: CustomEvent
@@ -467,14 +191,8 @@ export class CrowdsourceManager {
     this._numSelected = evt.detail?.length;
   }
 
-    /**
-   * Emitted on demand when a layer is selected
-   */
     @Event() featureSelectionChange: EventEmitter<number[]>;
 
-  /**
-   * Listen for when the popup is closed in mobile mode and hide the appropriate UI elements
-   */
   @Listen("popupClosed", { target: "window" })
   async popupClosed(): Promise<void> {
     if (this._isPortraitMobile) {
@@ -482,9 +200,6 @@ export class CrowdsourceManager {
     }
   }
 
-  /**
-   * Listen for layoutChanged event to be fired so we can adjust the layout
-   */
   @Listen("layoutChanged", { target: "window" })
   async layoutChanged(
     evt: CustomEvent
@@ -492,9 +207,6 @@ export class CrowdsourceManager {
     this._layoutMode = evt.detail;
   }
 
-  /**
-   * Listen for mapChanged event to be fired then store the new mapView so components will be updated
-   */
   @Listen("mapChanged", { target: "window" })
   async mapChanged(
     evt: CustomEvent
@@ -505,9 +217,6 @@ export class CrowdsourceManager {
     });
   }
 
-  /**
-   * Get the layer for the provided layer id
-   */
   @Listen("layerSelectionChange", { target: "window" })
   async layerSelectionChange(
     evt: CustomEvent
@@ -524,9 +233,6 @@ export class CrowdsourceManager {
     });
   }
 
-  /**
-   * Get the layer ids from the map
-   */
   @Listen("idsFound", { target: "window" })
   async idsFound(
     evt: CustomEvent
@@ -534,26 +240,12 @@ export class CrowdsourceManager {
     this._layerIds = evt.detail.layerIds;
   }
 
-  //--------------------------------------------------------------------------
-  //
-  //  Functions (lifecycle)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
-   *
-   * @returns Promise when complete
-   */
   async componentWillLoad(): Promise<void> {
     await this._getTranslations();
     await this._initModules();
     this._resizeObserver = new ResizeObserver(() => this._onResize());
   }
 
-  /**
-   * Renders the component.
-   */
   render() {
     // only avoid border when we have a header color that is not white
     const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
@@ -574,10 +266,6 @@ export class CrowdsourceManager {
     );
   }
 
-  /**
-   * Called after each render
-   * Used to delay the setting of the mapView when the popup is expaneded and obstructs the view
-   */
   async componentDidRender() {
     if (this._shouldSetMapView) {
       this._shouldSetMapView = false;
@@ -587,9 +275,6 @@ export class CrowdsourceManager {
     }
   }
 
-  /**
-   * Called once after the component is loaded
-   */
   async componentDidLoad(): Promise<void> {
     this._resizeObserver.observe(this.el);
     if (!this._defaultAppLayoutHonored && this.defaultAppLayout) {
@@ -602,18 +287,6 @@ export class CrowdsourceManager {
     this._setActiveLayout(this.appLayout);
   }
 
-  //--------------------------------------------------------------------------
-  //
-  //  Functions (protected)
-  //
-  //--------------------------------------------------------------------------
-
-  /**
-   * Show View and Delete buttons in the footer when in isMobile is true
-   *
-   * @returns the footer node
-   * @protected
-   */
   protected _getFooter(): VNode {
     const hasSelectedFeatures = this._numSelected > 0;
     const deleteEnabled = this._layer?.editingEnabled && this._layer?.capabilities?.operations?.supportsDelete;
@@ -642,12 +315,6 @@ export class CrowdsourceManager {
     ) : undefined;
   }
 
-  /**
-   * sets the active layout to render
-   * @param appLayout new app layout
-   *
-   * @protected
-   */
   protected _setActiveLayout(
     appLayout: AppLayout
   ): void {
@@ -665,15 +332,6 @@ export class CrowdsourceManager {
     }
   }
 
-  /**
-   * Get the icon name to use for the divider icon based on the current layout
-   *
-   * @param layoutMode ELayoutMode the current layout mode
-   * @param panelOpen boolean indicates if all panels are open
-   *
-   * @returns the icon name
-   * @protected
-   */
   protected _getDividerIcon(
     layoutMode: ELayoutMode,
     panelOpen: boolean
@@ -693,16 +351,6 @@ export class CrowdsourceManager {
     return icon;
   }
 
-  /**
-   * Get the css selector names to use for the map based on the current layout
-   *
-   * @param layoutMode ELayoutMode the current layout mode
-   * @param panelOpen boolean indicates if all panels are open
-   * @param hideTable boolean when true the layer table is hidden
-   *
-   * @returns the css selectors
-   * @protected
-   */
   protected _getMapSizeClass(
     layoutMode: ELayoutMode,
     panelOpen: boolean,
@@ -723,15 +371,6 @@ export class CrowdsourceManager {
     return sizeClass;
   }
 
-  /**
-   * Get the css selector names to use for the table based on the current layout
-   *
-   * @param layoutMode ELayoutMode the current layout mode
-   * @param panelOpen boolean indicates if all panels are open
-   *
-   * @returns the css selectors
-   * @protected
-   */
   protected _getTableSizeClass(
     layoutMode: ELayoutMode,
     panelOpen: boolean
@@ -751,15 +390,6 @@ export class CrowdsourceManager {
     return sizeClass;
   }
 
-  /**
-   * Get the table and map nodes based for the current layout
-   *
-   * @param layoutMode ELayoutMode the current layout mode
-   * @param panelOpen boolean indicates if all panels are open
-   *
-   * @returns the parent node that contains the table and map
-   * @protected
-   */
   protected _getBody(
     layoutMode: ELayoutMode,
     panelOpen: boolean,
@@ -806,30 +436,14 @@ export class CrowdsourceManager {
     );
   }
 
-  /**
-   * Emit the event when info button clicked
-   */
   protected infoButtonClick(): void {
     this.showIntroductionWindow.emit();
   }
 
-  /**
- * Emit the event when cover page button clicked
- */
   protected coverPageButtonClick(): void {
     this.showCoverPage.emit();
   }
 
-  /**
-   * Get the map and card nodes based for the current layout options
-   *
-   * @param layoutMode ELayoutMode the current layout mode
-   * @param panelOpen boolean indicates if all panels are open
-   * @param hideTable boolean when true the layer table is hidden
-   *
-   * @returns the map node
-   * @protected
-   */
   protected _getMapAndCard(
     layoutMode: ELayoutMode,
     panelOpen: boolean,
@@ -845,15 +459,6 @@ export class CrowdsourceManager {
     );
   }
 
-  /**
-   * Get the map node based for the current layout options
-   *
-   * @param layoutMode ELayoutMode the current layout mode
-   * @param panelOpen boolean indicates if all panels are open
-   *
-   * @returns the map node
-   * @protected
-   */
   protected _getMapNode(
     panelOpen: boolean
   ): VNode {
@@ -881,12 +486,6 @@ export class CrowdsourceManager {
     );
   }
 
-  /**
-   * Get the expand node for the popup information
-   *
-   * @returns the expand node
-   * @protected
-   */
   protected _getPopupExpandNode(): VNode {
     const popupNodeClass = this._isMobile ? "height-full" : "height-full position-relative z-index-0";
     const headerClass = this._isPortraitMobile && this._showInformationHeader ? "display-none height-0" : "";
@@ -922,12 +521,6 @@ export class CrowdsourceManager {
     );
   }
 
-  /**
-   * Get the card node
-   *
-   * @returns the card node
-   * @protected
-   */
   protected _getCardNode(): VNode {
     console.log("_getCardNode")
     const isMapLayout = this.appLayout === 'mapView';
@@ -961,15 +554,6 @@ export class CrowdsourceManager {
     );
   }
 
-  /**
-   * Get the table node based for the current layout
-   *
-   * @param layoutMode ELayoutMode the current layout mode
-   * @param panelOpen boolean indicates if all panels are open
-   *
-   * @returns the table node
-   * @protected
-   */
   protected _getTable(
     layoutMode: ELayoutMode,
     panelOpen: boolean,
@@ -1001,12 +585,6 @@ export class CrowdsourceManager {
     );
   }
 
-  /**
-   * Returns the Actions for table's node
-   *
-   * @returns Node
-   * @protected
-   */
   protected getActions(
     layoutMode: ELayoutMode,
     panelOpen: boolean,
@@ -1081,12 +659,6 @@ export class CrowdsourceManager {
     )
   }
 
-  /**
-   * Show filter component in modal
-   *
-   * @returns node to interact with any configured filters for the current layer
-   * @protected
-   */
   protected _filterModal(): VNode {
     return (
       <calcite-modal
@@ -1124,12 +696,6 @@ export class CrowdsourceManager {
     );
   }
 
-  /**
-   * Store any filters for the current layer.
-   * Should only occur on layer change
-   *
-   * @protected
-   */
   protected _initLayerExpressions(): void {
     const layerExpressions = this._mapInfo?.filterConfig?.layerExpressions;
     this._layerExpressions = layerExpressions ? layerExpressions.filter(
@@ -1140,29 +706,14 @@ export class CrowdsourceManager {
     }).length > 0;
   }
 
-  /**
-   * Toggle the filter modal
-   *
-   * @protected
-   */
   protected _toggleFilter(): void {
     this._filterOpen = !this._filterOpen
   }
 
-  /**
-   * Reset the filter active prop
-   *
-   * @protected
-   */
   protected _handleFilterListReset(): void {
     void this._layerTable.filterReset();
   }
 
-  /**
-   * Close the filter modal
-   *
-   * @protected
-   */
   protected async _closeFilter(): Promise<void> {
     if (this._filterOpen) {
       this._filterOpen = false;
@@ -1170,11 +721,6 @@ export class CrowdsourceManager {
     }
   }
 
-  /**
-   * Update the component layout when its size changes
-   *
-   * @protected
-   */
   protected _onResize(): void {
     const isMobile = this.el.offsetWidth < 1024;
     const forceOpen = !this._isMobile && isMobile;
@@ -1192,21 +738,10 @@ export class CrowdsourceManager {
     this._layoutMode = this._isPortraitMobile ? ELayoutMode.HORIZONTAL : ELayoutMode.GRID;
   }
 
-  /**
-   * Open/Close the appropriate panel.
-   * The panel that is toggled is dependent upon the layout mode and if using classic grid or not
-   *
-   * @protected
-   */
   protected _toggleLayout(): void {
     this._panelOpen = !this._panelOpen;
   }
 
-  /**
-    * shows the map in card view
-    *
-    * @protected
-    */
   protected _showMapInCardView(): void {
     if (this.appLayout !== "mapView") {
       const fullMapView = document.getElementById('full-map-view')?.childNodes[0];
@@ -1217,11 +752,6 @@ export class CrowdsourceManager {
     }
   }
 
-  /**
-   * Shows the map in full view
-   *
-   * @protected
-   */
   protected _showMapInFullView(): void {
     const splitMap = document.getElementById('card-mapView')?.childNodes[0];
     const fullMapViewClass = document.getElementById('full-map-view');
@@ -1230,12 +760,6 @@ export class CrowdsourceManager {
     }
   }
 
-  /**
-   * Show/Hide the map, popup, and table
-   *
-   * @param show when true the map, popup, and table will be displayed
-   * @protected
-   */
   protected showHideMapPopupAndTable(
     show: boolean
   ): void {
@@ -1243,13 +767,6 @@ export class CrowdsourceManager {
     this._hideFooter = show;
   }
 
-  /**
-   * Get the current map info (configuration details) when maps change
-   * @param id map changed id
-   *
-   * @returns IMapInfo for the provided id
-   * @protected
-   */
   protected _getMapInfo(
     id: string
   ): IMapInfo {
@@ -1265,11 +782,6 @@ export class CrowdsourceManager {
 
   protected reactiveUtils: typeof import("esri/core/reactiveUtils");
 
-  /**
-   * Set the current map info when maps change
-   *
-   * @protected
-   */
   protected async _setMapView(): Promise<void> {
     this._mapInfo = this._getMapInfo(this._mapChange.id);
     this._enableCreateFeatures = this._mapInfo.enableCreateFeatures;
@@ -1305,11 +817,6 @@ export class CrowdsourceManager {
 
   @State() selectedIds = [];
 
-  /**
-   * Add/remove zoom tools based on enableZoom prop
-   *
-   * @protected
-   */
   protected _initMapZoom(): void {
     if (!this.enableZoom) {
       this._mapView.ui.remove("zoom");
@@ -1322,12 +829,6 @@ export class CrowdsourceManager {
     }
   }
 
-  /**
-   * Fetches the component's translations
-   *
-   * @returns Promise when complete
-   * @protected
-   */
   protected async _getTranslations(): Promise<void> {
     const messages = await getLocaleComponentStrings(this.el);
     this._translations = messages[0] as typeof CrowdsourceManager_T9n;

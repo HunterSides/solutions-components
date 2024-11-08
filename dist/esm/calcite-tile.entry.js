@@ -5,7 +5,7 @@
  */
 import { r as registerInstance, c as createEvent, h, g as getElement } from './index-904bc599.js';
 import { u as updateHostInteraction, I as InteractiveContainer } from './interactive-98ed6b6f.js';
-import { s as slotChangeHasAssignedElement, t as toAriaBoolean } from './dom-75c641a7.js';
+import { s as slotChangeHasAssignedElement, t as toAriaBoolean } from './dom-540ebcea.js';
 import { c as componentFocusable, a as setComponentLoaded, s as setUpLoadableComponent } from './loadable-7cb2fc6f.js';
 import './guid-b0fb1de3.js';
 import './resources-8e2ed936.js';

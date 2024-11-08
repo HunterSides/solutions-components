@@ -6,7 +6,7 @@
 import { r as registerInstance, c as createEvent, h, g as getElement, H as Host } from './index-904bc599.js';
 import { c as createObserver } from './observers-c83631e8.js';
 import { c as connectConditionalSlotComponent, d as disconnectConditionalSlotComponent } from './conditionalSlot-8a0b08ef.js';
-import { o as getSlotted, g as getElementDir, t as toAriaBoolean, a as closestElementCrossShadowBoundary } from './dom-75c641a7.js';
+import { o as getSlotted, g as getElementDir, t as toAriaBoolean, a as closestElementCrossShadowBoundary } from './dom-540ebcea.js';
 import { C as CSS_UTILITY } from './resources-8e2ed936.js';
 import { g as getIconScale } from './component-83541c88.js';
 import { s as setUpLoadableComponent, a as setComponentLoaded, c as componentFocusable } from './loadable-7cb2fc6f.js';

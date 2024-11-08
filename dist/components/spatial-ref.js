@@ -21116,7 +21116,7 @@ const SpatialRef$1 = /*@__PURE__*/ proxyCustomElement(class SpatialRef extends H
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: 'dcb184eae7b34f67247e3472df1e83f9cd91da2c' }, h("div", { key: '5f00adb329a3ed3d1f2eb17c01476779a3d7fbe1' }, h("calcite-input", { key: '29daec8f82c5a4735a4d076fd9111366a96952d4', disabled: this.disabled, id: "calcite-sr-search", onKeyUp: (evt) => this._searchInputKeyDown(evt), placeholder: this._translations.spatialReferencePlaceholder }), h("calcite-tree", { key: '6495d6598391d3098c9496a51ec2b97e10ce229a', id: "calcite-sr-tree", slot: "children" }, this._getTreeContent()))));
+        return (h(Host, { key: '7c8bf60f4b4bcb3bdced430cf1c750697f6de00c' }, h("div", { key: '8a71cbc1fd6494b3a525aa8035643d264a13d3f3' }, h("calcite-input", { key: 'f2bbbff23d0c72b8282f70df1fd8d07acfba07a5', disabled: this.disabled, id: "calcite-sr-search", onKeyUp: (evt) => this._searchInputKeyDown(evt), placeholder: this._translations.spatialReferencePlaceholder }), h("calcite-tree", { key: 'ff478e29aeba318aaf99ffb5f86cfe242bf612e7', id: "calcite-sr-tree", slot: "children" }, this._getTreeContent()))));
     }
     _lastHighlightedSref;
     //--------------------------------------------------------------------------

@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host, g as getElement } from './index-904bc599.js';
-import { s as slotChangeHasAssignedElement } from './dom-75c641a7.js';
+import { s as slotChangeHasAssignedElement } from './dom-540ebcea.js';
 import { c as componentFocusable, s as setUpLoadableComponent, a as setComponentLoaded } from './loadable-7cb2fc6f.js';
 import './guid-b0fb1de3.js';
 import './resources-8e2ed936.js';

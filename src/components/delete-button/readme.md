@@ -30,7 +30,6 @@
 ### Used by
 
  - [crowdsource-manager](../crowdsource-manager)
- - [info-card](../info-card)
  - [layer-table](../layer-table)
 
 ### Depends on
@@ -57,7 +56,6 @@ graph TD;
   calcite-modal --> calcite-icon
   calcite-scrim --> calcite-loader
   crowdsource-manager --> delete-button
-  info-card --> delete-button
   layer-table --> delete-button
   style delete-button fill:#f9f,stroke:#333,stroke-width:4px
 ```

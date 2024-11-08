@@ -15,24 +15,17 @@ const locale = require('./locale-da840314.js');
 const openCloseComponent = require('./openCloseComponent-3c540d25.js');
 const t9n = require('./t9n-ed5c03a7.js');
 const resources = require('./resources-f9ab74c4.js');
-const interactive = require('./interactive-a128ac30.js');
-const resources$1 = require('./resources-535f936c.js');
+const observers = require('./observers-18d87cb5.js');
 const loadModules = require('./loadModules-9937e8ae.js');
-const mapViewUtils = require('./mapViewUtils-18c46b84.js');
 const locale$1 = require('./locale-0de58457.js');
-const popupUtils = require('./popupUtils-5cbfa526.js');
+const mapViewUtils = require('./mapViewUtils-18c46b84.js');
 require('./guid-e84a8375.js');
 require('./resources-18f799c7.js');
 require('./browser-333a21c5.js');
 require('./key-47c9469a.js');
-require('./observers-18d87cb5.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./interfaces-09c4c40e.js');
-require('./downloadUtils-aaa3356a.js');
-require('./index-f052f656.js');
-require('./solution-resource-40e70253.js');
-require('./restHelpersGet-5c2245a3.js');
 
 /*!
  * All material copyright ESRI, All Rights Reserved, unless otherwise specified.
@@ -44,7 +37,7 @@ const DURATIONS = {
     medium: 10000,
     fast: 6000,
 };
-const SLOTS$1 = {
+const SLOTS = {
     actionsEnd: "actions-end",
     title: "title",
     message: "message",
@@ -297,7 +290,7 @@ const Alert = class {
                 [`${CSS$1.container}--${placement}`]: true,
                 [CSS$1.containerEmbedded]: this.embedded,
                 [CSS$1.focused]: this.isFocused,
-            }, onPointerEnter: this.autoClose && this.autoCloseTimeoutId ? this.handleMouseOver : null, onPointerLeave: this.autoClose ? this.handleMouseLeave : null, ref: this.setTransitionEl }, effectiveIcon && this.renderIcon(effectiveIcon), index.h("div", { key: '1f72f255c3e0630eed63bb62d3d50f4a2ba6a528', class: CSS$1.textContainer, onFocusin: this.autoClose && this.autoCloseTimeoutId ? this.handleKeyBoardFocus : null, onFocusout: this.autoClose ? this.handleKeyBoardBlur : null }, index.h("slot", { key: 'aade607960adea0a10f5eac85b119444085c9cf9', name: SLOTS$1.title }), index.h("slot", { key: '1f47158cfbf8c0626cd49246142fb750311b1d4a', name: SLOTS$1.message }), index.h("slot", { key: '5ba06e024b517f23168311828cc8ce41c21926a6', name: SLOTS$1.link })), this.renderActionsEnd(), hasQueuedAlerts ? this.renderQueueCount() : null, this.renderCloseButton(), open && active && autoClose ? index.h("div", { class: CSS$1.dismissProgress }) : null)));
+            }, onPointerEnter: this.autoClose && this.autoCloseTimeoutId ? this.handleMouseOver : null, onPointerLeave: this.autoClose ? this.handleMouseLeave : null, ref: this.setTransitionEl }, effectiveIcon && this.renderIcon(effectiveIcon), index.h("div", { key: '1f72f255c3e0630eed63bb62d3d50f4a2ba6a528', class: CSS$1.textContainer, onFocusin: this.autoClose && this.autoCloseTimeoutId ? this.handleKeyBoardFocus : null, onFocusout: this.autoClose ? this.handleKeyBoardBlur : null }, index.h("slot", { key: 'aade607960adea0a10f5eac85b119444085c9cf9', name: SLOTS.title }), index.h("slot", { key: '1f47158cfbf8c0626cd49246142fb750311b1d4a', name: SLOTS.message }), index.h("slot", { key: '5ba06e024b517f23168311828cc8ce41c21926a6', name: SLOTS.link })), this.renderActionsEnd(), hasQueuedAlerts ? this.renderQueueCount() : null, this.renderCloseButton(), open && active && autoClose ? index.h("div", { class: CSS$1.dismissProgress }) : null)));
     }
     renderCloseButton() {
         return (index.h("button", { "aria-label": this.messages.close, class: CSS$1.close, key: "close", onClick: this.closeAlert, onFocusin: this.autoClose ? this.handleKeyBoardFocus : null, onFocusout: this.autoClose ? this.handleKeyBoardBlur : null, ref: (el) => (this.closeButton = el), type: "button" }, index.h("calcite-icon", { icon: "x", scale: component.getIconScale(this.scale) })));
@@ -312,7 +305,7 @@ const Alert = class {
             }, key: "queue-count" }, index.h("calcite-chip", { scale: this.scale, value: queueText }, queueText)));
     }
     renderActionsEnd() {
-        return (index.h("div", { class: CSS$1.actionsEnd }, index.h("slot", { name: SLOTS$1.actionsEnd, onSlotchange: this.actionsEndSlotChangeHandler })));
+        return (index.h("div", { class: CSS$1.actionsEnd }, index.h("slot", { name: SLOTS.actionsEnd, onSlotchange: this.actionsEndSlotChangeHandler })));
     }
     renderIcon(icon) {
         return (index.h("div", { class: CSS$1.icon }, index.h("calcite-icon", { flipRtl: this.iconFlipRtl, icon: icon, scale: component.getIconScale(this.scale) })));
@@ -396,211 +389,155 @@ Alert.style = CalciteAlertStyle0;
  * v2.13.0
  */
 const CSS = {
-    backButton: "back-button",
-};
-const ICONS = {
-    backLeft: "chevron-left",
-    backRight: "chevron-right",
-};
-const SLOTS = {
-    actionBar: "action-bar",
-    alerts: "alerts",
-    contentTop: "content-top",
-    contentBottom: "content-bottom",
-    headerActionsStart: "header-actions-start",
-    headerActionsEnd: "header-actions-end",
-    headerMenuActions: "header-menu-actions",
-    headerContent: "header-content",
-    fab: "fab",
-    footer: "footer",
-    footerActions: "footer-actions",
-    footerEnd: "footer-end",
-    footerStart: "footer-start",
+    frame: "frame",
+    frameAdvancing: "frame--advancing",
+    frameRetreating: "frame--retreating",
 };
 
-const flowItemCss = ":host{box-sizing:border-box;background-color:var(--calcite-color-foreground-1);color:var(--calcite-color-text-2);font-size:var(--calcite-font-size--1)}:host *{box-sizing:border-box}:host([disabled]){cursor:default;-webkit-user-select:none;-moz-user-select:none;user-select:none;opacity:var(--calcite-opacity-disabled)}:host([disabled]) *,:host([disabled]) ::slotted(*){pointer-events:none}:host{position:relative;display:flex;inline-size:100%;flex:1 1 auto;overflow:hidden}:host([disabled]) ::slotted([calcite-hydrated][disabled]),:host([disabled]) [calcite-hydrated][disabled]{opacity:1}.interaction-container{display:contents}.back-button{border-width:0px;border-style:solid;border-color:var(--calcite-color-border-3);border-inline-end-width:1px}calcite-panel{--calcite-panel-footer-padding:var(--calcite-flow-item-footer-padding);--calcite-panel-header-border-block-end:var(--calcite-flow-item-header-border-block-end)}:host([hidden]){display:none}[hidden]{display:none}";
-const CalciteFlowItemStyle0 = flowItemCss;
+const flowCss = ":host{box-sizing:border-box;background-color:var(--calcite-color-foreground-1);color:var(--calcite-color-text-2);font-size:var(--calcite-font-size--1)}:host *{box-sizing:border-box}:host{position:relative;display:flex;inline-size:100%;flex:1 1 auto;align-items:stretch;overflow:hidden;background-color:transparent}:host .frame{position:relative;margin:0px;display:flex;inline-size:100%;flex:1 1 auto;flex-direction:column;align-items:stretch;padding:0px}:host ::slotted(calcite-flow-item),:host ::slotted(calcite-panel){block-size:100%}:host ::slotted(.calcite-match-height:last-child){display:flex;flex:1 1 auto;overflow:hidden}:host .frame--advancing{animation:calcite-frame-advance var(--calcite-animation-timing)}:host .frame--retreating{animation:calcite-frame-retreat var(--calcite-animation-timing)}@keyframes calcite-frame-advance{0%{--tw-bg-opacity:0.5;transform:translate3d(50px, 0, 0)}100%{--tw-bg-opacity:1;transform:translate3d(0, 0, 0)}}@keyframes calcite-frame-retreat{0%{--tw-bg-opacity:0.5;transform:translate3d(-50px, 0, 0)}100%{--tw-bg-opacity:1;transform:translate3d(0, 0, 0)}}:host([hidden]){display:none}[hidden]{display:none}";
+const CalciteFlowStyle0 = flowCss;
 
-const FlowItem = class {
+const Flow = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.calciteFlowItemBack = index.createEvent(this, "calciteFlowItemBack", 7);
-        this.calciteFlowItemScroll = index.createEvent(this, "calciteFlowItemScroll", 6);
-        this.calciteFlowItemClose = index.createEvent(this, "calciteFlowItemClose", 6);
-        this.calciteFlowItemToggle = index.createEvent(this, "calciteFlowItemToggle", 6);
-        // --------------------------------------------------------------------------
-        //
-        //  Private Methods
-        //
-        // --------------------------------------------------------------------------
-        this.handleInternalPanelScroll = (event) => {
-            if (event.target !== this.containerEl) {
-                return;
+        this.itemMutationObserver = observers.createObserver("mutation", () => this.updateFlowProps());
+        this.getFlowDirection = (oldFlowItemCount, newFlowItemCount) => {
+            const allowRetreatingDirection = oldFlowItemCount > 1;
+            const allowAdvancingDirection = oldFlowItemCount && newFlowItemCount > 1;
+            if (!allowAdvancingDirection && !allowRetreatingDirection) {
+                return null;
             }
-            event.stopPropagation();
-            this.calciteFlowItemScroll.emit();
+            return newFlowItemCount < oldFlowItemCount ? "retreating" : "advancing";
         };
-        this.handleInternalPanelClose = (event) => {
-            if (event.target !== this.containerEl) {
-                return;
+        this.updateFlowProps = () => {
+            const { customItemSelectors, el, items } = this;
+            const newItems = Array.from(el.querySelectorAll(`calcite-flow-item${customItemSelectors ? `,${customItemSelectors}` : ""}`)).filter((flowItem) => flowItem.closest("calcite-flow") === el);
+            const oldItemCount = items.length;
+            const newItemCount = newItems.length;
+            const activeItem = newItems[newItemCount - 1];
+            const previousItem = newItems[newItemCount - 2];
+            if (newItemCount && activeItem) {
+                newItems.forEach((itemNode) => {
+                    itemNode.showBackButton = itemNode === activeItem && newItemCount > 1;
+                    itemNode.hidden = itemNode !== activeItem;
+                });
             }
-            event.stopPropagation();
-            this.closed = true;
-            this.calciteFlowItemClose.emit();
-        };
-        this.handleInternalPanelToggle = (event) => {
-            if (event.target !== this.containerEl) {
-                return;
+            if (previousItem) {
+                previousItem.menuOpen = false;
             }
-            event.stopPropagation();
-            this.collapsed = event.target.collapsed;
-            this.calciteFlowItemToggle.emit();
+            this.items = newItems;
+            if (oldItemCount !== newItemCount) {
+                const flowDirection = this.getFlowDirection(oldItemCount, newItemCount);
+                this.itemCount = newItemCount;
+                this.flowDirection = flowDirection;
+            }
         };
-        this.backButtonClick = () => {
-            this.calciteFlowItemBack.emit();
-        };
-        this.setBackRef = (node) => {
-            this.backButtonEl = node;
-        };
-        this.setContainerRef = (node) => {
-            this.containerEl = node;
-        };
-        this.closable = false;
-        this.closed = false;
-        this.collapsed = false;
-        this.collapseDirection = "down";
-        this.collapsible = false;
-        this.beforeBack = undefined;
-        this.beforeClose = undefined;
-        this.description = undefined;
-        this.disabled = false;
-        this.heading = undefined;
-        this.headingLevel = undefined;
-        this.loading = false;
-        this.menuOpen = false;
-        this.messageOverrides = undefined;
-        this.messages = undefined;
-        this.overlayPositioning = "absolute";
-        this.scale = "m";
-        this.showBackButton = false;
-        this.defaultMessages = undefined;
-        this.effectiveLocale = "";
+        this.customItemSelectors = undefined;
+        this.flowDirection = null;
+        this.itemCount = 0;
+        this.items = [];
     }
-    onMessagesChange() {
-        /* wired up by t9n util */
+    // --------------------------------------------------------------------------
+    //
+    //  Public Methods
+    //
+    // --------------------------------------------------------------------------
+    /**
+     * Removes the currently active `calcite-flow-item`.
+     */
+    async back() {
+        const { items } = this;
+        const lastItem = items[items.length - 1];
+        if (!lastItem) {
+            return;
+        }
+        const beforeBack = lastItem.beforeBack
+            ? lastItem.beforeBack
+            : () => Promise.resolve();
+        try {
+            await beforeBack.call(lastItem);
+        }
+        catch (_error) {
+            // back prevented
+            return;
+        }
+        lastItem.remove();
+        return lastItem;
     }
-    //--------------------------------------------------------------------------
+    /**
+     * Sets focus on the component.
+     */
+    async setFocus() {
+        await loadable.componentFocusable(this);
+        const { items } = this;
+        const activeItem = items[items.length - 1];
+        return activeItem?.setFocus();
+    }
+    // --------------------------------------------------------------------------
     //
     //  Lifecycle
     //
-    //--------------------------------------------------------------------------
+    // --------------------------------------------------------------------------
     connectedCallback() {
-        locale.connectLocalized(this);
-        t9n.connectMessages(this);
+        this.itemMutationObserver?.observe(this.el, { childList: true, subtree: true });
+        this.updateFlowProps();
     }
     async componentWillLoad() {
-        await t9n.setUpMessages(this);
         loadable.setUpLoadableComponent(this);
-    }
-    componentDidRender() {
-        interactive.updateHostInteraction(this);
-    }
-    disconnectedCallback() {
-        locale.disconnectLocalized(this);
-        t9n.disconnectMessages(this);
     }
     componentDidLoad() {
         loadable.setComponentLoaded(this);
     }
-    effectiveLocaleChange() {
-        t9n.updateMessages(this, this.effectiveLocale);
+    disconnectedCallback() {
+        this.itemMutationObserver?.disconnect();
     }
     // --------------------------------------------------------------------------
     //
-    //  Methods
+    //  Private Methods
     //
     // --------------------------------------------------------------------------
-    /**
-     * Sets focus on the component.
-     *
-     * @returns promise.
-     */
-    async setFocus() {
-        await loadable.componentFocusable(this);
-        const { backButtonEl, containerEl } = this;
-        if (backButtonEl) {
-            return backButtonEl.setFocus();
+    async handleItemBackClick(event) {
+        if (event.defaultPrevented) {
+            return;
         }
-        else if (containerEl) {
-            return containerEl.setFocus();
-        }
-    }
-    /**
-     * Scrolls the component's content to a specified set of coordinates.
-     *
-     * @example
-     * myCalciteFlowItem.scrollContentTo({
-     *   left: 0, // Specifies the number of pixels along the X axis to scroll the window or element.
-     *   top: 0, // Specifies the number of pixels along the Y axis to scroll the window or element
-     *   behavior: "auto" // Specifies whether the scrolling should animate smoothly (smooth), or happen instantly in a single jump (auto, the default value).
-     * });
-     * @param options - allows specific coordinates to be defined.
-     * @returns - promise that resolves once the content is scrolled to.
-     */
-    async scrollContentTo(options) {
-        await this.containerEl?.scrollContentTo(options);
+        await this.back();
+        return this.setFocus();
     }
     // --------------------------------------------------------------------------
     //
     //  Render Methods
     //
     // --------------------------------------------------------------------------
-    renderBackButton() {
-        const { el } = this;
-        const rtl = dom.getElementDir(el) === "rtl";
-        const { showBackButton, backButtonClick, messages } = this;
-        const label = messages.back;
-        const icon = rtl ? ICONS.backRight : ICONS.backLeft;
-        return showBackButton ? (index.h("calcite-action", { "aria-label": label, class: CSS.backButton, icon: icon, key: "flow-back-button", onClick: backButtonClick, ref: this.setBackRef, scale: "s", slot: "header-actions-start", text: label, title: label })) : null;
-    }
     render() {
-        const { collapsed, collapseDirection, collapsible, closable, closed, description, disabled, heading, headingLevel, loading, menuOpen, messages, overlayPositioning, beforeClose, } = this;
-        return (index.h(index.Host, { key: '2e7872bb2687db0b67ddbf375f8ec0beaabbda36' }, index.h(interactive.InteractiveContainer, { key: 'a9418954405a2cec2092bae3be5d77f02306e3c9', disabled: disabled }, index.h("calcite-panel", { key: 'd563c751421bf2d66c03286deaa613e09f585546', beforeClose: beforeClose, closable: closable, closed: closed, collapseDirection: collapseDirection, collapsed: collapsed, collapsible: collapsible, description: description, disabled: disabled, heading: heading, headingLevel: headingLevel, loading: loading, menuOpen: menuOpen, messageOverrides: messages, onCalcitePanelClose: this.handleInternalPanelClose, onCalcitePanelScroll: this.handleInternalPanelScroll, onCalcitePanelToggle: this.handleInternalPanelToggle, overlayPositioning: overlayPositioning, ref: this.setContainerRef, scale: this.scale }, this.renderBackButton(), index.h("slot", { key: 'c506ec8bb4debbd6a9da6c7941878de49776f614', name: SLOTS.actionBar, slot: resources$1.SLOTS.actionBar }), index.h("slot", { key: 'e76e55e654ff878acff734bdf387402a9e262159', name: SLOTS.alerts, slot: resources$1.SLOTS.alerts }), index.h("slot", { key: 'f7ab8839d7b101e31087130ebf3e36af1ec7da24', name: SLOTS.headerActionsStart, slot: resources$1.SLOTS.headerActionsStart }), index.h("slot", { key: '2932c4c15b168732356b8e55fcc3064f5b3f4cf5', name: SLOTS.headerActionsEnd, slot: resources$1.SLOTS.headerActionsEnd }), index.h("slot", { key: '1ef8a9050683022733695445092f8c626487d87b', name: SLOTS.headerContent, slot: resources$1.SLOTS.headerContent }), index.h("slot", { key: '24c0ab570a601a6c0edfb0c820e580fd24b158ce', name: SLOTS.headerMenuActions, slot: resources$1.SLOTS.headerMenuActions }), index.h("slot", { key: 'ec55bbe7ba939a6efb35225850c37a1aadb97275', name: SLOTS.fab, slot: resources$1.SLOTS.fab }), index.h("slot", { key: 'aa0bfec47656ef9f7f575cd933897a7909e5badc', name: SLOTS.contentTop, slot: resources$1.SLOTS.contentTop }), index.h("slot", { key: 'e23532d080e2df529c2aeb6af043c6efe7a0ab6d', name: SLOTS.contentBottom, slot: resources$1.SLOTS.contentBottom }), index.h("slot", { key: 'db6ffc0d9300c77067a4c88ab277de685c7713af', name: SLOTS.footerStart, slot: resources$1.SLOTS.footerStart }), index.h("slot", { key: '5f249356da9292f34c4036d0d0741f048fe999e9', name: SLOTS.footer, slot: resources$1.SLOTS.footer }), index.h("slot", { key: '7476137bacc0f3be5c97682c5027f74d73254765', name: SLOTS.footerEnd, slot: resources$1.SLOTS.footerEnd }), index.h("slot", { key: '58f60a46c42a05abe9b100a57d478d991e4f25bc', name: SLOTS.footerActions, slot: resources$1.SLOTS.footerActions }), index.h("slot", { key: '926a8d94b76b6fcdef6dfd219ba8180c44f81c35' })))));
+        const { flowDirection } = this;
+        const frameDirectionClasses = {
+            [CSS.frame]: true,
+            [CSS.frameAdvancing]: flowDirection === "advancing",
+            [CSS.frameRetreating]: flowDirection === "retreating",
+        };
+        return (index.h("div", { key: '01fbee965d48cb54fa5bd1b53a3435538df84332', class: frameDirectionClasses }, index.h("slot", { key: '495880eceeb04387dd1352aa00337f037ab0636c' })));
     }
-    static get assetsDirs() { return ["assets"]; }
     get el() { return index.getElement(this); }
-    static get watchers() { return {
-        "messageOverrides": ["onMessagesChange"],
-        "effectiveLocale": ["effectiveLocaleChange"]
-    }; }
 };
-FlowItem.style = CalciteFlowItemStyle0;
+Flow.style = CalciteFlowStyle0;
 
-const createFeatureCss = ":host{display:block}.esri-editor__panel-toolbar{display:none !important}.esri-editor__panel-content{padding-block:0px !important}.esri-editor .esri-item-list__group__header{display:none !important}.esri-editor__panel-content__section .esri-widget__heading{display:none !important}.esri-editor .esri-item-list__filter-container--sticky{padding-block:0px !important;padding-inline:10px !important}.search-widget{width:92% !important;margin:5px 14px 20px 14px}.display-none{display:none !important}.hide-map{height:1%;visibility:hidden}.show-map{padding:10px !important;position:absolute !important;bottom:0;height:auto !important;width:calc(100% - 22px)}.notice-msg{padding:10px;width:calc(100% - 20px)}.esri-editor__panel-content{padding-block:10px !important}@media only screen and (max-width: 600px){.esri-editor__panel-content{padding-block:0 !important;min-height:0 !important}}";
-const CreateFeatureStyle0 = createFeatureCss;
+const createRelatedFeatureCss = ":host{display:block}.esri-editor__panel-toolbar{display:none !important}.display-none{display:none !important}.esri-editor__panel-content{padding-block:10px !important}.notice-msg{padding:10px;width:calc(100% - 20px)}";
+const CreateRelatedFeatureStyle0 = createRelatedFeatureCss;
 
-const CreateFeature = class {
+const CreateRelatedFeature = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
         this.success = index.createEvent(this, "success", 7);
         this.fail = index.createEvent(this, "fail", 7);
-        this.drawComplete = index.createEvent(this, "drawComplete", 7);
-        this.editingAttachment = index.createEvent(this, "editingAttachment", 7);
-        this.progressStatus = index.createEvent(this, "progressStatus", 7);
-        this.modeChanged = index.createEvent(this, "modeChanged", 7);
-        this.mapView = undefined;
-        this.selectedLayerId = undefined;
-        this.customizeSubmit = false;
+        this.isActionPending = index.createEvent(this, "isActionPending", 7);
+        this.formReady = index.createEvent(this, "formReady", 7);
         this.locale = undefined;
-        this.searchConfiguration = undefined;
-        this.isMobile = undefined;
-        this.floorLevel = undefined;
-        this.formElements = undefined;
-        this.enableSearch = false;
+        this.mapView = undefined;
+        this.table = undefined;
+        this.selectedFeature = undefined;
+        this.customizeSubmit = false;
         this.showGuidingMsg = true;
-        this.showGuidingMsgWhileDrawing = true;
         this._editorLoading = false;
-        this._currentPage = "templatePicker";
         this._translations = undefined;
     }
     get el() { return index.getElement(this); }
@@ -615,81 +552,26 @@ const CreateFeature = class {
      */
     Editor;
     /**
-     * esri/form/ExpressionInfo: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html
-     * The ExpressionInfo constructor
-     */
-    ExpressionInfo;
-    /**
-     * esri/form/elements/FieldElement: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html
-     * The FieldElement constructor
-     */
-    FieldElement;
-    /**
-     * esri/form/FormTemplate: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html
-     */
-    FormTemplate;
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor instance
-     */
+   * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
+   * The Editor instance
+   */
     _editor;
-    /**
-     * https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     * The Feature layer instance
-     */
-    FeatureLayer;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     * The MapView instance
-     */
-    MapView;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     * Updated map view instance
-     */
-    _updatedMapView;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     * The Search instance
-     */
-    Search;
-    /**
-     * "esri/widgets/Search": https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     * The Search instance
-     */
-    _search;
     /**
      * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
      */
     reactiveUtils;
     /**
-     * boolean: Flag to maintain the add attachment
-     */
-    _addingAttachment;
-    /**
      * HTMLDivElement: The node the editor will be added to
      */
     _container;
     /**
-     * HTMLDivElement: The node for the map view
+     * boolean: Flag to maintain the add attachment
      */
-    _mapViewContainer;
+    _addingAttachment;
     /**
      * boolean: Flag to maintain form submission using submit button
      */
     _isSubmitBtnClicked = false;
-    /**
-     * __esri.FeatureLayer: selected feature layer;
-     */
-    _selectedLayer;
-    /**
-     * HTMLDivElement: refrence for search div element
-     */
-    _searchDiv;
-    /**
-     * HTMLCalciteNoticeElement: calcite notice refrence element
-     */
-    _calciteNotice;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -704,19 +586,12 @@ const CreateFeature = class {
         await this._getTranslations();
     }
     /**
-     * Called each time the mapView prop is changed.
-     */
+    * Called each time the mapView prop is changed.
+    */
     async mapViewWatchHandler() {
         await this.mapView.when(async () => {
             await this.init();
         });
-    }
-    /**
-     * Called each time when isMobile prop is changed.
-     */
-    async isMobileHandler() {
-        // emit an event when mode is changed to back to the feature selection panel (to avoid multiple maps conflict)
-        this.modeChanged.emit();
     }
     /**
      * When _editorLoading is true the container node will be hidden while starting the create workflow
@@ -724,18 +599,7 @@ const CreateFeature = class {
     async _editorLoadingWatchHandler(v) {
         if (v) {
             this._container?.classList.add("display-none");
-            if (this._selectedLayer?.isTable) {
-                const template = this._selectedLayer.templates[0];
-                const creationInfo = {
-                    layer: this._selectedLayer,
-                    template
-                };
-                await this._editor.startCreateFeaturesWorkflowAtFeatureCreation(creationInfo);
-                await this.hideEditorsElements();
-            }
-            else {
-                await this.startCreate();
-            }
+            await this.startCreate();
             this._container?.classList.remove("display-none");
             this._editorLoading = false;
         }
@@ -746,22 +610,12 @@ const CreateFeature = class {
     //
     //--------------------------------------------------------------------------
     /**
-     * Submit the created feature
-     * @returns Promise that resolves when the operation is complete
+     * Submit the comment
      */
     async submit() {
         if (this._editor) {
             this._isSubmitBtnClicked = true;
             this._editor.viewModel.featureFormViewModel.submit();
-        }
-    }
-    /**
-     * refresh the feature form
-     * @returns Promise that resolves when the operation is complete
-     */
-    async refresh(floorLevel) {
-        if (this._editor) {
-            void this._setFloorLevel(floorLevel);
         }
     }
     //--------------------------------------------------------------------------
@@ -770,29 +624,21 @@ const CreateFeature = class {
     //
     //--------------------------------------------------------------------------
     /**
-     * Emitted on demand when the feature is created successfully
+     * Emitted on demand when the comment is submitted successfully
      */
     success;
     /**
-     * Emitted on demand when the feature creation is failed
+     * Emitted on demand when the comment submission is failed
      */
     fail;
     /**
-     * Emitted on demand when drawing is completed
+     * Emitted on demand when any action is pending or completed
      */
-    drawComplete;
+    isActionPending;
     /**
-    * Emitted on demand when editing attachments
-    */
-    editingAttachment;
-    /**
-     * Emitted on demand when editor panel changes
+     * Emitted on demand when form is ready
      */
-    progressStatus;
-    /**
-     * Emitted on switched form mobile to desktop or vice versa
-     */
-    modeChanged;
+    formReady;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -807,22 +653,35 @@ const CreateFeature = class {
         await this.initModules();
     }
     /**
+     * Init Editor widget and starts the create workflow
+     */
+    async init() {
+        if (this.mapView) {
+            await this.createEditorWidget();
+        }
+    }
+    /**
+     * Load esri javascript api modules
+     * @returns Promise resolving when function is done
+     * @protected
+     */
+    async initModules() {
+        const [Editor, reactiveUtils] = await loadModules.loadModules([
+            "esri/widgets/Editor",
+            "esri/core/reactiveUtils"
+        ]);
+        this.Editor = Editor;
+        this.reactiveUtils = reactiveUtils;
+    }
+    render() {
+        const loaderClass = this._editorLoading ? "" : "display-none";
+        return (index.h(index.Fragment, { key: '48fffd1e9dd429d339d9a72e35f5c31561fc076f' }, this.showGuidingMsg && index.h("calcite-notice", { key: '9a6f700c135bb7593e4338981a30531e3d9fba8a', class: "notice-msg", icon: "lightbulb", kind: "success", open: true }, index.h("div", { key: '7044e923a9fab833a7a6fe0bb97fa688d7e6eecc', slot: "message" }, this._translations.provideDetailsMsg)), index.h("calcite-loader", { key: '15599ae77e451d220689c13098a31c5788714306', class: loaderClass, label: "", scale: "s" })));
+    }
+    /**
      * StencilJS: Called once just after the component is fully loaded and the first render() occurs.
      */
     async componentDidLoad() {
         await this.init();
-    }
-    /**
-     * Called after each render
-     * Used to adjust the map top in case of mobile
-     */
-    componentDidRender() {
-        // update the map top according to space occupied by notice msg and search
-        if (this.isMobile) {
-            // get the height of notice, search and add 80px(editor msg) height to adjust the map top
-            const top = this._calciteNotice.offsetHeight + this._searchDiv.offsetHeight + 80;
-            this._mapViewContainer.style.top = `${top}px`;
-        }
     }
     /**
      * StencilJS: Called every time the component is disconnected from the DOM,
@@ -833,92 +692,6 @@ const CreateFeature = class {
         }
     }
     /**
-     * Renders the component.
-     */
-    render() {
-        const showSearchWidget = this._currentPage === 'drawing' ? "" : "display-none";
-        const loaderClass = this._editorLoading ? "" : "display-none";
-        const featureFormClass = this._editorLoading ? "display-none" : "";
-        const mobileMapClass = this.isMobile ? "show-map" : "display-none";
-        // hide guiding msg for drawing page when showGuidingMsgWhileDrawing is false
-        const showGuidingMsg = this.showGuidingMsg && (this.showGuidingMsgWhileDrawing || this._currentPage !== "drawing");
-        let guidingMsg = this._translations.chooseCategoryMsg;
-        if (this._currentPage === 'drawing') {
-            guidingMsg = this._translations.provideLocationMsg;
-        }
-        else if (this._currentPage === 'featureForm') {
-            guidingMsg = this._translations.provideDetailsMsg;
-        }
-        return (index.h(index.Fragment, { key: '788b2ebb85b603452d4b4de05711510f7480c895' }, showGuidingMsg && index.h("calcite-notice", { key: 'cf41e701f5a7605531fa6351acf13ea20e219f7a', class: "notice-msg", icon: "lightbulb", kind: "success", open: true, ref: el => this._calciteNotice = el }, index.h("div", { key: '1bb493a8e5a962c8a8c75ac37156edbf866c3916', slot: "message" }, guidingMsg)), index.h("calcite-loader", { key: '5d2e9a465cb7c6dbde8d941497fda87b4fc7c258', class: loaderClass, label: "", scale: "s" }), index.h("div", { key: '23b8651f4040443ba731173d1818b515b718b754', class: featureFormClass, id: "feature-form" }), this.enableSearch &&
-            index.h("div", { key: '7f628d09111295d46fbf7b9605999c2ef88c258d', class: `search-widget ${showSearchWidget} ${featureFormClass}`, id: "search-widget-ref", ref: el => this._searchDiv = el }), index.h("div", { key: '3def9aaab0a2f03076a6c4c645cf5a080bbb9e75', class: `${mobileMapClass}`, ref: (el) => { this._mapViewContainer = el; } })));
-    }
-    //--------------------------------------------------------------------------
-    //
-    //  Functions (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Init Editor widget and Search widget
-     */
-    async init() {
-        if (this.mapView && this.selectedLayerId) {
-            this._updatedMapView = this.mapView;
-            // In mobile mode show the map in panel
-            await (this.isMobile ? this.createMobileMapView() : this._loadWidgets());
-        }
-    }
-    /**
-     * Load esri javascript api modules
-     * @returns Promise resolving when function is done
-     * @protected
-     */
-    async initModules() {
-        const [Editor, reactiveUtils, Search, ExpressionInfo, FieldElement, FormTemplate, MapView] = await loadModules.loadModules([
-            "esri/widgets/Editor",
-            "esri/core/reactiveUtils",
-            "esri/widgets/Search",
-            "esri/form/ExpressionInfo",
-            "esri/form/elements/FieldElement",
-            "esri/form/FormTemplate",
-            "esri/views/MapView"
-        ]);
-        this.Editor = Editor;
-        this.reactiveUtils = reactiveUtils;
-        this.Search = Search;
-        this.ExpressionInfo = ExpressionInfo;
-        this.FieldElement = FieldElement;
-        this.FormTemplate = FormTemplate;
-        this.MapView = MapView;
-    }
-    /**
-     * updates the map view (in case of mobile)
-     * @protected
-     */
-    async createMobileMapView() {
-        this._mapViewContainer.classList.add('hide-map');
-        await new this.MapView({
-            map: this.mapView.map,
-            container: this._mapViewContainer,
-            zoom: this.mapView.zoom
-        }).when((view) => {
-            // update the mapView and load all widgets
-            this._updatedMapView = view;
-            void this._loadWidgets();
-        }, (e) => {
-            console.log(e);
-        });
-    }
-    /**
-     * Loads the Editor and Search widgets
-     * @protected
-     */
-    async _loadWidgets() {
-        await this.createEditorWidget();
-        if (this.enableSearch) {
-            await this.createSearchWidget();
-        }
-    }
-    /**
      * Display editor widget to create the new feature
      * @protected
      */
@@ -926,265 +699,70 @@ const CreateFeature = class {
         if (this._editor) {
             this._editor.destroy();
         }
-        const layerInfos = [];
         this._container = document.createElement("div");
         this._container?.classList.add("display-none");
-        const allMapLayers = await mapViewUtils.getAllLayers(this._updatedMapView);
-        this._selectedLayer = await mapViewUtils.getLayerOrTable(this.mapView, this.selectedLayerId);
-        // if layer is selected then only use the layerInfos while initializing the editor widget
-        if (!this._selectedLayer?.isTable) {
-            // eslint-disable-next-line @typescript-eslint/no-misused-promises
-            allMapLayers.forEach(async (eachLayer) => {
-                layerInfos.push({
-                    layer: eachLayer,
-                    enabled: eachLayer?.type === "feature" && eachLayer?.id === this.selectedLayerId,
-                    addEnabled: true, // default is true, set to false to disable the ability to add a new feature
-                    updateEnabled: false, // if true, enable ability to edit an existing feature
-                    deleteEnabled: false // default is true, set to false to disable the ability to delete features
-                });
-            });
-        }
         this._editor = new this.Editor({
-            view: this._updatedMapView,
-            layerInfos: layerInfos,
+            view: this.mapView,
             visibleElements: {
-                snappingControls: false,
-                createFeaturesSection: true,
-                editFeaturesSection: false
+                snappingControls: false
             },
             container: this._container
         });
-        if (this._mapViewContainer) {
-            this.el.insertBefore(this._container, this._mapViewContainer);
-        }
-        else {
-            this.el.appendChild(this._container);
-        }
-        //Add handle to watch if attachments are added/edited
+        this.el.appendChild(this._container);
+        //Add handle to watch featureTemplatesViewModel ready state and then start the creation
+        const handle = this.reactiveUtils.watch(() => this._editor.viewModel.featureTemplatesViewModel.state, (state) => {
+            if (state === 'ready') {
+                this._editorLoading = true;
+            }
+        });
+        this._editor.viewModel.addHandles(handle);
+        // Add handle to watch if attachments are added/edited
         const attachmentHandle = this.reactiveUtils.watch(() => this._editor.viewModel.state, (state) => {
             if (state === 'adding-attachment' || state === 'editing-attachment') {
                 this._addingAttachment = true;
-                this.editingAttachment.emit(true);
+                this.isActionPending.emit(true);
             }
             else {
                 if (this._addingAttachment) {
-                    this.editingAttachment.emit(false);
+                    this.isActionPending.emit(false);
                     this._addingAttachment = false;
                 }
             }
         });
         this._editor.viewModel.addHandles(attachmentHandle);
-        //Add handle to watch featureTemplatesViewModel ready state and then start the creation
-        const handle = this.reactiveUtils.watch(() => this._editor.viewModel.featureTemplatesViewModel.state, (state) => {
-            if (state === 'ready' && this._editor.viewModel?.activeWorkflow?.type !== "create-features") {
-                this.progressStatus.emit(0.5);
-                this._editorLoading = true;
-            }
-        });
-        this._editor.viewModel.addHandles(handle);
         //Add handle to watch featureFormViewModel ready state
         const formHandle = this.reactiveUtils.watch(() => this._editor.viewModel.featureFormViewModel?.state, (state) => {
             if (state === 'ready') {
-                this._mapViewContainer?.classList?.replace("show-map", "hide-map");
-                this._editor.viewModel.featureFormViewModel.on('submit', this.submitted.bind(this));
-                setTimeout(() => {
-                    void this._setFloorLevel(this.floorLevel);
-                }, 50);
-                this._currentPage = 'featureForm';
-                this.progressStatus.emit(1);
-                this.drawComplete.emit();
+                this.formReady.emit();
             }
         });
         this._editor.viewModel.addHandles(formHandle);
-        //Add handle to watch editor viewmodel state and then show the search widget
-        const createFeatureHandle = this.reactiveUtils.watch(() => this._editor.viewModel.state, (state) => {
-            if (state === 'creating-features') {
-                if (this._editor.viewModel.featureFormViewModel.state === 'disabled') {
-                    this._mapViewContainer?.classList?.replace("hide-map", "show-map");
-                    if (this._selectedLayer && !this._selectedLayer.isTable) {
-                        this._currentPage = 'drawing';
-                    }
-                }
-            }
-        });
-        this._editor.viewModel.addHandles(createFeatureHandle);
     }
     /**
-     * Start creating the feature
+     * Start creating the feature feature form
      * @protected
      */
     async startCreate() {
-        // hides the header elements on template picker page
-        await this.hideEditorsElements();
-        return new Promise((resolve, reject) => {
-            if (this._editor.viewModel.featureTemplatesViewModel.items?.length) {
-                const items = this._editor.viewModel.featureTemplatesViewModel.items[0].get("items");
-                //once the feature template is selected handle the event for formSubmit and sketch complete
-                //also, hide the headers and footer in the editor as we will be showing our own submit and cancel button
-                this._editor.viewModel.featureTemplatesViewModel.on('select', () => {
-                    this.progressStatus.emit(0.75);
-                    setTimeout(() => {
-                        //hides the header and footer elements in editor widget
-                        this.hideEditorsElements().then(() => {
-                            resolve({});
-                        }, e => reject(e));
-                    }, 700);
-                });
-                //if only one feature template then directly start geometry creation for that
-                if (items.length === 1) {
-                    this._editor.viewModel.featureTemplatesViewModel.select(items[0]);
-                }
-                const resolvePromise = items.length > 1;
-                this.hideEditorsElements().then(() => {
-                    if (resolvePromise) {
-                        resolve({});
-                    }
-                }, e => resolvePromise && reject(e));
-            }
+        const parentLayer = this.selectedFeature.layer;
+        const childTable = this.table;
+        const parentRelationship = parentLayer.relationships[0];
+        const childRelationship = childTable.relationships.find((rel) => parentLayer.layerId === rel.relatedTableId);
+        const queryResult = await parentLayer.queryFeatures({
+            objectIds: [this.selectedFeature.getObjectId()],
+            outFields: [parentLayer.objectIdField, parentRelationship.keyField],
         });
-    }
-    /**
-     * Display search widget to search location
-     * @protected
-     */
-    async createSearchWidget() {
-        let searchOptions = {
-            view: this._updatedMapView,
+        const parentFeature = queryResult.features[0];
+        const template = childTable.templates[0];
+        const attributeOverrides = this.makeAttributesForRelatedFeature(parentFeature, parentRelationship, childRelationship);
+        const creationInfo = {
+            attributeOverrides,
+            layer: childTable,
+            template,
         };
-        if (this.searchConfiguration) {
-            const searchConfiguration = this._getSearchConfig(this.searchConfiguration, this._updatedMapView);
-            searchOptions = {
-                ...searchConfiguration
-            };
-        }
-        this._search = new this.Search(searchOptions);
-        this._search.container = 'search-widget-ref';
-        this._search.popupEnabled = false;
-        this._search.resultGraphicEnabled = false;
-        let pointGeometry = null;
-        // on search get the geometry of the searched location and pass it in sketchViewModel and go to featureForm page
-        this._search.on('search-complete', (e) => {
-            void this._updatedMapView.goTo(e.results[0].results[0].extent);
-            if (this._selectedLayer.geometryType === 'point') {
-                pointGeometry = e.results[0].results[0]?.feature.geometry;
-            }
-        });
-        //Add handle to watch if search viewModel state is ready
-        const createFeatureHandle = this.reactiveUtils.watch(() => this._search.viewModel.state, (state) => {
-            if (state === 'ready') {
-                setTimeout(() => {
-                    if (this._editor.viewModel.sketchViewModel.createGraphic && pointGeometry) {
-                        this._editor.viewModel.sketchViewModel.createGraphic.set('geometry', pointGeometry);
-                        this._editor.viewModel.sketchViewModel.complete();
-                        void this.hideEditorsElements();
-                    }
-                }, 100);
-            }
-        });
-        this._search.viewModel.addHandles(createFeatureHandle);
-    }
-    /**
-     * Initialize the search widget based on user defined configuration
-     *
-     * @param searchConfiguration search configuration defined by the user
-     * @param view the current map view
-     *
-     * @protected
-     */
-    _getSearchConfig(searchConfiguration, view) {
-        const INCLUDE_DEFAULT_SOURCES = "includeDefaultSources";
-        const sources = searchConfiguration.sources;
-        if (sources?.length > 0) {
-            searchConfiguration[INCLUDE_DEFAULT_SOURCES] = false;
-            sources.forEach((source) => {
-                const isLayerSource = source.hasOwnProperty("layer");
-                if (isLayerSource) {
-                    const layerSource = source;
-                    const layerId = layerSource.layer?.id;
-                    const layerFromMap = layerId ? view.map.findLayerById(layerId) : null;
-                    const layerUrl = layerSource?.layer?.url;
-                    if (layerFromMap) {
-                        layerSource.layer = layerFromMap;
-                    }
-                    else if (layerUrl) {
-                        layerSource.layer = new this.FeatureLayer(layerUrl);
-                    }
-                }
-            });
-            sources?.forEach((source) => {
-                const isLocatorSource = source.hasOwnProperty("locator");
-                if (isLocatorSource) {
-                    const locatorSource = source;
-                    if (locatorSource?.name === "ArcGIS World Geocoding Service") {
-                        const outFields = locatorSource.outFields || ["Addr_type", "Match_addr", "StAddr", "City"];
-                        locatorSource.outFields = outFields;
-                        locatorSource.singleLineFieldName = "SingleLine";
-                    }
-                    locatorSource.url = locatorSource.url;
-                    delete locatorSource.url;
-                }
-            });
-        }
-        else {
-            searchConfiguration = {
-                ...searchConfiguration,
-                includeDefaultSources: true
-            };
-        }
-        return searchConfiguration;
-    }
-    /**
-     * Add the floor level value to form
-     * @param level selected floor level
-     *
-     * @protected
-     */
-    async _setFloorLevel(level) {
-        if (!level) {
-            return;
-        }
-        const layer = this._selectedLayer;
-        if (layer?.floorInfo?.floorField) {
-            const layerField = layer.fields.find((field) => field.name === layer.floorInfo.floorField);
-            // if layer field is present and form template is not present only then we can set value of floorfield into feature form otherwise create a mannual formtemplate to add the floorfeild element
-            if (layerField && !layer?.formTemplate) {
-                this._editor.viewModel.featureFormViewModel.setValue(layerField.name, level);
-                layerField.editable = false;
-            }
-            else if (layer.formTemplate && this.formElements) {
-                const floorInfoExpression = new this.ExpressionInfo({
-                    expression: `"${level}"`,
-                    name: "floor-info-test",
-                    title: "Floor Info",
-                    returnType: "string"
-                });
-                const levelIdFieldElement = new this.FieldElement({
-                    label: layer.floorInfo.floorField,
-                    editableExpression: 'false',
-                    fieldName: layer.floorInfo.floorField,
-                    input: {
-                        type: "text-box",
-                        maxLength: 50,
-                        minLength: 0
-                    },
-                    valueExpression: floorInfoExpression.name
-                });
-                this._updatedMapView.map.editableLayers.forEach((layer) => {
-                    const orgElements = this.formElements.orgElements;
-                    const orgExpressionInfos = this.formElements.orgExpressionInfos;
-                    const elements = [...orgElements];
-                    elements.push(levelIdFieldElement);
-                    // Creating formtemplate
-                    const floorInfoTemplate = new this.FormTemplate({
-                        title: layer.formTemplate.title,
-                        description: layer.formTemplate.description,
-                        elements,
-                        expressionInfos: [floorInfoExpression].concat(orgExpressionInfos)
-                    });
-                    layer.formTemplate = floorInfoTemplate;
-                });
-            }
-        }
+        await this._editor.startCreateFeaturesWorkflowAtFeatureCreation(creationInfo);
+        //hides the header and footer elements in editor widget
+        await this.hideEditorsElements();
+        this._editor.viewModel.featureFormViewModel.on('submit', this.submitted.bind(this));
     }
     /**
      * Hides the elements of editor widget
@@ -1203,6 +781,35 @@ const CreateFeature = class {
             //hide the footer
             article?.querySelector('footer')?.setAttribute('style', 'display: none');
         });
+    }
+    /**
+     * Makes attributes for related feature
+     * @param parentFeature Parent feature
+     * @param parentRelationship Parent relationship
+     * @param childRelationship Child relationship
+     * @returns Attributes for related feature
+     * @protected
+     */
+    makeAttributesForRelatedFeature(parentFeature, parentRelationship, childRelationship) {
+        const parentKeyField = parentRelationship.keyField;
+        let parentKeyValue;
+        if (parentFeature.attributes.hasOwnProperty(parentKeyField)) {
+            parentKeyValue = parentFeature.getAttribute(parentKeyField);
+        }
+        else if (parentFeature.attributes.hasOwnProperty(parentKeyField.toLowerCase())) {
+            parentKeyValue = parentFeature.getAttribute(parentKeyField.toLowerCase());
+        }
+        else if (parentFeature.attributes.hasOwnProperty(parentKeyField.toUpperCase())) {
+            parentKeyValue = parentFeature.getAttribute(parentKeyField.toUpperCase());
+        }
+        let childKeyField = childRelationship.keyField;
+        // get the field from table which name is same as childKeyField and use that field name as childKeyField
+        const field = this.table.fields.find((field) => field.name.toLocaleLowerCase() === childKeyField.toLocaleLowerCase());
+        childKeyField = field.name;
+        const childAttributes = {
+            [childKeyField]: parentKeyValue,
+        };
+        return childAttributes;
     }
     /**
      * On creation of feature emit the event that the feature is created
@@ -1257,134 +864,472 @@ const CreateFeature = class {
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"],
-        "isMobile": ["isMobileHandler"],
         "_editorLoading": ["_editorLoadingWatchHandler"]
     }; }
 };
-CreateFeature.style = CreateFeatureStyle0;
+CreateRelatedFeature.style = CreateRelatedFeatureStyle0;
 
-const editCardCss = ":host{display:block}.padding-bottom-1{padding-bottom:1rem}.font-bold{font-weight:var(--calcite-font-weight-bold)}.font-500{font-weight:var(--calcite-font-weight-medium)}.font-italic{font-style:italic}#feature-form{padding-top:0px}.padding-sides-bottom-1{padding:0 1rem 1rem 1rem}.position-relative{position:relative}.esri-editor__prompt--danger{position:relative !important;width:100% !important;background-color:var(--calcite-color-foreground-1) !important}.esri-feature__content-node{background-color:var(--calcite-color-foreground-1) !important}.esri-editor__panel-toolbar{display:none !important}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.esri-editor__panel-content{padding-block:10px !important}";
-const EditCardStyle0 = editCardCss;
+const featureDetailsCss = ":host{display:block}.buttons-container{align-items:center;display:flex;padding:4px;color:var(--calcite-color-text-1) !important;background-color:var(--calcite-color-foreground-1) !important;border-block-start:1px solid var(--calcite-color-border-3);border-block-end:1px solid var(--calcite-color-border-3)}";
+const FeatureDetailsStyle0 = featureDetailsCss;
 
-const EditCard = class {
+const FeatureDetails = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.closeEdit = index.createEvent(this, "closeEdit", 7);
-        this.graphics = undefined;
-        this.locale = undefined;
+        this.loadingStatus = index.createEvent(this, "loadingStatus", 7);
+        this.commentSelect = index.createEvent(this, "commentSelect", 7);
+        this.addComment = index.createEvent(this, "addComment", 7);
+        this.likeOrDislikeClicked = index.createEvent(this, "likeOrDislikeClicked", 7);
+        this.featureSelectionChange = index.createEvent(this, "featureSelectionChange", 7);
         this.mapView = undefined;
-        this.open = false;
-        this.graphicIndex = 0;
-        this._translations = undefined;
+        this.graphics = undefined;
+        this.reportingOptions = undefined;
+        this.layerItemsHash = undefined;
+        this.locale = undefined;
+        this.showUserImageInCommentsList = false;
+        this._likeFieldAvailable = false;
+        this._likeCount = 0;
+        this._disLikeCount = 0;
+        this._dislikeFieldAvailable = false;
+        this._commentsAvailable = false;
+        this._isLikeBtnClicked = false;
+        this._isDislikeBtnClicked = false;
+        this._relatedFeaturesOIDs = undefined;
+        this._updating = false;
     }
     get el() { return index.getElement(this); }
-    Editor;
-    _editor;
-    _layer;
-    _editContainer;
-    reactiveUtils;
+    //--------------------------------------------------------------------------
+    //
+    //  Properties (protected)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * HTMLCreateFeatureElement: info card component instance
+     */
+    _infoCard;
+    /**
+     * HTMLFeatureListElement: Feature list component's instance to show the comments
+     */
+    _commentsList;
+    /**
+     * __esri.Graphic: The current selected feature graphic
+     */
+    _selectedGraphic;
+    /**
+     * string: Available like field in the layer
+     */
+    _likeField;
+    /**
+     * string: Available dislike field in the layer
+     */
+    _dislikeField;
+    /**
+     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
+     */
+    Graphic;
+    /**
+     * https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RelationshipQuery.html
+     * used for module import
+     */
+    RelationshipQuery;
+    /**
+     * string[]: Valid field types for like and dislike
+     */
+    _validFieldTypes = ["small-integer", "integer", "big-integer", "single", "long"];
+    /**
+     *string: related table id of selected feature
+     */
+    relatedTableId;
+    //--------------------------------------------------------------------------
+    //
+    //  Watch handlers
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Called each time the graphics prop is changed
+     */
     async graphicsWatchHandler() {
-        console.log("graphicsWatchHandler");
-        if (this.graphics.length === 0 && this.open) {
-            await this._closeEdit(true);
-        }
-        if (this.graphics?.length > 0 && this.graphics[0]?.layer) {
-            this._layer = this.graphics[0].layer;
-        }
+        await this.getCompleteGraphic(this.graphics[0]);
+        this.checkLikeDislikeFields();
+        await this.processComments();
     }
-    async openWatchHandler(v) {
-        console.log("openWatchHandler");
-        if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
-            await this._initEditorWidget();
-            if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open) {
-                void this._editor.startUpdateWorkflowAtFeatureEdit(this.graphics[this.graphicIndex]);
+    //--------------------------------------------------------------------------
+    //
+    //  Methods (public)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Refresh the features comments which will fetch like, dislike and update the component
+     * @returns Promise that resolves when the operation is complete
+     */
+    async refresh(graphic) {
+        await this.getCompleteGraphic(graphic);
+        await this.processComments();
+        if (this.isLikeDislikeConfigured(graphic.layer)) {
+            // in case of multiple features selected fetch complete feature and update like dislike for current feature
+            if (graphic && this.graphics.length > 1) {
+                this.checkLikeDislikeFields();
             }
         }
-        if (!v) {
-            await this._closeEdit(true);
+        else {
+            this._likeFieldAvailable = false;
+            this._dislikeFieldAvailable = false;
         }
     }
-    closeEdit;
+    /**
+     * Go to the previous feature in the features widget
+     */
+    async back() {
+        void this._infoCard.back();
+    }
+    /**
+     * Go to the next feature in the features widget
+     */
+    async next() {
+        void this._infoCard.next();
+    }
+    /**
+     * Toggle the visibility of the features list view
+     */
+    async toggleListView() {
+        void this._infoCard.toggleListView();
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Events (public)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Emitted on demand when like or dislike button is clicked
+     */
+    loadingStatus;
+    /**
+     * Emitted on demand when comment is selected using the feature-list
+     */
+    commentSelect;
+    /**
+     * Emitted on demand when comment icon is clicked
+     */
+    addComment;
+    /**
+     * Emitted on demand when like or dislike button is clicked
+     */
+    likeOrDislikeClicked;
+    /**
+     * Emitted on demand when the selected index changes
+     */
+    featureSelectionChange;
+    /**
+     * StencilJS: Called once just after the component is first connected to the DOM.
+     *
+     * @returns Promise when complete
+     */
     async componentWillLoad() {
-        console.log("componentWillLoad");
-        const [Editor, reactiveUtils] = await loadModules.loadModules([
-            "esri/widgets/Editor",
-            "esri/core/reactiveUtils"
-        ]);
-        this.Editor = Editor;
-        this.reactiveUtils = reactiveUtils;
-        const messages = await locale$1.getLocaleComponentStrings(this.el);
-        this._translations = messages[0];
+        await this._initModules();
+        //Apply query to get complete graphic with complete attributes
+        await this.getCompleteGraphic(this.graphics[0]);
+        this.checkLikeDislikeFields();
+        await this.processComments();
     }
     render() {
-        console.log("render");
-        return (index.h(index.Host, { key: 'd256fb63c53654630eddb736db8657c0b9857323' }, index.h("div", { key: 'f228a884db4a2de3474013564204f40910ee5114', class: "position-absolute" }, index.h("div", { key: 'ebbfe80209106c004c8d2f99f0ec4e532e367c8d', class: "position-absolute" }, index.h("div", { key: '25d2be6c4500c90e42408c9b2eb50a5fe0de2e8f', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
+        //When related features found show comments list of only those features else comments list will be empty
+        const commentsListWhereClause = this._relatedFeaturesOIDs?.length > 0 ? `objectId in(${this._relatedFeaturesOIDs})` : '1=0';
+        return (index.h("calcite-panel", { key: 'bb44a16ddc264cfa5b8a555a5e96df2ea0a4d99c', "full-height": true }, index.h("info-card", { key: '767e932dda49ec1ea6a654620181cf63398afb1e', allowEditing: false, graphics: this.graphics, highlightEnabled: false, isLoading: false, isMobile: false, locale: this.locale, mapView: this.mapView, onSelectionChanged: (e) => { this.featureSelectionChange.emit(e.detail); }, paginationEnabled: false, position: "relative", ref: el => this._infoCard = el }), (this._likeFieldAvailable || this._dislikeFieldAvailable || this._commentsAvailable) &&
+            index.h("div", { key: '66fc094c8fc8f190b82b8e6a07bb00483fd0f9ac', class: "buttons-container" }, this._commentsAvailable &&
+                index.h("calcite-button", { key: 'da074e3d1661e4fa388e809f03ece6de3d99cab5', appearance: "transparent", iconEnd: "speech-bubble", kind: "neutral", onClick: () => { this.addComment.emit(); }, scale: 'm' }, this._relatedFeaturesOIDs.length), this._likeFieldAvailable &&
+                index.h("calcite-button", { key: '74351a02c040f32a5548fc67cc02cce60c326b5b', appearance: "transparent", iconEnd: "thumbs-up", kind: this._isLikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onLikeButtonClick.bind(this), scale: 'm' }, this._likeCount ?? this._selectedGraphic.attributes[this._likeField] ?? 0), this._dislikeFieldAvailable &&
+                index.h("calcite-button", { key: 'de196aac0b0b94ae818fdec23ba1c5743d329d55', appearance: "transparent", iconEnd: "thumbs-down", kind: this._isDislikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onDislikeButtonClick.bind(this), scale: 'm' }, this._disLikeCount ?? this._selectedGraphic.attributes[this._dislikeField] ?? 0)), this.relatedTableId && this._commentsAvailable &&
+            index.h("feature-list", { key: 'f6f3f358d24584749a7edca2baf90d37c98ee046', class: "height-full", locale: this.locale, mapView: this.mapView, onFeatureSelect: (e) => { this.commentSelect.emit(e.detail); }, pageSize: 5, ref: el => this._commentsList = el, selectedLayerId: this.relatedTableId, showErrorWhenNoFeatures: false, showInitialLoading: false, showUserImageInList: this.showUserImageInCommentsList, textSize: "small", whereClause: commentsListWhereClause })));
     }
-    async _initEditorWidget() {
-        console.log("_initEditorWidget");
-        if (this.mapView && this.graphics && this.graphics.length > 0 && this.graphics[0]) {
-            if (this._editor) {
-                this._editor.destroy();
+    /**
+     * Load esri javascript api modules
+     *
+     * @returns Promise resolving when function is done
+     *
+     * @protected
+     */
+    async _initModules() {
+        const [RelationshipQuery, Graphic] = await loadModules.loadModules([
+            "esri/rest/support/RelationshipQuery",
+            "esri/Graphic"
+        ]);
+        this.RelationshipQuery = RelationshipQuery;
+        this.Graphic = Graphic;
+    }
+    /**
+     * Get complete graphic with complete attributes
+     * @param graphic selected feature graphic
+     * @protected
+     */
+    async getCompleteGraphic(graphic) {
+        if (graphic) {
+            const layer = graphic.layer;
+            const query = layer.createQuery();
+            query.objectIds = [graphic.getObjectId()];
+            const completeGraphic = await layer.queryFeatures(query);
+            this._selectedGraphic = completeGraphic.features[0];
+        }
+    }
+    /**
+     * Process the comments functionality.
+     * If comments are configured, fetches the related comments ans creates the input for comments list
+     * @protected
+     */
+    async processComments() {
+        const selectedLayer = this._selectedGraphic.layer;
+        const commentsConfigured = this.reportingOptions && this.reportingOptions[selectedLayer.id] &&
+            this.reportingOptions[selectedLayer.id].comment && selectedLayer.relationships?.length > 0;
+        if (commentsConfigured) {
+            //Get comments table id from map
+            const allTables = await mapViewUtils.getAllTables(this.mapView);
+            let relatedTable = null;
+            let validRelationshipId = null;
+            selectedLayer.relationships.some((relationship) => {
+                const relatedTables = allTables.filter((table) => selectedLayer.url === table.url && table.layerId === relationship.relatedTableId);
+                if (relatedTables && relatedTables.length > 0) {
+                    relatedTable = relatedTables[0];
+                    validRelationshipId = relationship.id;
+                    return true;
+                }
+            });
+            this.relatedTableId = relatedTable?.id ?? '';
+            //**Get the related records for the current selected feature**
+            if (this.relatedTableId) {
+                //current selected feature's objectId
+                const objectId = this._selectedGraphic.attributes[selectedLayer.objectIdField];
+                //create relationship query to get all the related records with the current selected feature
+                const relationshipQuery = new this.RelationshipQuery({
+                    objectIds: [objectId],
+                    outFields: ['*'],
+                    relationshipId: validRelationshipId
+                });
+                const result = await selectedLayer.queryRelatedFeatures(relationshipQuery).catch((e) => {
+                    console.error(e);
+                });
+                const relatedOIDs = [];
+                if (result[objectId]) {
+                    result[objectId].features.forEach((feature) => {
+                        relatedOIDs.push(feature.attributes[relatedTable.objectIdField]);
+                    });
+                }
+                // Store the objectid's of the related features, this will be used to show the comments and its count
+                this._relatedFeaturesOIDs = relatedOIDs;
+                //Set comments available or not
+                this._commentsAvailable = true;
             }
-            const container = document.createElement("div");
-            const layers = await mapViewUtils.getAllLayers(this.mapView);
-            const layerInfos = layers.map(layer => {
-                return {
-                    layer,
-                    geometryUpdatesEnabled: true
-                };
-            });
-            this._editor = new this.Editor({
-                allowedWorkflows: "update",
-                view: this.mapView,
-                layerInfos,
-                visibleElements: {
-                    snappingControls: false
-                },
-                container
-            });
-            // had issues with destroy before adding like this
-            this._editContainer.appendChild(container);
+            else {
+                this._relatedFeaturesOIDs = [];
+                this._commentsAvailable = false;
+            }
+        }
+        else {
+            this._relatedFeaturesOIDs = [];
+            this._commentsAvailable = false;
+            this.relatedTableId = '';
         }
     }
-    async _closeEdit(destroyOnClose) {
-        console.log(`_closeEdit: ${destroyOnClose}`);
-        if (destroyOnClose && this._editor?.activeWorkflow) {
-            console.log("DESTROY");
-            this._editor.destroy();
+    /**
+     * Checks if the layers is configured for like dislike or not
+     * @param selectedLayer Feature layer
+     * @returns boolean
+     * @protected
+     */
+    isLikeDislikeConfigured(selectedLayer) {
+        let likeFieldAvailable = false;
+        let dislikeFieldAvailable = false;
+        // check if reporting options are configured for the current selected feature's layer
+        if (this.reportingOptions && this.reportingOptions[selectedLayer.id]) {
+            //return false if both like and dislike are disabled for the layer
+            if (!this.reportingOptions[selectedLayer.id].like && !this.reportingOptions[selectedLayer.id].dislike) {
+                return false;
+            }
+            const likeField = this.reportingOptions[selectedLayer.id].likeField;
+            const dislikeField = this.reportingOptions[selectedLayer.id].dislikeField;
+            //if both fields are not configured return false
+            if (!likeField && !dislikeField) {
+                return false;
+            }
+            //Check if selected layer have the configured like and dislike field and it is of integer types
+            selectedLayer.fields.forEach((eachField) => {
+                if (this._validFieldTypes.indexOf(eachField.type) > -1 && this.layerItemsHash[selectedLayer.id].supportsUpdate) {
+                    if (eachField.name === likeField && this.reportingOptions[selectedLayer.id].like) {
+                        likeFieldAvailable = true;
+                    }
+                    else if (eachField.name === dislikeField && this.reportingOptions[selectedLayer.id].dislike) {
+                        dislikeFieldAvailable = true;
+                    }
+                }
+            });
         }
-        this.closeEdit.emit();
+        return likeFieldAvailable || dislikeFieldAvailable;
+    }
+    /**
+     * Check if configured like or dislike fields are available in the selected layer
+     * @protected
+     */
+    checkLikeDislikeFields() {
+        this._likeFieldAvailable = false;
+        this._dislikeFieldAvailable = false;
+        this._isLikeBtnClicked = false;
+        this._isDislikeBtnClicked = false;
+        this._likeCount = 0;
+        this._disLikeCount = 0;
+        const selectedLayer = this._selectedGraphic.layer;
+        // check if reporting options are configured for the current selected feature's layer
+        if (this.reportingOptions && this.reportingOptions[selectedLayer.id]) {
+            this._likeField = this.reportingOptions[selectedLayer.id].likeField;
+            this._dislikeField = this.reportingOptions[selectedLayer.id].dislikeField;
+            //if both fields are not found return
+            if (!this._likeField && !this._dislikeField) {
+                return;
+            }
+            //Check if selected layer have the configured like and dislike fields
+            //also, get the current value for like and dislike field from the attributes
+            selectedLayer.fields.forEach((eachField) => {
+                if (this._validFieldTypes.indexOf(eachField.type) > -1 && this.layerItemsHash[selectedLayer.id].supportsUpdate) {
+                    if (eachField.name === this._likeField && this.reportingOptions[selectedLayer.id].like) {
+                        this._likeFieldAvailable = true;
+                        this._likeCount = this._selectedGraphic.attributes[eachField.name];
+                    }
+                    else if (eachField.name === this._dislikeField && this.reportingOptions[selectedLayer.id].dislike) {
+                        this._dislikeFieldAvailable = true;
+                        this._disLikeCount = this._selectedGraphic.attributes[eachField.name];
+                    }
+                }
+            });
+            this.getFromLocalStorage();
+        }
+    }
+    /**
+     * On like button click highlight the like button and update the feature
+     * @protected
+     */
+    onLikeButtonClick() {
+        if (this._isDislikeBtnClicked && this.reportingOptions[this._selectedGraphic.layer.id].dislike) {
+            this.onDislikeButtonClick();
+        }
+        this._isLikeBtnClicked = !this._isLikeBtnClicked;
+        if (this._isLikeBtnClicked) {
+            this._likeCount++;
+        }
+        else {
+            this._likeCount--;
+        }
+        void this.updateFeaturesLikeDislikeField(this._likeField, this._isLikeBtnClicked);
+    }
+    /**
+     * On dislike button click highlight the dislike button and update the feature
+     * @protected
+     */
+    onDislikeButtonClick() {
+        if (this._isLikeBtnClicked && this.reportingOptions[this._selectedGraphic.layer.id].like) {
+            this.onLikeButtonClick();
+        }
+        this._isDislikeBtnClicked = !this._isDislikeBtnClicked;
+        if (this._isDislikeBtnClicked) {
+            this._disLikeCount++;
+        }
+        else {
+            this._disLikeCount--;
+        }
+        void this.updateFeaturesLikeDislikeField(this._dislikeField, this._isDislikeBtnClicked);
+    }
+    /**
+     * Update the feature if user click on like or dislike button
+     * @param fieldName field name of the feature for like or dislike attribute
+     * @param buttonClicked is like or dislike button clicked
+     * @protected
+     */
+    async updateFeaturesLikeDislikeField(fieldName, buttonClicked) {
+        const attributesToUpdate = {};
+        const selectedLayer = this._selectedGraphic.layer;
+        this._updating = true;
+        //Increment the value if button is clicked or else decrement it
+        const selectFeatureAttr = this._selectedGraphic;
+        selectFeatureAttr.attributes[fieldName] = Number(selectFeatureAttr.attributes[fieldName]) + (buttonClicked ? 1 : -1);
+        //use the oid and like/dislike field value to update
+        attributesToUpdate[selectedLayer.objectIdField] = selectFeatureAttr.attributes[selectedLayer.objectIdField];
+        attributesToUpdate[fieldName] = selectFeatureAttr.attributes[fieldName];
+        const newGraphicInstance = new this.Graphic();
+        newGraphicInstance.attributes = attributesToUpdate;
+        // Update the feature attribute in the feature layer
+        const param = { updateFeatures: [newGraphicInstance] };
+        await selectedLayer.applyEdits(param).then(() => {
+            this._selectedGraphic = selectFeatureAttr;
+            //store the like dislike value for the current selected graphic in local storage
+            this.setInLocalStorage();
+            this._updating = false;
+            this.likeOrDislikeClicked.emit();
+        }, (err) => {
+            this._updating = false;
+            console.log(err);
+        });
+    }
+    /**
+     * Gets the like/dislike information form local storage and updates the like and dislike button states
+     * @protected
+     */
+    getFromLocalStorage() {
+        const uniqueLayerId = this._selectedGraphic.layer.id;
+        //get the data from local storage and check current feature is liked or disliked
+        const localStorageUser = localStorage[uniqueLayerId];
+        if (localStorageUser) {
+            const parseArr = JSON.parse(localStorageUser);
+            const res = parseArr.filter((arr) => arr.id === this._selectedGraphic.getObjectId());
+            if (res.length > 0) {
+                this._isLikeBtnClicked = res[0].like;
+                this._isDislikeBtnClicked = res[0].dislike;
+            }
+        }
+    }
+    /**
+     * Sets the like/dislike information for the current selected graphic in local storage
+     * @protected
+     */
+    setInLocalStorage() {
+        const uniqueLayerId = this._selectedGraphic.layer.id;
+        const localStorageInfo = localStorage[uniqueLayerId];
+        let information = [];
+        //if information for the current layer found in local storage update it
+        //else add new information for the current layer in the local storage
+        if (localStorageInfo) {
+            information = JSON.parse(localStorageInfo);
+            const index = information.findIndex((arr) => arr.id === this._selectedGraphic.getObjectId());
+            //if information for current objectid found delete it, so that we always have info for each oid in a layer only once
+            if (index >= 0) {
+                information.splice(index, 1);
+            }
+        }
+        //add the information for current selected graphic
+        information.push({
+            id: this._selectedGraphic.getObjectId(),
+            like: this._isLikeBtnClicked && this._likeCount !== 0,
+            dislike: this._isDislikeBtnClicked && this._disLikeCount !== 0
+        });
+        localStorage.setItem(uniqueLayerId, JSON.stringify(information));
     }
     static get watchers() { return {
-        "graphics": ["graphicsWatchHandler"],
-        "open": ["openWatchHandler"]
+        "graphics": ["graphicsWatchHandler"]
     }; }
 };
-EditCard.style = EditCardStyle0;
+FeatureDetails.style = FeatureDetailsStyle0;
 
-const infoCardCss = ":host{display:block;--calcite-label-margin-bottom:0}.padding-1-2{padding:0.5rem}.display-none{display:none !important}.display-flex{display:flex}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.feature-node{position:relative !important}.feature-node .esri-features__footer{display:none !important}.button-container{justify-content:center;align-items:center}.top-border{border-top:1px solid var(--calcite-color-border-1)}.width-100{width:100%}.esri-features__container{padding:0.5rem !important;background-color:var(--calcite-color-foreground-1) !important;height:100% !important}.overflow-hidden{overflow:hidden}.height-40{height:40px}.end-border{border-inline-end:1px solid var(--calcite-color-border-1)}.font-bold{font-weight:bold}.visibility-hidden{visibility:hidden;height:0px}.padding-inline-start-1{padding-inline-start:1rem}.border-width-0{border-width:0px}.pagination-action{position:relative;left:3px}.pagination-count{color:var(--calcite-color-brand);border-bottom:1px solid var(--calcite-color-brand);font-weight:bold}";
-const InfoCardStyle0 = infoCardCss;
+const layerListCss = ":host{display:block}.error-msg{padding:10px}.layer-name{font-weight:500;padding:10px 12px}.feature-count{padding-right:12px}";
+const LayerListStyle0 = layerListCss;
 
-const InfoCard = class {
+const LayerList = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.popupClosed = index.createEvent(this, "popupClosed", 7);
-        this.selectionChanged = index.createEvent(this, "selectionChanged", 7);
-        this.enableEditGeometry = false;
-        this.graphics = undefined;
-        this.isLoading = false;
-        this.isMobile = undefined;
+        this.layerSelect = index.createEvent(this, "layerSelect", 7);
+        this.layersListLoaded = index.createEvent(this, "layersListLoaded", 7);
         this.mapView = undefined;
-        this.allowEditing = true;
-        this.highlightEnabled = true;
+        this.layers = undefined;
         this.locale = undefined;
-        this.paginationEnabled = true;
-        this.position = 'absolute';
-        this._alertOpen = false;
-        this._count = "";
-        this._editRecordOpen = false;
-        this._mobileTitle = "";
-        this._showListView = false;
+        this.showFeatureCount = true;
+        this.showNextIcon = false;
+        this.applyLayerViewFilter = false;
+        this._noLayersToDisplay = false;
+        this._mapLayerIds = [];
+        this._isLoading = false;
         this._translations = undefined;
     }
     get el() { return index.getElement(this); }
@@ -1394,54 +1339,14 @@ const InfoCard = class {
     //
     //--------------------------------------------------------------------------
     /**
-     * esri/widgets/Feature: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature.html
-     * used for module import
+     * ILayerItemHash: id/name lookup
      */
-    Features;
-    /**
-     * boolean: When false alerts will be shown to indicate that the layer must have editing enabled for edit actions
-     */
-    _editEnabled;
-    /**
-     * esri/widgets/Feature: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature.html
-     * used for widget instance
-     */
-    _features;
-    /**
-     * esri/widgets/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    _layer;
-    /**
-     * IPopupUtils: When false alerts will be shown to indicate that the layer must have editing enabled for edit actions
-     */
-    _popupUtils;
-    /**
-     * string: unique id for the features node
-     */
-    _featuresNodeId = 'features-node' + new Date().getMilliseconds().toString();
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
+    _layerItemsHash;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
     //
     //--------------------------------------------------------------------------
-    /**
-     * Watch for changes to the graphic and update the feature widget
-     */
-    async graphicsWatchHandler() {
-        await this.setGraphics();
-    }
-    /**
-     * Watch for changes to the isMobile prop then init the Features widget
-     * We need to know if the title should be displayed by the widget (non mobile)
-     * or by us (mobile)
-     */
-    async isMobileWatchHandler() {
-        await this._initFeaturesWidget();
-    }
     /**
      * Fetch translations when the locale is updated
      */
@@ -1449,17 +1354,6 @@ const InfoCard = class {
         // to support url param and language switcher
         this.el.lang = this.locale;
         await this._getTranslations();
-        if (this._features) {
-            const graphics = [...this.graphics];
-            this.graphics = [];
-            this.graphics = graphics;
-        }
-    }
-    /**
-     * Watch for changes to the mapView and re-init the Feature widget
-     */
-    async mapViewWatchHandler() {
-        return await this._initFeaturesWidget();
     }
     //--------------------------------------------------------------------------
     //
@@ -1467,51 +1361,11 @@ const InfoCard = class {
     //
     //--------------------------------------------------------------------------
     /**
-     * Get the current selected feature from the Features widget
-     *
-     * @returns Promise resolving with the current feature
-     */
-    async getSelectedFeature() {
-        return this._features.selectedFeature;
-    }
-    /**
-     * Refresh the feature info
-     * @returns Promise when complete
+     * Refresh the layer list which will fetch the latest layer count and update the list
+     * @returns Promise that resolves when the operation is complete
      */
     async refresh() {
-        await this.setGraphics();
-    }
-    /**
-     * Go to the previous feature in the features widget
-     */
-    async back() {
-        this._features.previous();
-        this._count = this._getCount();
-    }
-    /**
-     * Go to the next feature in the features widget
-     */
-    async next() {
-        this._features.next();
-        this._count = this._getCount();
-    }
-    /**
-     * Toggle the visibility of the features list view
-     */
-    async toggleListView() {
-        this._showListView = !this._showListView;
-        const i = this._features.selectedFeatureIndex;
-        this._features.open({
-            features: this.graphics,
-            featureMenuOpen: this._showListView
-        });
-        this._features.selectedFeatureIndex = i;
-    }
-    /**
-     * update the current graphics to the features widget
-     */
-    async updateCurrentGraphic(selectedGraphic) {
-        this._features.selectedFeatureWidget.graphic = selectedGraphic;
+        await this.setLayers();
     }
     //--------------------------------------------------------------------------
     //
@@ -1519,37 +1373,14 @@ const InfoCard = class {
     //
     //--------------------------------------------------------------------------
     /**
-     * Emitted on demand when the popup is closed
+     * Emitted on demand when feature layer clicked with details layerId and layerName
      */
-    popupClosed;
+    layerSelect;
     /**
-     * Emitted on demand when the selected index changes
+     * Emitted on demand when list of layers to be listed are created.
+     * When empty array received in this event means no valid layers are found to be listed
      */
-    selectionChanged;
-    /**
-     * Respond to and close the edit record display
-     *
-     * @returns a promise when the operation has completed
-     */
-    async closeEdit() {
-        this._editRecordOpen = false;
-    }
-    /**
-     * Reset key properties when the layer selection changes
-     */
-    async layerSelectionChange() {
-        this._showListView = false;
-        if (this._features?.viewModel) {
-            this._features.viewModel.featureMenuOpen = false;
-            this._features.close();
-        }
-    }
-    /**
-     * Refresh the info-card graphics
-     */
-    async refreshGraphics(evt) {
-        this.graphics = [...evt.detail];
-    }
+    layersListLoaded;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -1557,40 +1388,24 @@ const InfoCard = class {
     //--------------------------------------------------------------------------
     /**
      * StencilJS: Called once just after the component is first connected to the DOM.
-     *
      * @returns Promise when complete
      */
     async componentWillLoad() {
-        await this._initModules();
         await this._getTranslations();
-        this._popupUtils = new popupUtils.PopupUtils();
     }
     /**
      * StencilJS: Called once just after the component is fully loaded and the first render() occurs.
-     * @returns Promise when complete
      */
     async componentDidLoad() {
-        if (this.graphics?.length > 0) {
-            await this.setGraphics();
-        }
+        await this.setLayers();
     }
     /**
      * Renders the component.
      */
     render() {
-        const loadingClass = this.isLoading ? "" : "display-none";
-        const featureNodeClass = this.isLoading || this._editRecordOpen ? "visibility-hidden" : "position-absolute";
-        const editClass = !this.isLoading && this._editRecordOpen ? "position-absolute" : "display-none";
-        const editButtonClass = (!this.isLoading && this._editRecordOpen) || this._showListView ? "display-none" : "";
-        const nextBackDisabled = this._features?.features?.length < 2;
-        const nextBackClass = this.isMobile ? "display-none" : "";
-        const id = this._features?.selectedFeature?.getObjectId();
-        const ids = parseInt(id?.toString(), 10) > -1 ? [id] : [];
-        const deleteEnabled = this._layer?.editingEnabled && this._layer?.capabilities?.operations?.supportsDelete;
-        return (index.h(index.Host, { key: 'e51a1d24dbe12f2de53ba0c579be5923becc7e00' }, index.h("calcite-shell", { key: '77a54f2706efaefe11bab6cc372e92cab4cc01c5', style: { position: this.position } }, this._getHeader(), index.h("calcite-loader", { key: 'd20452cc27b4f8aa6464b18b4c8d2185c0a1f749', class: loadingClass, label: this._translations.fetchingData }), index.h("div", { key: '77b96bee78c14bb1439f928a03717014ba10980c', class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), index.h("div", { key: 'dbfba8372e6da0fd8e804c79f768d32936601321', class: `${editButtonClass} width-100`, slot: "footer" }, this.allowEditing &&
-            index.h("div", { key: '5a29623cbe8335e598f5422de848151a9a3b6ea3', class: "display-flex top-border padding-1-2" }, index.h("calcite-button", { key: '8440498f4d674c2ed0b476190435b6510560ffd7', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, this._translations.edit), this.isMobile && deleteEnabled ? (index.h("delete-button", { class: "padding-inline-start-1 width-100", id: "solutions-delete", ids: ids, layer: this._layer, locale: this.locale, onEditsComplete: () => this._closePopup() })) : undefined, index.h("calcite-tooltip", { key: '4ba779677424e9a10ebc65bd6b720b0368c16a7b', placement: "bottom", "reference-element": "solutions-edit" }, index.h("span", { key: '5c292f3dae46f1628688d81043cd9cd79c0a9f56' }, this._translations.edit)), this.isMobile ? (index.h("calcite-tooltip", { placement: "bottom", "reference-element": "solutions-delete" }, index.h("span", null, this._translations.delete))) : undefined), this.paginationEnabled && !nextBackDisabled && index.h("div", { key: 'f77244d04d4d0c1e9a8843e63c3b5d67a6398407', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` }, index.h("div", { key: 'cd537b8c76b45d35879c1ba4cb862d848b9af6d3' }, index.h("calcite-button", { key: '32c30c6b00a011a212a69c1f3c2d362a3dd4ebe5', appearance: 'transparent', disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-left", id: "solutions-back", onClick: () => this._back(), width: "full" }), index.h("calcite-tooltip", { key: 'a784c26a19f109af52e6a374bae22fec15679254', placement: "top", "reference-element": "solutions-back" }, index.h("span", { key: '14960523692ed3c0c6586751df9f25d668f0f5ca' }, this._translations.back))), index.h("calcite-action", { key: 'd834e7616d5205621900c24c09b4af2a048b00a7', class: 'pagination-action', iconFlipRtl: true, onClick: () => this._toggleListView(), scale: "s", text: "", textEnabled: true }, index.h("span", { key: '75bc99279e8d13fe9a0fd6f0c937b3d82e833734', class: "pagination-count" }, this._count)), index.h("div", { key: '8d4572b3600b64ec92301befde962fe9c8e36bfe' }, index.h("calcite-button", { key: '1ada8ba704806c2a52a64dfae302b1fad920ae1a', appearance: "transparent", disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-right", id: "solutions-next", onClick: () => this._next(), width: "full" }), index.h("calcite-tooltip", { key: '1fd8126fcfd162fb91ad9447b97d5f61b69eb165', placement: "top", "reference-element": "solutions-next" }, index.h("span", { key: 'c6b32e1a49f2e7d11f7ae4c56314c81f2aa9935e' }, this._translations.next))))), index.h("edit-card", { key: '2cc7477f6f07e09d3a4a1071954797149c64b0e8', class: editClass,
-            //enableEditGeometry={this.enableEditGeometry}
-            graphicIndex: this._features?.selectedFeatureIndex, graphics: this.graphics, locale: this.locale, mapView: this.mapView, open: this._editRecordOpen }), index.h("calcite-alert", { key: '67dce970facb5553bf2dbd65dcecb73e5bc77fa7', icon: "layer-broken", kind: "warning", label: "", onCalciteAlertClose: () => this._alertClosed(), open: this._alertOpen, placement: "top" }, index.h("div", { key: 'fd80be21ee9ac30985c2368fe20fe56fc7526221', slot: "title" }, this._translations.editDisabled), index.h("div", { key: '47b1998a68080c3af6e29c355e319e787ed95ae1', slot: "message" }, this._translations.enableEditing)))));
+        return (index.h(index.Fragment, { key: 'a151c8fd65c50aacb23dcd0c858e52c0c7cd7e5e' }, this._isLoading && index.h("calcite-loader", { key: '544a134bccc29048ca80b996844cc944bcd97a24', label: "", scale: "m" }), !this._isLoading && this.mapView && this._noLayersToDisplay &&
+            index.h("calcite-notice", { key: '7557f91c8c3349c120c043ea59458b4c834dce2e', class: "error-msg", icon: "layers-reference", kind: "danger", open: true }, index.h("div", { key: 'ea8b20f8c7da5053641cfad56e3395ae3c6286f5', slot: "title" }, this._translations.error), index.h("div", { key: '38aaed7b456aba0b1dd70183be03e9133834dfb4', slot: "message" }, this._translations.noLayerToDisplayErrorMsg)), !this._isLoading && this.mapView &&
+            index.h("calcite-list", { key: '817de422b8387cafb7f9a17515cf9b3c13998522', "selection-appearance": "border", "selection-mode": "none" }, this.renderLayerList())));
     }
     //--------------------------------------------------------------------------
     //
@@ -1598,157 +1413,117 @@ const InfoCard = class {
     //
     //--------------------------------------------------------------------------
     /**
-     * Load esri javascript api modules
-     *
-     * @returns Promise resolving when function is done
-     *
+     * Fetch the ids of the layers from the map
+     * @returns Promise when the operation has completed
      * @protected
      */
-    async _initModules() {
-        const [Features, reactiveUtils] = await loadModules.loadModules([
-            "esri/widgets/Features",
-            "esri/core/reactiveUtils"
-        ]);
-        this.Features = Features;
-        this.reactiveUtils = reactiveUtils;
+    async setLayers() {
+        if (this.mapView) {
+            this._isLoading = true;
+            await this.initLayerHash();
+            this._isLoading = false;
+        }
     }
     /**
-     * Initializes the features widget if not created and updates the feature widget and other required states
-     *
+     * Create a layer hash for layer name display
+     * @returns Promise when the operation has completed
      * @protected
      */
-    async setGraphics() {
-        if (!this._features) {
-            await this._initFeaturesWidget();
-        }
-        if (this.graphics.length > 0) {
-            this._layer = this.graphics[0]?.layer;
-            this._editEnabled = this._layer.editingEnabled && this._layer.capabilities.operations.supportsUpdate;
-            this._mobileTitle = await this._popupUtils.getPopupTitle(this.graphics[0], this.mapView.map);
-            this._features.open({
-                features: this.graphics
-            });
-        }
-        else {
-            this._features.clear();
-            this._features.close();
-        }
-        this._count = this._getCount();
-    }
-    /**
-     * Init the Feature widget so we can display the popup content
-     *
-     * @returns a promise when the operation has completed
-     *
-     * @protected
-     */
-    async _initFeaturesWidget() {
-        return this.isMobile !== undefined ? await this.mapView?.when(() => {
-            if (!this._features) {
-                this._features = new this.Features({
-                    view: this.mapView,
-                    container: this._featuresNodeId,
-                    visibleElements: {
-                        actionBar: false,
-                        closeButton: false,
-                        heading: !this.isMobile
+    async initLayerHash() {
+        const def = [];
+        this._layerItemsHash = await mapViewUtils.getMapLayerHash(this.mapView, true);
+        const allMapLayers = await mapViewUtils.getAllLayers(this.mapView);
+        // eslint-disable-next-line @typescript-eslint/no-misused-promises
+        for (const eachLayer of allMapLayers) {
+            if (eachLayer?.type === "feature") {
+                if (this.showFeatureCount) {
+                    const q = eachLayer.createQuery();
+                    //if layer has definitionExpression append it to the where clause
+                    if (eachLayer?.definitionExpression) {
+                        q.where = q.where + ' AND ' + eachLayer.definitionExpression;
                     }
-                });
-                this._features.viewModel.highlightEnabled = this.highlightEnabled;
-                this.reactiveUtils.watch(() => this._features.viewModel.featureMenuOpen, (isOpen) => {
-                    this._count = this._getCount();
-                    if (!isOpen) {
-                        this._showListView = isOpen;
+                    if (this.applyLayerViewFilter) {
+                        const featureLayerView = await mapViewUtils.getFeatureLayerView(this.mapView, eachLayer.id);
+                        if (featureLayerView?.filter?.where) {
+                            q.where = q.where ? q.where + ' AND ' + featureLayerView.filter.where : featureLayerView.filter.where;
+                        }
                     }
-                });
-                this.reactiveUtils.watch(() => this._features.selectedFeatureIndex, (i) => {
-                    if (i > -1) {
-                        this.selectionChanged.emit({ selectedFeature: [this._features.selectedFeature], selectedFeatureIndex: this._features.selectedFeatureIndex });
-                    }
-                });
+                    const result = eachLayer.queryFeatureCount(q);
+                    def.push(result);
+                    void result.then(async (resCount) => {
+                        const formattedCount = !isNaN(resCount) ? await locale$1.formatNumber(resCount, {
+                            places: 0,
+                            api: 4,
+                            type: "decimal"
+                        }) : "";
+                        this._layerItemsHash[eachLayer.id].formattedFeatureCount = formattedCount;
+                    });
+                }
             }
-            else {
-                this._features.view = this.mapView;
-                this._features.visibleElements.actionBar = false;
-                this._features.visibleElements.closeButton = false;
-                this._features.visibleElements.heading = !this.isMobile;
-            }
-        }) : Promise.resolve();
-    }
-    /**
-     * Get the mobile header
-     *
-     * @returns the header node to display when in mobile mode
-     *
-     * @protected
-     */
-    _getHeader() {
-        return this.isMobile && !this._editRecordOpen ? (index.h("calcite-panel", { class: "border-width-0", slot: "header" }, index.h("calcite-action", { class: "end-border", icon: "chevron-left", iconFlipRtl: true, onClick: () => this._closePopup(), scale: "s", slot: "header-actions-start", text: "" }), index.h("span", { class: "font-bold", slot: "header-content" }, this._mobileTitle))) : undefined;
-    }
-    /**
-     * Close the popup and emit the selected features
-     */
-    _closePopup() {
-        this.popupClosed.emit();
-    }
-    /**
-     * Set the alertOpen member to false when the alert is closed
-     */
-    _alertClosed() {
-        this._alertOpen = false;
-    }
-    /**
-     * Open the edit record
-     */
-    _openEditRecord() {
-        if (this._editEnabled) {
-            this._editRecordOpen = true;
         }
-        else {
-            this._alertOpen = true;
-        }
-    }
-    /**
-     * Go to the previous feature in the features widget
-     */
-    _back() {
-        this._features.previous();
-        this._count = this._getCount();
-    }
-    /**
-     * Go to the next feature in the features widget
-     */
-    _next() {
-        this._features.next();
-        this._count = this._getCount();
-    }
-    /**
-     * Get the current index of total string
-     *
-     * @returns the index of total string
-     */
-    _getCount() {
-        const index = (this._features?.viewModel.selectedFeatureIndex + 1).toString();
-        const total = this._features?.features?.length.toString();
-        return this._translations.indexOfTotal
-            .replace("{{index}}", index)
-            .replace("{{total}}", total);
-    }
-    /**
-     * Toggle the visibility of the features list view
-     */
-    _toggleListView() {
-        this._showListView = !this._showListView;
-        const i = this._features.selectedFeatureIndex;
-        this._features.open({
-            features: this.graphics,
-            featureMenuOpen: this._showListView
+        await Promise.all(def).then(() => {
+            const editableLayerIds = this.getLayersToBeShownInList(this._layerItemsHash);
+            this._mapLayerIds = editableLayerIds.reverse();
+            this.handleNoLayersToDisplay();
+        }, () => {
+            this._mapLayerIds = [];
+            this.handleNoLayersToDisplay();
         });
-        this._features.selectedFeatureIndex = i;
+    }
+    /**
+     * Set no layers to display state and emit event
+     */
+    handleNoLayersToDisplay() {
+        this._noLayersToDisplay = !(this._mapLayerIds.length > 0);
+        this.layersListLoaded.emit(this._mapLayerIds);
+    }
+    /**
+     * Returns the ids of configured layers that needs to be shown in the list
+     * @param hash each layer item details
+     * @returns array of layer ids
+     */
+    getLayersToBeShownInList(hash) {
+        const configuredLayers = this.layers?.length > 0 ? this.layers : [];
+        return Object.keys(hash).reduce((prev, cur) => {
+            if (configuredLayers.indexOf(cur) > -1) {
+                prev.push(cur);
+            }
+            return prev;
+        }, []);
+    }
+    /**
+     * Render feature layer list
+     * @returns layer list
+     * @protected
+     */
+    renderLayerList() {
+        return this._mapLayerIds.length > 0 && this._mapLayerIds.reduce((prev, layerId) => {
+            if (this._layerItemsHash[layerId]) {
+                prev.push(this.getLayerListItem(layerId));
+            }
+            return prev;
+        }, []);
+    }
+    /**
+     * Get each item
+     * @param layerId Layer id
+     * @returns individual item
+     * @protected
+     */
+    getLayerListItem(layerId) {
+        const layerName = this._layerItemsHash[layerId].name;
+        const featureCount = this._layerItemsHash[layerId].formattedFeatureCount;
+        return (index.h("calcite-list-item", { onCalciteListItemSelect: () => { this.onLayerItemSelected(layerId); } }, index.h("div", { class: "layer-name", slot: "content-start" }, layerName), this.showFeatureCount && featureCount !== undefined && featureCount !== "" && index.h("div", { class: !this.showNextIcon ? "feature-count" : "", slot: "content-end" }, "(" + featureCount + ")"), this.showNextIcon && index.h("calcite-icon", { flipRtl: true, icon: "chevron-right", scale: "s", slot: "content-end" })));
+    }
+    /**On click of layer list item emit the event along with the selected layerId and layerName
+     * @param layerId Layer id
+     * @protected
+     */
+    onLayerItemSelected(layerId) {
+        this.layerSelect.emit({ layerId, layerName: this._layerItemsHash[layerId].name });
     }
     /**
      * Fetches the component's translations
-     *
      * @returns Promise when complete
      * @protected
      */
@@ -1757,16 +1532,13 @@ const InfoCard = class {
         this._translations = messages[0];
     }
     static get watchers() { return {
-        "graphics": ["graphicsWatchHandler"],
-        "isMobile": ["isMobileWatchHandler"],
-        "locale": ["localeWatchHandler"],
-        "mapView": ["mapViewWatchHandler"]
+        "locale": ["localeWatchHandler"]
     }; }
 };
-InfoCard.style = InfoCardStyle0;
+LayerList.style = LayerListStyle0;
 
 exports.calcite_alert = Alert;
-exports.calcite_flow_item = FlowItem;
-exports.create_feature = CreateFeature;
-exports.edit_card = EditCard;
-exports.info_card = InfoCard;
+exports.calcite_flow = Flow;
+exports.create_related_feature = CreateRelatedFeature;
+exports.feature_details = FeatureDetails;
+exports.layer_list = LayerList;

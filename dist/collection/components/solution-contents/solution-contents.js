@@ -48,7 +48,7 @@ export class SolutionContents {
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: 'c4e2e1918c181b0ef2aaf5e644b94b29578651cd' }, h("calcite-tree", { key: 'abdf7ccece17521e984827a4d5f07c8dc75bac55' }, this.renderHierarchy(this.templateHierarchy))));
+        return (h(Host, { key: '4d80dfe0d40bb3ba6ac75d66662a8a09bc098917' }, h("calcite-tree", { key: '16ab8b03d8590f03313773ac995d39cab8c30738' }, this.renderHierarchy(this.templateHierarchy))));
     }
     renderHierarchy(objs) {
         return objs.map((obj) => {

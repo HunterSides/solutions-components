@@ -188,22 +188,8 @@ graph TD;
   feature-details --> calcite-button
   feature-details --> feature-list
   info-card --> calcite-shell
-  info-card --> calcite-loader
   info-card --> calcite-button
-  info-card --> delete-button
-  info-card --> calcite-tooltip
-  info-card --> calcite-action
   info-card --> edit-card
-  info-card --> calcite-alert
-  info-card --> calcite-panel
-  delete-button --> calcite-button
-  delete-button --> calcite-action
-  delete-button --> calcite-tooltip
-  delete-button --> delete-dialog
-  delete-dialog --> calcite-modal
-  delete-dialog --> calcite-button
-  calcite-modal --> calcite-scrim
-  calcite-modal --> calcite-icon
   create-related-feature --> calcite-notice
   create-related-feature --> calcite-loader
   style crowdsource-reporter fill:#f9f,stroke:#333,stroke-width:4px

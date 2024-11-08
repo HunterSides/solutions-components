@@ -4,27 +4,20 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
-import { g as getLocaleComponentStrings } from './locale.js';
 import { q as queryFeaturesByID } from './queryUtils.js';
 import { g as getLayerOrTable } from './mapViewUtils.js';
-import { d as defineCustomElement$k } from './action.js';
-import { d as defineCustomElement$j } from './action-menu.js';
-import { d as defineCustomElement$i } from './alert.js';
-import { d as defineCustomElement$h } from './button.js';
-import { d as defineCustomElement$g } from './chip.js';
-import { d as defineCustomElement$f } from './flow-item.js';
-import { d as defineCustomElement$e } from './icon.js';
-import { d as defineCustomElement$d } from './loader.js';
-import { d as defineCustomElement$c } from './modal.js';
-import { d as defineCustomElement$b } from './notice.js';
-import { d as defineCustomElement$a } from './panel.js';
-import { d as defineCustomElement$9 } from './popover.js';
-import { d as defineCustomElement$8 } from './scrim.js';
-import { d as defineCustomElement$7 } from './shell.js';
-import { d as defineCustomElement$6 } from './tooltip.js';
-import { d as defineCustomElement$5 } from './create-feature2.js';
-import { d as defineCustomElement$4 } from './delete-button2.js';
-import { d as defineCustomElement$3 } from './delete-dialog2.js';
+import { d as defineCustomElement$e } from './action.js';
+import { d as defineCustomElement$d } from './action-menu.js';
+import { d as defineCustomElement$c } from './button.js';
+import { d as defineCustomElement$b } from './flow-item.js';
+import { d as defineCustomElement$a } from './icon.js';
+import { d as defineCustomElement$9 } from './loader.js';
+import { d as defineCustomElement$8 } from './notice.js';
+import { d as defineCustomElement$7 } from './panel.js';
+import { d as defineCustomElement$6 } from './popover.js';
+import { d as defineCustomElement$5 } from './scrim.js';
+import { d as defineCustomElement$4 } from './shell.js';
+import { d as defineCustomElement$3 } from './create-feature2.js';
 import { d as defineCustomElement$2 } from './edit-card2.js';
 import { d as defineCustomElement$1 } from './info-card2.js';
 
@@ -52,7 +45,6 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
         this._graphics = undefined;
         this._showCreateFeatureComponent = false;
         this._showSubmitBtn = false;
-        this._translations = undefined;
     }
     get el() { return this; }
     _isFeatureCreated = false;
@@ -76,20 +68,19 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
         this.layer = await getLayerOrTable(this.mapView, id);
     }
     async componentWillLoad() {
-        await this._getTranslations();
         if (this.selectedFeaturesIds?.length > 0) {
             this._graphics = await this._getFeaturesByIds(this.selectedFeaturesIds);
         }
     }
     render() {
+        console.log(`this._showSubmitBtn: ${this._showSubmitBtn}`);
         const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
         const createFeatureClass = this._graphics?.length === 0 && this._showCreateFeatureComponent ? "" : "display-none";
         const messageClass = this._graphics?.length > 0 || this._showCreateFeatureComponent ? "display-none" : "";
-        const isTable = this.layer?.isTable;
-        const heading = isTable ? this._translations.createRecord : this._translations.createFeature;
-        const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? this._translations.selectFeaturesFromMapToStart : this._translations.selectFeaturesToStart;
+        const heading = "createFeature";
+        const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? "selectFeaturesFromMapToStart" : "selectFeaturesToStart";
         const showCreateFeatureOrRecordBtn = this.enableCreateFeatures && this.layer?.capabilities?.operations?.supportsAdd;
-        return (h(Host, { key: 'efcde9777a0bb3975adba29f705ab68313135601' }, h("div", { key: '04cb9f817ed35118bb9814be798dd9fd59de73d5', class: "overflow-auto height-full" }, h("calcite-shell", { key: 'dd08246c9cd431900fb005fc951e4179288739b7', class: "position-relative " + featuresClass }, h("div", { key: 'e25aefb290166e6ef0893cbe85fa49b07e3cfdd3', class: "position-static z-index-500" }, h("info-card", { key: '281cef638b8b0523986ec3db38b6006fd466e2bf', enableEditGeometry: this.enableEditGeometry, graphics: this._graphics, isLoading: this._cardLoading, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView }))), h("calcite-shell", { key: 'e64e5974d8d88f195a26c4d23d357fc85a571238', class: "position-relative " + messageClass }, h("calcite-flow-item", { key: '5493ddf7f631b306340f926cac94f80d3f125e12' }, h("calcite-panel", { key: '95f5184bb86572121b73db793baf31aae0628916' }, h("div", { key: 'cac1ca5cd3b4d7d52a52bb074bf5413336ffeefd', class: "padding-1" }, h("calcite-notice", { key: 'e3457e83166ce148fd555d8df676221fac23a31b', icon: this.selectingFeatureFromMap ? "map" : "table", iconFlipRtl: true, open: true }, h("div", { key: 'e4fd861a2f3458282017c51f8ba167b257858606', slot: "message" }, guideMsg))), !this.isMobile && showCreateFeatureOrRecordBtn && h("calcite-button", { key: '74e41242f9319efedc9ee2ee7064bce8e7bb2965', disabled: !this.layer, onClick: () => this._createFeatureBtnClicked(), slot: "footer", width: "full" }, isTable ? this._translations.createRecord : this._translations.createFeature)))), h("calcite-shell", { key: 'a8769c8acbd568ba888f1494526ddd2bcd7dd4dc', class: "position-relative " + createFeatureClass }, h("calcite-flow-item", { key: 'd74a9a9f5503790cfdceaa1bcf078e25bc67305f' }, h("calcite-panel", { key: '632ac8fc4b12c0fa430c6bf85ee4fa76387470ec', heading: heading }, h("calcite-action", { key: '00d88adc7d2db2654750d62a1b25afbcf25e05d3', class: "back-button hydrated", icon: "chevron-left", onClick: this._backFromCreateFeature.bind(this), scale: "s", slot: "header-actions-start", text: "" }), this.getEditorComponent(), this._showSubmitBtn && h("calcite-button", { key: '08a296287390e5bbba4bb566b882c6f20cb4765e', appearance: "solid", class: "footer-top-button footer-button", onClick: () => void this._createFeature.submit(), slot: "footer", width: "full" }, this._translations.create)))))));
+        return (h(Host, { key: '4f8a421b5909ae3181122aec8d84df327bb22db1' }, h("div", { key: '4e25f78342220ec5bc8220246a8634f8959ef1b6', class: "overflow-auto height-full" }, h("calcite-shell", { key: 'c765d4bf56011f2bfd1029c575e0e1f26ffb0d00', class: "position-relative " + featuresClass }, h("div", { key: '8db55f08522641674657fde1e7b96cd139339e0e', class: "position-static z-index-500" }, h("info-card", { key: '631db21164b6d2700931ab645eaee667181d9bc1', graphics: this._graphics, isLoading: this._cardLoading, mapView: this.mapView }))), h("calcite-shell", { key: 'c81ffe473104af3c994269d1af15370dbee88378', class: "position-relative " + messageClass }, h("calcite-flow-item", { key: '8cbed5d425741ea04a6141042b27859e9bcc2496' }, h("calcite-panel", { key: '73fc05cde5463243ad15f9209be0d65d4d52f24e' }, h("div", { key: '0463f75d42c24d28b71ffdcae93d5f8cbe4cf7c2', class: "padding-1" }, h("calcite-notice", { key: 'ad6af006b434bc1782ed8e85a60f9a0ab73f6e46', icon: this.selectingFeatureFromMap ? "map" : "table", iconFlipRtl: true, open: true }, h("div", { key: 'e08d1530364ab56594b5c8749e1475969e1418d8', slot: "message" }, guideMsg))), !this.isMobile && showCreateFeatureOrRecordBtn && h("calcite-button", { key: 'cf2a58545d53f2c5c1b1b71617d0fae248a92ca8', disabled: !this.layer, onClick: () => this._createFeatureBtnClicked(), slot: "footer", width: "full" }, "createFeature")))), h("calcite-shell", { key: '9bdee98d41d9d75d9582147b3d27c9a0a0e773fd', class: "position-relative " + createFeatureClass }, h("calcite-flow-item", { key: 'f1c5f1c87f8baa3d3908745eeb9343eaa64c1b5f' }, h("calcite-panel", { key: '980a0c1624b4b44603b22e68aff0e88fcfaf943a', heading: heading }, h("calcite-action", { key: '60cf0b88f0f2442a752b3a4f2700cc7790f6175d', class: "back-button hydrated", icon: "chevron-left", onClick: this._backFromCreateFeature.bind(this), scale: "s", slot: "header-actions-start", text: "" }), this.getEditorComponent(), this._showSubmitBtn && h("calcite-button", { key: 'b59ecb14cf9c72353b2f610a29d5252ed8d12543', appearance: "solid", class: "footer-top-button footer-button", onClick: () => void this._createFeature.submit(), slot: "footer", width: "full" }, "create")))))));
     }
     getEditorComponent() {
         console.log("getEditorComponent");
@@ -125,10 +116,6 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
             this._showCreateFeatureComponent = true;
         }, 50);
     }
-    async _getTranslations() {
-        const messages = await getLocaleComponentStrings(this.el);
-        this._translations = messages[0];
-    }
     static get style() { return CardManagerStyle0; }
 }, [0, "card-manager", {
         "customInfoText": [1, "custom-info-text"],
@@ -144,14 +131,13 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
         "_cardLoading": [32],
         "_graphics": [32],
         "_showCreateFeatureComponent": [32],
-        "_showSubmitBtn": [32],
-        "_translations": [32]
+        "_showSubmitBtn": [32]
     }, [[8, "featureSelectionChange", "featureSelectionChange"], [8, "layerSelectionChange", "layerSelectionChange"]]]);
 function defineCustomElement() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["card-manager", "calcite-action", "calcite-action-menu", "calcite-alert", "calcite-button", "calcite-chip", "calcite-flow-item", "calcite-icon", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-panel", "calcite-popover", "calcite-scrim", "calcite-shell", "calcite-tooltip", "create-feature", "delete-button", "delete-dialog", "edit-card", "info-card"];
+    const components = ["card-manager", "calcite-action", "calcite-action-menu", "calcite-button", "calcite-flow-item", "calcite-icon", "calcite-loader", "calcite-notice", "calcite-panel", "calcite-popover", "calcite-scrim", "calcite-shell", "create-feature", "edit-card", "info-card"];
     components.forEach(tagName => { switch (tagName) {
         case "card-manager":
             if (!customElements.get(tagName)) {
@@ -160,90 +146,60 @@ function defineCustomElement() {
             break;
         case "calcite-action":
             if (!customElements.get(tagName)) {
-                defineCustomElement$k();
+                defineCustomElement$e();
             }
             break;
         case "calcite-action-menu":
             if (!customElements.get(tagName)) {
-                defineCustomElement$j();
-            }
-            break;
-        case "calcite-alert":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$i();
+                defineCustomElement$d();
             }
             break;
         case "calcite-button":
             if (!customElements.get(tagName)) {
-                defineCustomElement$h();
-            }
-            break;
-        case "calcite-chip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$g();
+                defineCustomElement$c();
             }
             break;
         case "calcite-flow-item":
             if (!customElements.get(tagName)) {
-                defineCustomElement$f();
+                defineCustomElement$b();
             }
             break;
         case "calcite-icon":
             if (!customElements.get(tagName)) {
-                defineCustomElement$e();
+                defineCustomElement$a();
             }
             break;
         case "calcite-loader":
             if (!customElements.get(tagName)) {
-                defineCustomElement$d();
-            }
-            break;
-        case "calcite-modal":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$c();
+                defineCustomElement$9();
             }
             break;
         case "calcite-notice":
             if (!customElements.get(tagName)) {
-                defineCustomElement$b();
+                defineCustomElement$8();
             }
             break;
         case "calcite-panel":
             if (!customElements.get(tagName)) {
-                defineCustomElement$a();
+                defineCustomElement$7();
             }
             break;
         case "calcite-popover":
             if (!customElements.get(tagName)) {
-                defineCustomElement$9();
+                defineCustomElement$6();
             }
             break;
         case "calcite-scrim":
             if (!customElements.get(tagName)) {
-                defineCustomElement$8();
+                defineCustomElement$5();
             }
             break;
         case "calcite-shell":
             if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-tooltip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "create-feature":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "delete-button":
-            if (!customElements.get(tagName)) {
                 defineCustomElement$4();
             }
             break;
-        case "delete-dialog":
+        case "create-feature":
             if (!customElements.get(tagName)) {
                 defineCustomElement$3();
             }

@@ -268,7 +268,7 @@ const PublicNotification = class {
      */
     render() {
         const headerSlot = this._isMobile ? "footer" : "header";
-        return (index.h(index.Host, { key: '3c66fb8662bf736f26e287b6969d34b9197f7afb' }, index.h("calcite-shell", { key: '1e8eb432455e5a14b199169ed38dd1e0e6d977bf' }, index.h("calcite-action-bar", { key: '8288278f39b9db13d546d724d87a759b60b5e76f', class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: headerSlot }, this._getActionGroup("list-check", interfaces.EPageType.LIST, this._translations.myLists), this.showRefineSelection ? this._getActionGroup("test-data", interfaces.EPageType.REFINE, this._translations.refineSelection) : null, this._getActionGroup("export", interfaces.EPageType.EXPORT, this._translations.export)), this._getPage(this._pageType))));
+        return (index.h(index.Host, { key: 'b890aca9d668b32a561036e3b1f7b111361f72c0' }, index.h("calcite-shell", { key: '6df4a71426597ce728037e0116fdd99a468c18eb' }, index.h("calcite-action-bar", { key: 'e953ca35b72b687eb36e9209f4539353aadc186e', class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: headerSlot }, this._getActionGroup("list-check", interfaces.EPageType.LIST, this._translations.myLists), this.showRefineSelection ? this._getActionGroup("test-data", interfaces.EPageType.REFINE, this._translations.refineSelection) : null, this._getActionGroup("export", interfaces.EPageType.EXPORT, this._translations.export)), this._getPage(this._pageType))));
     }
     /**
      * StencilJS: Called once just after the component is first loaded.

@@ -5,7 +5,7 @@
  */
 import { r as registerInstance, h, F as Fragment, g as getElement } from './index-904bc599.js';
 import { c as connectConditionalSlotComponent, d as disconnectConditionalSlotComponent } from './conditionalSlot-8a0b08ef.js';
-import { o as getSlotted } from './dom-75c641a7.js';
+import { o as getSlotted } from './dom-540ebcea.js';
 import { H as Heading, c as constrainHeadingLevel } from './Heading-80b3be96.js';
 import { l as logger } from './logger-f75712ce.js';
 import { S as SLOTS, C as CSS } from './resources-14a1713f.js';

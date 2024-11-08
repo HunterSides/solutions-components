@@ -8,7 +8,6 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-4b68e4b4.js');
-const locale = require('./locale-0de58457.js');
 const mapViewUtils = require('./mapViewUtils-18c46b84.js');
 const loadModules = require('./loadModules-9937e8ae.js');
 require('./interfaces-09c4c40e.js');
@@ -38,7 +37,6 @@ const CardManager = class {
         this._graphics = undefined;
         this._showCreateFeatureComponent = false;
         this._showSubmitBtn = false;
-        this._translations = undefined;
     }
     get el() { return index.getElement(this); }
     _isFeatureCreated = false;
@@ -62,20 +60,19 @@ const CardManager = class {
         this.layer = await mapViewUtils.getLayerOrTable(this.mapView, id);
     }
     async componentWillLoad() {
-        await this._getTranslations();
         if (this.selectedFeaturesIds?.length > 0) {
             this._graphics = await this._getFeaturesByIds(this.selectedFeaturesIds);
         }
     }
     render() {
+        console.log(`this._showSubmitBtn: ${this._showSubmitBtn}`);
         const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
         const createFeatureClass = this._graphics?.length === 0 && this._showCreateFeatureComponent ? "" : "display-none";
         const messageClass = this._graphics?.length > 0 || this._showCreateFeatureComponent ? "display-none" : "";
-        const isTable = this.layer?.isTable;
-        const heading = isTable ? this._translations.createRecord : this._translations.createFeature;
-        const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? this._translations.selectFeaturesFromMapToStart : this._translations.selectFeaturesToStart;
+        const heading = "createFeature";
+        const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? "selectFeaturesFromMapToStart" : "selectFeaturesToStart";
         const showCreateFeatureOrRecordBtn = this.enableCreateFeatures && this.layer?.capabilities?.operations?.supportsAdd;
-        return (index.h(index.Host, { key: 'efcde9777a0bb3975adba29f705ab68313135601' }, index.h("div", { key: '04cb9f817ed35118bb9814be798dd9fd59de73d5', class: "overflow-auto height-full" }, index.h("calcite-shell", { key: 'dd08246c9cd431900fb005fc951e4179288739b7', class: "position-relative " + featuresClass }, index.h("div", { key: 'e25aefb290166e6ef0893cbe85fa49b07e3cfdd3', class: "position-static z-index-500" }, index.h("info-card", { key: '281cef638b8b0523986ec3db38b6006fd466e2bf', enableEditGeometry: this.enableEditGeometry, graphics: this._graphics, isLoading: this._cardLoading, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView }))), index.h("calcite-shell", { key: 'e64e5974d8d88f195a26c4d23d357fc85a571238', class: "position-relative " + messageClass }, index.h("calcite-flow-item", { key: '5493ddf7f631b306340f926cac94f80d3f125e12' }, index.h("calcite-panel", { key: '95f5184bb86572121b73db793baf31aae0628916' }, index.h("div", { key: 'cac1ca5cd3b4d7d52a52bb074bf5413336ffeefd', class: "padding-1" }, index.h("calcite-notice", { key: 'e3457e83166ce148fd555d8df676221fac23a31b', icon: this.selectingFeatureFromMap ? "map" : "table", iconFlipRtl: true, open: true }, index.h("div", { key: 'e4fd861a2f3458282017c51f8ba167b257858606', slot: "message" }, guideMsg))), !this.isMobile && showCreateFeatureOrRecordBtn && index.h("calcite-button", { key: '74e41242f9319efedc9ee2ee7064bce8e7bb2965', disabled: !this.layer, onClick: () => this._createFeatureBtnClicked(), slot: "footer", width: "full" }, isTable ? this._translations.createRecord : this._translations.createFeature)))), index.h("calcite-shell", { key: 'a8769c8acbd568ba888f1494526ddd2bcd7dd4dc', class: "position-relative " + createFeatureClass }, index.h("calcite-flow-item", { key: 'd74a9a9f5503790cfdceaa1bcf078e25bc67305f' }, index.h("calcite-panel", { key: '632ac8fc4b12c0fa430c6bf85ee4fa76387470ec', heading: heading }, index.h("calcite-action", { key: '00d88adc7d2db2654750d62a1b25afbcf25e05d3', class: "back-button hydrated", icon: "chevron-left", onClick: this._backFromCreateFeature.bind(this), scale: "s", slot: "header-actions-start", text: "" }), this.getEditorComponent(), this._showSubmitBtn && index.h("calcite-button", { key: '08a296287390e5bbba4bb566b882c6f20cb4765e', appearance: "solid", class: "footer-top-button footer-button", onClick: () => void this._createFeature.submit(), slot: "footer", width: "full" }, this._translations.create)))))));
+        return (index.h(index.Host, { key: '4f8a421b5909ae3181122aec8d84df327bb22db1' }, index.h("div", { key: '4e25f78342220ec5bc8220246a8634f8959ef1b6', class: "overflow-auto height-full" }, index.h("calcite-shell", { key: 'c765d4bf56011f2bfd1029c575e0e1f26ffb0d00', class: "position-relative " + featuresClass }, index.h("div", { key: '8db55f08522641674657fde1e7b96cd139339e0e', class: "position-static z-index-500" }, index.h("info-card", { key: '631db21164b6d2700931ab645eaee667181d9bc1', graphics: this._graphics, isLoading: this._cardLoading, mapView: this.mapView }))), index.h("calcite-shell", { key: 'c81ffe473104af3c994269d1af15370dbee88378', class: "position-relative " + messageClass }, index.h("calcite-flow-item", { key: '8cbed5d425741ea04a6141042b27859e9bcc2496' }, index.h("calcite-panel", { key: '73fc05cde5463243ad15f9209be0d65d4d52f24e' }, index.h("div", { key: '0463f75d42c24d28b71ffdcae93d5f8cbe4cf7c2', class: "padding-1" }, index.h("calcite-notice", { key: 'ad6af006b434bc1782ed8e85a60f9a0ab73f6e46', icon: this.selectingFeatureFromMap ? "map" : "table", iconFlipRtl: true, open: true }, index.h("div", { key: 'e08d1530364ab56594b5c8749e1475969e1418d8', slot: "message" }, guideMsg))), !this.isMobile && showCreateFeatureOrRecordBtn && index.h("calcite-button", { key: 'cf2a58545d53f2c5c1b1b71617d0fae248a92ca8', disabled: !this.layer, onClick: () => this._createFeatureBtnClicked(), slot: "footer", width: "full" }, "createFeature")))), index.h("calcite-shell", { key: '9bdee98d41d9d75d9582147b3d27c9a0a0e773fd', class: "position-relative " + createFeatureClass }, index.h("calcite-flow-item", { key: 'f1c5f1c87f8baa3d3908745eeb9343eaa64c1b5f' }, index.h("calcite-panel", { key: '980a0c1624b4b44603b22e68aff0e88fcfaf943a', heading: heading }, index.h("calcite-action", { key: '60cf0b88f0f2442a752b3a4f2700cc7790f6175d', class: "back-button hydrated", icon: "chevron-left", onClick: this._backFromCreateFeature.bind(this), scale: "s", slot: "header-actions-start", text: "" }), this.getEditorComponent(), this._showSubmitBtn && index.h("calcite-button", { key: 'b59ecb14cf9c72353b2f610a29d5252ed8d12543', appearance: "solid", class: "footer-top-button footer-button", onClick: () => void this._createFeature.submit(), slot: "footer", width: "full" }, "create")))))));
     }
     getEditorComponent() {
         console.log("getEditorComponent");
@@ -110,10 +107,6 @@ const CardManager = class {
         setTimeout(() => {
             this._showCreateFeatureComponent = true;
         }, 50);
-    }
-    async _getTranslations() {
-        const messages = await locale.getLocaleComponentStrings(this.el);
-        this._translations = messages[0];
     }
 };
 CardManager.style = CardManagerStyle0;
@@ -219,7 +212,7 @@ const MapCard = class {
         const mapClass = this.hidden ? "visibility-hidden-1" : "";
         const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
         const progressClass = "display-none";
-        return (index.h(index.Host, { key: '0711b24e100016366357202c097c057415e5c4ad' }, index.h("div", { key: '366fdec3d4d4f10aab3c5b9ef7a5b93ad6c27c99', class: `${mapContainerClass} width-full` }, index.h("map-picker", { key: '88a03ba432aa20a5c793a0fb32f6514081c157ba', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), index.h("div", { key: 'a8ed3b451149ea0e4d6733205bd1c71296028d1e', class: `mapView-header display-flex display-none` }, index.h("div", { key: 'b058801366f0650937d659ace9508d3ff352a4d7', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && index.h("map-layer-picker", { key: 'bf5f479a36c107f5159fff62dda342c23353edfc', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), index.h("calcite-progress", { key: 'f681438af5400942e09730ed4b7c721eccbb6e3c', class: progressClass, value: 0 }), index.h("div", { key: '98897912a79293c61fc3b6d6de2ab60d67bef03d', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
+        return (index.h(index.Host, { key: 'dc26d6005001582c682a50c556d6f190e4a3c819' }, index.h("div", { key: '348b81457781a40c9335e624b3f599517cfba8e3', class: `${mapContainerClass} width-full` }, index.h("map-picker", { key: 'f3b069b7267c16435a1b4c5ed1da5da4843e3902', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), index.h("div", { key: '0648f939f3a95d322f2a0b9f1a7d845c9984f452', class: `mapView-header display-flex display-none` }, index.h("div", { key: '95421dc13aa7b174d64f1ed694468a86e7b550a5', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && index.h("map-layer-picker", { key: 'e7260fa8743b774e999b7f64883caa4cea2cfd18', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), index.h("calcite-progress", { key: 'c60ebdbc2b12a09e21f447923dc15734486c4e78', class: progressClass, value: 0 }), index.h("div", { key: 'bdeef8240a81daa8ca0c0d1513deb0b5f76f741d', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
     }
     async _initModules() {
         const [WebMap, MapView, Home, esriConfig] = await loadModules.loadModules([

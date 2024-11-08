@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, h, H as Host, g as getElement } from './index-904bc599.js';
-import { g as getElementDir, d as focusElement } from './dom-75c641a7.js';
+import { g as getElementDir, d as focusElement } from './dom-540ebcea.js';
 import { u as updateHostInteraction, I as InteractiveContainer } from './interactive-98ed6b6f.js';
 import { s as setUpLoadableComponent, a as setComponentLoaded, c as componentFocusable } from './loadable-7cb2fc6f.js';
 import { C as CSS_UTILITY } from './resources-8e2ed936.js';

@@ -4,8 +4,8 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-904bc599.js';
-import { a as associateExplicitLabelToUnlabeledComponent, l as labelConnectedEvent, b as labelDisconnectedEvent } from './label-272c5973.js';
-import './dom-75c641a7.js';
+import { a as associateExplicitLabelToUnlabeledComponent, l as labelConnectedEvent, b as labelDisconnectedEvent } from './label-e2861f0b.js';
+import './dom-540ebcea.js';
 import './guid-b0fb1de3.js';
 import './resources-8e2ed936.js';
 import './component-83541c88.js';

@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, h, g as getElement } from './index-904bc599.js';
-import { x as getModeName } from './dom-75c641a7.js';
+import { y as getModeName } from './dom-540ebcea.js';
 import { w as hexToRGB, s as isValidHex } from './utils-dadbd166.js';
 import './guid-b0fb1de3.js';
 import './resources-8e2ed936.js';

@@ -539,7 +539,6 @@ export namespace Components {
     interface EditCard {
         "graphicIndex": number;
         "graphics": __esri.Graphic[];
-        "locale": string;
         "mapView": __esri.MapView;
         "open": boolean;
     }
@@ -673,72 +672,13 @@ export namespace Components {
         "mapView": __esri.MapView;
     }
     interface InfoCard {
-        /**
-          * boolean: If true will show edit button
-         */
         "allowEditing"?: boolean;
-        /**
-          * Go to the previous feature in the features widget
-         */
-        "back": () => Promise<void>;
-        /**
-          * When true the geometry of the current feature will be editable
-         */
-        "enableEditGeometry": boolean;
-        /**
-          * Get the current selected feature from the Features widget
-          * @returns Promise resolving with the current feature
-         */
-        "getSelectedFeature": () => Promise<any>;
-        /**
-          * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-         */
         "graphics": __esri.Graphic[];
-        /**
-          * boolean: If true will highlights the features on map using Features Widget
-         */
         "highlightEnabled"?: boolean;
-        /**
-          * boolean: when true a loading indicator will be shown
-         */
         "isLoading": boolean;
-        /**
-          * When true the component will render an optimized view for mobile devices
-         */
-        "isMobile": boolean;
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
-        "locale": string;
-        /**
-          * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView": __esri.MapView;
-        /**
-          * Go to the next feature in the features widget
-         */
-        "next": () => Promise<void>;
-        /**
-          * boolean: If true will show the pagination for multiple features
-         */
         "paginationEnabled"?: boolean;
-        /**
-          * string: Set the position of the feature info
-         */
         "position"?: string;
-        /**
-          * Refresh the feature info
-          * @returns Promise when complete
-         */
-        "refresh": () => Promise<any>;
-        /**
-          * Toggle the visibility of the features list view
-         */
-        "toggleListView": () => Promise<void>;
-        /**
-          * update the current graphics to the features widget
-         */
-        "updateCurrentGraphic": (selectedGraphic: __esri.Graphic) => Promise<void>;
     }
     interface JsonEditor {
         /**
@@ -3152,7 +3092,6 @@ declare namespace LocalJSX {
     interface EditCard {
         "graphicIndex"?: number;
         "graphics"?: __esri.Graphic[];
-        "locale"?: string;
         "mapView"?: __esri.MapView;
         "onCloseEdit"?: (event: EditCardCustomEvent<void>) => void;
         "open"?: boolean;
@@ -3300,53 +3239,14 @@ declare namespace LocalJSX {
         "onSiteChanged"?: (event: FloorFilterCustomEvent<string>) => void;
     }
     interface InfoCard {
-        /**
-          * boolean: If true will show edit button
-         */
         "allowEditing"?: boolean;
-        /**
-          * When true the geometry of the current feature will be editable
-         */
-        "enableEditGeometry"?: boolean;
-        /**
-          * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-         */
         "graphics"?: __esri.Graphic[];
-        /**
-          * boolean: If true will highlights the features on map using Features Widget
-         */
         "highlightEnabled"?: boolean;
-        /**
-          * boolean: when true a loading indicator will be shown
-         */
         "isLoading"?: boolean;
-        /**
-          * When true the component will render an optimized view for mobile devices
-         */
-        "isMobile"?: boolean;
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
-        "locale"?: string;
-        /**
-          * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView"?: __esri.MapView;
-        /**
-          * Emitted on demand when the popup is closed
-         */
         "onPopupClosed"?: (event: InfoCardCustomEvent<void>) => void;
-        /**
-          * Emitted on demand when the selected index changes
-         */
         "onSelectionChanged"?: (event: InfoCardCustomEvent<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>) => void;
-        /**
-          * boolean: If true will show the pagination for multiple features
-         */
         "paginationEnabled"?: boolean;
-        /**
-          * string: Set the position of the feature info
-         */
         "position"?: string;
     }
     interface JsonEditor {

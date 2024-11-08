@@ -131,7 +131,7 @@ const SolutionItemAccordion$1 = /*@__PURE__*/ proxyCustomElement(class SolutionI
      * Renders the component.
      */
     render() {
-        return (h(Host, { key: 'a978580fe8735f8cd574e44136c371cd6a9c3811' }, this._getAccordion()));
+        return (h(Host, { key: 'c15651df73accfbabe36ee1352fdf29da081516f' }, this._getAccordion()));
     }
     //--------------------------------------------------------------------------
     //

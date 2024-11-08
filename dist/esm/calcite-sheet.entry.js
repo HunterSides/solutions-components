@@ -4,11 +4,11 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-904bc599.js';
-import { u as ensureId, g as getElementDir, f as focusFirstTabbable } from './dom-75c641a7.js';
-import { d as deactivateFocusTrap, a as activateFocusTrap, c as connectFocusTrap, u as updateFocusTrapElements } from './focusTrapComponent-35b3348c.js';
+import { u as ensureId, g as getElementDir, f as focusFirstTabbable } from './dom-540ebcea.js';
+import { d as deactivateFocusTrap, a as activateFocusTrap, c as connectFocusTrap, u as updateFocusTrapElements } from './focusTrapComponent-3c9e78dc.js';
 import { s as setUpLoadableComponent, a as setComponentLoaded, c as componentFocusable } from './loadable-7cb2fc6f.js';
 import { c as createObserver } from './observers-c83631e8.js';
-import { o as onToggleOpenCloseComponent } from './openCloseComponent-f642bffd.js';
+import { o as onToggleOpenCloseComponent } from './openCloseComponent-d5c70e6e.js';
 import { C as CSS_UTILITY } from './resources-8e2ed936.js';
 import './guid-b0fb1de3.js';
 import './config-16813c92.js';
