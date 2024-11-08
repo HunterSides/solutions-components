@@ -13,22 +13,15 @@ export class EditCard {
         this.open = false;
         this.graphicIndex = 0;
     }
-    el;
     Editor;
     _editor;
-    _layer;
     _editContainer;
     async graphicsWatchHandler() {
-        console.log("graphicsWatchHandler");
         if (this.graphics.length === 0 && this.open) {
-            await this._closeEdit(true);
-        }
-        if (this.graphics?.length > 0 && this.graphics[0]?.layer) {
-            this._layer = this.graphics[0].layer;
+            await this._closeEdit();
         }
     }
     async openWatchHandler(v) {
-        console.log("openWatchHandler");
         if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
             if (this.mapView && this.graphics && this.graphics.length > 0 && this.graphics[0]) {
                 if (this._editor) {
@@ -59,25 +52,21 @@ export class EditCard {
             }
         }
         if (!v) {
-            await this._closeEdit(true);
+            await this._closeEdit();
         }
     }
     closeEdit;
     async componentWillLoad() {
-        console.log("componentWillLoad");
         const [Editor] = await loadModules([
             "esri/widgets/Editor"
         ]);
         this.Editor = Editor;
     }
     render() {
-        console.log("render");
-        return (h(Host, { key: 'fe0d6d344547014d375dcbce6e59d39e391fc05f' }, h("div", { key: 'a2b7dcbd031e10691da35c19f2b7fb9bccf29c30', class: "position-absolute" }, h("div", { key: '9085488f2c5c9f4fa0cbd49f2bfc04b48d348c8f', class: "position-absolute" }, h("div", { key: '8e51aea49b5213c96a967d67ec06bdef0f84bc09', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
+        return (h(Host, { key: '822dd0aae239c46417ca033623394de1f6d70ec4' }, h("div", { key: 'df1e3c62c59018f6f8d07c8c173c3369114cb677', class: "position-absolute" }, h("div", { key: '9ff56c3d3ddcc4ac06cc76f40672d7a48a75b083', class: "position-absolute" }, h("div", { key: '1690cc168567978ea99e0a8793a62f39e791ed11', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))));
     }
-    async _closeEdit(destroyOnClose) {
-        console.log(`_closeEdit: ${destroyOnClose}`);
-        if (destroyOnClose && this._editor?.activeWorkflow) {
-            console.log("DESTROY");
+    async _closeEdit() {
+        if (this._editor?.activeWorkflow) {
             this._editor.destroy();
         }
         this.closeEdit.emit();
@@ -191,7 +180,6 @@ export class EditCard {
                 }
             }];
     }
-    static get elementRef() { return "el"; }
     static get watchers() {
         return [{
                 "propName": "graphics",

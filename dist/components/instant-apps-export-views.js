@@ -5,15 +5,8 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules2.js';
-import { g as getMessages } from './locale3.js';
+import { g as getMessages } from './locale2.js';
 import { g as getMode } from './mode.js';
-import { d as defineCustomElement$8 } from './action.js';
-import { d as defineCustomElement$7 } from './button.js';
-import { d as defineCustomElement$6 } from './icon.js';
-import { d as defineCustomElement$5 } from './label2.js';
-import { d as defineCustomElement$4 } from './loader.js';
-import { d as defineCustomElement$3 } from './popover.js';
-import { d as defineCustomElement$2 } from './switch.js';
 
 const printStyling = `
   @media print {
@@ -753,46 +746,11 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-export-views", "calcite-action", "calcite-button", "calcite-icon", "calcite-label", "calcite-loader", "calcite-popover", "calcite-switch"];
+    const components = ["instant-apps-export-views"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-export-views":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsExportViews$1);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "calcite-label":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-popover":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
-            }
-            break;
-        case "calcite-switch":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$2();
             }
             break;
     } });

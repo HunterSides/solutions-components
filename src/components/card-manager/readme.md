@@ -38,46 +38,13 @@
 
 ### Depends on
 
-- calcite-shell
 - [info-card](../info-card)
-- calcite-flow-item
-- calcite-panel
-- calcite-notice
-- calcite-button
-- calcite-action
-- [create-feature](../create-feature)
 
 ### Graph
 ```mermaid
 graph TD;
-  card-manager --> calcite-shell
   card-manager --> info-card
-  card-manager --> calcite-flow-item
-  card-manager --> calcite-panel
-  card-manager --> calcite-notice
-  card-manager --> calcite-button
-  card-manager --> calcite-action
-  card-manager --> create-feature
-  info-card --> calcite-shell
-  info-card --> calcite-button
   info-card --> edit-card
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  calcite-flow-item --> calcite-action
-  calcite-flow-item --> calcite-panel
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  calcite-scrim --> calcite-loader
-  calcite-notice --> calcite-icon
-  create-feature --> calcite-notice
-  create-feature --> calcite-loader
   crowdsource-manager --> card-manager
   style card-manager fill:#f9f,stroke:#333,stroke-width:4px
 ```

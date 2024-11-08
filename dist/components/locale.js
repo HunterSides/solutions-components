@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { l as loadModules } from './loadModules.js';
+import './esri-loader.js';
 import { getAssetPath } from '@stencil/core/internal/client';
 
 /*
@@ -61,23 +61,6 @@ const languageMap = new Map([
     ["zh-hk", "zh-HK"],
     ["zh-tw", "zh-TW"],
 ]);
-async function formatNumber(number, options) {
-    const { api = 4, type = "decimal", places = 2 } = options || {};
-    if (api === 4) {
-        const [intl] = await loadModules(["esri/intl"]);
-        const numberFormatIntlOptions = intl.convertNumberFormatToIntlOptions({
-            places,
-            type,
-            digitSeparator: true,
-        });
-        return intl.formatNumber(number, numberFormatIntlOptions);
-    }
-    const [dojoNumber] = await loadModules(["dojo/number"]);
-    return dojoNumber.format(number, {
-        type,
-        places,
-    });
-}
 
 /** @license
  * Copyright 2022 Esri
@@ -132,4 +115,4 @@ async function getLocaleComponentStrings(element) {
     return [strings, componentLanguage];
 }
 
-export { getComponentClosestLanguage as a, formatNumber as f, getLocaleComponentStrings as g };
+export { getLocaleComponentStrings as g };

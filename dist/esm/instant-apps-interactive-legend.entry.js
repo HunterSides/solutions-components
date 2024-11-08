@@ -3,14 +3,13 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, f as forceUpdate, h, g as getElement } from './index-904bc599.js';
-import { l as loadModules } from './loadModules-03ba7abe.js';
-import { g as getMessages } from './locale-ce177eb8.js';
-import { s as store, g as getTheme } from './helpers-91087955.js';
-import './esri-loader-c6842c6b.js';
-import './_commonjsHelpers-089957fe.js';
-import './languageUtil-2b6e191a.js';
-import './index-39bc2e6d.js';
+import { r as registerInstance, f as forceUpdate, h, g as getElement } from './index-6f2db318.js';
+import { l as loadModules } from './loadModules-43119ac8.js';
+import { g as getMessages } from './locale-38efdaeb.js';
+import { s as store, g as getTheme } from './helpers-58e07424.js';
+import './esri-loader-3080dcc0.js';
+import './languageUtil-de206286.js';
+import './index-97350328.js';
 
 const instantAppsInteractiveLegendCss = ".sc-instant-apps-interactive-legend-h{display:block;height:100%}.sc-instant-apps-interactive-legend-h .esri-legend.sc-instant-apps-interactive-legend{height:100%;background-color:var(--calcite-color-foreground-1);color:var(--calcite-color-text-1)}.sc-instant-apps-interactive-legend-h .esri-legend.esri-component.esri-widget.esri-widget--panel.sc-instant-apps-interactive-legend{margin:0}";
 const InstantAppsInteractiveLegendStyle0 = instantAppsInteractiveLegendCss;

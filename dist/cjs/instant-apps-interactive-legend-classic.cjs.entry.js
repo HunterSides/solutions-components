@@ -7,12 +7,11 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-4b68e4b4.js');
-const helpers = require('./helpers-afcac967.js');
-const _commonjsHelpers = require('./_commonjsHelpers-baf43783.js');
-const loadModules = require('./loadModules-8567855e.js');
-require('./index-2b13a4d5.js');
-require('./esri-loader-08dc41bd.js');
+const index = require('./index-7cbf3c88.js');
+const helpers = require('./helpers-85ca6fd7.js');
+const esriLoader = require('./esri-loader-fce6a9cb.js');
+const loadModules = require('./loadModules-4189814e.js');
+require('./index-10cc7ec8.js');
 
 const DPI = 96;
 function pt2px(pt) {
@@ -27,7 +26,7 @@ var maquette_umd = {exports: {}};
 (function (module, exports) {
 (function (global, factory) {
     factory(exports) ;
-})(_commonjsHelpers.commonjsGlobal, (function (exports) {
+})(esriLoader.commonjsGlobal, (function (exports) {
     var NAMESPACE_W3 = "http://www.w3.org/";
     var NAMESPACE_SVG = "".concat(NAMESPACE_W3, "2000/svg");
     var NAMESPACE_XLINK = "".concat(NAMESPACE_W3, "1999/xlink");

@@ -1,0 +1,135 @@
+/*!
+ * Copyright 2022 Esri
+ * Licensed under the Apache License, Version 2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
+ */
+import { r as registerInstance, h, H as Host, g as getElement } from './index-6f2db318.js';
+import { l as loadModules } from './loadModules-43119ac8.js';
+import './esri-loader-3080dcc0.js';
+
+const instantAppsMeasurementToolCss = ".sc-instant-apps-measurement-tool-h .esri-measurement.sc-instant-apps-measurement-tool,.sc-instant-apps-measurement-tool-h .esri-coordinate-conversion.sc-instant-apps-measurement-tool{width:300px}.sc-instant-apps-measurement-tool-h .instant-apps-measurement-tool__hide.sc-instant-apps-measurement-tool{display:none}";
+const InstantAppsMeasurementToolStyle0 = instantAppsMeasurementToolCss;
+
+const base = 'instant-apps-measurement-tool';
+const CSS = {
+    base,
+    hide: `${base}__hide`,
+};
+const InstantAppsMeasurementTool = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.view = undefined;
+        this.measureConfiguration = undefined;
+        this.activeTool = undefined;
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Watch handlers
+    //
+    //--------------------------------------------------------------------------
+    //--------------------------------------------------------------------------
+    //
+    //  Functions (lifecycle)
+    //
+    //--------------------------------------------------------------------------
+    async componentWillLoad() {
+        await this._initModules();
+    }
+    componentDidLoad() {
+        this._init();
+    }
+    render() {
+        return (h(Host, { key: 'eabd8e43ae6d095e02bcc99935a2069ba620d66a' }, h("div", { key: '5bb33f7f1785e60e4cde37ee8ba08bae4681751d', class: CSS.base }, h("div", { key: '8826eb9665c17f8eed640e0bcab3cff50a02ec23', ref: el => {
+                this._measureElement = el;
+            } }), h("div", { key: '0e3b7364403866976f5e6578c08b8fdc50d1e33f', class: CSS.hide, ref: el => {
+                this._coordinateElement = el;
+            } }))));
+    }
+    disconnectedCallback() {
+        var _a, _b;
+        (_a = this._measureWidget) === null || _a === void 0 ? void 0 : _a.destroy();
+        (_b = this._coordinateWidget) === null || _b === void 0 ? void 0 : _b.destroy();
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Functions (protected)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Load esri javascript api modules
+     *
+     * @returns Promise resolving when function is done
+     *
+     * @protected
+     */
+    async _initModules() {
+        const [Measurement, CoordinateConversion, Conversion] = await loadModules([
+            'esri/widgets/Measurement',
+            'esri/widgets/CoordinateConversion',
+            'esri/widgets/CoordinateConversion/support/Conversion',
+        ]);
+        this.Measurement = Measurement;
+        this.CoordinateConversion = CoordinateConversion;
+        this.Conversion = Conversion;
+    }
+    /**
+     * Initialize the measurement widget
+     *
+     */
+    _init() {
+        this._initMeasurementWidget();
+        this._initCoordinateWidget();
+    }
+    _updateToolType(tool) {
+        this._setActiveTool(tool);
+    }
+    /**
+     * Initialize the measurement widget and listen to key events
+     *
+     * @protected
+     */
+    _initMeasurementWidget() {
+        if (this.view && this._measureElement && !this._measureWidget) {
+            this._measureWidget = new this.Measurement(Object.assign({ view: this.view, container: this._measureElement }, this.measureConfiguration));
+            if (this.measureConfiguration.activeToolType)
+                this._setActiveTool(this.measureConfiguration.activeToolType);
+        }
+    }
+    _setActiveTool(tool) {
+        var _a, _b, _c;
+        const viewType = this.view.type;
+        this._measureWidget.clear();
+        (_a = this._coordinateElement) === null || _a === void 0 ? void 0 : _a.classList.add(CSS.hide);
+        if (tool === 'distance') {
+            this._measureWidget.activeTool = viewType === '2d' ? 'distance' : 'direct-line';
+        }
+        else if (tool === 'area') {
+            this._measureWidget.activeTool = 'area';
+        }
+        else if (tool === 'point') {
+            (_c = (_b = this._coordinateElement) === null || _b === void 0 ? void 0 : _b.classList) === null || _c === void 0 ? void 0 : _c.remove(CSS.hide);
+        }
+    }
+    _initCoordinateWidget() {
+        var _a, _b;
+        const { activeToolType, coordinateFormat } = this.measureConfiguration;
+        if ((this === null || this === void 0 ? void 0 : this.view) && this._coordinateElement && !this._coordinateWidget) {
+            this._coordinateWidget = new this.CoordinateConversion({ view: this.view, storageEnabled: false, container: this._coordinateElement });
+            if (coordinateFormat != null) {
+                const format = this._coordinateWidget.formats.find(f => {
+                    return f.name === coordinateFormat;
+                });
+                (_b = (_a = this._coordinateWidget) === null || _a === void 0 ? void 0 : _a.conversions) === null || _b === void 0 ? void 0 : _b.splice(0, 0, new this.Conversion({ format }));
+            }
+        }
+        if (activeToolType != null)
+            this._setActiveTool(activeToolType);
+    }
+    get el() { return getElement(this); }
+    static get watchers() { return {
+        "activeTool": ["_updateToolType"]
+    }; }
+};
+InstantAppsMeasurementTool.style = InstantAppsMeasurementToolStyle0;
+
+export { InstantAppsMeasurementTool as instant_apps_measurement_tool };

@@ -5,57 +5,11 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host, Fragment } from '@stencil/core/internal/client';
 import { g as getLocaleComponentStrings } from './locale.js';
-import { a as ELayoutMode } from './interfaces.js';
-import { g as getLayerOrTable } from './mapViewUtils.js';
+import { E as ELayoutMode, g as getLayerOrTable } from './mapViewUtils.js';
 import { l as loadModules } from './loadModules.js';
-import { d as defineCustomElement$Q } from './action.js';
-import { d as defineCustomElement$P } from './action-bar.js';
-import { d as defineCustomElement$O } from './action-group.js';
-import { d as defineCustomElement$N } from './action-menu.js';
-import { d as defineCustomElement$M } from './block.js';
-import { d as defineCustomElement$L } from './button.js';
-import { d as defineCustomElement$K } from './checkbox.js';
-import { d as defineCustomElement$J } from './chip.js';
-import { d as defineCustomElement$I } from './combobox.js';
-import { d as defineCustomElement$H } from './combobox-item.js';
-import { d as defineCustomElement$G } from './date-picker.js';
-import { d as defineCustomElement$F } from './date-picker-day.js';
-import { d as defineCustomElement$E } from './date-picker-month.js';
-import { d as defineCustomElement$D } from './date-picker-month-header.js';
-import { d as defineCustomElement$C } from './dropdown.js';
-import { d as defineCustomElement$B } from './dropdown-group.js';
-import { d as defineCustomElement$A } from './dropdown-item.js';
-import { d as defineCustomElement$z } from './filter2.js';
-import { d as defineCustomElement$y } from './flow-item.js';
-import { d as defineCustomElement$x } from './graph.js';
-import { d as defineCustomElement$w } from './handle.js';
-import { d as defineCustomElement$v } from './icon.js';
-import { d as defineCustomElement$u } from './input.js';
-import { d as defineCustomElement$t } from './input-date-picker.js';
-import { d as defineCustomElement$s } from './input-text.js';
-import { d as defineCustomElement$r } from './label2.js';
-import { d as defineCustomElement$q } from './list.js';
-import { d as defineCustomElement$p } from './list-item.js';
-import { d as defineCustomElement$o } from './loader.js';
-import { d as defineCustomElement$n } from './modal.js';
-import { d as defineCustomElement$m } from './notice.js';
-import { d as defineCustomElement$l } from './option.js';
-import { d as defineCustomElement$k } from './panel.js';
-import { d as defineCustomElement$j } from './popover.js';
-import { d as defineCustomElement$i } from './progress.js';
-import { d as defineCustomElement$h } from './scrim.js';
-import { d as defineCustomElement$g } from './select.js';
-import { d as defineCustomElement$f } from './shell.js';
-import { d as defineCustomElement$e } from './slider.js';
-import { d as defineCustomElement$d } from './stack.js';
-import { d as defineCustomElement$c } from './tooltip.js';
-import { d as defineCustomElement$b } from './card-manager2.js';
-import { d as defineCustomElement$a } from './create-feature2.js';
-import { d as defineCustomElement$9 } from './delete-button2.js';
-import { d as defineCustomElement$8 } from './delete-dialog2.js';
-import { d as defineCustomElement$7 } from './edit-card2.js';
-import { d as defineCustomElement$6 } from './info-card2.js';
-import { d as defineCustomElement$5 } from './instant-apps-filter-list2.js';
+import { d as defineCustomElement$7 } from './card-manager2.js';
+import { d as defineCustomElement$6 } from './edit-card2.js';
+import { d as defineCustomElement$5 } from './info-card2.js';
 import { d as defineCustomElement$4 } from './map-card2.js';
 import { d as defineCustomElement$3 } from './map-layer-picker2.js';
 import { d as defineCustomElement$2 } from './map-picker2.js';
@@ -132,66 +86,16 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         ]);
         this.reactiveUtils = reactiveUtils;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the default appLayout has been applied and should no longer override
-     */
     _defaultAppLayoutHonored = false;
-    /**
-     * boolean: When true the map view will be set after render due to popup obstructing the view
-     * MapView.when is not fired when mapView is not currently visible
-     */
     _defaultCenterHonored = false;
-    /**
-     * boolean: When true the map view will be set after render due to popup obstructing the view
-     * MapView.when is not fired when mapView is not currently visible
-     */
     _defaultLevelHonored = false;
-    /**
-     * HTMLLayerTableElement: The layer table element
-     */
-    _layerTable;
-    /**
-     * IMapChange: The current map change details
-     */
     _mapChange;
-    /**
-     * ResizeObserver: The observer that watches for screen size changes
-     */
     _resizeObserver;
-    /**
-     * boolean: When true the map view will be set after render due to popup obstructing the view
-     * MapView.when is not fired when mapView is not currently visible
-     */
     _shouldSetMapView = false;
-    /**
-     * LayerExpression[]: All layer expressions from the current filter config for the currently selected layer
-     */
     _layerExpressions;
-    /**
-     * HTMLInstantAppsFilterListElement: Component from Instant Apps that supports interacting with the current filter config
-     */
     _filterList;
-    /**
-     * HTMLMapCardElement: Map card refrence element
-     */
     _mapCard;
-    /**
-     * boolean: True when app is directly rendered to map view layout
-     */
     _isMapViewOnLoad = false;
-    //--------------------------------------------------------------------------
-    //
-    //  Watch handlers
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Adjust layout based on current appLayout value
-     */
     appLayoutWatchHandler(newAppLayout, oldAppLayout) {
         if (newAppLayout !== oldAppLayout) {
             this._setActiveLayout(newAppLayout);
@@ -200,79 +104,38 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
                 void this._mapCard.updateLayer();
             }
             if (this._isMapViewOnLoad) {
-                void this._layerTable.refresh();
                 this._isMapViewOnLoad = false;
             }
         }
     }
-    /**
-     * When true the map zoom tools will be available
-     */
     enableZoomWatchHandler() {
         this._initMapZoom();
     }
-    /**
-     * Fetch translations when the locale is updated
-     */
     async localeWatchHandler() {
         // to support url param and language switcher
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when a info button is clicked
-     */
     showIntroductionWindow;
-    /**
-     * Emitted on demand when a cover page button is clicked
-     */
     showCoverPage;
-    /**
-     * Listen for changes in feature selection and show or hide the map, popup, and table
-     */
     async _featureSelectionChange(evt) {
         this._numSelected = evt.detail?.length;
     }
-    /**
-   * Emitted on demand when a layer is selected
-   */
     featureSelectionChange;
-    /**
-     * Listen for when the popup is closed in mobile mode and hide the appropriate UI elements
-     */
     async popupClosed() {
         if (this._isPortraitMobile) {
             this.showHideMapPopupAndTable(false);
         }
     }
-    /**
-     * Listen for layoutChanged event to be fired so we can adjust the layout
-     */
     async layoutChanged(evt) {
         this._layoutMode = evt.detail;
     }
-    /**
-     * Listen for mapChanged event to be fired then store the new mapView so components will be updated
-     */
     async mapChanged(evt) {
         this._mapChange = evt.detail;
         await this._mapChange.mapView.when(async () => {
             await this._setMapView();
         });
     }
-    /**
-     * Get the layer for the provided layer id
-     */
     async layerSelectionChange(evt) {
         const id = evt.detail[0];
         const layer = await getLayerOrTable(this._mapView, id);
@@ -285,39 +148,19 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             this._initLayerExpressions();
         });
     }
-    /**
-     * Get the layer ids from the map
-     */
     async idsFound(evt) {
         this._layerIds = evt.detail.layerIds;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Functions (lifecycle)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * StencilJS: Called once just after the component is first connected to the DOM.
-     *
-     * @returns Promise when complete
-     */
     async componentWillLoad() {
         await this._getTranslations();
         await this._initModules();
         this._resizeObserver = new ResizeObserver(() => this._onResize());
     }
-    /**
-     * Renders the component.
-     */
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h(Host, { key: 'd48e4ea538d13e4240eedb10623c16d3ad8c43eb' }, h("calcite-shell", { key: '24cfd7291c80baf29ec9b1e3389dbdc4da13bddc', class: "position-relative" }, h("calcite-panel", { key: 'f88b2b1fe13f5915122d4adb3a0c1cb26ee60e74', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal()));
+        return (h(Host, { key: '9e03ede872715797eb68db44960d6e82b967e0e1' }, h("calcite-shell", { key: '232a5554decbf76ba6a5de2db757c74800fc1ad2', class: "position-relative" }, h("calcite-panel", { key: 'd431e1bb0298aed7874d8574dceb68428c264364', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter())));
     }
-    /**
-     * Called after each render
-     * Used to delay the setting of the mapView when the popup is expaneded and obstructs the view
-     */
     async componentDidRender() {
         if (this._shouldSetMapView) {
             this._shouldSetMapView = false;
@@ -326,9 +169,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             }
         }
     }
-    /**
-     * Called once after the component is loaded
-     */
     async componentDidLoad() {
         this._resizeObserver.observe(this.el);
         if (!this._defaultAppLayoutHonored && this.defaultAppLayout) {
@@ -341,28 +181,10 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this._isMapViewOnLoad = this.appLayout === 'mapView';
         this._setActiveLayout(this.appLayout);
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Functions (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Show View and Delete buttons in the footer when in isMobile is true
-     *
-     * @returns the footer node
-     * @protected
-     */
     _getFooter() {
         const hasSelectedFeatures = this._numSelected > 0;
-        const deleteEnabled = this._layer?.editingEnabled && this._layer?.capabilities?.operations?.supportsDelete;
-        return this._isPortraitMobile && hasSelectedFeatures && !this._hideFooter ? (h("div", { class: `width-100`, slot: "footer" }, h("div", { class: "display-flex padding-1-2" }, h("calcite-button", { appearance: "solid", id: "solutions-show", onClick: () => this.showHideMapPopupAndTable(true), width: "full" }, this._translations.view.replace("{{n}}", this._numSelected.toString())), deleteEnabled ? (h("delete-button", { class: "padding-inline-start-1 width-full", id: "solutions-delete", ids: this._layerTable.selectedIds, layer: this._layer, locale: this.locale })) : undefined))) : undefined;
+        return this._isPortraitMobile && hasSelectedFeatures && !this._hideFooter ? (h("div", { class: `width-100`, slot: "footer" }, h("div", { class: "display-flex padding-1-2" }, h("calcite-button", { appearance: "solid", id: "solutions-show", onClick: () => this.showHideMapPopupAndTable(true), width: "full" }, this._translations.view.replace("{{n}}", this._numSelected.toString()))))) : undefined;
     }
-    /**
-     * sets the active layout to render
-     * @param appLayout new app layout
-     *
-     * @protected
-     */
     _setActiveLayout(appLayout) {
         //When going to splitView layout the panel should be open
         if (appLayout === 'splitView' && !this._panelOpen) {
@@ -378,15 +200,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             this._showMapInCardView();
         }
     }
-    /**
-     * Get the icon name to use for the divider icon based on the current layout
-     *
-     * @param layoutMode ELayoutMode the current layout mode
-     * @param panelOpen boolean indicates if all panels are open
-     *
-     * @returns the icon name
-     * @protected
-     */
     _getDividerIcon(layoutMode, panelOpen) {
         let icon = "";
         switch (layoutMode) {
@@ -402,16 +215,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         }
         return icon;
     }
-    /**
-     * Get the css selector names to use for the map based on the current layout
-     *
-     * @param layoutMode ELayoutMode the current layout mode
-     * @param panelOpen boolean indicates if all panels are open
-     * @param hideTable boolean when true the layer table is hidden
-     *
-     * @returns the css selectors
-     * @protected
-     */
     _getMapSizeClass(layoutMode, panelOpen, hideTable) {
         let sizeClass = "";
         switch (layoutMode) {
@@ -427,15 +230,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         }
         return sizeClass;
     }
-    /**
-     * Get the css selector names to use for the table based on the current layout
-     *
-     * @param layoutMode ELayoutMode the current layout mode
-     * @param panelOpen boolean indicates if all panels are open
-     *
-     * @returns the css selectors
-     * @protected
-     */
     _getTableSizeClass(layoutMode, panelOpen) {
         let sizeClass = "";
         switch (layoutMode) {
@@ -451,15 +245,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         }
         return sizeClass;
     }
-    /**
-     * Get the table and map nodes based for the current layout
-     *
-     * @param layoutMode ELayoutMode the current layout mode
-     * @param panelOpen boolean indicates if all panels are open
-     *
-     * @returns the parent node that contains the table and map
-     * @protected
-     */
     _getBody(layoutMode, panelOpen, hideTable) {
         console.log("getBody");
         const contentClass = layoutMode === ELayoutMode.HORIZONTAL ? "" : "display-flex";
@@ -468,42 +253,17 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             h("div", { class: "floating-container", onClick: this.coverPageButtonClick.bind(this) }, h("calcite-button", { appearance: "solid", class: `floating-button ${themeClass}`, "icon-start": "content-minimal", kind: "neutral", label: "", round: true, scale: "l", "split-child": "primary", width: "auto" })), this.introductionWindowEnabled &&
             h("div", { class: "floating-container", onClick: this.infoButtonClick.bind(this) }, h("calcite-button", { appearance: "solid", class: `floating-button ${themeClass}`, "icon-start": "information-letter", kind: "neutral", label: "", round: true, scale: "l", "split-child": "primary", width: "auto" }))));
     }
-    /**
-     * Emit the event when info button clicked
-     */
     infoButtonClick() {
         this.showIntroductionWindow.emit();
     }
-    /**
-   * Emit the event when cover page button clicked
-   */
     coverPageButtonClick() {
         this.showCoverPage.emit();
     }
-    /**
-     * Get the map and card nodes based for the current layout options
-     *
-     * @param layoutMode ELayoutMode the current layout mode
-     * @param panelOpen boolean indicates if all panels are open
-     * @param hideTable boolean when true the layer table is hidden
-     *
-     * @returns the map node
-     * @protected
-     */
     _getMapAndCard(layoutMode, panelOpen, hideTable) {
         const mapSizeClass = this._getMapSizeClass(layoutMode, panelOpen, hideTable);
         const borderRight = !this._isPortraitMobile && this._isMobile ? "border-right" : "";
         return (h("div", { class: `${mapSizeClass} overflow-hidden ${borderRight}` }, this._getMapNode(panelOpen), this._getPopupExpandNode()));
     }
-    /**
-     * Get the map node based for the current layout options
-     *
-     * @param layoutMode ELayoutMode the current layout mode
-     * @param panelOpen boolean indicates if all panels are open
-     *
-     * @returns the map node
-     * @protected
-     */
     _getMapNode(panelOpen) {
         const isMapLayout = this.appLayout === 'mapView';
         const isTableLayout = this.appLayout === 'tableView';
@@ -511,12 +271,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
         return (h("div", { class: `${mapContainerClass} overflow-hidden`, id: "card-mapView" }, h("map-card", { appProxies: this.appProxies, class: "width-full", defaultLayerId: hasMapAndLayer ? this.defaultLayer : "", defaultWebmapId: this.defaultWebmap, hidden: !this._isPortraitMobile && isTableLayout, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._mapCard = el, selectedFeaturesIds: this?.selectedIds, selectedLayer: this._layer })));
     }
-    /**
-     * Get the expand node for the popup information
-     *
-     * @returns the expand node
-     * @protected
-     */
     _getPopupExpandNode() {
         const popupNodeClass = this._isMobile ? "height-full" : "height-full position-relative z-index-0";
         const headerClass = this._isPortraitMobile && this._showInformationHeader ? "display-none height-0" : "";
@@ -531,12 +285,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
                 '--calcite-color-text-2': this.popupHeaderTextColor, /* font color that will be displayed on popup header text*/
             } }, h("calcite-panel", null, (!this._isPortraitMobile && this._showInformationHeader) || (this._numSelected > 0 && !this._isPortraitMobile) ? (h("div", { class: `display-flex align-items-center ${headerClass}`, slot: "header-content" }, h("calcite-icon", { icon: "information", scale: "s" }), h("div", { class: "padding-inline-start-75" }, this._translations.information))) : h("div", null), this._getCardNode())));
     }
-    /**
-     * Get the card node
-     *
-     * @returns the card node
-     * @protected
-     */
     _getCardNode() {
         console.log("_getCardNode");
         const isMapLayout = this.appLayout === 'mapView';
@@ -548,17 +296,8 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             }, onCreateWorkFlowStarted: () => {
                 this.appLayout = this._layer.isTable ? "tableView" : "mapView";
                 this._showInformationHeader = false;
-            }, onFeatureOrRecordSubmitted: () => void this._layerTable.refresh(), selectedFeaturesIds: this.selectedIds, selectingFeatureFromMap: this.appLayout === "mapView", zoomAndScrollToSelected: this.zoomAndScrollToSelected })));
+            }, selectedFeaturesIds: this.selectedIds, selectingFeatureFromMap: this.appLayout === "mapView", zoomAndScrollToSelected: this.zoomAndScrollToSelected })));
     }
-    /**
-     * Get the table node based for the current layout
-     *
-     * @param layoutMode ELayoutMode the current layout mode
-     * @param panelOpen boolean indicates if all panels are open
-     *
-     * @returns the table node
-     * @protected
-     */
     _getTable(layoutMode, panelOpen, hideTable) {
         const isMapLayout = this.appLayout === 'mapView';
         const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
@@ -568,36 +307,12 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
         return (h("calcite-shell", { class: `${tableSizeClass} border-bottom` }, !this._isMobile ? (h("calcite-action-bar", { class: "border-sides", expandDisabled: true, layout: toggleLayout, slot: toggleSlot }, this.getActions(layoutMode, panelOpen))) : undefined, h("div", { class: `width-full height-full position-relative z-index-0 ${tableClass}` }), h("div", { class: mapClass, id: "full-map-view" })));
     }
-    /**
-     * Returns the Actions for table's node
-     *
-     * @returns Node
-     * @protected
-     */
     getActions(layoutMode, panelOpen) {
         const icon = this._getDividerIcon(layoutMode, panelOpen);
         const tooltip = panelOpen ? this._translations.close : this._translations.open;
         const id = "toggle-layout";
         return (h(Fragment, null, h("calcite-action", { active: this.appLayout === 'splitView', class: "toggle-node", icon: "browser", id: "browser-action", onClick: () => { this.appLayout = "splitView"; }, text: "" }), h("calcite-tooltip", { placement: "right", "reference-element": "browser-action" }, h("span", null, this._translations.splitView)), h("calcite-action", { active: this.appLayout === 'tableView', class: "toggle-node", icon: "dock-left", id: "dock-left-action", onClick: () => { this.appLayout = "tableView"; }, text: "" }), h("calcite-tooltip", { placement: "right", "reference-element": "dock-left-action" }, h("span", null, this._translations.tableView)), h("calcite-action", { active: this.appLayout === 'mapView', class: "toggle-node", disabled: this._layerIds?.length === 0, icon: "browser-map", id: "browser-map-action", onClick: () => { this.appLayout = "mapView"; }, text: "" }), h("calcite-tooltip", { placement: "right", "reference-element": "browser-map-action" }, h("span", null, this._translations.mapView)), h("calcite-action", { class: "toggle-node", icon: icon, id: id, onClick: () => this._toggleLayout(), slot: "actions-end", text: "" }), h("calcite-tooltip", { placement: "bottom", "reference-element": id }, h("span", null, tooltip))));
     }
-    /**
-     * Show filter component in modal
-     *
-     * @returns node to interact with any configured filters for the current layer
-     * @protected
-     */
-    _filterModal() {
-        return (h("calcite-modal", { "aria-labelledby": "modal-title", class: "modal", kind: "brand", onCalciteModalClose: () => void this._closeFilter(), open: this._filterOpen, widthScale: "s" }, h("div", { class: "display-flex align-center", id: "modal-title", slot: "header" }, this._translations?.filter?.replace("{{title}}", this._layer?.title)), h("div", { slot: "content" }, h("instant-apps-filter-list", { autoUpdateUrl: false, closeBtn: true, closeBtnOnClick: async () => this._closeFilter(), comboboxOverlayPositioning: "fixed", layerExpressions: this._layerExpressions, onFilterUpdate: async () => {
-                const active = this._filterList.filterCount > 0;
-                await this._layerTable?.filterUpdate(active);
-            }, ref: (el) => this._filterList = el, view: this._mapView, zoomBtn: false }))));
-    }
-    /**
-     * Store any filters for the current layer.
-     * Should only occur on layer change
-     *
-     * @protected
-     */
     _initLayerExpressions() {
         const layerExpressions = this._mapInfo?.filterConfig?.layerExpressions;
         this._layerExpressions = layerExpressions ? layerExpressions.filter((exp) => exp.id === this._layer?.id) : [];
@@ -606,38 +321,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             return lyrExp.expressions.filter(exp => exp.active).length > 0;
         }).length > 0;
     }
-    /**
-     * Toggle the filter modal
-     *
-     * @protected
-     */
-    _toggleFilter() {
-        this._filterOpen = !this._filterOpen;
-    }
-    /**
-     * Reset the filter active prop
-     *
-     * @protected
-     */
-    _handleFilterListReset() {
-        void this._layerTable.filterReset();
-    }
-    /**
-     * Close the filter modal
-     *
-     * @protected
-     */
-    async _closeFilter() {
-        if (this._filterOpen) {
-            this._filterOpen = false;
-            void this._layerTable.closeFilter();
-        }
-    }
-    /**
-     * Update the component layout when its size changes
-     *
-     * @protected
-     */
     _onResize() {
         const isMobile = this.el.offsetWidth < 1024;
         const forceOpen = !this._isMobile && isMobile;
@@ -655,20 +338,9 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         }
         this._layoutMode = this._isPortraitMobile ? ELayoutMode.HORIZONTAL : ELayoutMode.GRID;
     }
-    /**
-     * Open/Close the appropriate panel.
-     * The panel that is toggled is dependent upon the layout mode and if using classic grid or not
-     *
-     * @protected
-     */
     _toggleLayout() {
         this._panelOpen = !this._panelOpen;
     }
-    /**
-      * shows the map in card view
-      *
-      * @protected
-      */
     _showMapInCardView() {
         if (this.appLayout !== "mapView") {
             const fullMapView = document.getElementById('full-map-view')?.childNodes[0];
@@ -678,11 +350,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             }
         }
     }
-    /**
-     * Shows the map in full view
-     *
-     * @protected
-     */
     _showMapInFullView() {
         const splitMap = document.getElementById('card-mapView')?.childNodes[0];
         const fullMapViewClass = document.getElementById('full-map-view');
@@ -690,23 +357,10 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             fullMapViewClass.appendChild(splitMap);
         }
     }
-    /**
-     * Show/Hide the map, popup, and table
-     *
-     * @param show when true the map, popup, and table will be displayed
-     * @protected
-     */
     showHideMapPopupAndTable(show) {
         this._hideTable = show;
         this._hideFooter = show;
     }
-    /**
-     * Get the current map info (configuration details) when maps change
-     * @param id map changed id
-     *
-     * @returns IMapInfo for the provided id
-     * @protected
-     */
     _getMapInfo(id) {
         let mapInfo;
         this.mapInfos.some(mi => {
@@ -718,11 +372,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         return { ...mapInfo };
     }
     reactiveUtils;
-    /**
-     * Set the current map info when maps change
-     *
-     * @protected
-     */
     async _setMapView() {
         this._mapInfo = this._getMapInfo(this._mapChange.id);
         this._enableCreateFeatures = this._mapInfo.enableCreateFeatures;
@@ -750,11 +399,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             });
         });
     }
-    /**
-     * Add/remove zoom tools based on enableZoom prop
-     *
-     * @protected
-     */
     _initMapZoom() {
         if (!this.enableZoom) {
             this._mapView.ui.remove("zoom");
@@ -767,12 +411,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             });
         }
     }
-    /**
-     * Fetches the component's translations
-     *
-     * @returns Promise when complete
-     * @protected
-     */
     async _getTranslations() {
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
@@ -847,249 +485,24 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["crowdsource-manager", "calcite-action", "calcite-action-bar", "calcite-action-group", "calcite-action-menu", "calcite-block", "calcite-button", "calcite-checkbox", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-date-picker", "calcite-date-picker-day", "calcite-date-picker-month", "calcite-date-picker-month-header", "calcite-dropdown", "calcite-dropdown-group", "calcite-dropdown-item", "calcite-filter", "calcite-flow-item", "calcite-graph", "calcite-handle", "calcite-icon", "calcite-input", "calcite-input-date-picker", "calcite-input-text", "calcite-label", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-option", "calcite-panel", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-select", "calcite-shell", "calcite-slider", "calcite-stack", "calcite-tooltip", "card-manager", "create-feature", "delete-button", "delete-dialog", "edit-card", "info-card", "instant-apps-filter-list", "map-card", "map-layer-picker", "map-picker"];
+    const components = ["crowdsource-manager", "card-manager", "edit-card", "info-card", "map-card", "map-layer-picker", "map-picker"];
     components.forEach(tagName => { switch (tagName) {
         case "crowdsource-manager":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, CrowdsourceManager$1);
             }
             break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$Q();
-            }
-            break;
-        case "calcite-action-bar":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$P();
-            }
-            break;
-        case "calcite-action-group":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$O();
-            }
-            break;
-        case "calcite-action-menu":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$N();
-            }
-            break;
-        case "calcite-block":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$M();
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$L();
-            }
-            break;
-        case "calcite-checkbox":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$K();
-            }
-            break;
-        case "calcite-chip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$J();
-            }
-            break;
-        case "calcite-combobox":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$I();
-            }
-            break;
-        case "calcite-combobox-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$H();
-            }
-            break;
-        case "calcite-date-picker":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$G();
-            }
-            break;
-        case "calcite-date-picker-day":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$F();
-            }
-            break;
-        case "calcite-date-picker-month":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$E();
-            }
-            break;
-        case "calcite-date-picker-month-header":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$D();
-            }
-            break;
-        case "calcite-dropdown":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$C();
-            }
-            break;
-        case "calcite-dropdown-group":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$B();
-            }
-            break;
-        case "calcite-dropdown-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$A();
-            }
-            break;
-        case "calcite-filter":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$z();
-            }
-            break;
-        case "calcite-flow-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$y();
-            }
-            break;
-        case "calcite-graph":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$x();
-            }
-            break;
-        case "calcite-handle":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$w();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$v();
-            }
-            break;
-        case "calcite-input":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$u();
-            }
-            break;
-        case "calcite-input-date-picker":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$t();
-            }
-            break;
-        case "calcite-input-text":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$s();
-            }
-            break;
-        case "calcite-label":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$r();
-            }
-            break;
-        case "calcite-list":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$q();
-            }
-            break;
-        case "calcite-list-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$p();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$o();
-            }
-            break;
-        case "calcite-modal":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$n();
-            }
-            break;
-        case "calcite-notice":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$m();
-            }
-            break;
-        case "calcite-option":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$l();
-            }
-            break;
-        case "calcite-panel":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$k();
-            }
-            break;
-        case "calcite-popover":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$j();
-            }
-            break;
-        case "calcite-progress":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$i();
-            }
-            break;
-        case "calcite-scrim":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$h();
-            }
-            break;
-        case "calcite-select":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$g();
-            }
-            break;
-        case "calcite-shell":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$f();
-            }
-            break;
-        case "calcite-slider":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$e();
-            }
-            break;
-        case "calcite-stack":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$d();
-            }
-            break;
-        case "calcite-tooltip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$c();
-            }
-            break;
         case "card-manager":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "create-feature":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$a();
-            }
-            break;
-        case "delete-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$9();
-            }
-            break;
-        case "delete-dialog":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "edit-card":
             if (!customElements.get(tagName)) {
                 defineCustomElement$7();
             }
             break;
-        case "info-card":
+        case "edit-card":
             if (!customElements.get(tagName)) {
                 defineCustomElement$6();
             }
             break;
-        case "instant-apps-filter-list":
+        case "info-card":
             if (!customElements.get(tagName)) {
                 defineCustomElement$5();
             }

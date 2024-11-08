@@ -6,22 +6,44 @@
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
 import { g as getLocaleComponentStrings } from './locale.js';
 import { g as getLayerOrTable, b as getMapLayerHash, c as getMapTableHash } from './mapViewUtils.js';
-import { s as state } from './publicNotificationStore.js';
-import { d as defineCustomElement$f } from './action.js';
-import { d as defineCustomElement$e } from './button.js';
-import { d as defineCustomElement$d } from './chip.js';
-import { d as defineCustomElement$c } from './combobox.js';
-import { d as defineCustomElement$b } from './combobox-item.js';
-import { d as defineCustomElement$a } from './dropdown.js';
-import { d as defineCustomElement$9 } from './dropdown-group.js';
-import { d as defineCustomElement$8 } from './dropdown-item.js';
-import { d as defineCustomElement$7 } from './icon.js';
-import { d as defineCustomElement$6 } from './label2.js';
-import { d as defineCustomElement$5 } from './loader.js';
-import { d as defineCustomElement$4 } from './notice.js';
-import { d as defineCustomElement$3 } from './option.js';
-import { d as defineCustomElement$2 } from './select.js';
-import { d as defineCustomElement$1 } from './tooltip.js';
+import { c as createStore } from './index3.js';
+
+/** @license
+ * Copyright 2022 Esri
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+const { state, onChange } = createStore({
+    // Key Value pair whose Key is the layer name and the Value is the type of layer ("buffer" | "sketch")
+    managedLayers: {},
+    // List of tables added and managed by the component
+    managedTables: [],
+    // Handle[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Handles.html#Handle
+    highlightHandles: [],
+    // remove all handles
+    removeHandles: () => {
+        state.highlightHandles.forEach(h => h?.remove());
+        state.highlightHandles = [];
+    }
+});
+const managedLayersChangedEvent = new CustomEvent("managedLayersChanged", {
+    bubbles: true,
+    cancelable: false,
+    composed: true
+});
+onChange("managedLayers", () => {
+    dispatchEvent(managedLayersChangedEvent);
+});
 
 const mapLayerPickerCss = ":host{display:block}.map-layer-picker-container{width:100%;align-items:center}.map-layer-picker{position:relative;width:100%;display:inline-block}.padding-bottom-1{padding-bottom:1rem}.layer-picker-dropdown{height:100%;width:100%}.max-width-350{max-width:350px}.height-100{height:100%}.disabled{cursor:default !important;-webkit-user-select:none;-moz-user-select:none;user-select:none;opacity:var(--calcite-opacity-disabled);pointer-events:none}.no-bottom-margin{--calcite-label-margin-bottom:0px}.layer-picker-label-container{align-items:center;display:inline-flex;height:100%;padding-inline-start:1rem;padding-inline-end:1rem}.padding-start-1{padding-inline-start:1rem}.cursor-default{cursor:default}";
 const MapLayerPickerStyle0 = mapLayerPickerCss;
@@ -173,7 +195,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: 'b39b36de829c2a67b73f793cfd831b79e764c4c9' }, h("div", { key: 'ab8d80bdec0552fa216ec15dffbd86de6461d318', class: "map-layer-picker-container", style: style }, h("div", { key: '4d8a50d72df1a20a1715a9fab0ec9c7bc50ca057', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: 'b072abd4b737e3ea17d46cedf2ef98e8f3ab5c53' }, h("div", { key: 'f5fc62c4a1ffbac90417034b6334e2a273c18e3d', class: "map-layer-picker-container", style: style }, h("div", { key: '698460f47fb0519e5c8655c35e8b124ef0844899', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
@@ -461,86 +483,11 @@ function defineCustomElement() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["map-layer-picker", "calcite-action", "calcite-button", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-dropdown", "calcite-dropdown-group", "calcite-dropdown-item", "calcite-icon", "calcite-label", "calcite-loader", "calcite-notice", "calcite-option", "calcite-select", "calcite-tooltip"];
+    const components = ["map-layer-picker"];
     components.forEach(tagName => { switch (tagName) {
         case "map-layer-picker":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, MapLayerPicker);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$f();
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$e();
-            }
-            break;
-        case "calcite-chip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$d();
-            }
-            break;
-        case "calcite-combobox":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$c();
-            }
-            break;
-        case "calcite-combobox-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "calcite-dropdown":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$a();
-            }
-            break;
-        case "calcite-dropdown-group":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$9();
-            }
-            break;
-        case "calcite-dropdown-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-label":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-notice":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-option":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
-            }
-            break;
-        case "calcite-select":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$2();
-            }
-            break;
-        case "calcite-tooltip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$1();
             }
             break;
     } });

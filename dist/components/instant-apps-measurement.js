@@ -4,17 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
-import { g as getMessages } from './locale3.js';
-import { d as defineCustomElement$c } from './action.js';
-import { d as defineCustomElement$b } from './action-group.js';
-import { d as defineCustomElement$a } from './action-menu.js';
-import { d as defineCustomElement$9 } from './action-pad.js';
-import { d as defineCustomElement$8 } from './icon.js';
-import { d as defineCustomElement$7 } from './loader.js';
-import { d as defineCustomElement$6 } from './panel.js';
-import { d as defineCustomElement$5 } from './popover.js';
-import { d as defineCustomElement$4 } from './scrim.js';
-import { d as defineCustomElement$3 } from './tooltip.js';
+import { g as getMessages } from './locale2.js';
 import { d as defineCustomElement$2 } from './instant-apps-measurement-tool2.js';
 
 const instantAppsMeasurementCss = ".sc-instant-apps-measurement-h .sc-instant-apps-measurement.sc-instant-apps-measurement{background:var(--calcite-color-foreground-1)}.sc-instant-apps-measurement-h .active-tool.sc-instant-apps-measurement{--calcite-color-foreground-1:#c7eaff}";
@@ -83,61 +73,11 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-measurement", "calcite-action", "calcite-action-group", "calcite-action-menu", "calcite-action-pad", "calcite-icon", "calcite-loader", "calcite-panel", "calcite-popover", "calcite-scrim", "calcite-tooltip", "instant-apps-measurement-tool"];
+    const components = ["instant-apps-measurement", "instant-apps-measurement-tool"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-measurement":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsMeasurement$1);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$c();
-            }
-            break;
-        case "calcite-action-group":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "calcite-action-menu":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$a();
-            }
-            break;
-        case "calcite-action-pad":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$9();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-panel":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "calcite-popover":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-scrim":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-tooltip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
             }
             break;
         case "instant-apps-measurement-tool":

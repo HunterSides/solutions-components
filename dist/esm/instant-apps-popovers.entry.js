@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, h, H as Host, g as getElement } from './index-904bc599.js';
+import { r as registerInstance, h, H as Host, g as getElement } from './index-6f2db318.js';
 
 const instantAppsPopoversCss = ":host{display:block}";
 const InstantAppsPopoversStyle0 = instantAppsPopoversCss;

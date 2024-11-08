@@ -4,13 +4,9 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, h, Host } from '@stencil/core/internal/client';
-import { g as getMessages } from './locale3.js';
+import { g as getMessages } from './locale2.js';
 import { l as loadModules } from './loadModules2.js';
 import { g as getMode } from './mode.js';
-import { d as defineCustomElement$5 } from './action.js';
-import { d as defineCustomElement$4 } from './icon.js';
-import { d as defineCustomElement$3 } from './loader.js';
-import { d as defineCustomElement$2 } from './popover.js';
 
 /**
  * Product Glyphs
@@ -282,31 +278,11 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-create", "calcite-action", "calcite-icon", "calcite-loader", "calcite-popover"];
+    const components = ["instant-apps-create"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-create":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsCreate$1);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
-            }
-            break;
-        case "calcite-popover":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$2();
             }
             break;
     } });

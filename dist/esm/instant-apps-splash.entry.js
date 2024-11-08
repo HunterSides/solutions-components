@@ -3,13 +3,12 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, h, g as getElement } from './index-904bc599.js';
+import { r as registerInstance, c as createEvent, h, g as getElement } from './index-6f2db318.js';
 import { S as Sanitizer } from './index-e14fade9.js';
-import { g as getMessages } from './locale-ce177eb8.js';
-import './loadModules-03ba7abe.js';
-import './esri-loader-c6842c6b.js';
-import './_commonjsHelpers-089957fe.js';
-import './languageUtil-2b6e191a.js';
+import { g as getMessages } from './locale-38efdaeb.js';
+import './loadModules-43119ac8.js';
+import './esri-loader-3080dcc0.js';
+import './languageUtil-de206286.js';
 
 /**
  * Creates new instance of @esri/arcgis-html-sanitizer

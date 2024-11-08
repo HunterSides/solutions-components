@@ -5,33 +5,6 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules.js';
-import { d as defineCustomElement$t } from './action.js';
-import { d as defineCustomElement$s } from './action-bar.js';
-import { d as defineCustomElement$r } from './action-group.js';
-import { d as defineCustomElement$q } from './action-menu.js';
-import { d as defineCustomElement$p } from './button.js';
-import { d as defineCustomElement$o } from './chip.js';
-import { d as defineCustomElement$n } from './combobox.js';
-import { d as defineCustomElement$m } from './combobox-item.js';
-import { d as defineCustomElement$l } from './dropdown.js';
-import { d as defineCustomElement$k } from './dropdown-group.js';
-import { d as defineCustomElement$j } from './dropdown-item.js';
-import { d as defineCustomElement$i } from './filter2.js';
-import { d as defineCustomElement$h } from './handle.js';
-import { d as defineCustomElement$g } from './icon.js';
-import { d as defineCustomElement$f } from './input.js';
-import { d as defineCustomElement$e } from './label2.js';
-import { d as defineCustomElement$d } from './list.js';
-import { d as defineCustomElement$c } from './list-item.js';
-import { d as defineCustomElement$b } from './loader.js';
-import { d as defineCustomElement$a } from './notice.js';
-import { d as defineCustomElement$9 } from './option.js';
-import { d as defineCustomElement$8 } from './popover.js';
-import { d as defineCustomElement$7 } from './progress.js';
-import { d as defineCustomElement$6 } from './scrim.js';
-import { d as defineCustomElement$5 } from './select.js';
-import { d as defineCustomElement$4 } from './stack.js';
-import { d as defineCustomElement$3 } from './tooltip.js';
 import { d as defineCustomElement$2 } from './map-layer-picker2.js';
 import { d as defineCustomElement$1 } from './map-picker2.js';
 
@@ -137,7 +110,7 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
         const mapClass = this.hidden ? "visibility-hidden-1" : "";
         const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
         const progressClass = "display-none";
-        return (h(Host, { key: 'dc26d6005001582c682a50c556d6f190e4a3c819' }, h("div", { key: '348b81457781a40c9335e624b3f599517cfba8e3', class: `${mapContainerClass} width-full` }, h("map-picker", { key: 'f3b069b7267c16435a1b4c5ed1da5da4843e3902', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), h("div", { key: '0648f939f3a95d322f2a0b9f1a7d845c9984f452', class: `mapView-header display-flex display-none` }, h("div", { key: '95421dc13aa7b174d64f1ed694468a86e7b550a5', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && h("map-layer-picker", { key: 'e7260fa8743b774e999b7f64883caa4cea2cfd18', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), h("calcite-progress", { key: 'c60ebdbc2b12a09e21f447923dc15734486c4e78', class: progressClass, value: 0 }), h("div", { key: 'bdeef8240a81daa8ca0c0d1513deb0b5f76f741d', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
+        return (h(Host, { key: '843ed821e052455f9dca499e70fe4c8fc274a6c4' }, h("div", { key: '6aae9cd51e327ee3136900e1450d74fcb13ef1ae', class: `${mapContainerClass} width-full` }, h("map-picker", { key: '81fdcd580666152d80a6a129671a0f96c2356763', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), h("div", { key: 'f954c41ca41473360e31137a91fd4e04f61cb609', class: `mapView-header display-flex display-none` }, h("div", { key: '551603f3577eac9e2a511333d469e529867e103b', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && h("map-layer-picker", { key: '7e75618abeef4c4bd974d9f475574fb3a4ba24ba', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), h("calcite-progress", { key: '41ec3e819c80142e814100a532546b6c8d05ad95', class: progressClass, value: 0 }), h("div", { key: '6a95b2c68f28a6da29ea4c38b786f9c771ee1e77', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
     }
     async _initModules() {
         const [WebMap, MapView, Home, esriConfig] = await loadModules([
@@ -176,146 +149,11 @@ function defineCustomElement() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["map-card", "calcite-action", "calcite-action-bar", "calcite-action-group", "calcite-action-menu", "calcite-button", "calcite-chip", "calcite-combobox", "calcite-combobox-item", "calcite-dropdown", "calcite-dropdown-group", "calcite-dropdown-item", "calcite-filter", "calcite-handle", "calcite-icon", "calcite-input", "calcite-label", "calcite-list", "calcite-list-item", "calcite-loader", "calcite-notice", "calcite-option", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-select", "calcite-stack", "calcite-tooltip", "map-layer-picker", "map-picker"];
+    const components = ["map-card", "map-layer-picker", "map-picker"];
     components.forEach(tagName => { switch (tagName) {
         case "map-card":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, MapCard);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$t();
-            }
-            break;
-        case "calcite-action-bar":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$s();
-            }
-            break;
-        case "calcite-action-group":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$r();
-            }
-            break;
-        case "calcite-action-menu":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$q();
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$p();
-            }
-            break;
-        case "calcite-chip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$o();
-            }
-            break;
-        case "calcite-combobox":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$n();
-            }
-            break;
-        case "calcite-combobox-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$m();
-            }
-            break;
-        case "calcite-dropdown":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$l();
-            }
-            break;
-        case "calcite-dropdown-group":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$k();
-            }
-            break;
-        case "calcite-dropdown-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$j();
-            }
-            break;
-        case "calcite-filter":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$i();
-            }
-            break;
-        case "calcite-handle":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$h();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$g();
-            }
-            break;
-        case "calcite-input":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$f();
-            }
-            break;
-        case "calcite-label":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$e();
-            }
-            break;
-        case "calcite-list":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$d();
-            }
-            break;
-        case "calcite-list-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$c();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "calcite-notice":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$a();
-            }
-            break;
-        case "calcite-option":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$9();
-            }
-            break;
-        case "calcite-popover":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "calcite-progress":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-scrim":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "calcite-select":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-stack":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-tooltip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
             }
             break;
         case "map-layer-picker":

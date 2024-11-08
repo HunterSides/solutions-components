@@ -1,4 +1,4 @@
-import { Component, Element, Event, EventEmitter, Host, h, Prop, Watch } from "@stencil/core";
+import { Component, Event, EventEmitter, Host, h, Prop, Watch } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
 import { getAllLayers } from "../../utils/mapViewUtils";
 
@@ -8,8 +8,6 @@ import { getAllLayers } from "../../utils/mapViewUtils";
   shadow: false,
 })
 export class EditCard {
-
-  @Element() el: HTMLEditCardElement;
 
   @Prop({ mutable: true }) graphics: __esri.Graphic[];
 
@@ -23,25 +21,17 @@ export class EditCard {
 
   protected _editor: __esri.Editor;
 
-  protected _layer: __esri.FeatureLayer | __esri.SubtypeSublayer;
-
   protected _editContainer: HTMLDivElement;
 
   @Watch("graphics")
   async graphicsWatchHandler(): Promise<void> {
-    console.log("graphicsWatchHandler")
     if (this.graphics.length === 0 && this.open) {
-      await this._closeEdit(true);
-    }
-
-    if (this.graphics?.length > 0 && this.graphics[0]?.layer) {
-      this._layer = this.graphics[0].layer as __esri.FeatureLayer | __esri.SubtypeSublayer;
+      await this._closeEdit();
     }
   }
 
   @Watch("open")
   async openWatchHandler(v: boolean): Promise<void> {
-    console.log("openWatchHandler")
     if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
       if (this.mapView && this.graphics && this.graphics.length > 0 && this.graphics[0]) {
         if (this._editor) {
@@ -73,14 +63,13 @@ export class EditCard {
       }
     }
     if (!v) {
-      await this._closeEdit(true);
+      await this._closeEdit();
     }
   }
 
   @Event() closeEdit: EventEmitter<void>;
 
   async componentWillLoad(): Promise<void> {
-    console.log("componentWillLoad")
     const [Editor] = await loadModules([
       "esri/widgets/Editor"
     ]);
@@ -88,7 +77,6 @@ export class EditCard {
   }
 
   render() {
-    console.log("render")
     return (
       <Host>
         <div class="position-absolute">
@@ -104,12 +92,8 @@ export class EditCard {
     );
   }
 
-  protected async _closeEdit(
-    destroyOnClose: boolean
-  ): Promise<void> {
-    console.log(`_closeEdit: ${destroyOnClose}`)
-    if (destroyOnClose && this._editor?.activeWorkflow) {
-      console.log("DESTROY")
+  protected async _closeEdit(): Promise<void> {
+    if (this._editor?.activeWorkflow) {
       this._editor.destroy();
     }
     this.closeEdit.emit();

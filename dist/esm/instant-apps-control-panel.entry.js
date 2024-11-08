@@ -3,10 +3,9 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, h, H as Host, g as getElement } from './index-904bc599.js';
-import { l as loadModules } from './loadModules-03ba7abe.js';
-import './esri-loader-c6842c6b.js';
-import './_commonjsHelpers-089957fe.js';
+import { r as registerInstance, h, H as Host, g as getElement } from './index-6f2db318.js';
+import { l as loadModules } from './loadModules-43119ac8.js';
+import './esri-loader-3080dcc0.js';
 
 const instantAppsControlPanelCss = ":host{display:block}";
 const InstantAppsControlPanelStyle0 = instantAppsControlPanelCss;

@@ -7,7 +7,7 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-4b68e4b4.js');
+const index = require('./index-7cbf3c88.js');
 
 const instantAppsPopoversCss = ":host{display:block}";
 const InstantAppsPopoversStyle0 = instantAppsPopoversCss;

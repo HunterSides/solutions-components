@@ -41,8 +41,6 @@ export class CardManager {
 
   protected _isFeatureCreated: boolean = false;
 
-  protected _createFeature: HTMLCreateFeatureElement;
-
   @Event() createWorkFlowStarted: EventEmitter<void>;
 
   @Event() backFromCreateWorkFlow: EventEmitter<void>;
@@ -130,45 +128,12 @@ export class CardManager {
                   scale="s"
                   slot="header-actions-start"
                   text="" />
-                {this.getEditorComponent()}
-                {this._showSubmitBtn && <calcite-button
-                  appearance="solid"
-                  class={"footer-top-button footer-button"}
-                  onClick={() => void this._createFeature.submit()}
-                  slot="footer"
-                  width="full">
-                  {"create"}
-                </calcite-button>}
               </calcite-panel>
             </calcite-flow-item>
           </calcite-shell>
         </div>
       </Host>
     );
-  }
-
-  protected getEditorComponent(): Node {
-    console.log("getEditorComponent")
-    return (
-      <div>
-        {this._showCreateFeatureComponent && <create-feature
-          customizeSubmit
-          locale={this.locale}
-          mapView={this.mapView}
-          onDrawComplete={() => { this._showSubmitBtn = true }}
-          onEditingAttachment={(evt) => { this._showSubmitBtn = !evt.detail }}
-          onProgressStatus={() => {
-            setTimeout(() => {
-              this._isFeatureCreated = false;
-            }, 2000)
-          }}
-          onSuccess={this._featureCreated.bind(this)}
-          ref={el => this._createFeature = el}
-          selectedLayerId={this.layer?.id}
-          showGuidingMsgWhileDrawing={false}
-        />}
-      </div>
-    )
   }
 
   protected async _getFeaturesByIds(ids: number[]): Promise<__esri.Graphic[]> {
@@ -184,10 +149,6 @@ export class CardManager {
   }
 
   protected async _backFromCreateFeature(): Promise<void> {
-    if (this._createFeature) {
-      this._showCreateFeatureComponent = false;
-      this.backFromCreateWorkFlow.emit();
-    }
     this._showSubmitBtn = false;
   }
 

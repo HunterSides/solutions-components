@@ -16,7 +16,6 @@ export declare class CardManager {
     _showCreateFeatureComponent: boolean;
     _showSubmitBtn: boolean;
     protected _isFeatureCreated: boolean;
-    protected _createFeature: HTMLCreateFeatureElement;
     createWorkFlowStarted: EventEmitter<void>;
     backFromCreateWorkFlow: EventEmitter<void>;
     featureOrRecordSubmitted: EventEmitter<void>;
@@ -24,7 +23,6 @@ export declare class CardManager {
     layerSelectionChange(evt: CustomEvent): Promise<void>;
     componentWillLoad(): Promise<void>;
     render(): any;
-    protected getEditorComponent(): Node;
     protected _getFeaturesByIds(ids: number[]): Promise<__esri.Graphic[]>;
     protected _createFeatureBtnClicked(): void;
     protected _backFromCreateFeature(): Promise<void>;

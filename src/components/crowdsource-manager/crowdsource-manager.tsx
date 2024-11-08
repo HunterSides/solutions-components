@@ -134,8 +134,6 @@ export class CrowdsourceManager {
 
   protected _defaultLevelHonored = false;
 
-  protected _layerTable: HTMLLayerTableElement;
-
   protected _mapChange: IMapChange;
 
   protected _resizeObserver: ResizeObserver;
@@ -162,7 +160,6 @@ export class CrowdsourceManager {
         void this._mapCard.updateLayer()
       }
       if (this._isMapViewOnLoad) {
-        void this._layerTable.refresh();
         this._isMapViewOnLoad = false;
       }
     }
@@ -260,8 +257,6 @@ export class CrowdsourceManager {
           </calcite-panel>
           {this._getFooter()}
         </calcite-shell>
-        {/* create a filter modal from manager to keep a comman modal for both layer-table and map-card and maintain state while switchig from one component to other*/}
-        {this._filterModal()}
       </Host>
     );
   }
@@ -289,7 +284,6 @@ export class CrowdsourceManager {
 
   protected _getFooter(): VNode {
     const hasSelectedFeatures = this._numSelected > 0;
-    const deleteEnabled = this._layer?.editingEnabled && this._layer?.capabilities?.operations?.supportsDelete;
     return this._isPortraitMobile && hasSelectedFeatures && !this._hideFooter ? (
       <div class={`width-100`} slot="footer">
         <div class="display-flex padding-1-2">
@@ -301,15 +295,6 @@ export class CrowdsourceManager {
           >
             {this._translations.view.replace("{{n}}", this._numSelected.toString())}
           </calcite-button>
-          {deleteEnabled ? (
-            <delete-button
-              class="padding-inline-start-1 width-full"
-              id="solutions-delete"
-              ids={this._layerTable.selectedIds}
-              layer={this._layer}
-              locale={this.locale}
-            />
-          ) : undefined}
         </div>
       </div>
     ) : undefined;
@@ -545,7 +530,6 @@ export class CrowdsourceManager {
             this.appLayout = this._layer.isTable ? "tableView" : "mapView";
             this._showInformationHeader = false;
           }}
-          onFeatureOrRecordSubmitted={() => void this._layerTable.refresh()}
           selectedFeaturesIds={this.selectedIds}
           selectingFeatureFromMap={this.appLayout === "mapView"}
           zoomAndScrollToSelected={this.zoomAndScrollToSelected}
@@ -659,43 +643,6 @@ export class CrowdsourceManager {
     )
   }
 
-  protected _filterModal(): VNode {
-    return (
-      <calcite-modal
-        aria-labelledby="modal-title"
-        class="modal"
-        kind="brand"
-        onCalciteModalClose={() => void this._closeFilter()}
-        open={this._filterOpen}
-        widthScale="s"
-      >
-        <div
-          class="display-flex align-center"
-          id="modal-title"
-          slot="header"
-        >
-          {this._translations?.filter?.replace("{{title}}", this._layer?.title)}
-        </div>
-        <div slot="content">
-          <instant-apps-filter-list
-            autoUpdateUrl={false}
-            closeBtn={true}
-            closeBtnOnClick={async () => this._closeFilter()}
-            comboboxOverlayPositioning="fixed"
-            layerExpressions={this._layerExpressions}
-            onFilterUpdate={async () => {
-              const active = this._filterList.filterCount > 0;
-              await this._layerTable?.filterUpdate(active);
-            }}
-            ref={(el) => this._filterList = el}
-            view={this._mapView}
-            zoomBtn={false}
-          />
-        </div>
-      </calcite-modal>
-    );
-  }
-
   protected _initLayerExpressions(): void {
     const layerExpressions = this._mapInfo?.filterConfig?.layerExpressions;
     this._layerExpressions = layerExpressions ? layerExpressions.filter(
@@ -704,21 +651,6 @@ export class CrowdsourceManager {
     this._layerExpressions.filter(lyrExp => {
       return lyrExp.expressions.filter(exp => exp.active).length > 0
     }).length > 0;
-  }
-
-  protected _toggleFilter(): void {
-    this._filterOpen = !this._filterOpen
-  }
-
-  protected _handleFilterListReset(): void {
-    void this._layerTable.filterReset();
-  }
-
-  protected async _closeFilter(): Promise<void> {
-    if (this._filterOpen) {
-      this._filterOpen = false;
-      void this._layerTable.closeFilter();
-    }
   }
 
   protected _onResize(): void {

@@ -5,14 +5,7 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h } from '@stencil/core/internal/client';
 import { S as Sanitizer } from './index2.js';
-import { g as getMessages } from './locale3.js';
-import { d as defineCustomElement$8 } from './button.js';
-import { d as defineCustomElement$7 } from './checkbox.js';
-import { d as defineCustomElement$6 } from './icon.js';
-import { d as defineCustomElement$5 } from './label2.js';
-import { d as defineCustomElement$4 } from './loader.js';
-import { d as defineCustomElement$3 } from './modal.js';
-import { d as defineCustomElement$2 } from './scrim.js';
+import { g as getMessages } from './locale2.js';
 
 /**
  * Creates new instance of @esri/arcgis-html-sanitizer
@@ -165,46 +158,11 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-splash", "calcite-button", "calcite-checkbox", "calcite-icon", "calcite-label", "calcite-loader", "calcite-modal", "calcite-scrim"];
+    const components = ["instant-apps-splash"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-splash":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsSplash$1);
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "calcite-checkbox":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "calcite-label":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-modal":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
-            }
-            break;
-        case "calcite-scrim":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$2();
             }
             break;
     } });

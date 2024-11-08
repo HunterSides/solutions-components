@@ -7,15 +7,14 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-4b68e4b4.js');
-const utils = require('./utils-fa7ad44b.js');
-const loadModules = require('./loadModules-8567855e.js');
-const locale = require('./locale-4a18a858.js');
-const constants = require('./constants-51cf394f.js');
-require('./index-2b13a4d5.js');
-require('./esri-loader-08dc41bd.js');
-require('./_commonjsHelpers-baf43783.js');
-require('./languageUtil-a3e1eafd.js');
+const index = require('./index-7cbf3c88.js');
+const utils = require('./utils-0332fe77.js');
+const loadModules = require('./loadModules-4189814e.js');
+const locale = require('./locale-b59aa5a3.js');
+const constants = require('./constants-5ba60213.js');
+require('./index-10cc7ec8.js');
+require('./esri-loader-fce6a9cb.js');
+require('./languageUtil-d23251cd.js');
 
 const instantAppsLanguageSwitcherCss = ":host{display:block;background-color:var(--calcite-color-foreground-1);color:var(--calcite-color-text-1);min-width:200px}:host calcite-dropdown{width:100%}:host calcite-button{--calcite-color-brand:var(--calcite-color-text-3);--calcite-color-brand-hover:var(--calcite-color-text-3)}";
 const InstantAppsLanguageSwitcherStyle0 = instantAppsLanguageSwitcherCss;

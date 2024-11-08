@@ -3,15 +3,10 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { proxyCustomElement, HTMLElement as HTMLElement$1, h as h$2, Host } from '@stencil/core/internal/client';
+import { proxyCustomElement, HTMLElement, h as h$2, Host } from '@stencil/core/internal/client';
 import { c as createStore } from './index3.js';
 import { l as loadModules } from './loadModules2.js';
-import { g as getMessages } from './locale3.js';
-import { d as defineCustomElement$6 } from './button.js';
-import { d as defineCustomElement$5 } from './dropdown.js';
-import { d as defineCustomElement$4 } from './dropdown-item.js';
-import { d as defineCustomElement$3 } from './icon.js';
-import { d as defineCustomElement$2 } from './loader.js';
+import { g as getMessages } from './locale2.js';
 
 const { state, onChange } = createStore({
     timeInfoConfigItems: [],
@@ -476,7 +471,7 @@ const CSS = {
     background: 'instant-apps-time-filter__background',
     threeD: ' instant-apps-time-filter--3d',
 };
-const InstantAppsTimeFilter$1 = /*@__PURE__*/ proxyCustomElement(class InstantAppsTimeFilter extends HTMLElement$1 {
+const InstantAppsTimeFilter$1 = /*@__PURE__*/ proxyCustomElement(class InstantAppsTimeFilter extends HTMLElement {
     constructor() {
         super();
         this.__registerHost();
@@ -595,36 +590,11 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-time-filter", "calcite-button", "calcite-dropdown", "calcite-dropdown-item", "calcite-icon", "calcite-loader"];
+    const components = ["instant-apps-time-filter"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-time-filter":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsTimeFilter$1);
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "calcite-dropdown":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-dropdown-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$2();
             }
             break;
     } });

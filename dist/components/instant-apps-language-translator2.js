@@ -4,22 +4,9 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host, Fragment } from '@stencil/core/internal/client';
-import { i as initExternalCKEditorStyles, g as getMessages, a as generateUIData, s as store, E as EIcons, b as getLocales, l as languageTranslatorState, c as getUIDataKeys, u as updateLastSave } from './utils4.js';
+import { i as initExternalCKEditorStyles, g as getMessages, a as generateUIData, s as store, E as EIcons, b as getLocales, l as languageTranslatorState, c as getUIDataKeys, u as updateLastSave } from './utils.js';
 import { l as loadModules } from './loadModules2.js';
-import { c as getComponentClosestLanguage } from './locale3.js';
-import { d as defineCustomElement$g } from './action.js';
-import { d as defineCustomElement$f } from './button.js';
-import { d as defineCustomElement$e } from './icon.js';
-import { d as defineCustomElement$d } from './input.js';
-import { d as defineCustomElement$c } from './label2.js';
-import { d as defineCustomElement$b } from './loader.js';
-import { d as defineCustomElement$a } from './modal.js';
-import { d as defineCustomElement$9 } from './notice.js';
-import { d as defineCustomElement$8 } from './option.js';
-import { d as defineCustomElement$7 } from './popover.js';
-import { d as defineCustomElement$6 } from './progress.js';
-import { d as defineCustomElement$5 } from './scrim.js';
-import { d as defineCustomElement$4 } from './select.js';
+import { c as getComponentClosestLanguage } from './locale2.js';
 import { d as defineCustomElement$3 } from './instant-apps-ckeditor-wrapper2.js';
 import { d as defineCustomElement$2 } from './instant-apps-language-translator-item2.js';
 import { d as defineCustomElement$1 } from './instant-apps-language-translator-search2.js';
@@ -1192,76 +1179,11 @@ function defineCustomElement() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-language-translator", "calcite-action", "calcite-button", "calcite-icon", "calcite-input", "calcite-label", "calcite-loader", "calcite-modal", "calcite-notice", "calcite-option", "calcite-popover", "calcite-progress", "calcite-scrim", "calcite-select", "instant-apps-ckeditor-wrapper", "instant-apps-language-translator-item", "instant-apps-language-translator-search"];
+    const components = ["instant-apps-language-translator", "instant-apps-ckeditor-wrapper", "instant-apps-language-translator-item", "instant-apps-language-translator-search"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-language-translator":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsLanguageTranslator);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$g();
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$f();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$e();
-            }
-            break;
-        case "calcite-input":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$d();
-            }
-            break;
-        case "calcite-label":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$c();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "calcite-modal":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$a();
-            }
-            break;
-        case "calcite-notice":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$9();
-            }
-            break;
-        case "calcite-option":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "calcite-popover":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-progress":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "calcite-scrim":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-select":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
             }
             break;
         case "instant-apps-ckeditor-wrapper":

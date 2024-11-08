@@ -5,9 +5,6 @@
  */
 import { proxyCustomElement, HTMLElement, forceUpdate, h } from '@stencil/core/internal/client';
 import { g as getTheme } from './helpers.js';
-import { d as defineCustomElement$5 } from './action.js';
-import { d as defineCustomElement$4 } from './icon.js';
-import { d as defineCustomElement$3 } from './loader.js';
 import { d as defineCustomElement$2 } from './instant-apps-interactive-legend-count2.js';
 import { d as defineCustomElement$1 } from './instant-apps-interactive-legend-layer-element-caption2.js';
 
@@ -61,26 +58,11 @@ function defineCustomElement() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-interactive-legend-group-legend-element", "calcite-action", "calcite-icon", "calcite-loader", "instant-apps-interactive-legend-count", "instant-apps-interactive-legend-layer-element-caption"];
+    const components = ["instant-apps-interactive-legend-group-legend-element", "instant-apps-interactive-legend-count", "instant-apps-interactive-legend-layer-element-caption"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-interactive-legend-group-legend-element":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsInteractiveLegendGroupLegendElement);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
             }
             break;
         case "instant-apps-interactive-legend-count":

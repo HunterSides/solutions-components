@@ -5,19 +5,8 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules2.js';
-import { g as getMessages } from './locale3.js';
+import { g as getMessages } from './locale2.js';
 import { g as getMode } from './mode.js';
-import { d as defineCustomElement$d } from './action.js';
-import { d as defineCustomElement$c } from './button.js';
-import { d as defineCustomElement$b } from './icon.js';
-import { d as defineCustomElement$a } from './input.js';
-import { d as defineCustomElement$9 } from './label2.js';
-import { d as defineCustomElement$8 } from './loader.js';
-import { d as defineCustomElement$7 } from './option.js';
-import { d as defineCustomElement$6 } from './popover.js';
-import { d as defineCustomElement$5 } from './progress.js';
-import { d as defineCustomElement$4 } from './select.js';
-import { d as defineCustomElement$3 } from './switch.js';
 import { d as defineCustomElement$2 } from './instant-apps-header2.js';
 
 function resolveUrl(url, baseUrl) {
@@ -1979,66 +1968,11 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-export", "calcite-action", "calcite-button", "calcite-icon", "calcite-input", "calcite-label", "calcite-loader", "calcite-option", "calcite-popover", "calcite-progress", "calcite-select", "calcite-switch", "instant-apps-header"];
+    const components = ["instant-apps-export", "instant-apps-header"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-export":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsExport$1);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$d();
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$c();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "calcite-input":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$a();
-            }
-            break;
-        case "calcite-label":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$9();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "calcite-option":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-popover":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "calcite-progress":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-select":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-switch":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
             }
             break;
         case "instant-apps-header":

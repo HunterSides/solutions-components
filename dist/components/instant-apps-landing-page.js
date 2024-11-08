@@ -5,14 +5,6 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
 import { g as getFontFamily } from './styles.js';
-import { d as defineCustomElement$a } from './avatar.js';
-import { d as defineCustomElement$9 } from './button.js';
-import { d as defineCustomElement$8 } from './dropdown.js';
-import { d as defineCustomElement$7 } from './dropdown-group.js';
-import { d as defineCustomElement$6 } from './dropdown-item.js';
-import { d as defineCustomElement$5 } from './icon.js';
-import { d as defineCustomElement$4 } from './loader.js';
-import { d as defineCustomElement$3 } from './navigation-user.js';
 import { d as defineCustomElement$2 } from './instant-apps-sign-in2.js';
 
 var AlignmentPositions;
@@ -185,51 +177,11 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-landing-page", "calcite-avatar", "calcite-button", "calcite-dropdown", "calcite-dropdown-group", "calcite-dropdown-item", "calcite-icon", "calcite-loader", "calcite-navigation-user", "instant-apps-sign-in"];
+    const components = ["instant-apps-landing-page", "instant-apps-sign-in"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-landing-page":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsLandingPage$1);
-            }
-            break;
-        case "calcite-avatar":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$a();
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$9();
-            }
-            break;
-        case "calcite-dropdown":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
-            }
-            break;
-        case "calcite-dropdown-group":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$7();
-            }
-            break;
-        case "calcite-dropdown-item":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$5();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$4();
-            }
-            break;
-        case "calcite-navigation-user":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$3();
             }
             break;
         case "instant-apps-sign-in":

@@ -7,12 +7,61 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-4b68e4b4.js');
-const mapViewUtils = require('./mapViewUtils-18c46b84.js');
-const loadModules = require('./loadModules-9937e8ae.js');
-require('./interfaces-09c4c40e.js');
-require('./esri-loader-08dc41bd.js');
-require('./_commonjsHelpers-baf43783.js');
+const index = require('./index-7cbf3c88.js');
+const mapViewUtils = require('./mapViewUtils-8abce493.js');
+const loadModules = require('./loadModules-f89914cc.js');
+require('./esri-loader-fce6a9cb.js');
+
+/** @license
+ * Copyright 2022 Esri
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+/**
+ * Query the layer for features that have the provided OIDs
+ * If no ids are provided all features will be returned
+ *
+ * @param ids array of ObjectIDs to be used to query for features in a layer
+ * @param layer the layer to retrieve features from
+ * @param graphics the result graphics array
+ * @param returnGeometry returns the geometry
+ * @param outSpatialReference out spatial reference of the geometries
+ * @param fields out fields
+ *
+ * @returns Promise with the featureSet from the layer that match the provided ids
+ */
+async function queryFeaturesByID(ids, layer, graphics, returnGeometry, outSpatialReference, fields) {
+    const num = layer.capabilities?.query.maxRecordCount;
+    const start = 0;
+    if (ids.length === 0) {
+        ids = await layer.queryObjectIds();
+    }
+    const q = layer.createQuery();
+    q.returnGeometry = returnGeometry;
+    q.objectIds = ids.slice(start, num);
+    if (outSpatialReference) {
+        q.outSpatialReference = outSpatialReference;
+    }
+    if (fields) {
+        q.outFields = fields;
+    }
+    const result = await layer.queryFeatures(q);
+    graphics = graphics.concat(result.features);
+    const remainingIds = ids.slice(num, ids.length);
+    return remainingIds.length > 0 ?
+        queryFeaturesByID(remainingIds, layer, graphics, returnGeometry, outSpatialReference, fields) :
+        Promise.resolve(graphics);
+}
 
 const cardManagerCss = ":host{display:block !important}.display-flex{display:flex}.display-none{display:none}.w-100{width:100%}.padding-bottom-1{padding-bottom:1rem}.padding-1{padding:1rem}.position-relative{position:relative}.focus-margin{margin:1px 1px 0px 1px}.overflow-auto{overflow:auto}.height-full{height:100%}.position-static{position:static !important}.z-index-500{z-index:500 !important}card-manager{display:block}";
 const CardManagerStyle0 = cardManagerCss;
@@ -40,7 +89,6 @@ const CardManager = class {
     }
     get el() { return index.getElement(this); }
     _isFeatureCreated = false;
-    _createFeature;
     createWorkFlowStarted;
     backFromCreateWorkFlow;
     featureOrRecordSubmitted;
@@ -72,19 +120,11 @@ const CardManager = class {
         const heading = "createFeature";
         const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? "selectFeaturesFromMapToStart" : "selectFeaturesToStart";
         const showCreateFeatureOrRecordBtn = this.enableCreateFeatures && this.layer?.capabilities?.operations?.supportsAdd;
-        return (index.h(index.Host, { key: '4f8a421b5909ae3181122aec8d84df327bb22db1' }, index.h("div", { key: '4e25f78342220ec5bc8220246a8634f8959ef1b6', class: "overflow-auto height-full" }, index.h("calcite-shell", { key: 'c765d4bf56011f2bfd1029c575e0e1f26ffb0d00', class: "position-relative " + featuresClass }, index.h("div", { key: '8db55f08522641674657fde1e7b96cd139339e0e', class: "position-static z-index-500" }, index.h("info-card", { key: '631db21164b6d2700931ab645eaee667181d9bc1', graphics: this._graphics, isLoading: this._cardLoading, mapView: this.mapView }))), index.h("calcite-shell", { key: 'c81ffe473104af3c994269d1af15370dbee88378', class: "position-relative " + messageClass }, index.h("calcite-flow-item", { key: '8cbed5d425741ea04a6141042b27859e9bcc2496' }, index.h("calcite-panel", { key: '73fc05cde5463243ad15f9209be0d65d4d52f24e' }, index.h("div", { key: '0463f75d42c24d28b71ffdcae93d5f8cbe4cf7c2', class: "padding-1" }, index.h("calcite-notice", { key: 'ad6af006b434bc1782ed8e85a60f9a0ab73f6e46', icon: this.selectingFeatureFromMap ? "map" : "table", iconFlipRtl: true, open: true }, index.h("div", { key: 'e08d1530364ab56594b5c8749e1475969e1418d8', slot: "message" }, guideMsg))), !this.isMobile && showCreateFeatureOrRecordBtn && index.h("calcite-button", { key: 'cf2a58545d53f2c5c1b1b71617d0fae248a92ca8', disabled: !this.layer, onClick: () => this._createFeatureBtnClicked(), slot: "footer", width: "full" }, "createFeature")))), index.h("calcite-shell", { key: '9bdee98d41d9d75d9582147b3d27c9a0a0e773fd', class: "position-relative " + createFeatureClass }, index.h("calcite-flow-item", { key: 'f1c5f1c87f8baa3d3908745eeb9343eaa64c1b5f' }, index.h("calcite-panel", { key: '980a0c1624b4b44603b22e68aff0e88fcfaf943a', heading: heading }, index.h("calcite-action", { key: '60cf0b88f0f2442a752b3a4f2700cc7790f6175d', class: "back-button hydrated", icon: "chevron-left", onClick: this._backFromCreateFeature.bind(this), scale: "s", slot: "header-actions-start", text: "" }), this.getEditorComponent(), this._showSubmitBtn && index.h("calcite-button", { key: 'b59ecb14cf9c72353b2f610a29d5252ed8d12543', appearance: "solid", class: "footer-top-button footer-button", onClick: () => void this._createFeature.submit(), slot: "footer", width: "full" }, "create")))))));
-    }
-    getEditorComponent() {
-        console.log("getEditorComponent");
-        return (index.h("div", null, this._showCreateFeatureComponent && index.h("create-feature", { customizeSubmit: true, locale: this.locale, mapView: this.mapView, onDrawComplete: () => { this._showSubmitBtn = true; }, onEditingAttachment: (evt) => { this._showSubmitBtn = !evt.detail; }, onProgressStatus: () => {
-                setTimeout(() => {
-                    this._isFeatureCreated = false;
-                }, 2000);
-            }, onSuccess: this._featureCreated.bind(this), ref: el => this._createFeature = el, selectedLayerId: this.layer?.id, showGuidingMsgWhileDrawing: false })));
+        return (index.h(index.Host, { key: 'cc5e2b41669c7b94960156dc4a438e6a690ab4e5' }, index.h("div", { key: '92e4769c9b5dae6b82f7b85ddd209dc3c7eb50fe', class: "overflow-auto height-full" }, index.h("calcite-shell", { key: '3fb98f315c8b55774260ef99b836c1ccc7c134e9', class: "position-relative " + featuresClass }, index.h("div", { key: '33efd6656a23a70f36918d43ba28c86efd15fdc1', class: "position-static z-index-500" }, index.h("info-card", { key: '9af0310b96e124742f37caf3f2fa4668694367a6', graphics: this._graphics, isLoading: this._cardLoading, mapView: this.mapView }))), index.h("calcite-shell", { key: '3a06fb69004f33d820ceeca1ac140ed9d0279d2d', class: "position-relative " + messageClass }, index.h("calcite-flow-item", { key: '03e95f71a6e59eed175c349445c66c507e8aa76f' }, index.h("calcite-panel", { key: '19b75c2b7c70d5891c340da07b06d667bc9c3786' }, index.h("div", { key: '9f722698a052ad818ed93d407a290b3990f2a9fa', class: "padding-1" }, index.h("calcite-notice", { key: '3baf6d8b8a6c0123a295f5c59fe88254d12173fb', icon: this.selectingFeatureFromMap ? "map" : "table", iconFlipRtl: true, open: true }, index.h("div", { key: 'cbf6c3a5694e39bb0a85e25a5fd9094a48397282', slot: "message" }, guideMsg))), !this.isMobile && showCreateFeatureOrRecordBtn && index.h("calcite-button", { key: '6205e2f8702f574796b9874f8fb05d857dc06bea', disabled: !this.layer, onClick: () => this._createFeatureBtnClicked(), slot: "footer", width: "full" }, "createFeature")))), index.h("calcite-shell", { key: 'ddc4bb006829459a8a129716ed61503806f884c8', class: "position-relative " + createFeatureClass }, index.h("calcite-flow-item", { key: '393a40c8a4e9cb87132a43e4d6e2f608fc0589f2' }, index.h("calcite-panel", { key: '951beab597b5f508ef8a530b12d3a8a4e2e33568', heading: heading }, index.h("calcite-action", { key: '8e5ebc9e97a3fcc3229daf7200618f7ed1b24c3f', class: "back-button hydrated", icon: "chevron-left", onClick: this._backFromCreateFeature.bind(this), scale: "s", slot: "header-actions-start", text: "" })))))));
     }
     async _getFeaturesByIds(ids) {
         // only query if we have some ids...query with no ids will result in all features being returned
-        const featureSet = ids.length > 0 ? await mapViewUtils.queryFeaturesByID(ids, this.layer, [], true, this.mapView.spatialReference) : [];
+        const featureSet = ids.length > 0 ? await queryFeaturesByID(ids, this.layer, [], true, this.mapView.spatialReference) : [];
         // https://github.com/Esri/solutions-components/issues/365
         return featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
     }
@@ -93,10 +133,6 @@ const CardManager = class {
         this.createWorkFlowStarted.emit();
     }
     async _backFromCreateFeature() {
-        if (this._createFeature) {
-            this._showCreateFeatureComponent = false;
-            this.backFromCreateWorkFlow.emit();
-        }
         this._showSubmitBtn = false;
     }
     _featureCreated() {
@@ -212,7 +248,7 @@ const MapCard = class {
         const mapClass = this.hidden ? "visibility-hidden-1" : "";
         const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
         const progressClass = "display-none";
-        return (index.h(index.Host, { key: 'dc26d6005001582c682a50c556d6f190e4a3c819' }, index.h("div", { key: '348b81457781a40c9335e624b3f599517cfba8e3', class: `${mapContainerClass} width-full` }, index.h("map-picker", { key: 'f3b069b7267c16435a1b4c5ed1da5da4843e3902', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), index.h("div", { key: '0648f939f3a95d322f2a0b9f1a7d845c9984f452', class: `mapView-header display-flex display-none` }, index.h("div", { key: '95421dc13aa7b174d64f1ed694468a86e7b550a5', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && index.h("map-layer-picker", { key: 'e7260fa8743b774e999b7f64883caa4cea2cfd18', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), index.h("calcite-progress", { key: 'c60ebdbc2b12a09e21f447923dc15734486c4e78', class: progressClass, value: 0 }), index.h("div", { key: 'bdeef8240a81daa8ca0c0d1513deb0b5f76f741d', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
+        return (index.h(index.Host, { key: '843ed821e052455f9dca499e70fe4c8fc274a6c4' }, index.h("div", { key: '6aae9cd51e327ee3136900e1450d74fcb13ef1ae', class: `${mapContainerClass} width-full` }, index.h("map-picker", { key: '81fdcd580666152d80a6a129671a0f96c2356763', isMapLayout: false, mapInfos: this.mapInfos, ref: (el) => this._mapPicker = el }), index.h("div", { key: 'f954c41ca41473360e31137a91fd4e04f61cb609', class: `mapView-header display-flex display-none` }, index.h("div", { key: '551603f3577eac9e2a511333d469e529867e103b', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView && index.h("map-layer-picker", { key: '7e75618abeef4c4bd974d9f475574fb3a4ba24ba', appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", ref: (el) => this._mapLayerPicker = el, scale: "l", selectedIds: this.selectedLayer ? [this.selectedLayer.id] : [], showSingleLayerAsLabel: true, showTables: true, showTablesDisabled: true, type: "dropdown" })))), index.h("calcite-progress", { key: '41ec3e819c80142e814100a532546b6c8d05ad95', class: progressClass, value: 0 }), index.h("div", { key: '6a95b2c68f28a6da29ea4c38b786f9c771ee1e77', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })));
     }
     async _initModules() {
         const [WebMap, MapView, Home, esriConfig] = await loadModules.loadModules([

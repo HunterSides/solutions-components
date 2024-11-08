@@ -5,14 +5,9 @@
  */
 import { h, proxyCustomElement, HTMLElement, forceUpdate } from '@stencil/core/internal/client';
 import { s as store, i as interactiveLegendState } from './store.js';
-import { c as commonjsGlobal } from './_commonjsHelpers.js';
+import { c as commonjsGlobal } from './esri-loader.js';
 import { l as loadModules } from './loadModules2.js';
 import { h as handleFilterChange, g as getTheme, v as validateInteractivity, a as getParentLegendElementInfoData, b as getCategoryData, c as checkNoneSelected, d as handleFeatureCount, e as generateData, f as getAllActiveLayerInfos, i as createInteractiveLegendDataForLayer, u as updateStore, j as handleFilter, k as getIntLegendLayerData } from './helpers.js';
-import { d as defineCustomElement$c } from './action.js';
-import { d as defineCustomElement$b } from './button.js';
-import { d as defineCustomElement$a } from './icon.js';
-import { d as defineCustomElement$9 } from './loader.js';
-import { d as defineCustomElement$8 } from './tooltip.js';
 import { d as defineCustomElement$7 } from './instant-apps-interactive-legend-count2.js';
 import { d as defineCustomElement$6 } from './instant-apps-interactive-legend-group-legend-element2.js';
 import { d as defineCustomElement$5 } from './instant-apps-interactive-legend-layer-element2.js';
@@ -1642,36 +1637,11 @@ function defineCustomElement() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["instant-apps-interactive-legend-classic", "calcite-action", "calcite-button", "calcite-icon", "calcite-loader", "calcite-tooltip", "instant-apps-interactive-legend-count", "instant-apps-interactive-legend-group-legend-element", "instant-apps-interactive-legend-layer-element", "instant-apps-interactive-legend-layer-element-caption", "instant-apps-interactive-legend-legend-element", "instant-apps-interactive-legend-legend-element-caption", "instant-apps-interactive-legend-relationship"];
+    const components = ["instant-apps-interactive-legend-classic", "instant-apps-interactive-legend-count", "instant-apps-interactive-legend-group-legend-element", "instant-apps-interactive-legend-layer-element", "instant-apps-interactive-legend-layer-element-caption", "instant-apps-interactive-legend-legend-element", "instant-apps-interactive-legend-legend-element-caption", "instant-apps-interactive-legend-relationship"];
     components.forEach(tagName => { switch (tagName) {
         case "instant-apps-interactive-legend-classic":
             if (!customElements.get(tagName)) {
                 customElements.define(tagName, InstantAppsInteractiveLegendClassic);
-            }
-            break;
-        case "calcite-action":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$c();
-            }
-            break;
-        case "calcite-button":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$b();
-            }
-            break;
-        case "calcite-icon":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$a();
-            }
-            break;
-        case "calcite-loader":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$9();
-            }
-            break;
-        case "calcite-tooltip":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$8();
             }
             break;
         case "instant-apps-interactive-legend-count":

@@ -3,15 +3,14 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, h, g as getElement } from './index-904bc599.js';
-import { g as getMessages } from './utils-3fc29543.js';
-import { l as loadModules } from './loadModules-03ba7abe.js';
-import { a as getDefaultLanguage } from './locale-ce177eb8.js';
-import { g as getPortalItemResource, f as fetchResourceData, L as LANGUAGE_DATA } from './constants-886c7c2c.js';
-import './index-39bc2e6d.js';
-import './esri-loader-c6842c6b.js';
-import './_commonjsHelpers-089957fe.js';
-import './languageUtil-2b6e191a.js';
+import { r as registerInstance, c as createEvent, h, g as getElement } from './index-6f2db318.js';
+import { g as getMessages } from './utils-1c7dd78e.js';
+import { l as loadModules } from './loadModules-43119ac8.js';
+import { a as getDefaultLanguage } from './locale-38efdaeb.js';
+import { g as getPortalItemResource, f as fetchResourceData, L as LANGUAGE_DATA } from './constants-fef46ebd.js';
+import './index-97350328.js';
+import './esri-loader-3080dcc0.js';
+import './languageUtil-de206286.js';
 
 const instantAppsLanguageSwitcherCss = ":host{display:block;background-color:var(--calcite-color-foreground-1);color:var(--calcite-color-text-1);min-width:200px}:host calcite-dropdown{width:100%}:host calcite-button{--calcite-color-brand:var(--calcite-color-text-3);--calcite-color-brand-hover:var(--calcite-color-text-3)}";
 const InstantAppsLanguageSwitcherStyle0 = instantAppsLanguageSwitcherCss;
