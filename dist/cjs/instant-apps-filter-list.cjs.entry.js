@@ -8,8 +8,8 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7cbf3c88.js');
-const loadModules = require('./loadModules-4189814e.js');
-const locale = require('./locale-b59aa5a3.js');
+const loadModules = require('./loadModules-b147ade1.js');
+const locale = require('./locale-c93c8234.js');
 const mode = require('./mode-3478ba36.js');
 require('./esri-loader-fce6a9cb.js');
 require('./languageUtil-d23251cd.js');
@@ -89,7 +89,6 @@ const InstantAppsFilterList = class {
         this.filterLayerExpressions = undefined;
         this.messages = undefined;
         this.baseClass = baseClassLight;
-        this.disabled = true;
         this.initDefExpressions = undefined;
         this.initMapImageExpressions = undefined;
         this.initPointCloudFilters = undefined;
@@ -110,31 +109,27 @@ const InstantAppsFilterList = class {
         });
     }
     forceReset() {
-        this.handleResetFilter();
-        return this.initExpressions();
+        this.resetExpressions();
+        return Promise.resolve();
     }
-    restoreFilters(filterParamString, filterInitState) {
-        this.filterLayerExpressions = structuredClone(this.layerExpressions);
+    updateInitDefExpressions(filterInitState) {
         this.initDefExpressions = filterInitState.initDefExpressions;
         this.initMapImageExpressions = filterInitState.initMapImageExpressions;
         this.initPointCloudFilters = filterInitState.initPointCloudFilters;
-        const filters = filterParamString === null || filterParamString === void 0 ? void 0 : filterParamString.split(';').map(filter => JSON.parse(filter));
-        if (filters) {
-            this.filterCount = this.applyFilters(filters);
-        }
-        return this.initExpressions();
+        return Promise.resolve();
+    }
+    getCurrentLayerExpressions() {
+        const currentLayerExpressions = structuredClone(this.filterLayerExpressions);
+        return Promise.resolve(currentLayerExpressions);
     }
     connectedCallback() {
-        var _a;
         if (this.layerExpressions == null && this.view == null)
             return;
         this.isLayerExpUpdated = true;
         this.filterLayerExpressions = structuredClone(this.layerExpressions);
-        this.disabled = ((_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.length) ? undefined : true;
         this.handleLayerExpressionsUpdate();
     }
     async componentWillLoad() {
-        var _a;
         this.baseClass = mode.getMode(this.el) === 'dark' ? baseClassDark : baseClassLight;
         await this.initializeModules();
         locale.getMessages(this);
@@ -142,14 +137,15 @@ const InstantAppsFilterList = class {
             return;
         this.isLayerExpUpdated = true;
         this.filterLayerExpressions = this.layerExpressions != null ? structuredClone(this.layerExpressions) : [];
-        this.disabled = ((_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.length) ? undefined : true;
         if (this.view == null)
             return;
         this.handleLayerExpressionsUpdate();
     }
-    componentWillRender() {
+    componentDidRender() {
         var _a;
-        this.disabled = ((_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.length) > 0 ? undefined : true;
+        if (this.resetBtnEl != null) {
+            this.resetBtnEl.disabled = ((_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.length) > 0 ? false : true;
+        }
     }
     disconnectedCallback() {
         if (this.resetFiltersOnDisconnect) {
@@ -167,7 +163,7 @@ const InstantAppsFilterList = class {
     render() {
         const filterConfig = this.loading ? this.renderLoading() : this.initFilterConfig();
         const footer = this.renderFooter();
-        return (index.h(index.Host, { key: '055d2a02c5118e59462af8759c6bf2f39304fd75' }, index.h("calcite-panel", { key: '0335c9b28101257551902737ef373543aebee1f6', class: this.baseClass, ref: el => (this.panelEl = el) }, index.h("slot", { key: '4b471e66583b3f2fd733688d65ce8d3b2acbeb66', slot: "header-content", name: "filter-header-content" }), index.h("slot", { key: 'f5832075687a6812b902643fd057587b438b38cf', slot: "header-actions-end", name: "filter-header-actions-end" }), index.h("div", { key: "filter-container", class: CSS.filterContainer }, filterConfig, footer))));
+        return (index.h(index.Host, { key: '92daa28c3cada3360d3b3d4202f54842e2e42923' }, index.h("calcite-panel", { key: '43ed17c41f1c42dcb25a19423e1638885a4ca64b', class: this.baseClass, ref: el => (this.panelEl = el) }, index.h("slot", { key: 'df4bc6bdf21127e781f930cf476af2a5d8199c87', slot: "header-content", name: "filter-header-content" }), index.h("slot", { key: 'c2e6744535fb85e40ddd4de215f693258bf31e87', slot: "header-actions-end", name: "filter-header-actions-end" }), index.h("div", { key: "filter-container", class: CSS.filterContainer }, filterConfig, footer))));
     }
     renderLoading() {
         return index.h("calcite-loader", { label: "Loading filters..." });
@@ -240,7 +236,7 @@ const InstantAppsFilterList = class {
         var _a, _b, _c;
         const closeText = this.closeBtnText != null ? this.closeBtnText : (_a = this.messages) === null || _a === void 0 ? void 0 : _a.close;
         const btnWidth = this.closeBtn && this.resetBtn ? 'half' : 'full';
-        return (index.h("div", { class: CSS.footer, slot: "footer" }, this.resetBtn ? (index.h("calcite-button", { appearance: "outline", width: btnWidth, disabled: this.disabled, onClick: this.handleResetFilter.bind(this) }, (_b = this.messages) === null || _b === void 0 ? void 0 : _b.resetFilter)) : undefined, this.closeBtn ? (index.h("calcite-button", { appearance: "solid", width: btnWidth, kind: "brand", onClick: (_c = this.closeBtnOnClick) === null || _c === void 0 ? void 0 : _c.bind(this) }, closeText)) : undefined));
+        return (index.h("div", { class: CSS.footer, slot: "footer" }, this.resetBtn ? (index.h("calcite-button", { appearance: "outline", width: btnWidth, ref: (el) => (this.resetBtnEl = el), onClick: this.handleResetFilter.bind(this) }, (_b = this.messages) === null || _b === void 0 ? void 0 : _b.resetFilter)) : undefined, this.closeBtn ? (index.h("calcite-button", { appearance: "solid", width: btnWidth, kind: "brand", onClick: (_c = this.closeBtnOnClick) === null || _c === void 0 ? void 0 : _c.bind(this) }, closeText)) : undefined));
     }
     renderZoomTo(layerExpression) {
         var _a;
@@ -271,23 +267,29 @@ const InstantAppsFilterList = class {
     }
     async initExpressions() {
         this.loading = true;
-        if (this.filterLayerExpressions == null || this.view == null)
+        if (this.filterLayerExpressions == null || this.view == null) {
+            this.loading = false;
             return;
+        }
         await this.processExpressions();
         this.loading = false;
     }
     async processExpressions() {
-        var _a;
         if (!this.filterLayerExpressions)
             return;
         for (const layerExpression of this.filterLayerExpressions) {
             for (const expression of layerExpression.expressions || []) {
-                expression.active = (_a = expression.active) !== null && _a !== void 0 ? _a : expression.definitionExpression != null;
                 await this.setInitExpression(layerExpression, expression);
             }
         }
     }
     handleResetFilter() {
+        this.resetExpressions();
+        this.resetAllFilters();
+        this.generateURLParams();
+        this.filterListReset.emit();
+    }
+    resetExpressions() {
         var _a;
         (_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.forEach(layerExpression => {
             var _a;
@@ -315,9 +317,6 @@ const InstantAppsFilterList = class {
                 expression.active = false;
             });
         });
-        this.resetAllFilters();
-        this.generateURLParams();
-        this.filterListReset.emit();
     }
     resetExpressionUI(type, expression) {
         const { id } = expression;

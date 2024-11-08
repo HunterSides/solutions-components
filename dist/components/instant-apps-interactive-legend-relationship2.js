@@ -89,15 +89,29 @@ const InstantAppsInteractiveLegendRelationship = /*@__PURE__*/ proxyCustomElemen
         if (!cellGroup)
             return;
         cellGroup.map((cell, cellIndex) => {
-            var _a, _b;
+            var _a, _b, _c, _d, _e, _f, _g, _h, _j;
             const uvInfos = ((_b = (_a = this.activeLayerInfo) === null || _a === void 0 ? void 0 : _a.layer) === null || _b === void 0 ? void 0 : _b.renderer).uniqueValueInfos;
             if (uvInfos[cellIndex]) {
-                const color = uvInfos[cellIndex].symbol.color;
+                const CIMSymbolColor_Index = (_g = (_f = (_e = (_d = (_c = uvInfos === null || uvInfos === void 0 ? void 0 : uvInfos[cellIndex]) === null || _c === void 0 ? void 0 : _c.symbol) === null || _d === void 0 ? void 0 : _d['data']) === null || _e === void 0 ? void 0 : _e.symbol) === null || _f === void 0 ? void 0 : _f.symbolLayers) === null || _g === void 0 ? void 0 : _g[1].color;
+                const colorFromUVInfo_Index = (_j = (_h = uvInfos === null || uvInfos === void 0 ? void 0 : uvInfos[cellIndex]) === null || _h === void 0 ? void 0 : _h.symbol) === null || _j === void 0 ? void 0 : _j.color;
                 uvInfos.forEach((uvInfo, index) => {
-                    const itemColor = uvInfo.symbol.color;
-                    const match = color.r === itemColor.r && color.g === itemColor.g && color.b === itemColor.b && color.a === itemColor.a;
-                    if (match)
+                    var _a, _b, _c, _d, _e;
+                    const colorFromUVInfo = (_a = uvInfo === null || uvInfo === void 0 ? void 0 : uvInfo.symbol) === null || _a === void 0 ? void 0 : _a.color;
+                    const CIMSymbolColor = (_e = (_d = (_c = (_b = uvInfo === null || uvInfo === void 0 ? void 0 : uvInfo.symbol) === null || _b === void 0 ? void 0 : _b['data']) === null || _c === void 0 ? void 0 : _c.symbol) === null || _d === void 0 ? void 0 : _d.symbolLayers) === null || _e === void 0 ? void 0 : _e[1].color;
+                    let match = false;
+                    if (CIMSymbolColor) {
+                        match = CIMSymbolColor.every((value, i) => value === CIMSymbolColor_Index[i]);
+                    }
+                    else {
+                        match =
+                            colorFromUVInfo.r === colorFromUVInfo_Index.r &&
+                                colorFromUVInfo.g === colorFromUVInfo_Index.g &&
+                                colorFromUVInfo.b === colorFromUVInfo_Index.b &&
+                                colorFromUVInfo.a === colorFromUVInfo_Index.a;
+                    }
+                    if (match) {
                         this.setCellAttributes(cell, index);
+                    }
                 });
                 cell.classList.add('esri-interactive-legend__svg-rect-element');
             }

@@ -90,77 +90,23 @@ export namespace Components {
         "updateLayer": () => Promise<void>;
     }
     interface MapLayerPicker {
-        /**
-          * "transparent" | "solid": controls the button appearance when using the "dropdown" type
-         */
         "appearance": "transparent" | "solid";
-        /**
-          * string: when provided this layer ID will be used when the app loads
-         */
         "defaultLayerId": string;
-        /**
-          * "inline-flex" | "inline-block": controls the display style of the dropdown
-         */
         "display": "inline-flex" | "inline-block";
-        /**
-          * string[]: Optional list of enabled layer ids  If empty all layers will be available
-         */
         "enabledLayerIds": string[];
-        /**
-          * string[]: Optional list of enabled table ids  If empty all tables will be available
-         */
         "enabledTableIds": string[];
-        /**
-          * number: optional fixed height value for the control. Specified as pixel height.
-         */
         "height": number;
-        /**
-          * When true the component will render an optimized view for mobile devices
-         */
         "isMobile": boolean;
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
         "locale": string;
-        /**
-          * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView": __esri.MapView;
-        /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
         "onlyShowUpdatableLayers": boolean;
-        /**
-          * string: optional placeholder icon used with "combobox" type
-         */
         "placeholderIcon": string;
-        /**
-          * "s" | "m" | "l": scale to render the component
-         */
         "scale": "s" | "m" | "l";
-        /**
-          * string[]: list of layer ids that have been selected by the end user
-         */
         "selectedIds": string[];
-        /**
-          * boolean: when true a map with a single layer will show a label rather than a dropdown Used in conjunction with _hasMultipleLayers
-         */
         "showSingleLayerAsLabel": boolean;
-        /**
-          * boolean: when true standalone tables will also be available
-         */
         "showTables": boolean;
-        /**
-          * boolean: when true table will shown as disabled
-         */
         "showTablesDisabled": boolean;
-        /**
-          * "select" | "combobox" | "dropdown": type of component to leverage
-         */
         "type": "select" | "combobox" | "dropdown";
-        /**
-          * updates the layers
-         */
         "updateLayer": () => Promise<void>;
     }
     interface MapPicker {
@@ -431,85 +377,25 @@ declare namespace LocalJSX {
         "selectedLayer"?: __esri.FeatureLayer;
     }
     interface MapLayerPicker {
-        /**
-          * "transparent" | "solid": controls the button appearance when using the "dropdown" type
-         */
         "appearance"?: "transparent" | "solid";
-        /**
-          * string: when provided this layer ID will be used when the app loads
-         */
         "defaultLayerId"?: string;
-        /**
-          * "inline-flex" | "inline-block": controls the display style of the dropdown
-         */
         "display"?: "inline-flex" | "inline-block";
-        /**
-          * string[]: Optional list of enabled layer ids  If empty all layers will be available
-         */
         "enabledLayerIds"?: string[];
-        /**
-          * string[]: Optional list of enabled table ids  If empty all tables will be available
-         */
         "enabledTableIds"?: string[];
-        /**
-          * number: optional fixed height value for the control. Specified as pixel height.
-         */
         "height"?: number;
-        /**
-          * When true the component will render an optimized view for mobile devices
-         */
         "isMobile"?: boolean;
-        /**
-          * string: Locale to use for translation of stings in the UI
-         */
         "locale"?: string;
-        /**
-          * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-         */
         "mapView"?: __esri.MapView;
-        /**
-          * Emitted on demand when valid layers are found
-         */
         "onIdsFound"?: (event: MapLayerPickerCustomEvent<ILayerAndTableIds>) => void;
-        /**
-          * Emitted on demand when a layer is selected
-         */
         "onLayerSelectionChange"?: (event: MapLayerPickerCustomEvent<string[]>) => void;
-        /**
-          * Emitted on demand when no valid layers are found
-         */
         "onNoLayersFound"?: (event: MapLayerPickerCustomEvent<void>) => void;
-        /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
         "onlyShowUpdatableLayers"?: boolean;
-        /**
-          * string: optional placeholder icon used with "combobox" type
-         */
         "placeholderIcon"?: string;
-        /**
-          * "s" | "m" | "l": scale to render the component
-         */
         "scale"?: "s" | "m" | "l";
-        /**
-          * string[]: list of layer ids that have been selected by the end user
-         */
         "selectedIds"?: string[];
-        /**
-          * boolean: when true a map with a single layer will show a label rather than a dropdown Used in conjunction with _hasMultipleLayers
-         */
         "showSingleLayerAsLabel"?: boolean;
-        /**
-          * boolean: when true standalone tables will also be available
-         */
         "showTables"?: boolean;
-        /**
-          * boolean: when true table will shown as disabled
-         */
         "showTablesDisabled"?: boolean;
-        /**
-          * "select" | "combobox" | "dropdown": type of component to leverage
-         */
         "type"?: "select" | "combobox" | "dropdown";
     }
     interface MapPicker {

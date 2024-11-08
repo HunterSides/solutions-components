@@ -4,10 +4,10 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, h, H as Host, F as Fragment, g as getElement } from './index-6f2db318.js';
-import { i as initExternalCKEditorStyles, g as getMessages, a as generateUIData, s as store, E as EIcons, b as getLocales, l as languageTranslatorState, c as getUIDataKeys, u as updateLastSave } from './utils-1c7dd78e.js';
-import { l as loadModules } from './loadModules-43119ac8.js';
-import { c as getComponentClosestLanguage } from './locale-38efdaeb.js';
-import { g as getPortalItemResource, f as fetchResourceData, L as LANGUAGE_DATA } from './constants-fef46ebd.js';
+import { i as initExternalCKEditorStyles, g as getMessages, a as generateUIData, s as store, E as EIcons, b as getLocales, l as languageTranslatorState, c as getUIDataKeys, u as updateLastSave } from './utils-430541c7.js';
+import { l as loadModules } from './loadModules-a190f551.js';
+import { c as getComponentClosestLanguage } from './locale-8826a3b0.js';
+import { g as getPortalItemResource, f as fetchResourceData, L as LANGUAGE_DATA } from './constants-0bd34a43.js';
 import './index-97350328.js';
 import './esri-loader-3080dcc0.js';
 import './languageUtil-de206286.js';
@@ -108,14 +108,14 @@ const InstantAppsLanguageTranslator = class {
         try {
             const portalItemResource = (await getPortalItemResource(this.portalItem));
             store.set('portalItemResource', portalItemResource);
-            const t9nData = await fetchResourceData(this.request, portalItemResource);
+            const t9nData = await fetchResourceData(portalItemResource);
             store.set('lastSave', t9nData.lastSave);
             store.set('portalItemResourceT9n', t9nData !== null && t9nData !== void 0 ? t9nData : {});
         }
         catch (_a) { }
     }
     render() {
-        return (h(Host, { key: '1f68786d3e9bced7a2242033cf51fc4937bc910a' }, this.renderModal(), this.renderPopoverTip()));
+        return (h(Host, { key: 'bbd0cf37c4aa5e145ee14cc17f8a005bcc28ac9c' }, this.renderModal(), this.renderPopoverTip()));
     }
     renderModal() {
         return (h("calcite-modal", { open: this.open, scale: "l", fullscreen: true, onCalciteModalClose: this.close.bind(this) }, this.renderHeader(), this.renderContent(), this.renderPrimaryContent()));

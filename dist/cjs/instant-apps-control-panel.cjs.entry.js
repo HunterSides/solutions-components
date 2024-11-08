@@ -8,7 +8,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7cbf3c88.js');
-const loadModules = require('./loadModules-4189814e.js');
+const loadModules = require('./loadModules-b147ade1.js');
 require('./esri-loader-fce6a9cb.js');
 
 const instantAppsControlPanelCss = ":host{display:block}";

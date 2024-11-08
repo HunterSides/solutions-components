@@ -11,17 +11,9 @@ import { d as defineCustomElement$3 } from './instant-apps-ckeditor-wrapper2.js'
 import { d as defineCustomElement$2 } from './instant-apps-language-translator-item2.js';
 import { d as defineCustomElement$1 } from './instant-apps-language-translator-search2.js';
 
-async function fetchResourceData(request, resource) {
-    var _a, _b, _c;
+async function fetchResourceData(resource) {
     try {
-        const token = (_c = (_b = (_a = resource === null || resource === void 0 ? void 0 : resource.portalItem) === null || _a === void 0 ? void 0 : _a.portal) === null || _b === void 0 ? void 0 : _b['credential']) === null || _c === void 0 ? void 0 : _c['token'];
-        const reqConfig = { responseType: 'json' };
-        if (token)
-            reqConfig.query = { token };
-        var cacheBuster = 'cacheBuster=' + Date.now();
-        const url = `${resource.url}?${cacheBuster}`;
-        const reqRes = await request(url, reqConfig);
-        const t9nData = reqRes.data;
+        const t9nData = await resource.fetch('json', { cacheBust: true });
         return Promise.resolve(t9nData);
     }
     catch (err) {
@@ -964,14 +956,14 @@ const InstantAppsLanguageTranslator = /*@__PURE__*/ proxyCustomElement(class Ins
         try {
             const portalItemResource = (await getPortalItemResource(this.portalItem));
             store.set('portalItemResource', portalItemResource);
-            const t9nData = await fetchResourceData(this.request, portalItemResource);
+            const t9nData = await fetchResourceData(portalItemResource);
             store.set('lastSave', t9nData.lastSave);
             store.set('portalItemResourceT9n', t9nData !== null && t9nData !== void 0 ? t9nData : {});
         }
         catch (_a) { }
     }
     render() {
-        return (h(Host, { key: '1f68786d3e9bced7a2242033cf51fc4937bc910a' }, this.renderModal(), this.renderPopoverTip()));
+        return (h(Host, { key: 'bbd0cf37c4aa5e145ee14cc17f8a005bcc28ac9c' }, this.renderModal(), this.renderPopoverTip()));
     }
     renderModal() {
         return (h("calcite-modal", { open: this.open, scale: "l", fullscreen: true, onCalciteModalClose: this.close.bind(this) }, this.renderHeader(), this.renderContent(), this.renderPrimaryContent()));

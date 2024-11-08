@@ -5,8 +5,8 @@
  */
 import { r as registerInstance, h as h$2, H as Host, g as getElement } from './index-6f2db318.js';
 import { c as createStore } from './index-97350328.js';
-import { l as loadModules } from './loadModules-43119ac8.js';
-import { g as getMessages } from './locale-38efdaeb.js';
+import { l as loadModules } from './loadModules-a190f551.js';
+import { g as getMessages } from './locale-8826a3b0.js';
 import './esri-loader-3080dcc0.js';
 import './languageUtil-de206286.js';
 

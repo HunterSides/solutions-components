@@ -8,10 +8,10 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7cbf3c88.js');
-const utils = require('./utils-0332fe77.js');
-const loadModules = require('./loadModules-4189814e.js');
-const locale = require('./locale-b59aa5a3.js');
-const constants = require('./constants-5ba60213.js');
+const utils = require('./utils-08653a7a.js');
+const loadModules = require('./loadModules-b147ade1.js');
+const locale = require('./locale-c93c8234.js');
+const constants = require('./constants-a4523a45.js');
 require('./index-10cc7ec8.js');
 require('./esri-loader-fce6a9cb.js');
 require('./languageUtil-d23251cd.js');
@@ -41,7 +41,7 @@ const InstantAppsLanguageSwitcher = class {
         this.messages = await utils.getMessages(document.createElement('instant-apps-language-translator'));
         try {
             this.portalItemResource = (await constants.getPortalItemResource(this.portalItem));
-            const t9nData = await constants.fetchResourceData(request, this.portalItemResource);
+            const t9nData = await constants.fetchResourceData(this.portalItemResource);
             this.t9nData = t9nData !== null && t9nData !== void 0 ? t9nData : {};
         }
         catch (err) {
@@ -82,7 +82,7 @@ const InstantAppsLanguageSwitcher = class {
         const trigger = this.renderTrigger();
         const dropdown = this.renderDropdownItems();
         const defaultLocale = this.renderDefaultLocale();
-        return (index.h("calcite-dropdown", { key: 'ce2effa615127d96ffa5995e09e6b92256d1e549', onCalciteDropdownBeforeOpen: () => (this.trigger.iconEnd = 'chevron-up'), onCalciteDropdownBeforeClose: () => (this.trigger.iconEnd = 'chevron-down'), "overlay-positioning": this.calciteDropdownOverlayPositioning, "width-scale": "m" }, trigger, defaultLocale, dropdown));
+        return (index.h("calcite-dropdown", { key: '7f9b97b70ec4a84ebd17d0d41ba598ae15304f10', onCalciteDropdownBeforeOpen: () => (this.trigger.iconEnd = 'chevron-up'), onCalciteDropdownBeforeClose: () => (this.trigger.iconEnd = 'chevron-down'), "overlay-positioning": this.calciteDropdownOverlayPositioning, "width-scale": "m" }, trigger, defaultLocale, dropdown));
     }
     renderDefaultLocale() {
         const { userLocale } = this;
@@ -164,7 +164,7 @@ const InstantAppsLanguageSwitcher = class {
     async refresh() {
         try {
             const resource = (await constants.getPortalItemResource(this.portalItem));
-            const t9nData = await constants.fetchResourceData(this.request, resource);
+            const t9nData = await constants.fetchResourceData(resource);
             this.t9nData = t9nData;
             const refreshedData = { locale: this.selectedLanguage, data: t9nData[this.selectedLanguage] };
             this.selectedLanguageUpdated.emit(refreshedData);

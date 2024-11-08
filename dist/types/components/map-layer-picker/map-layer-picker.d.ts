@@ -18,174 +18,44 @@ import MapLayerPicker_T9n from "../../assets/t9n/map-layer-picker/resources.json
 import { ILayerAndTableIds, ILayerHashInfo, IMapItemHash } from "../../utils/interfaces";
 export declare class MapLayerPicker {
     el: HTMLMapLayerPickerElement;
-    /**
-     * "transparent" | "solid": controls the button appearance when using the "dropdown" type
-     */
     appearance: "transparent" | "solid";
-    /**
-     * string: when provided this layer ID will be used when the app loads
-     */
     defaultLayerId: string;
-    /**
-     * "inline-flex" | "inline-block": controls the display style of the dropdown
-     */
     display: "inline-flex" | "inline-block";
-    /**
-     * string[]: Optional list of enabled layer ids
-     *  If empty all layers will be available
-     */
     enabledLayerIds: string[];
-    /**
-     * string[]: Optional list of enabled table ids
-     *  If empty all tables will be available
-     */
     enabledTableIds: string[];
-    /**
-     * number: optional fixed height value for the control.
-     * Specified as pixel height.
-     */
     height: number;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
     isMobile: boolean;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
     locale: string;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
     mapView: __esri.MapView;
-    /**
-     * boolean: When true only editable layers that support the update capability will be available
-     */
     onlyShowUpdatableLayers: boolean;
-    /**
-     * string: optional placeholder icon used with "combobox" type
-     */
     placeholderIcon: string;
-    /**
-     * string[]: list of layer ids that have been selected by the end user
-     */
     selectedIds: string[];
-    /**
-     * "s" | "m" | "l": scale to render the component
-     */
     scale: "s" | "m" | "l";
-    /**
-     * boolean: when true standalone tables will also be available
-     */
     showTables: boolean;
-    /**
-     * boolean: when true table will shown as disabled
-     */
     showTablesDisabled: boolean;
-    /**
-     * boolean: when true a map with a single layer will show a label rather than a dropdown
-     * Used in conjunction with _hasMultipleLayers
-     */
     showSingleLayerAsLabel: boolean;
-    /**
-     * "select" | "combobox" | "dropdown": type of component to leverage
-     */
     type: "select" | "combobox" | "dropdown";
-    /**
-     * boolean: when true the map contains more than one valid layers
-     * Used in conjunction with showSingleLayerAsLabel
-     */
     _hasMultipleLayers: boolean;
-    /**
-     * boolean: when true the map contains valid layers and all expected tools will be enabled
-     */
     _hasValidLayers: boolean;
-    /**
-     * boolean: when true the layer dropdown is open
-     */
     _isDropdownOpen: boolean;
-    /**
-     * string[]: list of layer and table (if showTables is true) ids from the map
-     */
     ids: string[];
-    /**
-     * string: current layer name to display when using "dropdown" type
-     */
     selectedName: string;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
     _translations: typeof MapLayerPicker_T9n;
-    /**
-     * boolean: When true the default layer has been loaded once and should no longer be used
-     */
     protected defaultLayerHonored: boolean;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting layers
-     */
     protected _layerElement: any;
-    /**
-     * IMapItemHash: id/name lookup
-     */
     protected _layerNameHash: IMapItemHash;
-    /**
-     * IMapItemHash: id/name lookup
-     */
     protected _tableNameHash: IMapItemHash;
-    /**
-     * Fetch translations when the locale is updated
-     */
     localeWatchHandler(): Promise<void>;
-    /**
-     * Called each time the mapView prop is changed.
-     */
     mapViewWatchHandler(): Promise<void>;
-    /**
-     * updates the layers
-     */
     updateLayer(): Promise<void>;
-    /**
-     * Emitted on demand when valid layers are found
-     *
-     */
     idsFound: EventEmitter<ILayerAndTableIds>;
-    /**
-     * Emitted on demand when no valid layers are found
-     *
-     */
     noLayersFound: EventEmitter<void>;
-    /**
-     * Emitted on demand when a layer is selected
-     *
-     */
     layerSelectionChange: EventEmitter<string[]>;
-    /**
-     * StencilJS: Called once just after the component is first connected to the DOM.
-     */
     componentWillLoad(): Promise<void>;
-    /**
-     * StencilJS: Called once just after the component is first connected to the DOM.
-     */
     componentWillRender(): Promise<void>;
-    /**
-     * Renders the component.
-     */
     render(): VNode;
-    /**
-     * StencilJS: Called once just after the component is fully loaded and the first render() occurs.
-     */
     componentDidLoad(): Promise<void>;
-    /**
-     * Create a notice to inform the user that no layers were found
-     *
-     * @returns Calcite Notice component with the message
-     */
     protected _getInvalidPlaceholder(): VNode;
-    /**
-     * Show layer name as a label with icon
-     *
-     * @returns Calcite label with the layer name and icon
-     */
     protected _getSingleLayerPlaceholder(): VNode;
     /**
      * Create a list of layers from the map

@@ -4,10 +4,10 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, h, g as getElement } from './index-6f2db318.js';
-import { g as getMessages } from './utils-1c7dd78e.js';
-import { l as loadModules } from './loadModules-43119ac8.js';
-import { a as getDefaultLanguage } from './locale-38efdaeb.js';
-import { g as getPortalItemResource, f as fetchResourceData, L as LANGUAGE_DATA } from './constants-fef46ebd.js';
+import { g as getMessages } from './utils-430541c7.js';
+import { l as loadModules } from './loadModules-a190f551.js';
+import { a as getDefaultLanguage } from './locale-8826a3b0.js';
+import { g as getPortalItemResource, f as fetchResourceData, L as LANGUAGE_DATA } from './constants-0bd34a43.js';
 import './index-97350328.js';
 import './esri-loader-3080dcc0.js';
 import './languageUtil-de206286.js';
@@ -37,7 +37,7 @@ const InstantAppsLanguageSwitcher = class {
         this.messages = await getMessages(document.createElement('instant-apps-language-translator'));
         try {
             this.portalItemResource = (await getPortalItemResource(this.portalItem));
-            const t9nData = await fetchResourceData(request, this.portalItemResource);
+            const t9nData = await fetchResourceData(this.portalItemResource);
             this.t9nData = t9nData !== null && t9nData !== void 0 ? t9nData : {};
         }
         catch (err) {
@@ -78,7 +78,7 @@ const InstantAppsLanguageSwitcher = class {
         const trigger = this.renderTrigger();
         const dropdown = this.renderDropdownItems();
         const defaultLocale = this.renderDefaultLocale();
-        return (h("calcite-dropdown", { key: 'ce2effa615127d96ffa5995e09e6b92256d1e549', onCalciteDropdownBeforeOpen: () => (this.trigger.iconEnd = 'chevron-up'), onCalciteDropdownBeforeClose: () => (this.trigger.iconEnd = 'chevron-down'), "overlay-positioning": this.calciteDropdownOverlayPositioning, "width-scale": "m" }, trigger, defaultLocale, dropdown));
+        return (h("calcite-dropdown", { key: '7f9b97b70ec4a84ebd17d0d41ba598ae15304f10', onCalciteDropdownBeforeOpen: () => (this.trigger.iconEnd = 'chevron-up'), onCalciteDropdownBeforeClose: () => (this.trigger.iconEnd = 'chevron-down'), "overlay-positioning": this.calciteDropdownOverlayPositioning, "width-scale": "m" }, trigger, defaultLocale, dropdown));
     }
     renderDefaultLocale() {
         const { userLocale } = this;
@@ -160,7 +160,7 @@ const InstantAppsLanguageSwitcher = class {
     async refresh() {
         try {
             const resource = (await getPortalItemResource(this.portalItem));
-            const t9nData = await fetchResourceData(this.request, resource);
+            const t9nData = await fetchResourceData(resource);
             this.t9nData = t9nData;
             const refreshedData = { locale: this.selectedLanguage, data: t9nData[this.selectedLanguage] };
             this.selectedLanguageUpdated.emit(refreshedData);

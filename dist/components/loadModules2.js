@@ -13,7 +13,7 @@ import { e as esriLoader } from './esri-loader.js';
  *   See use restrictions at http://www.esri.com/legal/pdfs/mla_e204_e300/english
  */
 const loadModules = async (moduleNames, options) => {
-    esriLoader.exports.setDefaultOptions({ url: 'https://js.arcgis.com/4.30/' });
+    esriLoader.exports.setDefaultOptions({ url: 'https://js.arcgis.com/4.31/' });
     const mods = await esriLoader.exports.loadModules(moduleNames, options);
     return mods.map(mod => (mod.__esModule && mod.default ? mod.default : mod));
 };

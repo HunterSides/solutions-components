@@ -48,49 +48,16 @@ export class MapLayerPicker {
         this.selectedName = "";
         this._translations = undefined;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the default layer has been loaded once and should no longer be used
-     */
     defaultLayerHonored = false;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting layers
-     */
     _layerElement;
-    /**
-     * IMapItemHash: id/name lookup
-     */
     _layerNameHash;
-    /**
-     * IMapItemHash: id/name lookup
-     */
     _tableNameHash;
-    //--------------------------------------------------------------------------
-    //
-    //  Watch handlers
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Fetch translations when the locale is updated
-     */
     async localeWatchHandler() {
         // to support url param and language switcher
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    /**
-     * Called each time the mapView prop is changed.
-     */
     async mapViewWatchHandler() {
         await this._setLayers();
         if (this.ids.length > 0) {
@@ -103,52 +70,16 @@ export class MapLayerPicker {
             this.noLayersFound.emit();
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * updates the layers
-     */
     async updateLayer() {
         this._setSelectedLayer(this.ids[0]);
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when valid layers are found
-     *
-     */
     idsFound;
-    /**
-     * Emitted on demand when no valid layers are found
-     *
-     */
     noLayersFound;
-    /**
-     * Emitted on demand when a layer is selected
-     *
-     */
     layerSelectionChange;
-    //--------------------------------------------------------------------------
-    //
-    //  Functions (lifecycle)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * StencilJS: Called once just after the component is first connected to the DOM.
-     */
     async componentWillLoad() {
         await this._getTranslations();
         await this._setLayers();
     }
-    /**
-     * StencilJS: Called once just after the component is first connected to the DOM.
-     */
     async componentWillRender() {
         if (this.ids.length > 0 || this.selectedIds.length === 1) {
             const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];
@@ -162,21 +93,15 @@ export class MapLayerPicker {
             }
         }
     }
-    /**
-     * Renders the component.
-     */
     render() {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: 'b072abd4b737e3ea17d46cedf2ef98e8f3ab5c53' }, h("div", { key: 'f5fc62c4a1ffbac90417034b6334e2a273c18e3d', class: "map-layer-picker-container", style: style }, h("div", { key: '698460f47fb0519e5c8655c35e8b124ef0844899', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: '63082bf5cadbd002f2de230cc5172f215803130e' }, h("div", { key: '3d3eaf48e624b43090c5ab893c925b1a82148871', class: "map-layer-picker-container", style: style }, h("div", { key: '74573a451b463fd0a0e8575bd33b982365b1e8c7', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
     }
-    /**
-     * StencilJS: Called once just after the component is fully loaded and the first render() occurs.
-     */
     async componentDidLoad() {
         if (this.ids.length > 0 || this.selectedIds.length === 1) {
             const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];
@@ -190,24 +115,9 @@ export class MapLayerPicker {
             }
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Functions (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Create a notice to inform the user that no layers were found
-     *
-     * @returns Calcite Notice component with the message
-     */
     _getInvalidPlaceholder() {
         return (h("div", null, h("calcite-notice", { class: "height-100", icon: "exclamation-mark-triangle", id: "no-valid-layers", kind: "danger", open: true }, h("div", { slot: "message" }, this._translations.noLayersFound)), h("calcite-tooltip", { label: this._translations.enableEditUpdate, placement: "bottom", "reference-element": "no-valid-layers" }, h("span", null, this._translations.enableEditUpdate))));
     }
-    /**
-     * Show layer name as a label with icon
-     *
-     * @returns Calcite label with the layer name and icon
-     */
     _getSingleLayerPlaceholder() {
         const itemTypeIcon = this._getItemTypeIcon();
         return (h("div", { class: "layer-picker-label-container cursor-default" }, h("calcite-icon", { icon: itemTypeIcon, scale: "s" }), h("calcite-label", { class: "no-bottom-margin padding-start-1" }, this.selectedName)));
@@ -444,7 +354,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "\"transparent\" | \"solid\": controls the button appearance when using the \"dropdown\" type"
+                    "text": ""
                 },
                 "attribute": "appearance",
                 "reflect": false,
@@ -462,7 +372,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "string: when provided this layer ID will be used when the app loads"
+                    "text": ""
                 },
                 "attribute": "default-layer-id",
                 "reflect": false,
@@ -480,7 +390,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "\"inline-flex\" | \"inline-block\": controls the display style of the dropdown"
+                    "text": ""
                 },
                 "attribute": "display",
                 "reflect": false,
@@ -498,7 +408,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "string[]: Optional list of enabled layer ids\r\n If empty all layers will be available"
+                    "text": ""
                 },
                 "defaultValue": "[]"
             },
@@ -514,7 +424,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "string[]: Optional list of enabled table ids\r\n If empty all tables will be available"
+                    "text": ""
                 },
                 "defaultValue": "[]"
             },
@@ -530,7 +440,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "number: optional fixed height value for the control.\r\nSpecified as pixel height."
+                    "text": ""
                 },
                 "attribute": "height",
                 "reflect": false
@@ -547,7 +457,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "When true the component will render an optimized view for mobile devices"
+                    "text": ""
                 },
                 "attribute": "is-mobile",
                 "reflect": false
@@ -564,7 +474,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "string: Locale to use for translation of stings in the UI"
+                    "text": ""
                 },
                 "attribute": "locale",
                 "reflect": false
@@ -586,7 +496,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html"
+                    "text": ""
                 }
             },
             "onlyShowUpdatableLayers": {
@@ -601,7 +511,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "boolean: When true only editable layers that support the update capability will be available"
+                    "text": ""
                 },
                 "attribute": "only-show-updatable-layers",
                 "reflect": false
@@ -618,7 +528,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "string: optional placeholder icon used with \"combobox\" type"
+                    "text": ""
                 },
                 "attribute": "placeholder-icon",
                 "reflect": false,
@@ -636,7 +546,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "string[]: list of layer ids that have been selected by the end user"
+                    "text": ""
                 },
                 "defaultValue": "[]"
             },
@@ -652,7 +562,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "\"s\" | \"m\" | \"l\": scale to render the component"
+                    "text": ""
                 },
                 "attribute": "scale",
                 "reflect": false,
@@ -670,7 +580,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "boolean: when true standalone tables will also be available"
+                    "text": ""
                 },
                 "attribute": "show-tables",
                 "reflect": false
@@ -687,7 +597,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "boolean: when true table will shown as disabled"
+                    "text": ""
                 },
                 "attribute": "show-tables-disabled",
                 "reflect": false
@@ -704,7 +614,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "boolean: when true a map with a single layer will show a label rather than a dropdown\r\nUsed in conjunction with _hasMultipleLayers"
+                    "text": ""
                 },
                 "attribute": "show-single-layer-as-label",
                 "reflect": false,
@@ -722,7 +632,7 @@ export class MapLayerPicker {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "\"select\" | \"combobox\" | \"dropdown\": type of component to leverage"
+                    "text": ""
                 },
                 "attribute": "type",
                 "reflect": false,
@@ -749,7 +659,7 @@ export class MapLayerPicker {
                 "composed": true,
                 "docs": {
                     "tags": [],
-                    "text": "Emitted on demand when valid layers are found"
+                    "text": ""
                 },
                 "complexType": {
                     "original": "ILayerAndTableIds",
@@ -770,7 +680,7 @@ export class MapLayerPicker {
                 "composed": true,
                 "docs": {
                     "tags": [],
-                    "text": "Emitted on demand when no valid layers are found"
+                    "text": ""
                 },
                 "complexType": {
                     "original": "void",
@@ -785,7 +695,7 @@ export class MapLayerPicker {
                 "composed": true,
                 "docs": {
                     "tags": [],
-                    "text": "Emitted on demand when a layer is selected"
+                    "text": ""
                 },
                 "complexType": {
                     "original": "string[]",
@@ -809,7 +719,7 @@ export class MapLayerPicker {
                     "return": "Promise<void>"
                 },
                 "docs": {
-                    "text": "updates the layers",
+                    "text": "",
                     "tags": []
                 }
             }

@@ -129,7 +129,7 @@ function initExternalCKEditorStyles() {
     document.head.appendChild(style);
 }
 async function updateLastSave(resource) {
-    const data = await resource.fetch();
+    const data = store.get('portalItemResourceT9n');
     const lastSave = Date.now();
     store.set('lastSave', lastSave);
     const dataStr = JSON.stringify(Object.assign(Object.assign({}, data), { lastSave }));

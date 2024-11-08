@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, h, H as Host, g as getElement } from './index-6f2db318.js';
-import { l as loadModules } from './loadModules-43119ac8.js';
+import { l as loadModules } from './loadModules-a190f551.js';
 import './esri-loader-3080dcc0.js';
 
 const instantAppsControlPanelCss = ":host{display:block}";

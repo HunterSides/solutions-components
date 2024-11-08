@@ -7,41 +7,41 @@
 
 ## Properties
 
-| Property                  | Attribute                    | Description                                                                                                                       | Type                                   | Default          |
-| ------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ---------------- |
-| `appearance`              | `appearance`                 | "transparent" \| "solid": controls the button appearance when using the "dropdown" type                                           | `"solid" \| "transparent"`             | `"transparent"`  |
-| `defaultLayerId`          | `default-layer-id`           | string: when provided this layer ID will be used when the app loads                                                               | `string`                               | `""`             |
-| `display`                 | `display`                    | "inline-flex" \| "inline-block": controls the display style of the dropdown                                                       | `"inline-block" \| "inline-flex"`      | `"inline-block"` |
-| `enabledLayerIds`         | --                           | string[]: Optional list of enabled layer ids  If empty all layers will be available                                               | `string[]`                             | `[]`             |
-| `enabledTableIds`         | --                           | string[]: Optional list of enabled table ids  If empty all tables will be available                                               | `string[]`                             | `[]`             |
-| `height`                  | `height`                     | number: optional fixed height value for the control. Specified as pixel height.                                                   | `number`                               | `undefined`      |
-| `isMobile`                | `is-mobile`                  | When true the component will render an optimized view for mobile devices                                                          | `boolean`                              | `undefined`      |
-| `locale`                  | `locale`                     | string: Locale to use for translation of stings in the UI                                                                         | `string`                               | `undefined`      |
-| `mapView`                 | --                           | esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html                            | `MapView`                              | `undefined`      |
-| `onlyShowUpdatableLayers` | `only-show-updatable-layers` | boolean: When true only editable layers that support the update capability will be available                                      | `boolean`                              | `undefined`      |
-| `placeholderIcon`         | `placeholder-icon`           | string: optional placeholder icon used with "combobox" type                                                                       | `string`                               | `""`             |
-| `scale`                   | `scale`                      | "s" \| "m" \| "l": scale to render the component                                                                                  | `"l" \| "m" \| "s"`                    | `"m"`            |
-| `selectedIds`             | --                           | string[]: list of layer ids that have been selected by the end user                                                               | `string[]`                             | `[]`             |
-| `showSingleLayerAsLabel`  | `show-single-layer-as-label` | boolean: when true a map with a single layer will show a label rather than a dropdown Used in conjunction with _hasMultipleLayers | `boolean`                              | `false`          |
-| `showTables`              | `show-tables`                | boolean: when true standalone tables will also be available                                                                       | `boolean`                              | `undefined`      |
-| `showTablesDisabled`      | `show-tables-disabled`       | boolean: when true table will shown as disabled                                                                                   | `boolean`                              | `undefined`      |
-| `type`                    | `type`                       | "select" \| "combobox" \| "dropdown": type of component to leverage                                                               | `"combobox" \| "dropdown" \| "select"` | `"select"`       |
+| Property                  | Attribute                    | Description | Type                                   | Default          |
+| ------------------------- | ---------------------------- | ----------- | -------------------------------------- | ---------------- |
+| `appearance`              | `appearance`                 |             | `"solid" \| "transparent"`             | `"transparent"`  |
+| `defaultLayerId`          | `default-layer-id`           |             | `string`                               | `""`             |
+| `display`                 | `display`                    |             | `"inline-block" \| "inline-flex"`      | `"inline-block"` |
+| `enabledLayerIds`         | --                           |             | `string[]`                             | `[]`             |
+| `enabledTableIds`         | --                           |             | `string[]`                             | `[]`             |
+| `height`                  | `height`                     |             | `number`                               | `undefined`      |
+| `isMobile`                | `is-mobile`                  |             | `boolean`                              | `undefined`      |
+| `locale`                  | `locale`                     |             | `string`                               | `undefined`      |
+| `mapView`                 | --                           |             | `MapView`                              | `undefined`      |
+| `onlyShowUpdatableLayers` | `only-show-updatable-layers` |             | `boolean`                              | `undefined`      |
+| `placeholderIcon`         | `placeholder-icon`           |             | `string`                               | `""`             |
+| `scale`                   | `scale`                      |             | `"l" \| "m" \| "s"`                    | `"m"`            |
+| `selectedIds`             | --                           |             | `string[]`                             | `[]`             |
+| `showSingleLayerAsLabel`  | `show-single-layer-as-label` |             | `boolean`                              | `false`          |
+| `showTables`              | `show-tables`                |             | `boolean`                              | `undefined`      |
+| `showTablesDisabled`      | `show-tables-disabled`       |             | `boolean`                              | `undefined`      |
+| `type`                    | `type`                       |             | `"combobox" \| "dropdown" \| "select"` | `"select"`       |
 
 
 ## Events
 
-| Event                  | Description                                      | Type                             |
-| ---------------------- | ------------------------------------------------ | -------------------------------- |
-| `idsFound`             | Emitted on demand when valid layers are found    | `CustomEvent<ILayerAndTableIds>` |
-| `layerSelectionChange` | Emitted on demand when a layer is selected       | `CustomEvent<string[]>`          |
-| `noLayersFound`        | Emitted on demand when no valid layers are found | `CustomEvent<void>`              |
+| Event                  | Description | Type                             |
+| ---------------------- | ----------- | -------------------------------- |
+| `idsFound`             |             | `CustomEvent<ILayerAndTableIds>` |
+| `layerSelectionChange` |             | `CustomEvent<string[]>`          |
+| `noLayersFound`        |             | `CustomEvent<void>`              |
 
 
 ## Methods
 
 ### `updateLayer() => Promise<void>`
 
-updates the layers
+
 
 #### Returns
 

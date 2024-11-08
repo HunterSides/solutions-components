@@ -85,7 +85,6 @@ const InstantAppsFilterList$1 = /*@__PURE__*/ proxyCustomElement(class InstantAp
         this.filterLayerExpressions = undefined;
         this.messages = undefined;
         this.baseClass = baseClassLight;
-        this.disabled = true;
         this.initDefExpressions = undefined;
         this.initMapImageExpressions = undefined;
         this.initPointCloudFilters = undefined;
@@ -106,31 +105,27 @@ const InstantAppsFilterList$1 = /*@__PURE__*/ proxyCustomElement(class InstantAp
         });
     }
     forceReset() {
-        this.handleResetFilter();
-        return this.initExpressions();
+        this.resetExpressions();
+        return Promise.resolve();
     }
-    restoreFilters(filterParamString, filterInitState) {
-        this.filterLayerExpressions = structuredClone(this.layerExpressions);
+    updateInitDefExpressions(filterInitState) {
         this.initDefExpressions = filterInitState.initDefExpressions;
         this.initMapImageExpressions = filterInitState.initMapImageExpressions;
         this.initPointCloudFilters = filterInitState.initPointCloudFilters;
-        const filters = filterParamString === null || filterParamString === void 0 ? void 0 : filterParamString.split(';').map(filter => JSON.parse(filter));
-        if (filters) {
-            this.filterCount = this.applyFilters(filters);
-        }
-        return this.initExpressions();
+        return Promise.resolve();
+    }
+    getCurrentLayerExpressions() {
+        const currentLayerExpressions = structuredClone(this.filterLayerExpressions);
+        return Promise.resolve(currentLayerExpressions);
     }
     connectedCallback() {
-        var _a;
         if (this.layerExpressions == null && this.view == null)
             return;
         this.isLayerExpUpdated = true;
         this.filterLayerExpressions = structuredClone(this.layerExpressions);
-        this.disabled = ((_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.length) ? undefined : true;
         this.handleLayerExpressionsUpdate();
     }
     async componentWillLoad() {
-        var _a;
         this.baseClass = getMode(this.el) === 'dark' ? baseClassDark : baseClassLight;
         await this.initializeModules();
         getMessages(this);
@@ -138,14 +133,15 @@ const InstantAppsFilterList$1 = /*@__PURE__*/ proxyCustomElement(class InstantAp
             return;
         this.isLayerExpUpdated = true;
         this.filterLayerExpressions = this.layerExpressions != null ? structuredClone(this.layerExpressions) : [];
-        this.disabled = ((_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.length) ? undefined : true;
         if (this.view == null)
             return;
         this.handleLayerExpressionsUpdate();
     }
-    componentWillRender() {
+    componentDidRender() {
         var _a;
-        this.disabled = ((_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.length) > 0 ? undefined : true;
+        if (this.resetBtnEl != null) {
+            this.resetBtnEl.disabled = ((_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.length) > 0 ? false : true;
+        }
     }
     disconnectedCallback() {
         if (this.resetFiltersOnDisconnect) {
@@ -163,7 +159,7 @@ const InstantAppsFilterList$1 = /*@__PURE__*/ proxyCustomElement(class InstantAp
     render() {
         const filterConfig = this.loading ? this.renderLoading() : this.initFilterConfig();
         const footer = this.renderFooter();
-        return (h(Host, { key: '055d2a02c5118e59462af8759c6bf2f39304fd75' }, h("calcite-panel", { key: '0335c9b28101257551902737ef373543aebee1f6', class: this.baseClass, ref: el => (this.panelEl = el) }, h("slot", { key: '4b471e66583b3f2fd733688d65ce8d3b2acbeb66', slot: "header-content", name: "filter-header-content" }), h("slot", { key: 'f5832075687a6812b902643fd057587b438b38cf', slot: "header-actions-end", name: "filter-header-actions-end" }), h("div", { key: "filter-container", class: CSS.filterContainer }, filterConfig, footer))));
+        return (h(Host, { key: '92daa28c3cada3360d3b3d4202f54842e2e42923' }, h("calcite-panel", { key: '43ed17c41f1c42dcb25a19423e1638885a4ca64b', class: this.baseClass, ref: el => (this.panelEl = el) }, h("slot", { key: 'df4bc6bdf21127e781f930cf476af2a5d8199c87', slot: "header-content", name: "filter-header-content" }), h("slot", { key: 'c2e6744535fb85e40ddd4de215f693258bf31e87', slot: "header-actions-end", name: "filter-header-actions-end" }), h("div", { key: "filter-container", class: CSS.filterContainer }, filterConfig, footer))));
     }
     renderLoading() {
         return h("calcite-loader", { label: "Loading filters..." });
@@ -236,7 +232,7 @@ const InstantAppsFilterList$1 = /*@__PURE__*/ proxyCustomElement(class InstantAp
         var _a, _b, _c;
         const closeText = this.closeBtnText != null ? this.closeBtnText : (_a = this.messages) === null || _a === void 0 ? void 0 : _a.close;
         const btnWidth = this.closeBtn && this.resetBtn ? 'half' : 'full';
-        return (h("div", { class: CSS.footer, slot: "footer" }, this.resetBtn ? (h("calcite-button", { appearance: "outline", width: btnWidth, disabled: this.disabled, onClick: this.handleResetFilter.bind(this) }, (_b = this.messages) === null || _b === void 0 ? void 0 : _b.resetFilter)) : undefined, this.closeBtn ? (h("calcite-button", { appearance: "solid", width: btnWidth, kind: "brand", onClick: (_c = this.closeBtnOnClick) === null || _c === void 0 ? void 0 : _c.bind(this) }, closeText)) : undefined));
+        return (h("div", { class: CSS.footer, slot: "footer" }, this.resetBtn ? (h("calcite-button", { appearance: "outline", width: btnWidth, ref: (el) => (this.resetBtnEl = el), onClick: this.handleResetFilter.bind(this) }, (_b = this.messages) === null || _b === void 0 ? void 0 : _b.resetFilter)) : undefined, this.closeBtn ? (h("calcite-button", { appearance: "solid", width: btnWidth, kind: "brand", onClick: (_c = this.closeBtnOnClick) === null || _c === void 0 ? void 0 : _c.bind(this) }, closeText)) : undefined));
     }
     renderZoomTo(layerExpression) {
         var _a;
@@ -267,23 +263,29 @@ const InstantAppsFilterList$1 = /*@__PURE__*/ proxyCustomElement(class InstantAp
     }
     async initExpressions() {
         this.loading = true;
-        if (this.filterLayerExpressions == null || this.view == null)
+        if (this.filterLayerExpressions == null || this.view == null) {
+            this.loading = false;
             return;
+        }
         await this.processExpressions();
         this.loading = false;
     }
     async processExpressions() {
-        var _a;
         if (!this.filterLayerExpressions)
             return;
         for (const layerExpression of this.filterLayerExpressions) {
             for (const expression of layerExpression.expressions || []) {
-                expression.active = (_a = expression.active) !== null && _a !== void 0 ? _a : expression.definitionExpression != null;
                 await this.setInitExpression(layerExpression, expression);
             }
         }
     }
     handleResetFilter() {
+        this.resetExpressions();
+        this.resetAllFilters();
+        this.generateURLParams();
+        this.filterListReset.emit();
+    }
+    resetExpressions() {
         var _a;
         (_a = this.filterLayerExpressions) === null || _a === void 0 ? void 0 : _a.forEach(layerExpression => {
             var _a;
@@ -311,9 +313,6 @@ const InstantAppsFilterList$1 = /*@__PURE__*/ proxyCustomElement(class InstantAp
                 expression.active = false;
             });
         });
-        this.resetAllFilters();
-        this.generateURLParams();
-        this.filterListReset.emit();
     }
     resetExpressionUI(type, expression) {
         const { id } = expression;
@@ -1086,13 +1085,13 @@ const InstantAppsFilterList$1 = /*@__PURE__*/ proxyCustomElement(class InstantAp
         "filterLayerExpressions": [32],
         "messages": [32],
         "baseClass": [32],
-        "disabled": [32],
         "initDefExpressions": [32],
         "initMapImageExpressions": [32],
         "initPointCloudFilters": [32],
         "getFilterInitState": [64],
         "forceReset": [64],
-        "restoreFilters": [64]
+        "updateInitDefExpressions": [64],
+        "getCurrentLayerExpressions": [64]
     }, undefined, {
         "view": ["watchViewHandler"],
         "layerExpressions": ["watchLayerExpressions"]

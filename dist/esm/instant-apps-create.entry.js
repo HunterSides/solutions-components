@@ -4,8 +4,8 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, h, H as Host, g as getElement } from './index-6f2db318.js';
-import { g as getMessages } from './locale-38efdaeb.js';
-import { l as loadModules } from './loadModules-43119ac8.js';
+import { g as getMessages } from './locale-8826a3b0.js';
+import { l as loadModules } from './loadModules-a190f551.js';
 import { g as getMode } from './mode-8c5f5dc9.js';
 import './languageUtil-de206286.js';
 import './esri-loader-3080dcc0.js';

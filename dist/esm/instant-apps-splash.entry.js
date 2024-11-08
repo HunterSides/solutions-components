@@ -5,8 +5,8 @@
  */
 import { r as registerInstance, c as createEvent, h, g as getElement } from './index-6f2db318.js';
 import { S as Sanitizer } from './index-e14fade9.js';
-import { g as getMessages } from './locale-38efdaeb.js';
-import './loadModules-43119ac8.js';
+import { g as getMessages } from './locale-8826a3b0.js';
+import './loadModules-a190f551.js';
 import './esri-loader-3080dcc0.js';
 import './languageUtil-de206286.js';
 
@@ -49,11 +49,12 @@ function removeItemFromLocalStorage(key) {
     (_a = window === null || window === void 0 ? void 0 : window.localStorage) === null || _a === void 0 ? void 0 : _a.removeItem(key);
 }
 
-const instantAppsSplashCss = ":host{display:block}:host .image.image_resized img{width:100%}:host .instant-apps-splash__back-content{display:flex;align-items:center}:host .instant-apps-splash__back-content calcite-label{--calcite-label-margin-bottom:0}";
+const instantAppsSplashCss = ":host{--instant-apps-splash-content-max-height:100%;display:block}:host .image.image_resized img{width:100%}:host .instant-apps-splash__back-content{display:flex;align-items:center}:host .instant-apps-splash__back-content calcite-label{--calcite-label-margin-bottom:0}:host .instant-apps-splash__content{max-height:var(--instant-apps-splash-content-max-height)}";
 const InstantAppsSplashStyle0 = instantAppsSplashCss;
 
 const CSS = {
     back: 'instant-apps-splash__back-content',
+    content: 'instant-apps-splash__content',
 };
 const InstantAppsSplash = class {
     constructor(hostRef) {
@@ -93,7 +94,7 @@ const InstantAppsSplash = class {
         getMessages(this);
     }
     render() {
-        return (h("calcite-modal", { key: '1ab8d4142fe5c3ac087c2146af6f8510183af8a8', onCalciteModalClose: this.close.bind(this), open: this.open, closeButtonDisabled: this.closeButtonDisabled, outsideCloseDisabled: this.outsideCloseDisabled }, this.renderHeader(), this.renderContent(), this.localStorageKey ? this.renderDontShowThisAgainCheckbox() : null, this.renderPrimaryButton(), this.secondaryButton ? this.renderSecondaryButton() : null));
+        return (h("calcite-modal", { key: '9496c3fd2cee50e19313f82ca1acd5532e8ba4d1', onCalciteModalClose: this.close.bind(this), open: this.open, closeButtonDisabled: this.closeButtonDisabled, outsideCloseDisabled: this.outsideCloseDisabled }, this.renderHeader(), this.renderContent(), this.localStorageKey ? this.renderDontShowThisAgainCheckbox() : null, this.renderPrimaryButton(), this.secondaryButton ? this.renderSecondaryButton() : null));
     }
     renderHeader() {
         const { titleText } = this;
@@ -101,7 +102,7 @@ const InstantAppsSplash = class {
     }
     renderContent() {
         const { content } = this;
-        return (h("div", { slot: "content", innerHTML: content }, h("slot", { name: "custom-action" })));
+        return (h("div", { slot: "content", class: CSS.content, innerHTML: content }, h("slot", { name: "custom-action" })));
     }
     renderDontShowThisAgainCheckbox() {
         const { localStorageKey, messages } = this;

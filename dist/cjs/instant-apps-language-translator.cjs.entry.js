@@ -8,10 +8,10 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-7cbf3c88.js');
-const utils = require('./utils-0332fe77.js');
-const loadModules = require('./loadModules-4189814e.js');
-const locale = require('./locale-b59aa5a3.js');
-const constants = require('./constants-5ba60213.js');
+const utils = require('./utils-08653a7a.js');
+const loadModules = require('./loadModules-b147ade1.js');
+const locale = require('./locale-c93c8234.js');
+const constants = require('./constants-a4523a45.js');
 require('./index-10cc7ec8.js');
 require('./esri-loader-fce6a9cb.js');
 require('./languageUtil-d23251cd.js');
@@ -112,14 +112,14 @@ const InstantAppsLanguageTranslator = class {
         try {
             const portalItemResource = (await constants.getPortalItemResource(this.portalItem));
             utils.store.set('portalItemResource', portalItemResource);
-            const t9nData = await constants.fetchResourceData(this.request, portalItemResource);
+            const t9nData = await constants.fetchResourceData(portalItemResource);
             utils.store.set('lastSave', t9nData.lastSave);
             utils.store.set('portalItemResourceT9n', t9nData !== null && t9nData !== void 0 ? t9nData : {});
         }
         catch (_a) { }
     }
     render() {
-        return (index.h(index.Host, { key: '1f68786d3e9bced7a2242033cf51fc4937bc910a' }, this.renderModal(), this.renderPopoverTip()));
+        return (index.h(index.Host, { key: 'bbd0cf37c4aa5e145ee14cc17f8a005bcc28ac9c' }, this.renderModal(), this.renderPopoverTip()));
     }
     renderModal() {
         return (index.h("calcite-modal", { open: this.open, scale: "l", fullscreen: true, onCalciteModalClose: this.close.bind(this) }, this.renderHeader(), this.renderContent(), this.renderPrimaryContent()));

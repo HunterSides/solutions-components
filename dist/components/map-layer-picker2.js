@@ -80,43 +80,15 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         this._translations = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the default layer has been loaded once and should no longer be used
-     */
     defaultLayerHonored = false;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting layers
-     */
     _layerElement;
-    /**
-     * IMapItemHash: id/name lookup
-     */
     _layerNameHash;
-    /**
-     * IMapItemHash: id/name lookup
-     */
     _tableNameHash;
-    //--------------------------------------------------------------------------
-    //
-    //  Watch handlers
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Fetch translations when the locale is updated
-     */
     async localeWatchHandler() {
         // to support url param and language switcher
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    /**
-     * Called each time the mapView prop is changed.
-     */
     async mapViewWatchHandler() {
         await this._setLayers();
         if (this.ids.length > 0) {
@@ -129,52 +101,16 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
             this.noLayersFound.emit();
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * updates the layers
-     */
     async updateLayer() {
         this._setSelectedLayer(this.ids[0]);
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when valid layers are found
-     *
-     */
     idsFound;
-    /**
-     * Emitted on demand when no valid layers are found
-     *
-     */
     noLayersFound;
-    /**
-     * Emitted on demand when a layer is selected
-     *
-     */
     layerSelectionChange;
-    //--------------------------------------------------------------------------
-    //
-    //  Functions (lifecycle)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * StencilJS: Called once just after the component is first connected to the DOM.
-     */
     async componentWillLoad() {
         await this._getTranslations();
         await this._setLayers();
     }
-    /**
-     * StencilJS: Called once just after the component is first connected to the DOM.
-     */
     async componentWillRender() {
         if (this.ids.length > 0 || this.selectedIds.length === 1) {
             const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];
@@ -188,21 +124,15 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
             }
         }
     }
-    /**
-     * Renders the component.
-     */
     render() {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: 'b072abd4b737e3ea17d46cedf2ef98e8f3ab5c53' }, h("div", { key: 'f5fc62c4a1ffbac90417034b6334e2a273c18e3d', class: "map-layer-picker-container", style: style }, h("div", { key: '698460f47fb0519e5c8655c35e8b124ef0844899', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: '63082bf5cadbd002f2de230cc5172f215803130e' }, h("div", { key: '3d3eaf48e624b43090c5ab893c925b1a82148871', class: "map-layer-picker-container", style: style }, h("div", { key: '74573a451b463fd0a0e8575bd33b982365b1e8c7', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
     }
-    /**
-     * StencilJS: Called once just after the component is fully loaded and the first render() occurs.
-     */
     async componentDidLoad() {
         if (this.ids.length > 0 || this.selectedIds.length === 1) {
             const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];
@@ -216,24 +146,9 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
             }
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Functions (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Create a notice to inform the user that no layers were found
-     *
-     * @returns Calcite Notice component with the message
-     */
     _getInvalidPlaceholder() {
         return (h("div", null, h("calcite-notice", { class: "height-100", icon: "exclamation-mark-triangle", id: "no-valid-layers", kind: "danger", open: true }, h("div", { slot: "message" }, this._translations.noLayersFound)), h("calcite-tooltip", { label: this._translations.enableEditUpdate, placement: "bottom", "reference-element": "no-valid-layers" }, h("span", null, this._translations.enableEditUpdate))));
     }
-    /**
-     * Show layer name as a label with icon
-     *
-     * @returns Calcite label with the layer name and icon
-     */
     _getSingleLayerPlaceholder() {
         const itemTypeIcon = this._getItemTypeIcon();
         return (h("div", { class: "layer-picker-label-container cursor-default" }, h("calcite-icon", { icon: itemTypeIcon, scale: "s" }), h("calcite-label", { class: "no-bottom-margin padding-start-1" }, this.selectedName)));
