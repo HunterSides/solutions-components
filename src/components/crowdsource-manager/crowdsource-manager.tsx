@@ -243,6 +243,11 @@ export class CrowdsourceManager {
   //--------------------------------------------------------------------------
 
   /**
+   * boolean: When true the delete dialog will be shown
+   */
+  @State() _deleteDialogOpen = false;
+
+  /**
    * boolean: when true the users can have the option to create features
    */
   @State() _enableCreateFeatures = true;
@@ -345,6 +350,11 @@ export class CrowdsourceManager {
    * MapView.when is not fired when mapView is not currently visible
    */
   protected _defaultLevelHonored = false;
+
+  /**
+   * number[]: the ids to be deleted
+   */
+  protected _deleteIds: number[];
 
   /**
    * HTMLLayerTableElement: The layer table element
@@ -518,6 +528,17 @@ export class CrowdsourceManager {
   }
 
   /**
+   * Get the feature ids and open the delete dialog
+   */
+  @Listen("showDelete", { target: "window" })
+  async showDelete(
+    evt: CustomEvent
+  ): Promise<void> {
+    this._deleteIds = evt.detail.ids;
+    this._deleteDialogOpen = true;
+  }
+
+  /**
    * Get the layer ids from the map
    */
   @Listen("idsFound", { target: "window" })
@@ -562,6 +583,7 @@ export class CrowdsourceManager {
         </calcite-shell>
         {/* create a filter modal from manager to keep a comman modal for both layer-table and map-card and maintain state while switchig from one component to other*/}
         {this._filterModal()}
+        {this._deleteModal()}
       </Host>
     );
   }
@@ -829,7 +851,7 @@ export class CrowdsourceManager {
     const mapSizeClass = this._getMapSizeClass(layoutMode, panelOpen, hideTable);
     const borderRight = !this._isPortraitMobile && this._isMobile ? "border-right" : "";
     return (
-      <div class={`${mapSizeClass} overflow-hidden ${borderRight}`}>
+      <div class={`${mapSizeClass} overflow-hidden z-index-1 ${borderRight}`}>
         {this._getMapNode(panelOpen)}
         {this._getPopupExpandNode()}
       </div>
@@ -904,7 +926,7 @@ export class CrowdsourceManager {
    * @protected
    */
   protected _getPopupExpandNode(): VNode {
-    const popupNodeClass = this._isMobile ? "height-full" : "height-full position-relative z-index-0";
+    const popupNodeClass = this._isMobile ? "height-full" : "height-full position-relative";
     const headerClass = this._isPortraitMobile && this._showInformationHeader ? "display-none height-0" : "";
     const headerTheme = this.popupHeaderColor ? "" : !this._isPortraitMobile ? "calcite-mode-dark" : "calcite-mode-light";
     const containerClass = this._isPortraitMobile && this._hideTable ? "position-absolute-0 width-full height-full" : this._isPortraitMobile ? "display-none height-0" : "";
@@ -1126,6 +1148,23 @@ export class CrowdsourceManager {
 
       </Fragment>
     )
+  }
+
+  /**
+   * Show delete dialog
+   *
+   * @returns node that will support delete or keep of the features
+   * @protected
+   */
+  protected _deleteModal(): VNode {
+    return (<delete-dialog
+      id={"deleteDialogId"}
+      ids={this._deleteIds}
+      layer={this._layer}
+      locale={this.locale}
+      onDeleteDialogClose={() => this._deleteDialogOpen = false}
+      open={this._deleteDialogOpen}
+    />);
   }
 
   /**

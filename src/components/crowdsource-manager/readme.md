@@ -72,6 +72,7 @@
 - [layer-table](../layer-table)
 - calcite-action
 - calcite-tooltip
+- [delete-dialog](../delete-dialog)
 - calcite-modal
 - instant-apps-filter-list
 
@@ -89,6 +90,7 @@ graph TD;
   crowdsource-manager --> layer-table
   crowdsource-manager --> calcite-action
   crowdsource-manager --> calcite-tooltip
+  crowdsource-manager --> delete-dialog
   crowdsource-manager --> calcite-modal
   crowdsource-manager --> instant-apps-filter-list
   calcite-panel --> calcite-action
@@ -204,7 +206,6 @@ graph TD;
   layer-table --> calcite-panel
   layer-table --> calcite-input
   layer-table --> calcite-loader
-  layer-table --> delete-dialog
   layer-table --> calcite-action-bar
   layer-table --> map-layer-picker
   layer-table --> calcite-dropdown
@@ -214,7 +215,6 @@ graph TD;
   layer-table --> calcite-button
   layer-table --> instant-apps-social-share
   layer-table --> calcite-tooltip
-  layer-table --> delete-button
   layer-table --> calcite-modal
   layer-table --> instant-apps-filter-list
   instant-apps-filter-list --> calcite-panel

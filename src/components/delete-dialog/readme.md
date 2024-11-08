@@ -27,8 +27,8 @@
 
 ### Used by
 
+ - [crowdsource-manager](../crowdsource-manager)
  - [delete-button](../delete-button)
- - [layer-table](../layer-table)
 
 ### Depends on
 
@@ -45,8 +45,8 @@ graph TD;
   calcite-scrim --> calcite-loader
   calcite-button --> calcite-loader
   calcite-button --> calcite-icon
+  crowdsource-manager --> delete-dialog
   delete-button --> delete-dialog
-  layer-table --> delete-dialog
   style delete-dialog fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

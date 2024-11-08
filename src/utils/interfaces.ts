@@ -116,6 +116,10 @@ export interface ICsvOptions {
   addColumnTitle: boolean;
 }
 
+export interface IDeleteIds {
+  ids: number[];
+}
+
 export interface IPdfOptions {
   enabled: boolean;
   enabledSizeValues: ValidSize[];
