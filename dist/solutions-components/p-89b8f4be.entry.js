@@ -4,8 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, g as getElement, h, H as Host } from './p-8ca0df70.js';
-import { g as getLocaleComponentStrings } from './p-1934f343.js';
-import { g as getLayerOrTable, b as getMapLayerHash, c as getMapTableHash } from './p-49b1b216.js';
+import { g as getLayerOrTable, c as getMapLayerHash, d as getMapTableHash, b as getLocaleComponentStrings } from './p-de8a2883.js';
 import { c as createStore } from './p-95f248bc.js';
 import './p-c4160bf7.js';
 
@@ -128,7 +127,7 @@ const MapLayerPicker = class {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: '37cae305bb31b90e719c939cf783b451a5a00e4b' }, h("div", { key: 'ba76788e5cd2347b807df75e93759c10008fc02b', class: "map-layer-picker-container", style: style }, h("div", { key: 'b74819d66881cd7d7639f623ed5bf631d73b5dc2', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: 'ea93a5c377c06d156f6d1b3d194cc49f7592019f' }, h("div", { key: 'fce5fd0d674cefbc1c19a3005de97825b7535b46', class: "map-layer-picker-container", style: style }, h("div", { key: 'cbcb1110323bd5d302e4a50b61f17c23c551e3d7', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
@@ -418,7 +417,7 @@ const MapPicker = class {
         await this._getTranslations();
     }
     render() {
-        return (h(Host, { key: 'e96c707061c2b4bf0f54da0e4c32914c70aa8e84' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
+        return (h(Host, { key: 'e1302caee861d21cd8c760a5b181c4365091f40e' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
     }
     async componentDidLoad() {
         const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;

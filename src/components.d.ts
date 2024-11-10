@@ -8,26 +8,8 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AppLayout, IBasemapConfig, ILayerAndTableIds, IMapChange, IMapInfo, ISearchConfiguration, theme } from "./utils/interfaces";
 export { AppLayout, IBasemapConfig, ILayerAndTableIds, IMapChange, IMapInfo, ISearchConfiguration, theme } from "./utils/interfaces";
 export namespace Components {
-    interface CardManager {
-        "allowEditing"?: boolean;
-        "customInfoText": string;
-        "enableCreateFeatures": boolean;
-        "enableEditGeometry": boolean;
-        "graphicIndex": number;
-        "highlightEnabled"?: boolean;
-        "isLoading": boolean;
-        "isMobile": boolean;
-        "layer": __esri.FeatureLayer;
-        "locale": string;
-        "mapView": __esri.MapView;
-        "open": boolean;
-        "paginationEnabled"?: boolean;
-        "position"?: string;
-        "selectedFeaturesIds": number[];
-        "selectingFeatureFromMap": boolean;
-        "zoomAndScrollToSelected": boolean;
-    }
     interface CrowdsourceManager {
+        "allowEditing"?: boolean;
         "appLayout": AppLayout;
         "appProxies": any;
         "basemapConfig": IBasemapConfig;
@@ -44,6 +26,8 @@ export namespace Components {
         "enableBasemap": boolean;
         "enableCSV": boolean;
         "enableColumnReorder": boolean;
+        "enableCreateFeatures": boolean;
+        "enableEditGeometry": boolean;
         "enableFloorFilter": boolean;
         "enableFullscreen": boolean;
         "enableHome": boolean;
@@ -51,15 +35,24 @@ export namespace Components {
         "enableSearch": boolean;
         "enableShare": boolean;
         "enableZoom": boolean;
+        "graphicIndex": number;
+        "highlightEnabled"?: boolean;
         "introductionWindowEnabled": boolean;
+        "isLoading": boolean;
+        "isMobile": boolean;
         "locale": string;
         "mapInfos": IMapInfo[];
         "onlyShowUpdatableLayers": boolean;
+        "open": boolean;
+        "paginationEnabled"?: boolean;
         "popupHeaderColor": string;
         "popupHeaderHoverColor": string;
         "popupHeaderHoverTextColor": string;
         "popupHeaderTextColor": string;
+        "position"?: string;
         "searchConfiguration": ISearchConfiguration;
+        "selectedFeaturesIds": number[];
+        "selectingFeatureFromMap": boolean;
         "shareIncludeEmbed": boolean;
         "shareIncludeSocial": boolean;
         "showNewestFirst": boolean;
@@ -110,10 +103,6 @@ export namespace Components {
         "toggle": (mapListExpanded: boolean) => Promise<void>;
     }
 }
-export interface CardManagerCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCardManagerElement;
-}
 export interface CrowdsourceManagerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrowdsourceManagerElement;
@@ -131,31 +120,13 @@ export interface MapPickerCustomEvent<T> extends CustomEvent<T> {
     target: HTMLMapPickerElement;
 }
 declare global {
-    interface HTMLCardManagerElementEventMap {
-        "createWorkFlowStarted": void;
-        "backFromCreateWorkFlow": void;
-        "featureOrRecordSubmitted": void;
-        "popupClosed": void;
-        "selectionChanged": { selectedFeature: __esri.Graphic[], selectedFeatureIndex: number };
-    }
-    interface HTMLCardManagerElement extends Components.CardManager, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCardManagerElementEventMap>(type: K, listener: (this: HTMLCardManagerElement, ev: CardManagerCustomEvent<HTMLCardManagerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCardManagerElementEventMap>(type: K, listener: (this: HTMLCardManagerElement, ev: CardManagerCustomEvent<HTMLCardManagerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCardManagerElement: {
-        prototype: HTMLCardManagerElement;
-        new (): HTMLCardManagerElement;
-    };
     interface HTMLCrowdsourceManagerElementEventMap {
         "showIntroductionWindow": void;
         "showCoverPage": void;
-        "featureSelectionChange": number[];
+        "createWorkFlowStarted": void;
+        "backFromCreateWorkFlow": void;
+        "featureOrRecordSubmitted": void;
+        "selectionChanged": { selectedFeature: __esri.Graphic[], selectedFeatureIndex: number };
     }
     interface HTMLCrowdsourceManagerElement extends Components.CrowdsourceManager, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCrowdsourceManagerElementEventMap>(type: K, listener: (this: HTMLCrowdsourceManagerElement, ev: CrowdsourceManagerCustomEvent<HTMLCrowdsourceManagerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -226,7 +197,6 @@ declare global {
         new (): HTMLMapPickerElement;
     };
     interface HTMLElementTagNameMap {
-        "card-manager": HTMLCardManagerElement;
         "crowdsource-manager": HTMLCrowdsourceManagerElement;
         "map-card": HTMLMapCardElement;
         "map-layer-picker": HTMLMapLayerPickerElement;
@@ -234,31 +204,8 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    interface CardManager {
-        "allowEditing"?: boolean;
-        "customInfoText"?: string;
-        "enableCreateFeatures"?: boolean;
-        "enableEditGeometry"?: boolean;
-        "graphicIndex"?: number;
-        "highlightEnabled"?: boolean;
-        "isLoading"?: boolean;
-        "isMobile"?: boolean;
-        "layer"?: __esri.FeatureLayer;
-        "locale"?: string;
-        "mapView"?: __esri.MapView;
-        "onBackFromCreateWorkFlow"?: (event: CardManagerCustomEvent<void>) => void;
-        "onCreateWorkFlowStarted"?: (event: CardManagerCustomEvent<void>) => void;
-        "onFeatureOrRecordSubmitted"?: (event: CardManagerCustomEvent<void>) => void;
-        "onPopupClosed"?: (event: CardManagerCustomEvent<void>) => void;
-        "onSelectionChanged"?: (event: CardManagerCustomEvent<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>) => void;
-        "open"?: boolean;
-        "paginationEnabled"?: boolean;
-        "position"?: string;
-        "selectedFeaturesIds"?: number[];
-        "selectingFeatureFromMap"?: boolean;
-        "zoomAndScrollToSelected"?: boolean;
-    }
     interface CrowdsourceManager {
+        "allowEditing"?: boolean;
         "appLayout"?: AppLayout;
         "appProxies"?: any;
         "basemapConfig"?: IBasemapConfig;
@@ -275,6 +222,8 @@ declare namespace LocalJSX {
         "enableBasemap"?: boolean;
         "enableCSV"?: boolean;
         "enableColumnReorder"?: boolean;
+        "enableCreateFeatures"?: boolean;
+        "enableEditGeometry"?: boolean;
         "enableFloorFilter"?: boolean;
         "enableFullscreen"?: boolean;
         "enableHome"?: boolean;
@@ -282,18 +231,30 @@ declare namespace LocalJSX {
         "enableSearch"?: boolean;
         "enableShare"?: boolean;
         "enableZoom"?: boolean;
+        "graphicIndex"?: number;
+        "highlightEnabled"?: boolean;
         "introductionWindowEnabled"?: boolean;
+        "isLoading"?: boolean;
+        "isMobile"?: boolean;
         "locale"?: string;
         "mapInfos"?: IMapInfo[];
-        "onFeatureSelectionChange"?: (event: CrowdsourceManagerCustomEvent<number[]>) => void;
+        "onBackFromCreateWorkFlow"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
+        "onCreateWorkFlowStarted"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
+        "onFeatureOrRecordSubmitted"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
+        "onSelectionChanged"?: (event: CrowdsourceManagerCustomEvent<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>) => void;
         "onShowCoverPage"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
         "onShowIntroductionWindow"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
         "onlyShowUpdatableLayers"?: boolean;
+        "open"?: boolean;
+        "paginationEnabled"?: boolean;
         "popupHeaderColor"?: string;
         "popupHeaderHoverColor"?: string;
         "popupHeaderHoverTextColor"?: string;
         "popupHeaderTextColor"?: string;
+        "position"?: string;
         "searchConfiguration"?: ISearchConfiguration;
+        "selectedFeaturesIds"?: number[];
+        "selectingFeatureFromMap"?: boolean;
         "shareIncludeEmbed"?: boolean;
         "shareIncludeSocial"?: boolean;
         "showNewestFirst"?: boolean;
@@ -345,7 +306,6 @@ declare namespace LocalJSX {
         "onMapInfoChange"?: (event: MapPickerCustomEvent<IMapInfo>) => void;
     }
     interface IntrinsicElements {
-        "card-manager": CardManager;
         "crowdsource-manager": CrowdsourceManager;
         "map-card": MapCard;
         "map-layer-picker": MapLayerPicker;
@@ -356,7 +316,6 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "card-manager": LocalJSX.CardManager & JSXBase.HTMLAttributes<HTMLCardManagerElement>;
             "crowdsource-manager": LocalJSX.CrowdsourceManager & JSXBase.HTMLAttributes<HTMLCrowdsourceManagerElement>;
             "map-card": LocalJSX.MapCard & JSXBase.HTMLAttributes<HTMLMapCardElement>;
             "map-layer-picker": LocalJSX.MapLayerPicker & JSXBase.HTMLAttributes<HTMLMapLayerPickerElement>;

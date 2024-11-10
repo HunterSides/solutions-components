@@ -97,7 +97,7 @@ export class MapLayerPicker {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: '37cae305bb31b90e719c939cf783b451a5a00e4b' }, h("div", { key: 'ba76788e5cd2347b807df75e93759c10008fc02b', class: "map-layer-picker-container", style: style }, h("div", { key: 'b74819d66881cd7d7639f623ed5bf631d73b5dc2', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: 'ea93a5c377c06d156f6d1b3d194cc49f7592019f' }, h("div", { key: 'fce5fd0d674cefbc1c19a3005de97825b7535b46', class: "map-layer-picker-container", style: style }, h("div", { key: 'cbcb1110323bd5d302e4a50b61f17c23c551e3d7', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));

@@ -5,7 +5,7 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h } from '@stencil/core/internal/client';
 import { g as getMessages } from './utils.js';
-import { l as loadModules } from './loadModules2.js';
+import { l as loadModules } from './loadModules.js';
 import { a as getDefaultLanguage } from './locale2.js';
 import { d as defineCustomElement$4, g as getPortalItemResource, f as fetchResourceData, L as LANGUAGE_DATA } from './instant-apps-language-translator2.js';
 import { d as defineCustomElement$5 } from './instant-apps-ckeditor-wrapper2.js';

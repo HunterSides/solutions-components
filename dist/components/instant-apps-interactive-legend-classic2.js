@@ -6,7 +6,7 @@
 import { h, proxyCustomElement, HTMLElement, forceUpdate } from '@stencil/core/internal/client';
 import { s as store, i as interactiveLegendState } from './store.js';
 import { c as commonjsGlobal } from './esri-loader.js';
-import { l as loadModules } from './loadModules2.js';
+import { l as loadModules } from './loadModules.js';
 import { h as handleFilterChange, g as getTheme, v as validateInteractivity, a as getParentLegendElementInfoData, b as getCategoryData, c as checkNoneSelected, d as handleFeatureCount, e as generateData, f as getAllActiveLayerInfos, i as createInteractiveLegendDataForLayer, u as updateStore, j as handleFilter, k as getIntLegendLayerData } from './helpers.js';
 import { d as defineCustomElement$7 } from './instant-apps-interactive-legend-count2.js';
 import { d as defineCustomElement$6 } from './instant-apps-interactive-legend-group-legend-element2.js';

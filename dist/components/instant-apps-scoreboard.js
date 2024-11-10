@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
-import { l as loadModules } from './loadModules2.js';
+import { l as loadModules } from './loadModules.js';
 import { b as getLocaleComponentStrings } from './locale2.js';
 import { w as widthBreakpoints } from './breakpoints.js';
 

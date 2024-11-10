@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { l as loadModules } from './loadModules2.js';
+import { l as loadModules } from './loadModules.js';
 import { g as getMergedEffect, i as interactiveLegendState, s as store } from './store.js';
 
 // data handling

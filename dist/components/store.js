@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { l as loadModules } from './loadModules2.js';
+import { l as loadModules } from './loadModules.js';
 import { c as createStore } from './index3.js';
 
 async function getMergedEffect(presetLayerEffect, featureLayerView, type) {

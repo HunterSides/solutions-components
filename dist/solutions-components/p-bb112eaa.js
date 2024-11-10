@@ -3,11 +3,11 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { proxyCustomElement, HTMLElement, createEvent, h as h$1, Host } from '@stencil/core/internal/client';
-import { g as getLayerOrTable, a as getAllLayers } from './mapViewUtils.js';
-import { l as loadModules } from './loadModules.js';
-import { g as getDefaultExportFromCjs, c as commonjsGlobal, a as commonjsRequire } from './esri-loader.js';
-import './index2.js';
+import { r as registerInstance, c as createEvent, g as getElement, h as h$1, H as Host, F as Fragment } from './p-8ca0df70.js';
+import { E as ELayoutMode, g as getLayerOrTable, a as getAllLayers, b as getLocaleComponentStrings } from './p-de8a2883.js';
+import { l as loadModules } from './p-de80371b.js';
+import { g as getDefaultExportFromCjs, c as commonjsGlobal, a as commonjsRequire } from './p-c4160bf7.js';
+import './p-7530a02f.js';
 
 /** @license
  * Copyright 2022 Esri
@@ -1031,7 +1031,7 @@ function(t){var r=function(t){var e,r,n,i,a,o,s,c,u,h;for(/[^\x00-\xFF]/.test(t)
  * Licensed under the MIT License.
  * http://opensource.org/licenses/mit-license
  */
-function(t){t.loadFile=function(t,e,r){return function(t,e,r){e=!1!==e,r="function"==typeof r?r:function(){};var n=void 0;try{n=function(t,e,r){var n=new XMLHttpRequest,i=0,a=function(t){var e=t.length,r=[],n=String.fromCharCode;for(i=0;i<e;i+=1)r.push(n(255&t.charCodeAt(i)));return r.join("")};if(n.open("GET",t,!e),n.overrideMimeType("text/plain; charset=x-user-defined"),!1===e&&(n.onload=function(){200===n.status?r(a(this.responseText)):r(void 0);}),n.send(null),e&&200===n.status)return a(n.responseText)}(t,e,r);}catch(t){}return n}(t,e,r)},t.loadImageFile=t.loadFile;}(E.API),function(e){function r(){return (n.html2canvas?Promise.resolve(n.html2canvas):import('./html2canvas.js').then(function (n) { return n.h; })).catch((function(t){return Promise.reject(new Error("Could not load html2canvas: "+t))})).then((function(t){return t.default?t.default:t}))}function i(){return (n.DOMPurify?Promise.resolve(n.DOMPurify):import('./purify.js').then(function (n) { return n.p; })).catch((function(t){return Promise.reject(new Error("Could not load dompurify: "+t))})).then((function(t){return t.default?t.default:t}))}var a=function(e){var r=t(e);return "undefined"===r?"undefined":"string"===r||e instanceof String?"string":"number"===r||e instanceof Number?"number":"function"===r||e instanceof Function?"function":e&&e.constructor===Array?"array":e&&1===e.nodeType?"element":"object"===r?"object":"unknown"},o=function(t,e){var r=document.createElement(t);for(var n in e.className&&(r.className=e.className),e.innerHTML&&e.dompurify&&(r.innerHTML=e.dompurify.sanitize(e.innerHTML)),e.style)r.style[n]=e.style[n];return r},s=function t(e){var r=Object.assign(t.convert(Promise.resolve()),JSON.parse(JSON.stringify(t.template))),n=t.convert(Promise.resolve(),r);return n=(n=n.setProgress(1,t,1,[t])).set(e)};(s.prototype=Object.create(Promise.prototype)).constructor=s,s.convert=function(t,e){return t.__proto__=e||s.prototype,t},s.template={prop:{src:null,container:null,overlay:null,canvas:null,img:null,pdf:null,pageSize:null,callback:function(){}},progress:{val:0,state:null,n:0,stack:[]},opt:{filename:"file.pdf",margin:[0,0,0,0],enableLinks:!0,x:0,y:0,html2canvas:{},jsPDF:{},backgroundColor:"transparent"}},s.prototype.from=function(t,e){return this.then((function(){switch(e=e||function(t){switch(a(t)){case"string":return "string";case"element":return "canvas"===t.nodeName.toLowerCase()?"canvas":"element";default:return "unknown"}}(t)){case"string":return this.then(i).then((function(e){return this.set({src:o("div",{innerHTML:t,dompurify:e})})}));case"element":return this.set({src:t});case"canvas":return this.set({canvas:t});case"img":return this.set({img:t});default:return this.error("Unknown source type.")}}))},s.prototype.to=function(t){switch(t){case"container":return this.toContainer();case"canvas":return this.toCanvas();case"img":return this.toImg();case"pdf":return this.toPdf();default:return this.error("Invalid target.")}},s.prototype.toContainer=function(){return this.thenList([function(){return this.prop.src||this.error("Cannot duplicate - no source HTML.")},function(){return this.prop.pageSize||this.setPageSize()}]).then((function(){var t={position:"relative",display:"inline-block",width:("number"!=typeof this.opt.width||isNaN(this.opt.width)||"number"!=typeof this.opt.windowWidth||isNaN(this.opt.windowWidth)?Math.max(this.prop.src.clientWidth,this.prop.src.scrollWidth,this.prop.src.offsetWidth):this.opt.windowWidth)+"px",left:0,right:0,top:0,margin:"auto",backgroundColor:this.opt.backgroundColor},e=function t(e,r){for(var n=3===e.nodeType?document.createTextNode(e.nodeValue):e.cloneNode(!1),i=e.firstChild;i;i=i.nextSibling)!0!==r&&1===i.nodeType&&"SCRIPT"===i.nodeName||n.appendChild(t(i,r));return 1===e.nodeType&&("CANVAS"===e.nodeName?(n.width=e.width,n.height=e.height,n.getContext("2d").drawImage(e,0,0)):"TEXTAREA"!==e.nodeName&&"SELECT"!==e.nodeName||(n.value=e.value),n.addEventListener("load",(function(){n.scrollTop=e.scrollTop,n.scrollLeft=e.scrollLeft;}),!0)),n}(this.prop.src,this.opt.html2canvas.javascriptEnabled);"BODY"===e.tagName&&(t.height=Math.max(document.body.scrollHeight,document.body.offsetHeight,document.documentElement.clientHeight,document.documentElement.scrollHeight,document.documentElement.offsetHeight)+"px"),this.prop.overlay=o("div",{className:"html2pdf__overlay",style:{position:"fixed",overflow:"hidden",zIndex:1e3,left:"-100000px",right:0,bottom:0,top:0}}),this.prop.container=o("div",{className:"html2pdf__container",style:t}),this.prop.container.appendChild(e),this.prop.container.firstChild.appendChild(o("div",{style:{clear:"both",border:"0 none transparent",margin:0,padding:0,height:0}})),this.prop.container.style.float="none",this.prop.overlay.appendChild(this.prop.container),document.body.appendChild(this.prop.overlay),this.prop.container.firstChild.style.position="relative",this.prop.container.height=Math.max(this.prop.container.firstChild.clientHeight,this.prop.container.firstChild.scrollHeight,this.prop.container.firstChild.offsetHeight)+"px";}))},s.prototype.toCanvas=function(){var t=[function(){return document.body.contains(this.prop.container)||this.toContainer()}];return this.thenList(t).then(r).then((function(t){var e=Object.assign({},this.opt.html2canvas);return delete e.onrendered,t(this.prop.container,e)})).then((function(t){(this.opt.html2canvas.onrendered||function(){})(t),this.prop.canvas=t,document.body.removeChild(this.prop.overlay);}))},s.prototype.toContext2d=function(){var t=[function(){return document.body.contains(this.prop.container)||this.toContainer()}];return this.thenList(t).then(r).then((function(t){var e=this.opt.jsPDF,r=this.opt.fontFaces,n="number"!=typeof this.opt.width||isNaN(this.opt.width)||"number"!=typeof this.opt.windowWidth||isNaN(this.opt.windowWidth)?1:this.opt.width/this.opt.windowWidth,i=Object.assign({async:!0,allowTaint:!0,scale:n,scrollX:this.opt.scrollX||0,scrollY:this.opt.scrollY||0,backgroundColor:"#ffffff",imageTimeout:15e3,logging:!0,proxy:null,removeContainer:!0,foreignObjectRendering:!1,useCORS:!1},this.opt.html2canvas);if(delete i.onrendered,e.context2d.autoPaging=void 0===this.opt.autoPaging||this.opt.autoPaging,e.context2d.posX=this.opt.x,e.context2d.posY=this.opt.y,e.context2d.margin=this.opt.margin,e.context2d.fontFaces=r,r)for(var a=0;a<r.length;++a){var o=r[a],s=o.src.find((function(t){return "truetype"===t.format}));s&&e.addFont(s.url,o.ref.name,o.ref.style);}return i.windowHeight=i.windowHeight||0,i.windowHeight=0==i.windowHeight?Math.max(this.prop.container.clientHeight,this.prop.container.scrollHeight,this.prop.container.offsetHeight):i.windowHeight,e.context2d.save(!0),t(this.prop.container,i)})).then((function(t){this.opt.jsPDF.context2d.restore(!0),(this.opt.html2canvas.onrendered||function(){})(t),this.prop.canvas=t,document.body.removeChild(this.prop.overlay);}))},s.prototype.toImg=function(){return this.thenList([function(){return this.prop.canvas||this.toCanvas()}]).then((function(){var t=this.prop.canvas.toDataURL("image/"+this.opt.image.type,this.opt.image.quality);this.prop.img=document.createElement("img"),this.prop.img.src=t;}))},s.prototype.toPdf=function(){return this.thenList([function(){return this.toContext2d()}]).then((function(){this.prop.pdf=this.prop.pdf||this.opt.jsPDF;}))},s.prototype.output=function(t,e,r){return "img"===(r=r||"pdf").toLowerCase()||"image"===r.toLowerCase()?this.outputImg(t,e):this.outputPdf(t,e)},s.prototype.outputPdf=function(t,e){return this.thenList([function(){return this.prop.pdf||this.toPdf()}]).then((function(){return this.prop.pdf.output(t,e)}))},s.prototype.outputImg=function(t){return this.thenList([function(){return this.prop.img||this.toImg()}]).then((function(){switch(t){case void 0:case"img":return this.prop.img;case"datauristring":case"dataurlstring":return this.prop.img.src;case"datauri":case"dataurl":return document.location.href=this.prop.img.src;default:throw 'Image output type "'+t+'" is not supported.'}}))},s.prototype.save=function(t){return this.thenList([function(){return this.prop.pdf||this.toPdf()}]).set(t?{filename:t}:null).then((function(){this.prop.pdf.save(this.opt.filename);}))},s.prototype.doCallback=function(){return this.thenList([function(){return this.prop.pdf||this.toPdf()}]).then((function(){this.prop.callback(this.prop.pdf);}))},s.prototype.set=function(t){if("object"!==a(t))return this;var e=Object.keys(t||{}).map((function(e){if(e in s.template.prop)return function(){this.prop[e]=t[e];};switch(e){case"margin":return this.setMargin.bind(this,t.margin);case"jsPDF":return function(){return this.opt.jsPDF=t.jsPDF,this.setPageSize()};case"pageSize":return this.setPageSize.bind(this,t.pageSize);default:return function(){this.opt[e]=t[e];}}}),this);return this.then((function(){return this.thenList(e)}))},s.prototype.get=function(t,e){return this.then((function(){var r=t in s.template.prop?this.prop[t]:this.opt[t];return e?e(r):r}))},s.prototype.setMargin=function(t){return this.then((function(){switch(a(t)){case"number":t=[t,t,t,t];case"array":if(2===t.length&&(t=[t[0],t[1],t[0],t[1]]),4===t.length)break;default:return this.error("Invalid margin array.")}this.opt.margin=t;})).then(this.setPageSize)},s.prototype.setPageSize=function(t){function e(t,e){return Math.floor(t*e/72*96)}return this.then((function(){(t=t||E.getPageSize(this.opt.jsPDF)).hasOwnProperty("inner")||(t.inner={width:t.width-this.opt.margin[1]-this.opt.margin[3],height:t.height-this.opt.margin[0]-this.opt.margin[2]},t.inner.px={width:e(t.inner.width,t.k),height:e(t.inner.height,t.k)},t.inner.ratio=t.inner.height/t.inner.width),this.prop.pageSize=t;}))},s.prototype.setProgress=function(t,e,r,n){return null!=t&&(this.progress.val=t),null!=e&&(this.progress.state=e),null!=r&&(this.progress.n=r),null!=n&&(this.progress.stack=n),this.progress.ratio=this.progress.val/this.progress.state,this},s.prototype.updateProgress=function(t,e,r,n){return this.setProgress(t?this.progress.val+t:null,e||null,r?this.progress.n+r:null,n?this.progress.stack.concat(n):null)},s.prototype.then=function(t,e){var r=this;return this.thenCore(t,e,(function(t,e){return r.updateProgress(null,null,1,[t]),Promise.prototype.then.call(this,(function(e){return r.updateProgress(null,t),e})).then(t,e).then((function(t){return r.updateProgress(1),t}))}))},s.prototype.thenCore=function(t,e,r){r=r||Promise.prototype.then;t&&(t=t.bind(this)),e&&(e=e.bind(this));var n=-1!==Promise.toString().indexOf("[native code]")&&"Promise"===Promise.name?this:s.convert(Object.assign({},this),Promise.prototype),i=r.call(n,t,e);return s.convert(i,this.__proto__)},s.prototype.thenExternal=function(t,e){return Promise.prototype.then.call(this,t,e)},s.prototype.thenList=function(t){var e=this;return t.forEach((function(t){e=e.thenCore(t);})),e},s.prototype.catch=function(t){t&&(t=t.bind(this));var e=Promise.prototype.catch.call(this,t);return s.convert(e,this)},s.prototype.catchExternal=function(t){return Promise.prototype.catch.call(this,t)},s.prototype.error=function(t){return this.then((function(){throw new Error(t)}))},s.prototype.using=s.prototype.set,s.prototype.saveAs=s.prototype.save,s.prototype.export=s.prototype.output,s.prototype.run=s.prototype.then,E.getPageSize=function(e,r,n){if("object"===t(e)){var i=e;e=i.orientation,r=i.unit||r,n=i.format||n;}r=r||"mm",n=n||"a4",e=(""+(e||"P")).toLowerCase();var a,o=(""+n).toLowerCase(),s={a0:[2383.94,3370.39],a1:[1683.78,2383.94],a2:[1190.55,1683.78],a3:[841.89,1190.55],a4:[595.28,841.89],a5:[419.53,595.28],a6:[297.64,419.53],a7:[209.76,297.64],a8:[147.4,209.76],a9:[104.88,147.4],a10:[73.7,104.88],b0:[2834.65,4008.19],b1:[2004.09,2834.65],b2:[1417.32,2004.09],b3:[1000.63,1417.32],b4:[708.66,1000.63],b5:[498.9,708.66],b6:[354.33,498.9],b7:[249.45,354.33],b8:[175.75,249.45],b9:[124.72,175.75],b10:[87.87,124.72],c0:[2599.37,3676.54],c1:[1836.85,2599.37],c2:[1298.27,1836.85],c3:[918.43,1298.27],c4:[649.13,918.43],c5:[459.21,649.13],c6:[323.15,459.21],c7:[229.61,323.15],c8:[161.57,229.61],c9:[113.39,161.57],c10:[79.37,113.39],dl:[311.81,623.62],letter:[612,792],"government-letter":[576,756],legal:[612,1008],"junior-legal":[576,360],ledger:[1224,792],tabloid:[792,1224],"credit-card":[153,243]};switch(r){case"pt":a=1;break;case"mm":a=72/25.4;break;case"cm":a=72/2.54;break;case"in":a=72;break;case"px":a=.75;break;case"pc":case"em":a=12;break;case"ex":a=6;break;default:throw "Invalid unit: "+r}var c,u=0,h=0;if(s.hasOwnProperty(o))u=s[o][1]/a,h=s[o][0]/a;else try{u=n[1],h=n[0];}catch(t){throw new Error("Invalid format: "+n)}if("p"===e||"portrait"===e)e="p",h>u&&(c=h,h=u,u=c);else {if("l"!==e&&"landscape"!==e)throw "Invalid orientation: "+e;e="l",u>h&&(c=h,h=u,u=c);}return {width:h,height:u,unit:r,k:a,orientation:e}},e.html=function(t,e){(e=e||{}).callback=e.callback||function(){},e.html2canvas=e.html2canvas||{},e.html2canvas.canvas=e.html2canvas.canvas||this.canvas,e.jsPDF=e.jsPDF||this,e.fontFaces=e.fontFaces?e.fontFaces.map(jt):null;var r=new s(e);return e.worker?r:r.from(t).doCallback()};}(E.API),E.API.addJS=function(t){return Ht=t,this.internal.events.subscribe("postPutResources",(function(){Ut=this.internal.newObject(),this.internal.out("<<"),this.internal.out("/Names [(EmbeddedJS) "+(Ut+1)+" 0 R]"),this.internal.out(">>"),this.internal.out("endobj"),zt=this.internal.newObject(),this.internal.out("<<"),this.internal.out("/S /JavaScript"),this.internal.out("/JS ("+Ht+")"),this.internal.out(">>"),this.internal.out("endobj");})),this.internal.events.subscribe("putCatalog",(function(){void 0!==Ut&&void 0!==zt&&this.internal.out("/Names <</JavaScript "+Ut+" 0 R>>");})),this},
+function(t){t.loadFile=function(t,e,r){return function(t,e,r){e=!1!==e,r="function"==typeof r?r:function(){};var n=void 0;try{n=function(t,e,r){var n=new XMLHttpRequest,i=0,a=function(t){var e=t.length,r=[],n=String.fromCharCode;for(i=0;i<e;i+=1)r.push(n(255&t.charCodeAt(i)));return r.join("")};if(n.open("GET",t,!e),n.overrideMimeType("text/plain; charset=x-user-defined"),!1===e&&(n.onload=function(){200===n.status?r(a(this.responseText)):r(void 0);}),n.send(null),e&&200===n.status)return a(n.responseText)}(t,e,r);}catch(t){}return n}(t,e,r)},t.loadImageFile=t.loadFile;}(E.API),function(e){function r(){return (n.html2canvas?Promise.resolve(n.html2canvas):import('./p-7afca6b4.js').then(function (n) { return n.h; })).catch((function(t){return Promise.reject(new Error("Could not load html2canvas: "+t))})).then((function(t){return t.default?t.default:t}))}function i(){return (n.DOMPurify?Promise.resolve(n.DOMPurify):import('./p-f674dc3e.js').then(function (n) { return n.p; })).catch((function(t){return Promise.reject(new Error("Could not load dompurify: "+t))})).then((function(t){return t.default?t.default:t}))}var a=function(e){var r=t(e);return "undefined"===r?"undefined":"string"===r||e instanceof String?"string":"number"===r||e instanceof Number?"number":"function"===r||e instanceof Function?"function":e&&e.constructor===Array?"array":e&&1===e.nodeType?"element":"object"===r?"object":"unknown"},o=function(t,e){var r=document.createElement(t);for(var n in e.className&&(r.className=e.className),e.innerHTML&&e.dompurify&&(r.innerHTML=e.dompurify.sanitize(e.innerHTML)),e.style)r.style[n]=e.style[n];return r},s=function t(e){var r=Object.assign(t.convert(Promise.resolve()),JSON.parse(JSON.stringify(t.template))),n=t.convert(Promise.resolve(),r);return n=(n=n.setProgress(1,t,1,[t])).set(e)};(s.prototype=Object.create(Promise.prototype)).constructor=s,s.convert=function(t,e){return t.__proto__=e||s.prototype,t},s.template={prop:{src:null,container:null,overlay:null,canvas:null,img:null,pdf:null,pageSize:null,callback:function(){}},progress:{val:0,state:null,n:0,stack:[]},opt:{filename:"file.pdf",margin:[0,0,0,0],enableLinks:!0,x:0,y:0,html2canvas:{},jsPDF:{},backgroundColor:"transparent"}},s.prototype.from=function(t,e){return this.then((function(){switch(e=e||function(t){switch(a(t)){case"string":return "string";case"element":return "canvas"===t.nodeName.toLowerCase()?"canvas":"element";default:return "unknown"}}(t)){case"string":return this.then(i).then((function(e){return this.set({src:o("div",{innerHTML:t,dompurify:e})})}));case"element":return this.set({src:t});case"canvas":return this.set({canvas:t});case"img":return this.set({img:t});default:return this.error("Unknown source type.")}}))},s.prototype.to=function(t){switch(t){case"container":return this.toContainer();case"canvas":return this.toCanvas();case"img":return this.toImg();case"pdf":return this.toPdf();default:return this.error("Invalid target.")}},s.prototype.toContainer=function(){return this.thenList([function(){return this.prop.src||this.error("Cannot duplicate - no source HTML.")},function(){return this.prop.pageSize||this.setPageSize()}]).then((function(){var t={position:"relative",display:"inline-block",width:("number"!=typeof this.opt.width||isNaN(this.opt.width)||"number"!=typeof this.opt.windowWidth||isNaN(this.opt.windowWidth)?Math.max(this.prop.src.clientWidth,this.prop.src.scrollWidth,this.prop.src.offsetWidth):this.opt.windowWidth)+"px",left:0,right:0,top:0,margin:"auto",backgroundColor:this.opt.backgroundColor},e=function t(e,r){for(var n=3===e.nodeType?document.createTextNode(e.nodeValue):e.cloneNode(!1),i=e.firstChild;i;i=i.nextSibling)!0!==r&&1===i.nodeType&&"SCRIPT"===i.nodeName||n.appendChild(t(i,r));return 1===e.nodeType&&("CANVAS"===e.nodeName?(n.width=e.width,n.height=e.height,n.getContext("2d").drawImage(e,0,0)):"TEXTAREA"!==e.nodeName&&"SELECT"!==e.nodeName||(n.value=e.value),n.addEventListener("load",(function(){n.scrollTop=e.scrollTop,n.scrollLeft=e.scrollLeft;}),!0)),n}(this.prop.src,this.opt.html2canvas.javascriptEnabled);"BODY"===e.tagName&&(t.height=Math.max(document.body.scrollHeight,document.body.offsetHeight,document.documentElement.clientHeight,document.documentElement.scrollHeight,document.documentElement.offsetHeight)+"px"),this.prop.overlay=o("div",{className:"html2pdf__overlay",style:{position:"fixed",overflow:"hidden",zIndex:1e3,left:"-100000px",right:0,bottom:0,top:0}}),this.prop.container=o("div",{className:"html2pdf__container",style:t}),this.prop.container.appendChild(e),this.prop.container.firstChild.appendChild(o("div",{style:{clear:"both",border:"0 none transparent",margin:0,padding:0,height:0}})),this.prop.container.style.float="none",this.prop.overlay.appendChild(this.prop.container),document.body.appendChild(this.prop.overlay),this.prop.container.firstChild.style.position="relative",this.prop.container.height=Math.max(this.prop.container.firstChild.clientHeight,this.prop.container.firstChild.scrollHeight,this.prop.container.firstChild.offsetHeight)+"px";}))},s.prototype.toCanvas=function(){var t=[function(){return document.body.contains(this.prop.container)||this.toContainer()}];return this.thenList(t).then(r).then((function(t){var e=Object.assign({},this.opt.html2canvas);return delete e.onrendered,t(this.prop.container,e)})).then((function(t){(this.opt.html2canvas.onrendered||function(){})(t),this.prop.canvas=t,document.body.removeChild(this.prop.overlay);}))},s.prototype.toContext2d=function(){var t=[function(){return document.body.contains(this.prop.container)||this.toContainer()}];return this.thenList(t).then(r).then((function(t){var e=this.opt.jsPDF,r=this.opt.fontFaces,n="number"!=typeof this.opt.width||isNaN(this.opt.width)||"number"!=typeof this.opt.windowWidth||isNaN(this.opt.windowWidth)?1:this.opt.width/this.opt.windowWidth,i=Object.assign({async:!0,allowTaint:!0,scale:n,scrollX:this.opt.scrollX||0,scrollY:this.opt.scrollY||0,backgroundColor:"#ffffff",imageTimeout:15e3,logging:!0,proxy:null,removeContainer:!0,foreignObjectRendering:!1,useCORS:!1},this.opt.html2canvas);if(delete i.onrendered,e.context2d.autoPaging=void 0===this.opt.autoPaging||this.opt.autoPaging,e.context2d.posX=this.opt.x,e.context2d.posY=this.opt.y,e.context2d.margin=this.opt.margin,e.context2d.fontFaces=r,r)for(var a=0;a<r.length;++a){var o=r[a],s=o.src.find((function(t){return "truetype"===t.format}));s&&e.addFont(s.url,o.ref.name,o.ref.style);}return i.windowHeight=i.windowHeight||0,i.windowHeight=0==i.windowHeight?Math.max(this.prop.container.clientHeight,this.prop.container.scrollHeight,this.prop.container.offsetHeight):i.windowHeight,e.context2d.save(!0),t(this.prop.container,i)})).then((function(t){this.opt.jsPDF.context2d.restore(!0),(this.opt.html2canvas.onrendered||function(){})(t),this.prop.canvas=t,document.body.removeChild(this.prop.overlay);}))},s.prototype.toImg=function(){return this.thenList([function(){return this.prop.canvas||this.toCanvas()}]).then((function(){var t=this.prop.canvas.toDataURL("image/"+this.opt.image.type,this.opt.image.quality);this.prop.img=document.createElement("img"),this.prop.img.src=t;}))},s.prototype.toPdf=function(){return this.thenList([function(){return this.toContext2d()}]).then((function(){this.prop.pdf=this.prop.pdf||this.opt.jsPDF;}))},s.prototype.output=function(t,e,r){return "img"===(r=r||"pdf").toLowerCase()||"image"===r.toLowerCase()?this.outputImg(t,e):this.outputPdf(t,e)},s.prototype.outputPdf=function(t,e){return this.thenList([function(){return this.prop.pdf||this.toPdf()}]).then((function(){return this.prop.pdf.output(t,e)}))},s.prototype.outputImg=function(t){return this.thenList([function(){return this.prop.img||this.toImg()}]).then((function(){switch(t){case void 0:case"img":return this.prop.img;case"datauristring":case"dataurlstring":return this.prop.img.src;case"datauri":case"dataurl":return document.location.href=this.prop.img.src;default:throw 'Image output type "'+t+'" is not supported.'}}))},s.prototype.save=function(t){return this.thenList([function(){return this.prop.pdf||this.toPdf()}]).set(t?{filename:t}:null).then((function(){this.prop.pdf.save(this.opt.filename);}))},s.prototype.doCallback=function(){return this.thenList([function(){return this.prop.pdf||this.toPdf()}]).then((function(){this.prop.callback(this.prop.pdf);}))},s.prototype.set=function(t){if("object"!==a(t))return this;var e=Object.keys(t||{}).map((function(e){if(e in s.template.prop)return function(){this.prop[e]=t[e];};switch(e){case"margin":return this.setMargin.bind(this,t.margin);case"jsPDF":return function(){return this.opt.jsPDF=t.jsPDF,this.setPageSize()};case"pageSize":return this.setPageSize.bind(this,t.pageSize);default:return function(){this.opt[e]=t[e];}}}),this);return this.then((function(){return this.thenList(e)}))},s.prototype.get=function(t,e){return this.then((function(){var r=t in s.template.prop?this.prop[t]:this.opt[t];return e?e(r):r}))},s.prototype.setMargin=function(t){return this.then((function(){switch(a(t)){case"number":t=[t,t,t,t];case"array":if(2===t.length&&(t=[t[0],t[1],t[0],t[1]]),4===t.length)break;default:return this.error("Invalid margin array.")}this.opt.margin=t;})).then(this.setPageSize)},s.prototype.setPageSize=function(t){function e(t,e){return Math.floor(t*e/72*96)}return this.then((function(){(t=t||E.getPageSize(this.opt.jsPDF)).hasOwnProperty("inner")||(t.inner={width:t.width-this.opt.margin[1]-this.opt.margin[3],height:t.height-this.opt.margin[0]-this.opt.margin[2]},t.inner.px={width:e(t.inner.width,t.k),height:e(t.inner.height,t.k)},t.inner.ratio=t.inner.height/t.inner.width),this.prop.pageSize=t;}))},s.prototype.setProgress=function(t,e,r,n){return null!=t&&(this.progress.val=t),null!=e&&(this.progress.state=e),null!=r&&(this.progress.n=r),null!=n&&(this.progress.stack=n),this.progress.ratio=this.progress.val/this.progress.state,this},s.prototype.updateProgress=function(t,e,r,n){return this.setProgress(t?this.progress.val+t:null,e||null,r?this.progress.n+r:null,n?this.progress.stack.concat(n):null)},s.prototype.then=function(t,e){var r=this;return this.thenCore(t,e,(function(t,e){return r.updateProgress(null,null,1,[t]),Promise.prototype.then.call(this,(function(e){return r.updateProgress(null,t),e})).then(t,e).then((function(t){return r.updateProgress(1),t}))}))},s.prototype.thenCore=function(t,e,r){r=r||Promise.prototype.then;t&&(t=t.bind(this)),e&&(e=e.bind(this));var n=-1!==Promise.toString().indexOf("[native code]")&&"Promise"===Promise.name?this:s.convert(Object.assign({},this),Promise.prototype),i=r.call(n,t,e);return s.convert(i,this.__proto__)},s.prototype.thenExternal=function(t,e){return Promise.prototype.then.call(this,t,e)},s.prototype.thenList=function(t){var e=this;return t.forEach((function(t){e=e.thenCore(t);})),e},s.prototype.catch=function(t){t&&(t=t.bind(this));var e=Promise.prototype.catch.call(this,t);return s.convert(e,this)},s.prototype.catchExternal=function(t){return Promise.prototype.catch.call(this,t)},s.prototype.error=function(t){return this.then((function(){throw new Error(t)}))},s.prototype.using=s.prototype.set,s.prototype.saveAs=s.prototype.save,s.prototype.export=s.prototype.output,s.prototype.run=s.prototype.then,E.getPageSize=function(e,r,n){if("object"===t(e)){var i=e;e=i.orientation,r=i.unit||r,n=i.format||n;}r=r||"mm",n=n||"a4",e=(""+(e||"P")).toLowerCase();var a,o=(""+n).toLowerCase(),s={a0:[2383.94,3370.39],a1:[1683.78,2383.94],a2:[1190.55,1683.78],a3:[841.89,1190.55],a4:[595.28,841.89],a5:[419.53,595.28],a6:[297.64,419.53],a7:[209.76,297.64],a8:[147.4,209.76],a9:[104.88,147.4],a10:[73.7,104.88],b0:[2834.65,4008.19],b1:[2004.09,2834.65],b2:[1417.32,2004.09],b3:[1000.63,1417.32],b4:[708.66,1000.63],b5:[498.9,708.66],b6:[354.33,498.9],b7:[249.45,354.33],b8:[175.75,249.45],b9:[124.72,175.75],b10:[87.87,124.72],c0:[2599.37,3676.54],c1:[1836.85,2599.37],c2:[1298.27,1836.85],c3:[918.43,1298.27],c4:[649.13,918.43],c5:[459.21,649.13],c6:[323.15,459.21],c7:[229.61,323.15],c8:[161.57,229.61],c9:[113.39,161.57],c10:[79.37,113.39],dl:[311.81,623.62],letter:[612,792],"government-letter":[576,756],legal:[612,1008],"junior-legal":[576,360],ledger:[1224,792],tabloid:[792,1224],"credit-card":[153,243]};switch(r){case"pt":a=1;break;case"mm":a=72/25.4;break;case"cm":a=72/2.54;break;case"in":a=72;break;case"px":a=.75;break;case"pc":case"em":a=12;break;case"ex":a=6;break;default:throw "Invalid unit: "+r}var c,u=0,h=0;if(s.hasOwnProperty(o))u=s[o][1]/a,h=s[o][0]/a;else try{u=n[1],h=n[0];}catch(t){throw new Error("Invalid format: "+n)}if("p"===e||"portrait"===e)e="p",h>u&&(c=h,h=u,u=c);else {if("l"!==e&&"landscape"!==e)throw "Invalid orientation: "+e;e="l",u>h&&(c=h,h=u,u=c);}return {width:h,height:u,unit:r,k:a,orientation:e}},e.html=function(t,e){(e=e||{}).callback=e.callback||function(){},e.html2canvas=e.html2canvas||{},e.html2canvas.canvas=e.html2canvas.canvas||this.canvas,e.jsPDF=e.jsPDF||this,e.fontFaces=e.fontFaces?e.fontFaces.map(jt):null;var r=new s(e);return e.worker?r:r.from(t).doCallback()};}(E.API),E.API.addJS=function(t){return Ht=t,this.internal.events.subscribe("postPutResources",(function(){Ut=this.internal.newObject(),this.internal.out("<<"),this.internal.out("/Names [(EmbeddedJS) "+(Ut+1)+" 0 R]"),this.internal.out(">>"),this.internal.out("endobj"),zt=this.internal.newObject(),this.internal.out("<<"),this.internal.out("/S /JavaScript"),this.internal.out("/JS ("+Ht+")"),this.internal.out(">>"),this.internal.out("endobj");})),this.internal.events.subscribe("putCatalog",(function(){void 0!==Ut&&void 0!==zt&&this.internal.out("/Names <</JavaScript "+Ut+" 0 R>>");})),this},
 /**
  * @license
  * Copyright (c) 2014 Steven Spungin (TwelveTone LLC)  steven@twelvetone.tv
@@ -1194,7 +1194,7 @@ function(t){var e=function(t){for(var e=t.length,r=new Uint8Array(e),n=0;n<e;n++
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  * ====================================================================
  */
-function(t){function e(){return (n.canvg?Promise.resolve(n.canvg):import('./index.es.js')).catch((function(t){return Promise.reject(new Error("Could not load canvg: "+t))})).then((function(t){return t.default?t.default:t}))}E.API.addSvgAsImage=function(t,r,n,i,o,s,c,u){if(isNaN(r)||isNaN(n))throw a.error("jsPDF.addSvgAsImage: Invalid coordinates",arguments),new Error("Invalid coordinates passed to jsPDF.addSvgAsImage");if(isNaN(i)||isNaN(o))throw a.error("jsPDF.addSvgAsImage: Invalid measurements",arguments),new Error("Invalid measurements (width and/or height) passed to jsPDF.addSvgAsImage");var h=document.createElement("canvas");h.width=i,h.height=o;var l=h.getContext("2d");l.fillStyle="#fff",l.fillRect(0,0,h.width,h.height);var f={ignoreMouse:!0,ignoreAnimation:!0,ignoreDimensions:!0},d=this;return e().then((function(e){return e.fromString(l,t,f)}),(function(){return Promise.reject(new Error("Could not load canvg."))})).then((function(t){return t.render(f)})).then((function(){d.addImage(h.toDataURL("image/jpeg",1),r,n,i,o,c,u);}))};}(),E.API.putTotalPages=function(t){var e,r=0;parseInt(this.internal.getFont().id.substr(1),10)<15?(e=new RegExp(t,"g"),r=this.internal.getNumberOfPages()):(e=new RegExp(this.pdfEscape16(t,this.internal.getFont()),"g"),r=this.pdfEscape16(this.internal.getNumberOfPages()+"",this.internal.getFont()));for(var n=1;n<=this.internal.getNumberOfPages();n++)for(var i=0;i<this.internal.pages[n].length;i++)this.internal.pages[n][i]=this.internal.pages[n][i].replace(e,r);return this},E.API.viewerPreferences=function(e,r){var n;e=e||{},r=r||!1;var i,a,o,s={HideToolbar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideMenubar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideWindowUI:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},FitWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},CenterWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},DisplayDocTitle:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.4},NonFullScreenPageMode:{defaultValue:"UseNone",value:"UseNone",type:"name",explicitSet:!1,valueSet:["UseNone","UseOutlines","UseThumbs","UseOC"],pdfVersion:1.3},Direction:{defaultValue:"L2R",value:"L2R",type:"name",explicitSet:!1,valueSet:["L2R","R2L"],pdfVersion:1.3},ViewArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},ViewClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintScaling:{defaultValue:"AppDefault",value:"AppDefault",type:"name",explicitSet:!1,valueSet:["AppDefault","None"],pdfVersion:1.6},Duplex:{defaultValue:"",value:"none",type:"name",explicitSet:!1,valueSet:["Simplex","DuplexFlipShortEdge","DuplexFlipLongEdge","none"],pdfVersion:1.7},PickTrayByPDFSize:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.7},PrintPageRange:{defaultValue:"",value:"",type:"array",explicitSet:!1,valueSet:null,pdfVersion:1.7},NumCopies:{defaultValue:1,value:1,type:"integer",explicitSet:!1,valueSet:null,pdfVersion:1.7}},c=Object.keys(s),u=[],h=0,l=0,f=0;function d(t,e){var r,n=!1;for(r=0;r<t.length;r+=1)t[r]===e&&(n=!0);return n}if(void 0===this.internal.viewerpreferences&&(this.internal.viewerpreferences={},this.internal.viewerpreferences.configuration=JSON.parse(JSON.stringify(s)),this.internal.viewerpreferences.isSubscribed=!1),n=this.internal.viewerpreferences.configuration,"reset"===e||!0===r){var p=c.length;for(f=0;f<p;f+=1)n[c[f]].value=n[c[f]].defaultValue,n[c[f]].explicitSet=!1;}if("object"===t(e))for(a in e)if(o=e[a],d(c,a)&&void 0!==o){if("boolean"===n[a].type&&"boolean"==typeof o)n[a].value=o;else if("name"===n[a].type&&d(n[a].valueSet,o))n[a].value=o;else if("integer"===n[a].type&&Number.isInteger(o))n[a].value=o;else if("array"===n[a].type){for(h=0;h<o.length;h+=1)if(i=!0,1===o[h].length&&"number"==typeof o[h][0])u.push(String(o[h]-1));else if(o[h].length>1){for(l=0;l<o[h].length;l+=1)"number"!=typeof o[h][l]&&(i=!1);!0===i&&u.push([o[h][0]-1,o[h][1]-1].join(" "));}n[a].value="["+u.join(" ")+"]";}else n[a].value=n[a].defaultValue;n[a].explicitSet=!0;}return !1===this.internal.viewerpreferences.isSubscribed&&(this.internal.events.subscribe("putCatalog",(function(){var t,e=[];for(t in n)!0===n[t].explicitSet&&("name"===n[t].type?e.push("/"+t+" /"+n[t].value):e.push("/"+t+" "+n[t].value));0!==e.length&&this.internal.write("/ViewerPreferences\n<<\n"+e.join("\n")+"\n>>");})),this.internal.viewerpreferences.isSubscribed=!0),this.internal.viewerpreferences.configuration=n,this},
+function(t){function e(){return (n.canvg?Promise.resolve(n.canvg):import('./p-7258c0ab.js')).catch((function(t){return Promise.reject(new Error("Could not load canvg: "+t))})).then((function(t){return t.default?t.default:t}))}E.API.addSvgAsImage=function(t,r,n,i,o,s,c,u){if(isNaN(r)||isNaN(n))throw a.error("jsPDF.addSvgAsImage: Invalid coordinates",arguments),new Error("Invalid coordinates passed to jsPDF.addSvgAsImage");if(isNaN(i)||isNaN(o))throw a.error("jsPDF.addSvgAsImage: Invalid measurements",arguments),new Error("Invalid measurements (width and/or height) passed to jsPDF.addSvgAsImage");var h=document.createElement("canvas");h.width=i,h.height=o;var l=h.getContext("2d");l.fillStyle="#fff",l.fillRect(0,0,h.width,h.height);var f={ignoreMouse:!0,ignoreAnimation:!0,ignoreDimensions:!0},d=this;return e().then((function(e){return e.fromString(l,t,f)}),(function(){return Promise.reject(new Error("Could not load canvg."))})).then((function(t){return t.render(f)})).then((function(){d.addImage(h.toDataURL("image/jpeg",1),r,n,i,o,c,u);}))};}(),E.API.putTotalPages=function(t){var e,r=0;parseInt(this.internal.getFont().id.substr(1),10)<15?(e=new RegExp(t,"g"),r=this.internal.getNumberOfPages()):(e=new RegExp(this.pdfEscape16(t,this.internal.getFont()),"g"),r=this.pdfEscape16(this.internal.getNumberOfPages()+"",this.internal.getFont()));for(var n=1;n<=this.internal.getNumberOfPages();n++)for(var i=0;i<this.internal.pages[n].length;i++)this.internal.pages[n][i]=this.internal.pages[n][i].replace(e,r);return this},E.API.viewerPreferences=function(e,r){var n;e=e||{},r=r||!1;var i,a,o,s={HideToolbar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideMenubar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideWindowUI:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},FitWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},CenterWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},DisplayDocTitle:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.4},NonFullScreenPageMode:{defaultValue:"UseNone",value:"UseNone",type:"name",explicitSet:!1,valueSet:["UseNone","UseOutlines","UseThumbs","UseOC"],pdfVersion:1.3},Direction:{defaultValue:"L2R",value:"L2R",type:"name",explicitSet:!1,valueSet:["L2R","R2L"],pdfVersion:1.3},ViewArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},ViewClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintScaling:{defaultValue:"AppDefault",value:"AppDefault",type:"name",explicitSet:!1,valueSet:["AppDefault","None"],pdfVersion:1.6},Duplex:{defaultValue:"",value:"none",type:"name",explicitSet:!1,valueSet:["Simplex","DuplexFlipShortEdge","DuplexFlipLongEdge","none"],pdfVersion:1.7},PickTrayByPDFSize:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.7},PrintPageRange:{defaultValue:"",value:"",type:"array",explicitSet:!1,valueSet:null,pdfVersion:1.7},NumCopies:{defaultValue:1,value:1,type:"integer",explicitSet:!1,valueSet:null,pdfVersion:1.7}},c=Object.keys(s),u=[],h=0,l=0,f=0;function d(t,e){var r,n=!1;for(r=0;r<t.length;r+=1)t[r]===e&&(n=!0);return n}if(void 0===this.internal.viewerpreferences&&(this.internal.viewerpreferences={},this.internal.viewerpreferences.configuration=JSON.parse(JSON.stringify(s)),this.internal.viewerpreferences.isSubscribed=!1),n=this.internal.viewerpreferences.configuration,"reset"===e||!0===r){var p=c.length;for(f=0;f<p;f+=1)n[c[f]].value=n[c[f]].defaultValue,n[c[f]].explicitSet=!1;}if("object"===t(e))for(a in e)if(o=e[a],d(c,a)&&void 0!==o){if("boolean"===n[a].type&&"boolean"==typeof o)n[a].value=o;else if("name"===n[a].type&&d(n[a].valueSet,o))n[a].value=o;else if("integer"===n[a].type&&Number.isInteger(o))n[a].value=o;else if("array"===n[a].type){for(h=0;h<o.length;h+=1)if(i=!0,1===o[h].length&&"number"==typeof o[h][0])u.push(String(o[h]-1));else if(o[h].length>1){for(l=0;l<o[h].length;l+=1)"number"!=typeof o[h][l]&&(i=!1);!0===i&&u.push([o[h][0]-1,o[h][1]-1].join(" "));}n[a].value="["+u.join(" ")+"]";}else n[a].value=n[a].defaultValue;n[a].explicitSet=!0;}return !1===this.internal.viewerpreferences.isSubscribed&&(this.internal.events.subscribe("putCatalog",(function(){var t,e=[];for(t in n)!0===n[t].explicitSet&&("name"===n[t].type?e.push("/"+t+" /"+n[t].value):e.push("/"+t+" "+n[t].value));0!==e.length&&this.internal.write("/ViewerPreferences\n<<\n"+e.join("\n")+"\n>>");})),this.internal.viewerpreferences.isSubscribed=!0),this.internal.viewerpreferences.configuration=n,this},
 /** ====================================================================
  * @license
  * jsPDF XMP metadata plugin
@@ -1565,25 +1565,73 @@ class PopupUtils {
     }
 }
 
-const cardManagerCss = ":host{display:block !important}.display-flex{display:flex}.display-none{display:none}.w-100{width:100%}.padding-bottom-1{padding-bottom:1rem}.padding-1{padding:1rem}.position-relative{position:relative}.focus-margin{margin:1px 1px 0px 1px}.overflow-auto{overflow:auto}.height-full{height:100%}.position-static{position:static !important}.z-index-500{z-index:500 !important}card-manager{display:block}.padding-1-2{padding:0.5rem}.display-none{display:none !important}.display-flex{display:flex}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.feature-node{position:relative !important}.feature-node .esri-features__footer{display:none !important}.button-container{justify-content:center;align-items:center}.top-border{border-top:1px solid var(--calcite-color-border-1)}.width-100{width:100%}.esri-features__container{padding:0.5rem !important;background-color:var(--calcite-color-foreground-1) !important;height:100% !important}.overflow-hidden{overflow:hidden}.height-40{height:40px}.end-border{border-inline-end:1px solid var(--calcite-color-border-1)}.font-bold{font-weight:bold}.visibility-hidden{visibility:hidden;height:0px}.padding-inline-start-1{padding-inline-start:1rem}.border-width-0{border-width:0px}.pagination-action{position:relative;left:3px}.pagination-count{color:var(--calcite-color-brand);border-bottom:1px solid var(--calcite-color-brand);font-weight:bold}.padding-bottom-1{padding-bottom:1rem}.font-bold{font-weight:var(--calcite-font-weight-bold)}.font-500{font-weight:var(--calcite-font-weight-medium)}.font-italic{font-style:italic}#feature-form{padding-top:0px}.padding-sides-bottom-1{padding:0 1rem 1rem 1rem}.position-relative{position:relative}.esri-editor__prompt--danger{position:relative !important;width:100% !important;background-color:var(--calcite-color-foreground-1) !important}.esri-feature__content-node{background-color:var(--calcite-color-foreground-1) !important}.esri-editor__panel-toolbar{display:none !important}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.esri-editor__panel-content{padding-block:10px !important}";
-const CardManagerStyle0 = cardManagerCss;
+const crowdsourceManagerCss = ":host{display:block;--calcite-label-margin-bottom:0px;--solutions-theme-foreground-color:var(--calcite-color-foreground-1)}.padding-1-2{padding:0.5rem}.display-flex{display:flex}.width-full{width:100%}.width-1-2{position:relative;width:50%}.width-1-3{position:relative;width:33.33%}.width-2-3{position:relative;width:66.66%}.width-0{width:0}.height-full{height:100%}.height-1-2{position:relative;height:50%}.height-0{height:0}.toggle-node{width:51px;height:51px}.overflow-hidden{overflow:hidden}.flex-column{flex-direction:column}.border{border:1px solid var(--calcite-color-border-3)}.border-bottom{border-bottom:1px solid var(--calcite-color-border-3)}.border-right{border-right:2px solid var(--calcite-color-border-3)}.border-sides{border-left:1px solid var(--calcite-color-border-3);border-right:1px solid var(--calcite-color-border-3)}.position-relative{position:relative}.position-absolute{position:absolute}.position-sticky{position:sticky}.height-50{height:50%}.top-51{top:51px}.adjusted-height-50{height:calc(50% - 25px)}.adjusted-height-100{height:calc(100% - 50px)}.adjusted-height-100-51{height:calc(100% - 51px)}.display-none{display:none !important}.adjusted-height-50_25{height:calc(50% + 25px)}.position-absolute-53{position:absolute;top:53px}.display-grid{display:grid}.height-50-px{height:50px}.padding-inline-start-75{padding-inline-start:0.75rem}.align-items-center{align-items:center}.esri-floor-filter__close-levels-button{width:40px !important;height:40px !important}.esri-floor-filter__level-button{width:40px !important;height:40px !important}.esri-floor-filter__browse-button{width:40px !important;height:40px !important}.position-absolute-50{position:absolute;top:50px;bottom:0px;left:0px;right:0px}.position-absolute-0{position:absolute;top:0px;bottom:0px;left:0px;right:0px}.visibility-hidden{visibility:hidden;height:0px}.position-fixed{position:fixed}.border-width-0{border-width:0px}.border-bottom-width-0{border-bottom-width:0px}.floating-container{position:fixed;width:100px;height:10px;bottom:0;right:0;margin:100px 0px}.floating-container .floating-button{box-shadow:0 10px 25px rgb(92 93 94 / 60%);transform:translatey(5px);transition:all 0.3s}.z-index-0{z-index:0 !important}.display-flex{display:flex}.display-none{display:none}.w-100{width:100%}.padding-bottom-1{padding-bottom:1rem}.padding-1{padding:1rem}.position-relative{position:relative}.focus-margin{margin:1px 1px 0px 1px}.overflow-auto{overflow:auto}.height-full{height:100%}.position-static{position:static !important}.z-index-500{z-index:500 !important}card-manager{display:block}.padding-1-2{padding:0.5rem}.display-none{display:none !important}.display-flex{display:flex}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.s-500{width:500px;height:500px}.feature-node{position:relative !important}.feature-node .esri-features__footer{display:none !important}.button-container{justify-content:center;align-items:center}.top-border{border-top:1px solid var(--calcite-color-border-1)}.width-100{width:100%}.esri-features__container{padding:0.5rem !important;background-color:var(--calcite-color-foreground-1) !important;height:100% !important}.overflow-hidden{overflow:hidden}.height-40{height:40px}.end-border{border-inline-end:1px solid var(--calcite-color-border-1)}.font-bold{font-weight:bold}.visibility-hidden{visibility:hidden;height:0px}.padding-inline-start-1{padding-inline-start:1rem}.border-width-0{border-width:0px}.pagination-action{position:relative;left:3px}.pagination-count{color:var(--calcite-color-brand);border-bottom:1px solid var(--calcite-color-brand);font-weight:bold}.padding-bottom-1{padding-bottom:1rem}.font-bold{font-weight:var(--calcite-font-weight-bold)}.font-500{font-weight:var(--calcite-font-weight-medium)}.font-italic{font-style:italic}#feature-form{padding-top:0px}.padding-sides-bottom-1{padding:0 1rem 1rem 1rem}.position-relative{position:relative}.esri-editor__prompt--danger{position:relative !important;width:100% !important;background-color:var(--calcite-color-foreground-1) !important}.esri-feature__content-node{background-color:var(--calcite-color-foreground-1) !important}.esri-editor__panel-toolbar{display:none !important}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.esri-editor__panel-content{padding-block:10px !important}";
+const CrowdsourceManagerStyle0 = crowdsourceManagerCss;
 
-const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends HTMLElement {
-    constructor() {
-        super();
-        this.__registerHost();
+const CrowdsourceManager = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.showIntroductionWindow = createEvent(this, "showIntroductionWindow", 7);
+        this.showCoverPage = createEvent(this, "showCoverPage", 7);
         this.createWorkFlowStarted = createEvent(this, "createWorkFlowStarted", 7);
         this.backFromCreateWorkFlow = createEvent(this, "backFromCreateWorkFlow", 7);
         this.featureOrRecordSubmitted = createEvent(this, "featureOrRecordSubmitted", 7);
-        this.popupClosed = createEvent(this, "popupClosed", 7);
         this.selectionChanged = createEvent(this, "selectionChanged", 7);
+        this.appLayout = undefined;
+        this.appProxies = undefined;
+        this.basemapConfig = undefined;
+        this.coverPageEnabled = undefined;
         this.customInfoText = undefined;
+        this.defaultAppLayout = undefined;
+        this.defaultCenter = "";
+        this.defaultGlobalId = "";
+        this.defaultLayer = "";
+        this.defaultLevel = "";
+        this.defaultOid = "";
+        this.defaultWebmap = "";
+        this.introductionWindowEnabled = false;
+        this.enableAutoRefresh = false;
+        this.enableBasemap = true;
+        this.enableColumnReorder = true;
+        this.enableCSV = true;
+        this.enableFloorFilter = true;
+        this.enableFullscreen = true;
+        this.enableHome = true;
+        this.enableLegend = true;
+        this.enableSearch = true;
+        this.enableShare = false;
+        this.enableZoom = true;
+        this.locale = undefined;
+        this.mapInfos = [];
+        this.onlyShowUpdatableLayers = true;
+        this.popupHeaderColor = undefined;
+        this.popupHeaderHoverColor = undefined;
+        this.popupHeaderHoverTextColor = undefined;
+        this.popupHeaderTextColor = undefined;
+        this.searchConfiguration = undefined;
+        this.shareIncludeEmbed = undefined;
+        this.shareIncludeSocial = undefined;
+        this.showNewestFirst = true;
+        this.theme = "light";
+        this.zoomAndScrollToSelected = false;
+        this.zoomToScale = undefined;
+        this._enableCreateFeatures = true;
+        this._hideFooter = false;
+        this._hideTable = false;
+        this._isMobile = false;
+        this._isPortraitMobile = false;
+        this._translations = undefined;
+        this._layer = undefined;
+        this._layoutMode = ELayoutMode.GRID;
+        this._mapInfo = undefined;
+        this._mapView = undefined;
+        this._panelOpen = true;
+        this._numSelected = 0;
+        this._filterOpen = false;
+        this._showInformationHeader = true;
+        this._layerIds = undefined;
         this.enableEditGeometry = false;
         this.isMobile = undefined;
-        this.layer = undefined;
-        this.locale = undefined;
-        this.mapView = undefined;
-        this.zoomAndScrollToSelected = undefined;
         this.selectedFeaturesIds = undefined;
         this.enableCreateFeatures = true;
         this.selectingFeatureFromMap = undefined;
@@ -1602,39 +1650,9 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
         this._mobileTitle = "";
         this._showListView = false;
         this.isLoading = false;
+        this.selectedIds = [];
     }
-    get el() { return this; }
-    _isFeatureCreated = false;
-    createWorkFlowStarted;
-    backFromCreateWorkFlow;
-    featureOrRecordSubmitted;
-    async featureSelectionChange(evt) {
-        console.log("featureSelectionChange");
-        if (this._showCreateFeatureComponent && !this._isFeatureCreated) {
-            void this._backFromCreateFeature();
-        }
-        const ids = evt.detail;
-        this._graphics = await this._getFeaturesByIds(ids);
-    }
-    async layerSelectionChange(evt) {
-        if (this._showCreateFeatureComponent) {
-            void this._backFromCreateFeature();
-        }
-        const id = evt.detail[0];
-        this.layer = await getLayerOrTable(this.mapView, id);
-        this._showListView = false;
-        if (this._features?.viewModel) {
-            this._features.viewModel.featureMenuOpen = false;
-            this._features.close();
-        }
-    }
-    async componentWillLoad() {
-        await this._initModules();
-        if (this.selectedFeaturesIds?.length > 0) {
-            this._graphics = await this._getFeaturesByIds(this.selectedFeaturesIds);
-        }
-        this._popupUtils = new PopupUtils();
-    }
+    get el() { return getElement(this); }
     async _initModules() {
         const [Features, reactiveUtils, Editor] = await loadModules([
             "esri/widgets/Features",
@@ -1645,18 +1663,245 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
         this.reactiveUtils = reactiveUtils;
         this.Editor = Editor;
     }
+    _defaultAppLayoutHonored = false;
+    _defaultCenterHonored = false;
+    _defaultLevelHonored = false;
+    _mapChange;
+    _resizeObserver;
+    _shouldSetMapView = false;
+    _layerExpressions;
+    _filterList;
+    _mapCard;
+    _isMapViewOnLoad = false;
+    appLayoutWatchHandler(newAppLayout, oldAppLayout) {
+        if (newAppLayout !== oldAppLayout) {
+            this._setActiveLayout(newAppLayout);
+            // update the layer if table selected while switching to map view
+            if (this.appLayout === "mapView" && this._layer?.isTable) {
+                void this._mapCard.updateLayer();
+            }
+            if (this._isMapViewOnLoad) {
+                this._isMapViewOnLoad = false;
+            }
+        }
+    }
+    enableZoomWatchHandler() {
+        this._initMapZoom();
+    }
+    async localeWatchHandler() {
+        // to support url param and language switcher
+        this.el.lang = this.locale;
+        await this._getTranslations();
+    }
+    showIntroductionWindow;
+    showCoverPage;
+    async popupClosed() {
+        if (this._isPortraitMobile) {
+            this.showHideMapPopupAndTable(false);
+        }
+    }
+    async layoutChanged(evt) {
+        this._layoutMode = evt.detail;
+    }
+    async mapChanged(evt) {
+        this._mapChange = evt.detail;
+        await this._mapChange.mapView.when(async () => {
+            await this._setMapView();
+        });
+    }
+    _isFeatureCreated = false;
+    createWorkFlowStarted;
+    backFromCreateWorkFlow;
+    featureOrRecordSubmitted;
+    async featureSelectionChange(ids) {
+        console.log("featureSelectionChange");
+        if (this._showCreateFeatureComponent && !this._isFeatureCreated) {
+            void this._backFromCreateFeature();
+        }
+        this._graphics = await this._getFeaturesByIds(ids);
+        this._numSelected = ids?.length;
+    }
+    async layerSelectionChange(evt) {
+        if (this._showCreateFeatureComponent) {
+            void this._backFromCreateFeature();
+        }
+        const id = evt.detail[0];
+        this._layer = await getLayerOrTable(this._mapView, id);
+        this._showListView = false;
+        if (this._features?.viewModel) {
+            this._features.viewModel.featureMenuOpen = false;
+            this._features.close();
+        }
+    }
+    async idsFound(evt) {
+        this._layerIds = evt.detail.layerIds;
+    }
+    async componentWillLoad() {
+        await this._getTranslations();
+        await this._initModules();
+        this._resizeObserver = new ResizeObserver(() => this._onResize());
+        if (this.selectedFeaturesIds?.length > 0) {
+            this._graphics = await this._getFeaturesByIds(this.selectedFeaturesIds);
+        }
+        this._popupUtils = new PopupUtils();
+    }
     render() {
-        console.log(`this._showSubmitBtn: ${this._showSubmitBtn}`);
+        // only avoid border when we have a header color that is not white
+        const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
+        return (h$1(Host, { key: 'e41a9b8d03e31ec1db16002c9d0316b0b673e25c' }, h$1("calcite-shell", { key: '4262711e9f13ed737658dadbcf64a970c7eba532', class: "position-relative height-full width-full" }, h$1("calcite-panel", { key: 'ccf1262f1c5c49bb843415b2e21d73de8465397d', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter())));
+    }
+    async componentDidRender() {
+        if (this._shouldSetMapView) {
+            this._shouldSetMapView = false;
+            if (this._mapChange) {
+                await this._setMapView();
+            }
+        }
+    }
+    async componentDidLoad() {
+        this._resizeObserver.observe(this.el);
+        if (!this._defaultAppLayoutHonored && this.defaultAppLayout) {
+            this._defaultAppLayoutHonored = true;
+            this.appLayout = this.defaultAppLayout;
+        }
+        else if (!this.appLayout) {
+            this.appLayout = 'splitView';
+        }
+        this._isMapViewOnLoad = this.appLayout === 'mapView';
+        this._setActiveLayout(this.appLayout);
+        if (this._graphics?.length > 0) {
+            await this.setGraphics();
+        }
+    }
+    _getFooter() {
+        const hasSelectedFeatures = this._numSelected > 0;
+        return this._isPortraitMobile && hasSelectedFeatures && !this._hideFooter ? (h$1("div", { class: `width-100`, slot: "footer" }, h$1("div", { class: "display-flex padding-1-2" }, h$1("calcite-button", { appearance: "solid", id: "solutions-show", onClick: () => this.showHideMapPopupAndTable(true), width: "full" }, this._translations.view.replace("{{n}}", this._numSelected.toString()))))) : undefined;
+    }
+    _setActiveLayout(appLayout) {
+        //When going to splitView layout the panel should be open
+        if (appLayout === 'splitView' && !this._panelOpen) {
+            this._toggleLayout();
+        }
+        //Move the map node based on the selected layout
+        //for mapView layout show map in full view and or all other layout show in the card view
+        //for tableView the map will be hidden using css
+        if (appLayout === 'mapView') {
+            this._showMapInFullView();
+        }
+        else {
+            this._showMapInCardView();
+        }
+    }
+    _getDividerIcon(layoutMode, panelOpen) {
+        let icon = "";
+        switch (layoutMode) {
+            case ELayoutMode.HORIZONTAL:
+                icon = (panelOpen ? "chevrons-up" : "chevrons-down");
+                break;
+            case ELayoutMode.VERTICAL:
+                icon = (panelOpen ? "chevrons-left" : "chevrons-right");
+                break;
+            case ELayoutMode.GRID:
+                icon = (panelOpen ? "chevrons-left" : "chevrons-right");
+                break;
+        }
+        return icon;
+    }
+    _getMapSizeClass(layoutMode, panelOpen, hideTable) {
+        let sizeClass = "";
+        switch (layoutMode) {
+            case ELayoutMode.HORIZONTAL:
+                sizeClass = `${panelOpen && !hideTable ? "height-1-2 display-grid" : panelOpen && hideTable ? "height-full" : "height-0"} width-full position-relative`;
+                break;
+            case ELayoutMode.GRID:
+                sizeClass = `height-full position-relative ${panelOpen ? "width-1-3" : "width-0"}`;
+                break;
+            case ELayoutMode.VERTICAL:
+                sizeClass = `height-full position-relative ${panelOpen ? "width-1-2" : "width-0"}`;
+                break;
+        }
+        return sizeClass;
+    }
+    _getTableSizeClass(layoutMode, panelOpen) {
+        let sizeClass = "";
+        switch (layoutMode) {
+            case ELayoutMode.HORIZONTAL:
+                sizeClass = `${panelOpen ? "height-1-2" : "height-full"} width-full display-flex flex-column`;
+                break;
+            case ELayoutMode.GRID:
+                sizeClass = `${panelOpen ? "width-2-3" : "width-full"} height-full display-flex`;
+                break;
+            case ELayoutMode.VERTICAL:
+                sizeClass = `${panelOpen ? "width-1-2" : "width-full"} height-full display-flex`;
+                break;
+        }
+        return sizeClass;
+    }
+    _getBody(layoutMode, panelOpen, hideTable) {
+        console.log("getBody");
+        const contentClass = layoutMode === ELayoutMode.HORIZONTAL ? "" : "display-flex";
+        const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
+        return (h$1("calcite-panel", { class: "width-full height-full position-absolute" }, h$1("div", { class: `width-full height-full overflow-hidden ${contentClass}` }, this._getMapAndCard(layoutMode, panelOpen, hideTable), this._getTable(layoutMode, panelOpen, hideTable)), this.coverPageEnabled &&
+            h$1("div", { class: "floating-container", onClick: this.coverPageButtonClick.bind(this) }, h$1("calcite-button", { appearance: "solid", class: `floating-button ${themeClass}`, "icon-start": "content-minimal", kind: "neutral", label: "", round: true, scale: "l", "split-child": "primary", width: "auto" })), this.introductionWindowEnabled &&
+            h$1("div", { class: "floating-container", onClick: this.infoButtonClick.bind(this) }, h$1("calcite-button", { appearance: "solid", class: `floating-button ${themeClass}`, "icon-start": "information-letter", kind: "neutral", label: "", round: true, scale: "l", "split-child": "primary", width: "auto" }))));
+    }
+    infoButtonClick() {
+        this.showIntroductionWindow.emit();
+    }
+    coverPageButtonClick() {
+        this.showCoverPage.emit();
+    }
+    _getMapAndCard(layoutMode, panelOpen, hideTable) {
+        const mapSizeClass = this._getMapSizeClass(layoutMode, panelOpen, hideTable);
+        const borderRight = !this._isPortraitMobile && this._isMobile ? "border-right" : "";
+        return (h$1("div", { class: `${mapSizeClass} overflow-hidden ${borderRight}` }, this._getMapNode(panelOpen), this._getPopupExpandNode()));
+    }
+    _getMapNode(panelOpen) {
+        const isMapLayout = this.appLayout === 'mapView';
+        const isTableLayout = this.appLayout === 'tableView';
+        const mapContainerClass = (isMapLayout || isTableLayout) ? "position-absolute-0" : this._layoutMode === ELayoutMode.HORIZONTAL && (!this._isPortraitMobile || panelOpen) ? "" : "adjusted-height-50";
+        const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
+        return (h$1("div", { class: `${mapContainerClass} overflow-hidden`, id: "card-mapView" }, h$1("map-card", { appProxies: this.appProxies, class: "width-full", defaultLayerId: hasMapAndLayer ? this.defaultLayer : "", defaultWebmapId: this.defaultWebmap, hidden: !this._isPortraitMobile && isTableLayout, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._mapCard = el, selectedFeaturesIds: this?.selectedIds, selectedLayer: this._layer })));
+    }
+    _getPopupExpandNode() {
+        const popupNodeClass = this._isMobile ? "height-full" : "height-full position-relative z-index-0";
+        const headerClass = this._isPortraitMobile && this._showInformationHeader ? "display-none height-0" : "";
+        const headerTheme = this.popupHeaderColor ? "" : !this._isPortraitMobile ? "calcite-mode-dark" : "calcite-mode-light";
+        const containerClass = this._isPortraitMobile && this._hideTable ? "position-absolute-0 width-full height-full" : this._isPortraitMobile ? "display-none height-0" : "";
+        const tableViewClass = this.mapInfos?.length > 1 && this.appLayout === "tableView" ? "position-relative top-51" : "";
+        // position-sticky added to avoid an issue where this dialog would overlap the delete message modal in some small screens
+        return (h$1("div", { class: `${headerTheme} ${popupNodeClass} ${containerClass} ${tableViewClass} position-sticky`, style: {
+                '--calcite-color-foreground-1': this.popupHeaderColor, /* background color that will be displayed on the popup header */
+                '--calcite-color-foreground-2': this.popupHeaderHoverColor, /* background color that will be displayed on button when hovered */
+                '--calcite-color-text-3': this.popupHeaderTextColor, /* font color that will be displayed on button */
+                '--calcite-color-text-2': this.popupHeaderTextColor, /* font color that will be displayed on popup header text*/
+            } }, h$1("calcite-panel", null, (!this._isPortraitMobile && this._showInformationHeader) || (this._numSelected > 0 && !this._isPortraitMobile) ? (h$1("div", { class: `display-flex align-items-center ${headerClass}`, slot: "header-content" }, h$1("calcite-icon", { icon: "information", scale: "s" }), h$1("div", { class: "padding-inline-start-75" }, this._translations.information))) : h$1("div", null), this._getCardNode())));
+    }
+    _getCardNode() {
+        console.log("_getCardNode");
+        const isMapLayout = this.appLayout === 'mapView';
+        const isTableLayout = this.appLayout === 'tableView';
+        const cardManagerHeight = isTableLayout && this.mapInfos?.length > 1 ? "adjusted-height-100-51" : isMapLayout || isTableLayout ? "height-full" : (this._numSelected > 0 && !this._isMobile) ? "height-50" : !this._showInformationHeader ? "adjusted-height-50_25" : !this._isPortraitMobile ? "height-50" : "height-full";
+        const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
         const featureNodeClass = this.isLoading || this._editRecordOpen ? "visibility-hidden" : "position-absolute";
         const editButtonClass = (!this.isLoading && this._editRecordOpen) || this._showListView ? "display-none" : "";
         const nextBackDisabled = this._features?.features?.length < 2;
         const nextBackClass = "";
         const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
-        return (h$1(Host, { key: '6680c75a1aec5b94a31dba109ee78dff098ca8ac' }, h$1("div", { key: 'afa6cbb49bd95d54332b7baf79a81facb198fe87', class: "overflow-auto height-full" }, h$1("calcite-shell", { key: '583a8746d5e2bf7ca08600cf11d673a8bf441e9e', class: "position-relative " + featuresClass }, h$1("div", { key: '9c783a52b7d4ed8f8fc69afc8757dbd402ca90df', class: "position-static z-index-500" }, h$1("calcite-shell", { key: '06eb682f871494c84f09a5faa199bfd88456e7ad', style: { position: this.position } }, h$1("div", { key: '6b493552465e06d0ec2808b911f8db4142ca8f82', class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h$1("div", { key: '4fddfabd5beb53965c5c931d089fb5fb8712b348', class: `${editButtonClass} width-100`, slot: "footer" }, h$1("div", { key: 'ffb0cd896672f373f4384711dd1f111f215a137f', class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { key: '67f463bba8e1f29c6fe3586960bb9e630682b96d', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, "EDIT")), this.paginationEnabled && !nextBackDisabled && h$1("div", { key: '458b24b5cc27546552e9048a629eb4abb45331ba', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("div", { key: '7477c976135d07fb70ba9bbfc0707a535bf0f4d8', class: "position-absolute", style: { 'width': "500", "height": "500", "margin-left": "100px" } }, h$1("div", { key: '4e07822df6b77fe6568dd73ad99280e51cf68b68', class: "position-absolute" }, h$1("div", { key: '72b45208aadb49e22ca300375bf131d83658f931', class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el })))))))));
+        return (h$1("div", { class: `width-50 height-full ${themeClass}` }, h$1("div", { class: `${cardManagerHeight} width-full` }, h$1("div", { class: "overflow-auto height-full" }, h$1("calcite-shell", { class: "position-relative " + featuresClass }, h$1("div", { class: "position-static z-index-500 s-500" }, h$1("calcite-shell", { style: { position: this.position } }, h$1("div", { class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h$1("div", { class: `${editButtonClass} width-100`, slot: "footer" }, h$1("div", { class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, "EDIT")), this.paginationEnabled && !nextBackDisabled && h$1("div", { class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("div", { class: "position-absolute", style: { 'width': "500", "height": "500", "margin-left": "100px" } }, h$1("div", { class: "position-absolute" }, h$1("div", { class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el }))))))))));
+    }
+    _getTable(layoutMode, panelOpen, hideTable) {
+        const isMapLayout = this.appLayout === 'mapView';
+        const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
+        const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
+        const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen);
+        const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
+        const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
+        return (h$1("calcite-shell", { class: `${tableSizeClass} border-bottom` }, !this._isMobile ? (h$1("calcite-action-bar", { class: "border-sides", expandDisabled: true, layout: toggleLayout, slot: toggleSlot }, this.getActions(layoutMode, panelOpen))) : undefined, h$1("div", { class: `width-full height-full position-relative z-index-0 ${tableClass}` }), h$1("div", { class: mapClass, id: "full-map-view" })));
     }
     async _getFeaturesByIds(ids) {
         // only query if we have some ids...query with no ids will result in all features being returned
-        const featureSet = ids.length > 0 ? await queryFeaturesByID(ids, this.layer, [], true, this.mapView.spatialReference) : [];
+        const featureSet = ids.length > 0 ? await queryFeaturesByID(ids, this._layer, [], true, this._mapView?.spatialReference) : [];
         // https://github.com/Esri/solutions-components/issues/365
         return featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
     }
@@ -1688,12 +1933,12 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
     async openWatchHandler(v) {
         console.log("openWatchHandler");
         if (v && this._graphics?.length > 0 && this.graphicIndex > -1) {
-            if (this.mapView && this._graphics && this._graphics.length > 0 && this._graphics[0]) {
+            if (this._mapView && this._graphics && this._graphics.length > 0 && this._graphics[0]) {
                 if (this._editor) {
                     this._editor.destroy();
                 }
                 const container = document.createElement("div");
-                const layers = await getAllLayers(this.mapView);
+                const layers = await getAllLayers(this._mapView);
                 const layerInfos = layers.map(layer => {
                     return {
                         layer,
@@ -1702,7 +1947,7 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
                 });
                 this._editor = new this.Editor({
                     allowedWorkflows: "update",
-                    view: this.mapView,
+                    view: this._mapView,
                     layerInfos,
                     visibleElements: {
                         snappingControls: false
@@ -1727,7 +1972,7 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
         if (this._graphics.length > 0) {
             this._layer = this._graphics[0]?.layer;
             this._editEnabled = this._layer.editingEnabled && this._layer.capabilities.operations.supportsUpdate;
-            this._mobileTitle = await this._popupUtils.getPopupTitle(this._graphics[0], this.mapView.map);
+            this._mobileTitle = await this._popupUtils.getPopupTitle(this._graphics[0], this._mapView.map);
             this._features.open({
                 features: this._graphics
             });
@@ -1738,10 +1983,10 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
         }
     }
     async _initFeaturesWidget() {
-        return await this.mapView?.when(() => {
+        return await this._mapView?.when(() => {
             if (!this._features) {
                 this._features = new this.Features({
-                    view: this.mapView,
+                    view: this._mapView,
                     container: this._featuresNodeId,
                     visibleElements: {
                         actionBar: false,
@@ -1757,7 +2002,7 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
                 });
             }
             else {
-                this._features.view = this.mapView;
+                this._features.view = this._mapView;
                 this._features.visibleElements.actionBar = false;
                 this._features.visibleElements.closeButton = false;
                 this._features.visibleElements.heading = true;
@@ -1769,7 +2014,6 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
         if (this._editEnabled) {
             this._editRecordOpen = true;
             this.open = true;
-            void this.openWatchHandler(true);
         }
         else {
             this._alertOpen = true;
@@ -1778,7 +2022,6 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
     Features;
     _editEnabled = true;
     _features;
-    _layer;
     _popupUtils;
     _featuresNodeId = 'features-node' + new Date().getMilliseconds().toString();
     reactiveUtils;
@@ -1791,66 +2034,126 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
     async mapViewWatchHandler() {
         return await this._initFeaturesWidget();
     }
-    popupClosed;
     selectionChanged;
     async closeEdit() {
         this._editRecordOpen = false;
     }
-    async componentDidLoad() {
-        if (this._graphics?.length > 0) {
-            await this.setGraphics();
+    getActions(layoutMode, panelOpen) {
+        const icon = this._getDividerIcon(layoutMode, panelOpen);
+        const tooltip = panelOpen ? this._translations.close : this._translations.open;
+        const id = "toggle-layout";
+        return (h$1(Fragment, null, h$1("calcite-action", { active: this.appLayout === 'splitView', class: "toggle-node", icon: "browser", id: "browser-action", onClick: () => { this.appLayout = "splitView"; }, text: "" }), h$1("calcite-tooltip", { placement: "right", "reference-element": "browser-action" }, h$1("span", null, this._translations.splitView)), h$1("calcite-action", { active: this.appLayout === 'tableView', class: "toggle-node", icon: "dock-left", id: "dock-left-action", onClick: () => { this.appLayout = "tableView"; }, text: "" }), h$1("calcite-tooltip", { placement: "right", "reference-element": "dock-left-action" }, h$1("span", null, this._translations.tableView)), h$1("calcite-action", { active: this.appLayout === 'mapView', class: "toggle-node", disabled: this._layerIds?.length === 0, icon: "browser-map", id: "browser-map-action", onClick: () => { this.appLayout = "mapView"; }, text: "" }), h$1("calcite-tooltip", { placement: "right", "reference-element": "browser-map-action" }, h$1("span", null, this._translations.mapView)), h$1("calcite-action", { class: "toggle-node", icon: icon, id: id, onClick: () => this._toggleLayout(), slot: "actions-end", text: "" }), h$1("calcite-tooltip", { placement: "bottom", "reference-element": id }, h$1("span", null, tooltip))));
+    }
+    _initLayerExpressions() {
+        const layerExpressions = this._mapInfo?.filterConfig?.layerExpressions;
+        this._layerExpressions = layerExpressions ? layerExpressions.filter((exp) => exp.id === this._layer?.id) : [];
+        this._filterList.layerExpressions = this._layerExpressions;
+        this._layerExpressions.filter(lyrExp => {
+            return lyrExp.expressions.filter(exp => exp.active).length > 0;
+        }).length > 0;
+    }
+    _onResize() {
+        const isMobile = this.el.offsetWidth < 1024;
+        const forceOpen = !this._isMobile && isMobile;
+        this._isMobile = isMobile;
+        if (forceOpen) {
+            this._panelOpen = true;
+        }
+        if (this._isMobile) {
+            this.showHideMapPopupAndTable(!this._isMobile);
+            this._isPortraitMobile = !!window.matchMedia("(orientation: portrait)").matches;
+            this.appLayout = "splitView";
+        }
+        else {
+            this._isPortraitMobile = false;
+        }
+        this._layoutMode = this._isPortraitMobile ? ELayoutMode.HORIZONTAL : ELayoutMode.GRID;
+    }
+    _toggleLayout() {
+        this._panelOpen = !this._panelOpen;
+    }
+    _showMapInCardView() {
+        if (this.appLayout !== "mapView") {
+            const fullMapView = document.getElementById('full-map-view')?.childNodes[0];
+            const splitMapClass = document.getElementById('card-mapView');
+            if (fullMapView) {
+                splitMapClass.appendChild(fullMapView);
+            }
         }
     }
-    static get watchers() { return {
-        "open": ["openWatchHandler"],
-        "_graphics": ["_graphicsWatchHandler"],
-        "mapView": ["mapViewWatchHandler"]
-    }; }
-    static get style() { return CardManagerStyle0; }
-}, [0, "card-manager", {
-        "customInfoText": [1, "custom-info-text"],
-        "enableEditGeometry": [4, "enable-edit-geometry"],
-        "isMobile": [4, "is-mobile"],
-        "layer": [1040],
-        "locale": [1],
-        "mapView": [16],
-        "zoomAndScrollToSelected": [4, "zoom-and-scroll-to-selected"],
-        "selectedFeaturesIds": [16],
-        "enableCreateFeatures": [4, "enable-create-features"],
-        "selectingFeatureFromMap": [4, "selecting-feature-from-map"],
-        "open": [1028],
-        "graphicIndex": [2, "graphic-index"],
-        "allowEditing": [4, "allow-editing"],
-        "highlightEnabled": [4, "highlight-enabled"],
-        "paginationEnabled": [4, "pagination-enabled"],
-        "position": [1],
-        "isLoading": [4, "is-loading"],
-        "_cardLoading": [32],
-        "_graphics": [32],
-        "_showCreateFeatureComponent": [32],
-        "_showSubmitBtn": [32],
-        "_alertOpen": [32],
-        "_editRecordOpen": [32],
-        "_mobileTitle": [32],
-        "_showListView": [32]
-    }, [[8, "featureSelectionChange", "featureSelectionChange"], [8, "layerSelectionChange", "layerSelectionChange"], [8, "closeEdit", "closeEdit"]], {
-        "open": ["openWatchHandler"],
-        "_graphics": ["_graphicsWatchHandler"],
-        "mapView": ["mapViewWatchHandler"]
-    }]);
-function defineCustomElement() {
-    if (typeof customElements === "undefined") {
-        return;
+    _showMapInFullView() {
+        const splitMap = document.getElementById('card-mapView')?.childNodes[0];
+        const fullMapViewClass = document.getElementById('full-map-view');
+        if (splitMap) {
+            fullMapViewClass.appendChild(splitMap);
+        }
     }
-    const components = ["card-manager"];
-    components.forEach(tagName => { switch (tagName) {
-        case "card-manager":
-            if (!customElements.get(tagName)) {
-                customElements.define(tagName, CardManager);
+    showHideMapPopupAndTable(show) {
+        this._hideTable = show;
+        this._hideFooter = show;
+    }
+    _getMapInfo(id) {
+        let mapInfo;
+        this.mapInfos.some(mi => {
+            if (mi.id === id) {
+                mapInfo = mi;
+                return true;
             }
-            break;
-    } });
-}
-defineCustomElement();
+        });
+        return { ...mapInfo };
+    }
+    async _setMapView() {
+        this._mapInfo = this._getMapInfo(this._mapChange.id);
+        this._enableCreateFeatures = this._mapInfo.enableCreateFeatures;
+        this._mapView = this._mapChange.mapView;
+        this._initMapZoom();
+        this._mapView.popupEnabled = true;
+        const center = !this.defaultCenter || this._defaultCenterHonored ?
+            undefined : this.defaultCenter?.split(";").map(v => parseFloat(v));
+        const zoom = !this.defaultLevel || this._defaultLevelHonored ?
+            undefined : parseInt(this.defaultLevel, 10);
+        if (center && zoom) {
+            await this._mapView.goTo({
+                center,
+                zoom
+            });
+            this._defaultCenterHonored = true;
+            this._defaultLevelHonored = true;
+        }
+        await this._mapView.when(() => {
+            this.reactiveUtils.watch(() => this._mapView.popup?.visible, (open) => {
+                setTimeout(() => {
+                    this.selectedIds = open ? [this._mapView.popup.selectedFeature?.getObjectId()] : [];
+                    void this.featureSelectionChange(this.selectedIds);
+                }, 500);
+            });
+        });
+    }
+    _initMapZoom() {
+        if (!this.enableZoom) {
+            this._mapView.ui.remove("zoom");
+        }
+        else if (this.enableZoom) {
+            this._mapView.ui.add({
+                component: "zoom",
+                position: "top-left",
+                index: 0
+            });
+        }
+    }
+    async _getTranslations() {
+        const messages = await getLocaleComponentStrings(this.el);
+        this._translations = messages[0];
+    }
+    static get watchers() { return {
+        "appLayout": ["appLayoutWatchHandler"],
+        "enableZoom": ["enableZoomWatchHandler"],
+        "locale": ["localeWatchHandler"],
+        "open": ["openWatchHandler"],
+        "_graphics": ["_graphicsWatchHandler"],
+        "_mapView": ["mapViewWatchHandler"]
+    }; }
+};
+CrowdsourceManager.style = CrowdsourceManagerStyle0;
 
-export { CardManager as C, _typeof as _, defineCustomElement as d };
+export { CrowdsourceManager as C, _typeof as _ };

@@ -6,18 +6,13 @@ declare module "preact/src/jsx" {
   namespace JSXInternal {
     interface IntrinsicElements {
       
-      "card-manager": Omit<JSX.SolutionsCardManager, "onCreateWorkFlowStarted" | "onBackFromCreateWorkFlow" | "onFeatureOrRecordSubmitted" | "onPopupClosed" | "onSelectionChanged"> & JSXInternal.HTMLAttributes<HTMLSolutionsCardManagerElement> & {
+      "crowdsource-manager": Omit<JSX.SolutionsCrowdsourceManager, "onShowIntroductionWindow" | "onShowCoverPage" | "onCreateWorkFlowStarted" | "onBackFromCreateWorkFlow" | "onFeatureOrRecordSubmitted" | "onSelectionChanged"> & JSXInternal.HTMLAttributes<HTMLSolutionsCrowdsourceManagerElement> & {
+        "onshowIntroductionWindow"?: (event: CustomEvent<any>) => void;
+        "onshowCoverPage"?: (event: CustomEvent<any>) => void;
         "oncreateWorkFlowStarted"?: (event: CustomEvent<any>) => void;
         "onbackFromCreateWorkFlow"?: (event: CustomEvent<any>) => void;
         "onfeatureOrRecordSubmitted"?: (event: CustomEvent<any>) => void;
-        "onpopupClosed"?: (event: CustomEvent<any>) => void;
         "onselectionChanged"?: (event: CustomEvent<any>) => void;
-      }
-
-      "crowdsource-manager": Omit<JSX.SolutionsCrowdsourceManager, "onShowIntroductionWindow" | "onShowCoverPage" | "onFeatureSelectionChange"> & JSXInternal.HTMLAttributes<HTMLSolutionsCrowdsourceManagerElement> & {
-        "onshowIntroductionWindow"?: (event: CustomEvent<any>) => void;
-        "onshowCoverPage"?: (event: CustomEvent<any>) => void;
-        "onfeatureSelectionChange"?: (event: CustomEvent<any>) => void;
       }
 
       "instant-apps-app-guide": JSX.SolutionsInstantAppsAppGuide & JSXInternal.HTMLAttributes<HTMLSolutionsInstantAppsAppGuideElement>

@@ -8,8 +8,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index$1 = require('./index-7cbf3c88.js');
-const locale = require('./locale-2b1fa581.js');
-const mapViewUtils = require('./mapViewUtils-8abce493.js');
+const mapViewUtils = require('./mapViewUtils-6315f00f.js');
 const index = require('./index-10cc7ec8.js');
 require('./esri-loader-fce6a9cb.js');
 
@@ -132,7 +131,7 @@ const MapLayerPicker = class {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (index$1.h(index$1.Host, { key: '37cae305bb31b90e719c939cf783b451a5a00e4b' }, index$1.h("div", { key: 'ba76788e5cd2347b807df75e93759c10008fc02b', class: "map-layer-picker-container", style: style }, index$1.h("div", { key: 'b74819d66881cd7d7639f623ed5bf631d73b5dc2', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (index$1.h(index$1.Host, { key: 'ea93a5c377c06d156f6d1b3d194cc49f7592019f' }, index$1.h("div", { key: 'fce5fd0d674cefbc1c19a3005de97825b7535b46', class: "map-layer-picker-container", style: style }, index$1.h("div", { key: 'cbcb1110323bd5d302e4a50b61f17c23c551e3d7', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
@@ -361,7 +360,7 @@ const MapLayerPicker = class {
      * @protected
      */
     async _getTranslations() {
-        const messages = await locale.getLocaleComponentStrings(this.el);
+        const messages = await mapViewUtils.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
     static get watchers() { return {
@@ -422,7 +421,7 @@ const MapPicker = class {
         await this._getTranslations();
     }
     render() {
-        return (index$1.h(index$1.Host, { key: 'e96c707061c2b4bf0f54da0e4c32914c70aa8e84' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
+        return (index$1.h(index$1.Host, { key: 'e1302caee861d21cd8c760a5b181c4365091f40e' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
     }
     async componentDidLoad() {
         const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;
@@ -453,7 +452,7 @@ const MapPicker = class {
         this._mapListExpanded = !this._mapListExpanded;
     }
     async _getTranslations() {
-        const messages = await locale.getLocaleComponentStrings(this.el);
+        const messages = await mapViewUtils.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
     static get watchers() { return {

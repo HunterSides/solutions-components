@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, h, Host } from '@stencil/core/internal/client';
-import { l as loadModules } from './loadModules2.js';
+import { l as loadModules } from './loadModules.js';
 
 const instantAppsControlPanelCss = ":host{display:block}";
 const InstantAppsControlPanelStyle0 = instantAppsControlPanelCss;

@@ -6,9 +6,9 @@
 'use strict';
 
 const esriLoader = require('./esri-loader-fce6a9cb.js');
-const cardManager_mapCard_entry = require('./card-manager.map-card-2d0996fc.js');
+const crowdsourceManager_entry = require('./crowdsource-manager-a00d3265.js');
 require('./index-7cbf3c88.js');
-require('./mapViewUtils-8abce493.js');
+require('./mapViewUtils-6315f00f.js');
 require('./loadModules-f89914cc.js');
 require('./index-f052f656.js');
 
@@ -3365,7 +3365,7 @@ var toPropertyKey$1 = {exports: {}};
 var toPrimitive = {exports: {}};
 
 (function (module) {
-var _typeof = cardManager_mapCard_entry._typeof.exports["default"];
+var _typeof = crowdsourceManager_entry._typeof.exports["default"];
 function toPrimitive(t, r) {
   if ("object" != _typeof(t) || !t) return t;
   var e = t[Symbol.toPrimitive];
@@ -3380,7 +3380,7 @@ module.exports = toPrimitive, module.exports.__esModule = true, module.exports["
 }(toPrimitive));
 
 (function (module) {
-var _typeof = cardManager_mapCard_entry._typeof.exports["default"];
+var _typeof = crowdsourceManager_entry._typeof.exports["default"];
 var toPrimitive$1 = toPrimitive.exports;
 function toPropertyKey(t) {
   var i = toPrimitive$1(t, "string");

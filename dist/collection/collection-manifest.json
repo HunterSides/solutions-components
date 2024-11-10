@@ -1,6 +1,5 @@
 {
   "entries": [
-    "components/card-manager/card-manager.js",
     "components/crowdsource-manager/crowdsource-manager.js",
     "components/map-card/map-card.js",
     "components/map-layer-picker/map-layer-picker.js",

@@ -5,7 +5,7 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host, Fragment } from '@stencil/core/internal/client';
 import { i as initExternalCKEditorStyles, g as getMessages, a as generateUIData, s as store, E as EIcons, b as getLocales, l as languageTranslatorState, c as getUIDataKeys, u as updateLastSave } from './utils.js';
-import { l as loadModules } from './loadModules2.js';
+import { l as loadModules } from './loadModules.js';
 import { c as getComponentClosestLanguage } from './locale2.js';
 import { d as defineCustomElement$3 } from './instant-apps-ckeditor-wrapper2.js';
 import { d as defineCustomElement$2 } from './instant-apps-language-translator-item2.js';
