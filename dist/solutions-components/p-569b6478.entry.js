@@ -128,7 +128,7 @@ const MapLayerPicker = class {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: '41728519cd08e43a0fea5cb6011065f459a6e8bd' }, h("div", { key: 'fffad5c516f7fcfcd97bc25702398b0c760c98d0', class: "map-layer-picker-container", style: style }, h("div", { key: 'ce8984f8edb3070a9b06067d3acdcb28414811d1', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: '37cae305bb31b90e719c939cf783b451a5a00e4b' }, h("div", { key: 'ba76788e5cd2347b807df75e93759c10008fc02b', class: "map-layer-picker-container", style: style }, h("div", { key: 'b74819d66881cd7d7639f623ed5bf631d73b5dc2', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
@@ -418,7 +418,7 @@ const MapPicker = class {
         await this._getTranslations();
     }
     render() {
-        return (h(Host, { key: 'b71d32c41ef5b7accb24658dda7ac3478219e933' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
+        return (h(Host, { key: 'e96c707061c2b4bf0f54da0e4c32914c70aa8e84' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
     }
     async componentDidLoad() {
         const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;

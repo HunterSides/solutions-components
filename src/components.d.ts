@@ -9,13 +9,20 @@ import { AppLayout, IBasemapConfig, ILayerAndTableIds, IMapChange, IMapInfo, ISe
 export { AppLayout, IBasemapConfig, ILayerAndTableIds, IMapChange, IMapInfo, ISearchConfiguration, theme } from "./utils/interfaces";
 export namespace Components {
     interface CardManager {
+        "allowEditing"?: boolean;
         "customInfoText": string;
         "enableCreateFeatures": boolean;
         "enableEditGeometry": boolean;
+        "graphicIndex": number;
+        "highlightEnabled"?: boolean;
+        "isLoading": boolean;
         "isMobile": boolean;
         "layer": __esri.FeatureLayer;
         "locale": string;
         "mapView": __esri.MapView;
+        "open": boolean;
+        "paginationEnabled"?: boolean;
+        "position"?: string;
         "selectedFeaturesIds": number[];
         "selectingFeatureFromMap": boolean;
         "zoomAndScrollToSelected": boolean;
@@ -59,17 +66,6 @@ export namespace Components {
         "theme": theme;
         "zoomAndScrollToSelected": boolean;
         "zoomToScale": number;
-    }
-    interface InfoCard {
-        "allowEditing"?: boolean;
-        "graphicIndex": number;
-        "graphics": __esri.Graphic[];
-        "highlightEnabled"?: boolean;
-        "isLoading": boolean;
-        "mapView": __esri.MapView;
-        "open": boolean;
-        "paginationEnabled"?: boolean;
-        "position"?: string;
     }
     interface MapCard {
         "appProxies": any;
@@ -122,10 +118,6 @@ export interface CrowdsourceManagerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrowdsourceManagerElement;
 }
-export interface InfoCardCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLInfoCardElement;
-}
 export interface MapCardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLMapCardElement;
@@ -143,6 +135,8 @@ declare global {
         "createWorkFlowStarted": void;
         "backFromCreateWorkFlow": void;
         "featureOrRecordSubmitted": void;
+        "popupClosed": void;
+        "selectionChanged": { selectedFeature: __esri.Graphic[], selectedFeatureIndex: number };
     }
     interface HTMLCardManagerElement extends Components.CardManager, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCardManagerElementEventMap>(type: K, listener: (this: HTMLCardManagerElement, ev: CardManagerCustomEvent<HTMLCardManagerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -176,24 +170,6 @@ declare global {
     var HTMLCrowdsourceManagerElement: {
         prototype: HTMLCrowdsourceManagerElement;
         new (): HTMLCrowdsourceManagerElement;
-    };
-    interface HTMLInfoCardElementEventMap {
-        "popupClosed": void;
-        "selectionChanged": { selectedFeature: __esri.Graphic[], selectedFeatureIndex: number };
-    }
-    interface HTMLInfoCardElement extends Components.InfoCard, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLInfoCardElementEventMap>(type: K, listener: (this: HTMLInfoCardElement, ev: InfoCardCustomEvent<HTMLInfoCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLInfoCardElementEventMap>(type: K, listener: (this: HTMLInfoCardElement, ev: InfoCardCustomEvent<HTMLInfoCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLInfoCardElement: {
-        prototype: HTMLInfoCardElement;
-        new (): HTMLInfoCardElement;
     };
     interface HTMLMapCardElementEventMap {
         "mapChanged": IMapChange;
@@ -252,7 +228,6 @@ declare global {
     interface HTMLElementTagNameMap {
         "card-manager": HTMLCardManagerElement;
         "crowdsource-manager": HTMLCrowdsourceManagerElement;
-        "info-card": HTMLInfoCardElement;
         "map-card": HTMLMapCardElement;
         "map-layer-picker": HTMLMapLayerPickerElement;
         "map-picker": HTMLMapPickerElement;
@@ -260,9 +235,13 @@ declare global {
 }
 declare namespace LocalJSX {
     interface CardManager {
+        "allowEditing"?: boolean;
         "customInfoText"?: string;
         "enableCreateFeatures"?: boolean;
         "enableEditGeometry"?: boolean;
+        "graphicIndex"?: number;
+        "highlightEnabled"?: boolean;
+        "isLoading"?: boolean;
         "isMobile"?: boolean;
         "layer"?: __esri.FeatureLayer;
         "locale"?: string;
@@ -270,6 +249,11 @@ declare namespace LocalJSX {
         "onBackFromCreateWorkFlow"?: (event: CardManagerCustomEvent<void>) => void;
         "onCreateWorkFlowStarted"?: (event: CardManagerCustomEvent<void>) => void;
         "onFeatureOrRecordSubmitted"?: (event: CardManagerCustomEvent<void>) => void;
+        "onPopupClosed"?: (event: CardManagerCustomEvent<void>) => void;
+        "onSelectionChanged"?: (event: CardManagerCustomEvent<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>) => void;
+        "open"?: boolean;
+        "paginationEnabled"?: boolean;
+        "position"?: string;
         "selectedFeaturesIds"?: number[];
         "selectingFeatureFromMap"?: boolean;
         "zoomAndScrollToSelected"?: boolean;
@@ -317,19 +301,6 @@ declare namespace LocalJSX {
         "zoomAndScrollToSelected"?: boolean;
         "zoomToScale"?: number;
     }
-    interface InfoCard {
-        "allowEditing"?: boolean;
-        "graphicIndex"?: number;
-        "graphics"?: __esri.Graphic[];
-        "highlightEnabled"?: boolean;
-        "isLoading"?: boolean;
-        "mapView"?: __esri.MapView;
-        "onPopupClosed"?: (event: InfoCardCustomEvent<void>) => void;
-        "onSelectionChanged"?: (event: InfoCardCustomEvent<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>) => void;
-        "open"?: boolean;
-        "paginationEnabled"?: boolean;
-        "position"?: string;
-    }
     interface MapCard {
         "appProxies"?: any;
         "defaultLayerId"?: string;
@@ -376,7 +347,6 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "card-manager": CardManager;
         "crowdsource-manager": CrowdsourceManager;
-        "info-card": InfoCard;
         "map-card": MapCard;
         "map-layer-picker": MapLayerPicker;
         "map-picker": MapPicker;
@@ -388,7 +358,6 @@ declare module "@stencil/core" {
         interface IntrinsicElements {
             "card-manager": LocalJSX.CardManager & JSXBase.HTMLAttributes<HTMLCardManagerElement>;
             "crowdsource-manager": LocalJSX.CrowdsourceManager & JSXBase.HTMLAttributes<HTMLCrowdsourceManagerElement>;
-            "info-card": LocalJSX.InfoCard & JSXBase.HTMLAttributes<HTMLInfoCardElement>;
             "map-card": LocalJSX.MapCard & JSXBase.HTMLAttributes<HTMLMapCardElement>;
             "map-layer-picker": LocalJSX.MapLayerPicker & JSXBase.HTMLAttributes<HTMLMapLayerPickerElement>;
             "map-picker": LocalJSX.MapPicker & JSXBase.HTMLAttributes<HTMLMapPickerElement>;

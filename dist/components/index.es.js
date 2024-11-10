@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { c as commonjsGlobal, g as getDefaultExportFromCjs } from './esri-loader.js';
-import { _ as _typeof$1 } from './info-card2.js';
+import { _ as _typeof$1 } from './card-manager2.js';
 
 var check = function (it) {
   return it && it.Math == Math && it;

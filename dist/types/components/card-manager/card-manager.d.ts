@@ -1,4 +1,5 @@
 import { EventEmitter } from "../../stencil-public-runtime";
+import { IPopupUtils } from "../../utils/interfaces";
 export declare class CardManager {
     el: HTMLCardManagerElement;
     customInfoText: string;
@@ -22,9 +23,45 @@ export declare class CardManager {
     featureSelectionChange(evt: CustomEvent): Promise<void>;
     layerSelectionChange(evt: CustomEvent): Promise<void>;
     componentWillLoad(): Promise<void>;
+    protected _initModules(): Promise<void>;
     render(): any;
     protected _getFeaturesByIds(ids: number[]): Promise<__esri.Graphic[]>;
     protected _createFeatureBtnClicked(): void;
     protected _backFromCreateFeature(): Promise<void>;
     protected _featureCreated(): void;
+    protected _closeEdit(): Promise<void>;
+    open: boolean;
+    graphicIndex: number;
+    protected Editor: typeof import("esri/widgets/Editor");
+    protected _editor: __esri.Editor;
+    protected _editContainer: HTMLDivElement;
+    openWatchHandler(v: boolean): Promise<void>;
+    protected setGraphics(): Promise<void>;
+    protected _initFeaturesWidget(): Promise<void>;
+    protected _openEditRecord(): void;
+    allowEditing?: boolean;
+    highlightEnabled?: boolean;
+    paginationEnabled?: boolean;
+    position?: string;
+    _alertOpen: boolean;
+    _editRecordOpen: boolean;
+    _mobileTitle: string;
+    _showListView: boolean;
+    isLoading: boolean;
+    protected Features: typeof import("esri/widgets/Features");
+    protected _editEnabled: boolean;
+    protected _features: __esri.Features;
+    protected _layer: __esri.FeatureLayer;
+    protected _popupUtils: IPopupUtils;
+    protected _featuresNodeId: string;
+    protected reactiveUtils: typeof import("esri/core/reactiveUtils");
+    _graphicsWatchHandler(): Promise<void>;
+    mapViewWatchHandler(): Promise<void>;
+    popupClosed: EventEmitter<void>;
+    selectionChanged: EventEmitter<{
+        selectedFeature: __esri.Graphic[];
+        selectedFeatureIndex: number;
+    }>;
+    closeEdit(): Promise<void>;
+    componentDidLoad(): Promise<void>;
 }

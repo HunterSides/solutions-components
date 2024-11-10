@@ -6,21 +6,18 @@ declare module "preact/src/jsx" {
   namespace JSXInternal {
     interface IntrinsicElements {
       
-      "card-manager": Omit<JSX.SolutionsCardManager, "onCreateWorkFlowStarted" | "onBackFromCreateWorkFlow" | "onFeatureOrRecordSubmitted"> & JSXInternal.HTMLAttributes<HTMLSolutionsCardManagerElement> & {
+      "card-manager": Omit<JSX.SolutionsCardManager, "onCreateWorkFlowStarted" | "onBackFromCreateWorkFlow" | "onFeatureOrRecordSubmitted" | "onPopupClosed" | "onSelectionChanged"> & JSXInternal.HTMLAttributes<HTMLSolutionsCardManagerElement> & {
         "oncreateWorkFlowStarted"?: (event: CustomEvent<any>) => void;
         "onbackFromCreateWorkFlow"?: (event: CustomEvent<any>) => void;
         "onfeatureOrRecordSubmitted"?: (event: CustomEvent<any>) => void;
+        "onpopupClosed"?: (event: CustomEvent<any>) => void;
+        "onselectionChanged"?: (event: CustomEvent<any>) => void;
       }
 
       "crowdsource-manager": Omit<JSX.SolutionsCrowdsourceManager, "onShowIntroductionWindow" | "onShowCoverPage" | "onFeatureSelectionChange"> & JSXInternal.HTMLAttributes<HTMLSolutionsCrowdsourceManagerElement> & {
         "onshowIntroductionWindow"?: (event: CustomEvent<any>) => void;
         "onshowCoverPage"?: (event: CustomEvent<any>) => void;
         "onfeatureSelectionChange"?: (event: CustomEvent<any>) => void;
-      }
-
-      "info-card": Omit<JSX.SolutionsInfoCard, "onPopupClosed" | "onSelectionChanged"> & JSXInternal.HTMLAttributes<HTMLSolutionsInfoCardElement> & {
-        "onpopupClosed"?: (event: CustomEvent<any>) => void;
-        "onselectionChanged"?: (event: CustomEvent<any>) => void;
       }
 
       "instant-apps-app-guide": JSX.SolutionsInstantAppsAppGuide & JSXInternal.HTMLAttributes<HTMLSolutionsInstantAppsAppGuideElement>

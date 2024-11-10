@@ -7,8 +7,7 @@ import { proxyCustomElement, HTMLElement, createEvent, h, Host, Fragment } from 
 import { g as getLocaleComponentStrings } from './locale.js';
 import { E as ELayoutMode, g as getLayerOrTable } from './mapViewUtils.js';
 import { l as loadModules } from './loadModules.js';
-import { d as defineCustomElement$6 } from './card-manager2.js';
-import { d as defineCustomElement$5 } from './info-card2.js';
+import { d as defineCustomElement$5 } from './card-manager2.js';
 import { d as defineCustomElement$4 } from './map-card2.js';
 import { d as defineCustomElement$3 } from './map-layer-picker2.js';
 import { d as defineCustomElement$2 } from './map-picker2.js';
@@ -158,7 +157,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h(Host, { key: 'aa318a24e39cd2d176fe2912288f9efe3eef574c' }, h("calcite-shell", { key: '690324658ee08681bef91d30a06ed0248260d9c7', class: "position-relative height-full width-full" }, h("calcite-panel", { key: '1233e2bcf8ee55ba1b0064bf6fd2a4d09b8bfae3', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter())));
+        return (h(Host, { key: 'e2df2f8b775303406973d4e9e6c0f21eae302981' }, h("calcite-shell", { key: '8b3606833a440f3d7c30fe2e40e71d8b3949487b', class: "position-relative height-full width-full" }, h("calcite-panel", { key: '817f52ff4fcb9370fa838dc86b16729ea6495f4e', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter())));
     }
     async componentDidRender() {
         if (this._shouldSetMapView) {
@@ -484,7 +483,7 @@ function defineCustomElement$1() {
     if (typeof customElements === "undefined") {
         return;
     }
-    const components = ["crowdsource-manager", "card-manager", "info-card", "map-card", "map-layer-picker", "map-picker"];
+    const components = ["crowdsource-manager", "card-manager", "map-card", "map-layer-picker", "map-picker"];
     components.forEach(tagName => { switch (tagName) {
         case "crowdsource-manager":
             if (!customElements.get(tagName)) {
@@ -492,11 +491,6 @@ function defineCustomElement$1() {
             }
             break;
         case "card-manager":
-            if (!customElements.get(tagName)) {
-                defineCustomElement$6();
-            }
-            break;
-        case "info-card":
             if (!customElements.get(tagName)) {
                 defineCustomElement$5();
             }
