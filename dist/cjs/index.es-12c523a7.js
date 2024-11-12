@@ -5,8 +5,8 @@
  */
 'use strict';
 
-const crowdsourceManager_entry = require('./crowdsource-manager-0876f10d.js');
-require('./index-5715eb76.js');
+const crowdsourceManager_entry = require('./crowdsource-manager-d6c5c240.js');
+require('./index-c1991adb.js');
 
 var check = function (it) {
   return it && it.Math == Math && it;

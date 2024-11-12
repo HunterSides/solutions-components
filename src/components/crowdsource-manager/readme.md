@@ -7,25 +7,15 @@
 
 ## Properties
 
-| Property                 | Attribute                    | Description | Type                                      | Default     |
-| ------------------------ | ---------------------------- | ----------- | ----------------------------------------- | ----------- |
-| `appLayout`              | `app-layout`                 |             | `"mapView" \| "splitView" \| "tableView"` | `undefined` |
-| `appProxies`             | `app-proxies`                |             | `any`                                     | `undefined` |
-| `defaultLayerId`         | `default-layer-id`           |             | `string`                                  | `undefined` |
-| `defaultWebmapId`        | `default-webmap-id`          |             | `string`                                  | `""`        |
-| `enabledLayerIds`        | --                           |             | `string[]`                                | `[]`        |
-| `enabledTableIds`        | --                           |             | `string[]`                                | `[]`        |
-| `graphicIndex`           | `graphic-index`              |             | `number`                                  | `0`         |
-| `hidden`                 | `hidden`                     |             | `boolean`                                 | `undefined` |
-| `mapInfos`               | --                           |             | `IMapInfo[]`                              | `[]`        |
-| `mapView`                | --                           |             | `MapView`                                 | `undefined` |
-| `mapWidgetsIndex`        | `map-widgets-index`          |             | `number`                                  | `0`         |
-| `open`                   | `open`                       |             | `boolean`                                 | `false`     |
-| `selectedLayerIds`       | --                           |             | `string[]`                                | `[]`        |
-| `showSingleLayerAsLabel` | `show-single-layer-as-label` |             | `boolean`                                 | `false`     |
-| `showTables`             | `show-tables`                |             | `boolean`                                 | `undefined` |
-| `showTablesDisabled`     | `show-tables-disabled`       |             | `boolean`                                 | `undefined` |
-| `type`                   | `type`                       |             | `"combobox" \| "dropdown" \| "select"`    | `"select"`  |
+| Property           | Attribute       | Description | Type         | Default     |
+| ------------------ | --------------- | ----------- | ------------ | ----------- |
+| `enabledLayerIds`  | --              |             | `string[]`   | `[]`        |
+| `enabledTableIds`  | --              |             | `string[]`   | `[]`        |
+| `graphicIndex`     | `graphic-index` |             | `number`     | `0`         |
+| `mapInfos`         | --              |             | `IMapInfo[]` | `[]`        |
+| `mapView`          | --              |             | `MapView`    | `undefined` |
+| `open`             | `open`          |             | `boolean`    | `false`     |
+| `selectedLayerIds` | --              |             | `string[]`   | `[]`        |
 
 
 ## Events

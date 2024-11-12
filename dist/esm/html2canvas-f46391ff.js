@@ -3,9 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-'use strict';
-
-const crowdsourceManager_entry = require('./crowdsource-manager-0876f10d.js');
+import { c as commonjsGlobal } from './crowdsource-manager-69511799.js';
 
 var html2canvas$2 = {exports: {}};
 
@@ -18,7 +16,7 @@ var html2canvas$2 = {exports: {}};
 (function (module, exports) {
 (function (global, factory) {
     module.exports = factory() ;
-}(crowdsourceManager_entry.commonjsGlobal, (function () {
+}(commonjsGlobal, (function () {
     /*! *****************************************************************************
     Copyright (c) Microsoft Corporation.
 
@@ -7844,4 +7842,4 @@ const html2canvas$1 = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.assign(/*#_
     'default': html2canvas
 }));
 
-exports.html2canvas = html2canvas$1;
+export { html2canvas$1 as h };

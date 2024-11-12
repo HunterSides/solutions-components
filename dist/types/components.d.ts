@@ -5,27 +5,17 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "./stencil-public-runtime";
-import { AppLayout, IMapInfo } from "./utils/interfaces";
-export { AppLayout, IMapInfo } from "./utils/interfaces";
+import { IMapInfo } from "./utils/interfaces";
+export { IMapInfo } from "./utils/interfaces";
 export namespace Components {
     interface CrowdsourceManager {
-        "appLayout": AppLayout;
-        "appProxies": any;
-        "defaultLayerId": string;
-        "defaultWebmapId": string;
         "enabledLayerIds": string[];
         "enabledTableIds": string[];
         "graphicIndex": number;
-        "hidden": boolean;
         "mapInfos": IMapInfo[];
         "mapView": __esri.MapView;
-        "mapWidgetsIndex": number;
         "open": boolean;
         "selectedLayerIds": string[];
-        "showSingleLayerAsLabel": boolean;
-        "showTables": boolean;
-        "showTablesDisabled": boolean;
-        "type": "select" | "combobox" | "dropdown";
     }
 }
 export interface CrowdsourceManagerCustomEvent<T> extends CustomEvent<T> {
@@ -56,24 +46,14 @@ declare global {
 }
 declare namespace LocalJSX {
     interface CrowdsourceManager {
-        "appLayout"?: AppLayout;
-        "appProxies"?: any;
-        "defaultLayerId"?: string;
-        "defaultWebmapId"?: string;
         "enabledLayerIds"?: string[];
         "enabledTableIds"?: string[];
         "graphicIndex"?: number;
-        "hidden"?: boolean;
         "mapInfos"?: IMapInfo[];
         "mapView"?: __esri.MapView;
-        "mapWidgetsIndex"?: number;
         "onSelectionChanged"?: (event: CrowdsourceManagerCustomEvent<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>) => void;
         "open"?: boolean;
         "selectedLayerIds"?: string[];
-        "showSingleLayerAsLabel"?: boolean;
-        "showTables"?: boolean;
-        "showTablesDisabled"?: boolean;
-        "type"?: "select" | "combobox" | "dropdown";
     }
     interface IntrinsicElements {
         "crowdsource-manager": CrowdsourceManager;

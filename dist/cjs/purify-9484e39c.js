@@ -3,7 +3,9 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { c as commonjsGlobal } from './p-a382568a.js';
+'use strict';
+
+const crowdsourceManager_entry = require('./crowdsource-manager-d6c5c240.js');
 
 var purify$2 = {exports: {}};
 
@@ -12,7 +14,7 @@ var purify$2 = {exports: {}};
 (function (module, exports) {
 (function (global, factory) {
   module.exports = factory() ;
-})(commonjsGlobal, (function () {
+})(crowdsourceManager_entry.commonjsGlobal, (function () {
   function _typeof(obj) {
     "@babel/helpers - typeof";
 
@@ -1557,4 +1559,4 @@ const purify$1 = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.assign(/*#__PURE
   'default': purify
 }));
 
-export { purify$1 as p };
+exports.purify = purify$1;

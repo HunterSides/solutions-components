@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { getRenderingRef, forceUpdate, proxyCustomElement, HTMLElement, createEvent, h as h$1, Host } from '@stencil/core/internal/client';
+import { proxyCustomElement, HTMLElement, createEvent, h as h$1, Host } from '@stencil/core/internal/client';
 
 /** @license
  * Copyright 2022 Esri
@@ -145,82 +145,6 @@ var EDrawMode;
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-/**
- * Gets the layer names from the current map
- *
- * @param mapView the map view to fetch the layer names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
- *
- * @returns Promise resolving with an array of layer names
- *
- */
-async function getMapLayerHash(mapView, onlyShowUpdatableLayers) {
-    let layerHash;
-    await mapView.when(() => {
-        layerHash = mapView.map.allLayers.toArray().reduce((prev, cur) => {
-            if (cur.type === "feature" || cur?.type === "subtype-group") {
-                prev[cur.id] = {
-                    name: cur.title,
-                    supportsUpdate: undefined
-                };
-            }
-            return prev;
-        }, {});
-    });
-    return _getFinalHash(onlyShowUpdatableLayers, layerHash, mapView);
-}
-/**
- * Gets the table names from the current map
- *
- * @param mapView the map view to fetch the table names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
- *
- * @returns Promise resolving with an array of table names
- *
- */
-async function getMapTableHash(mapView, onlyShowUpdatableTables) {
-    let tableHash;
-    await mapView.when(() => {
-        tableHash = mapView.map.allTables.toArray().reduce((prev, cur) => {
-            prev[cur.id] = {
-                name: cur.title,
-                supportsUpdate: undefined
-            };
-            return prev;
-        }, {});
-    });
-    return _getFinalHash(onlyShowUpdatableTables, tableHash, mapView);
-}
-/**
- * Get the final hash
- *
- * @param onlyShowUpdatable boolean when true only layers that support editing and the update capability will be returned
- * @param hash IMapItemHash key: layer id, values: name, supportsUpdate
- * @param mapView the map view to fetch the layer from
- *
- * @returns Promise resolving with IMapItemHash
- *
- */
-async function _getFinalHash(onlyShowUpdatable, hash, mapView) {
-    if (onlyShowUpdatable) {
-        const editableHash = {};
-        const keys = Object.keys(hash);
-        for (let i = 0; i < keys.length; i++) {
-            const id = keys[i];
-            const layer = await getLayerOrTable(mapView, id);
-            await layer.load();
-            await layer.when();
-            editableHash[id] = {
-                name: hash[id].name,
-                supportsUpdate: layer.editingEnabled && layer.capabilities.operations.supportsUpdate
-            };
-        }
-        return editableHash;
-    }
-    else {
-        return hash;
-    }
-}
 /**
  * Get a layer or table by id
  *
@@ -3792,234 +3716,6 @@ class PopupUtils {
     }
 }
 
-const appendToMap = (map, propName, value) => {
-    const items = map.get(propName);
-    if (!items) {
-        map.set(propName, [value]);
-    }
-    else if (!items.includes(value)) {
-        items.push(value);
-    }
-};
-const debounce = (fn, ms) => {
-    let timeoutId;
-    return (...args) => {
-        if (timeoutId) {
-            clearTimeout(timeoutId);
-        }
-        timeoutId = setTimeout(() => {
-            timeoutId = 0;
-            fn(...args);
-        }, ms);
-    };
-};
-
-/**
- * Check if a possible element isConnected.
- * The property might not be there, so we check for it.
- *
- * We want it to return true if isConnected is not a property,
- * otherwise we would remove these elements and would not update.
- *
- * Better leak in Edge than to be useless.
- */
-const isConnected = (maybeElement) => !('isConnected' in maybeElement) || maybeElement.isConnected;
-const cleanupElements = debounce((map) => {
-    for (let key of map.keys()) {
-        map.set(key, map.get(key).filter(isConnected));
-    }
-}, 2000);
-const stencilSubscription = () => {
-    if (typeof getRenderingRef !== 'function') {
-        // If we are not in a stencil project, we do nothing.
-        // This function is not really exported by @stencil/core.
-        return {};
-    }
-    const elmsToUpdate = new Map();
-    return {
-        dispose: () => elmsToUpdate.clear(),
-        get: (propName) => {
-            const elm = getRenderingRef();
-            if (elm) {
-                appendToMap(elmsToUpdate, propName, elm);
-            }
-        },
-        set: (propName) => {
-            const elements = elmsToUpdate.get(propName);
-            if (elements) {
-                elmsToUpdate.set(propName, elements.filter(forceUpdate));
-            }
-            cleanupElements(elmsToUpdate);
-        },
-        reset: () => {
-            elmsToUpdate.forEach((elms) => elms.forEach(forceUpdate));
-            cleanupElements(elmsToUpdate);
-        },
-    };
-};
-
-const unwrap = (val) => (typeof val === 'function' ? val() : val);
-const createObservableMap = (defaultState, shouldUpdate = (a, b) => a !== b) => {
-    const unwrappedState = unwrap(defaultState);
-    let states = new Map(Object.entries(unwrappedState !== null && unwrappedState !== void 0 ? unwrappedState : {}));
-    const handlers = {
-        dispose: [],
-        get: [],
-        set: [],
-        reset: [],
-    };
-    const reset = () => {
-        var _a;
-        // When resetting the state, the default state may be a function - unwrap it to invoke it.
-        // otherwise, the state won't be properly reset
-        states = new Map(Object.entries((_a = unwrap(defaultState)) !== null && _a !== void 0 ? _a : {}));
-        handlers.reset.forEach((cb) => cb());
-    };
-    const dispose = () => {
-        // Call first dispose as resetting the state would
-        // cause less updates ;)
-        handlers.dispose.forEach((cb) => cb());
-        reset();
-    };
-    const get = (propName) => {
-        handlers.get.forEach((cb) => cb(propName));
-        return states.get(propName);
-    };
-    const set = (propName, value) => {
-        const oldValue = states.get(propName);
-        if (shouldUpdate(value, oldValue, propName)) {
-            states.set(propName, value);
-            handlers.set.forEach((cb) => cb(propName, value, oldValue));
-        }
-    };
-    const state = (typeof Proxy === 'undefined'
-        ? {}
-        : new Proxy(unwrappedState, {
-            get(_, propName) {
-                return get(propName);
-            },
-            ownKeys(_) {
-                return Array.from(states.keys());
-            },
-            getOwnPropertyDescriptor() {
-                return {
-                    enumerable: true,
-                    configurable: true,
-                };
-            },
-            has(_, propName) {
-                return states.has(propName);
-            },
-            set(_, propName, value) {
-                set(propName, value);
-                return true;
-            },
-        }));
-    const on = (eventName, callback) => {
-        handlers[eventName].push(callback);
-        return () => {
-            removeFromArray(handlers[eventName], callback);
-        };
-    };
-    const onChange = (propName, cb) => {
-        const unSet = on('set', (key, newValue) => {
-            if (key === propName) {
-                cb(newValue);
-            }
-        });
-        // We need to unwrap the defaultState because it might be a function.
-        // Otherwise we might not be sending the right reset value.
-        const unReset = on('reset', () => cb(unwrap(defaultState)[propName]));
-        return () => {
-            unSet();
-            unReset();
-        };
-    };
-    const use = (...subscriptions) => {
-        const unsubs = subscriptions.reduce((unsubs, subscription) => {
-            if (subscription.set) {
-                unsubs.push(on('set', subscription.set));
-            }
-            if (subscription.get) {
-                unsubs.push(on('get', subscription.get));
-            }
-            if (subscription.reset) {
-                unsubs.push(on('reset', subscription.reset));
-            }
-            if (subscription.dispose) {
-                unsubs.push(on('dispose', subscription.dispose));
-            }
-            return unsubs;
-        }, []);
-        return () => unsubs.forEach((unsub) => unsub());
-    };
-    const forceUpdate = (key) => {
-        const oldValue = states.get(key);
-        handlers.set.forEach((cb) => cb(key, oldValue, oldValue));
-    };
-    return {
-        state,
-        get,
-        set,
-        on,
-        onChange,
-        use,
-        dispose,
-        reset,
-        forceUpdate,
-    };
-};
-const removeFromArray = (array, item) => {
-    const index = array.indexOf(item);
-    if (index >= 0) {
-        array[index] = array[array.length - 1];
-        array.length--;
-    }
-};
-
-const createStore = (defaultState, shouldUpdate) => {
-    const map = createObservableMap(defaultState, shouldUpdate);
-    map.use(stencilSubscription());
-    return map;
-};
-
-/** @license
- * Copyright 2022 Esri
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *    http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-const { state, onChange } = createStore({
-    // Key Value pair whose Key is the layer name and the Value is the type of layer ("buffer" | "sketch")
-    managedLayers: {},
-    // List of tables added and managed by the component
-    managedTables: [],
-    // Handle[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Handles.html#Handle
-    highlightHandles: [],
-    // remove all handles
-    removeHandles: () => {
-        state.highlightHandles.forEach(h => h?.remove());
-        state.highlightHandles = [];
-    }
-});
-const managedLayersChangedEvent = new CustomEvent("managedLayersChanged", {
-    bubbles: true,
-    cancelable: false,
-    composed: true
-});
-onChange("managedLayers", () => {
-    dispatchEvent(managedLayersChangedEvent);
-});
-
 const crowdsourceManagerCss = ":host{display:block;--calcite-label-margin-bottom:0px;--solutions-theme-foreground-color:var(--calcite-color-foreground-1);--calcite-label-margin-bottom:0;--calcite-block-padding:0}.padding-1-2{padding:0.5rem}.display-flex{display:flex}.width-full{width:100%}.width-1-2{position:relative;width:50%}.width-1-3{position:relative;width:33.33%}.width-2-3{position:relative;width:66.66%}.width-0{width:0}.height-full{height:100%}.height-1-2{position:relative;height:50%}.height-0{height:0}.toggle-node{width:51px;height:51px}.overflow-hidden{overflow:hidden}.flex-column{flex-direction:column}.border{border:1px solid var(--calcite-color-border-3)}.border-bottom{border-bottom:1px solid var(--calcite-color-border-3)}.border-right{border-right:2px solid var(--calcite-color-border-3)}.border-sides{border-left:1px solid var(--calcite-color-border-3);border-right:1px solid var(--calcite-color-border-3)}.position-relative{position:relative}.position-absolute{position:absolute}.position-sticky{position:sticky}.height-50{height:50%}.top-51{top:51px}.adjusted-height-50{height:calc(50% - 25px)}.adjusted-height-100{height:calc(100% - 50px)}.adjusted-height-100-51{height:calc(100% - 51px)}.display-none{display:none !important}.adjusted-height-50_25{height:calc(50% + 25px)}.position-absolute-53{position:absolute;top:53px}.display-grid{display:grid}.height-50-px{height:50px}.padding-inline-start-75{padding-inline-start:0.75rem}.align-items-center{align-items:center}.esri-floor-filter__close-levels-button{width:40px !important;height:40px !important}.esri-floor-filter__level-button{width:40px !important;height:40px !important}.esri-floor-filter__browse-button{width:40px !important;height:40px !important}.position-absolute-50{position:absolute;top:50px;bottom:0px;left:0px;right:0px}.position-absolute-0{position:absolute;top:0px;bottom:0px;left:0px;right:0px}.visibility-hidden{visibility:hidden;height:0px}.position-fixed{position:fixed}.border-width-0{border-width:0px}.border-bottom-width-0{border-bottom-width:0px}.floating-container{position:fixed;width:100px;height:10px;bottom:0;right:0;margin:100px 0px}.floating-container .floating-button{box-shadow:0 10px 25px rgb(92 93 94 / 60%);transform:translatey(5px);transition:all 0.3s}.z-index-0{z-index:0 !important}.display-flex{display:flex}.display-none{display:none}.w-100{width:100%}.padding-bottom-1{padding-bottom:1rem}.padding-1{padding:1rem}.position-relative{position:relative}.focus-margin{margin:1px 1px 0px 1px}.overflow-auto{overflow:auto}.height-full{height:100%}.position-static{position:static !important}.z-index-500{z-index:500 !important}card-manager{display:block}.padding-1-2{padding:0.5rem}.display-none{display:none !important}.display-flex{display:flex}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.s-500{width:500px;height:500px}.feature-node{position:relative !important}.feature-node .esri-features__footer{display:none !important}.button-container{justify-content:center;align-items:center}.top-border{border-top:1px solid var(--calcite-color-border-1)}.width-100{width:100%}.esri-features__container{padding:0.5rem !important;background-color:var(--calcite-color-foreground-1) !important;height:100% !important}.overflow-hidden{overflow:hidden}.height-40{height:40px}.end-border{border-inline-end:1px solid var(--calcite-color-border-1)}.font-bold{font-weight:bold}.visibility-hidden{visibility:hidden;height:0px}.padding-inline-start-1{padding-inline-start:1rem}.border-width-0{border-width:0px}.pagination-action{position:relative;left:3px}.pagination-count{color:var(--calcite-color-brand);border-bottom:1px solid var(--calcite-color-brand);font-weight:bold}.padding-bottom-1{padding-bottom:1rem}.font-bold{font-weight:var(--calcite-font-weight-bold)}.font-500{font-weight:var(--calcite-font-weight-medium)}.font-italic{font-style:italic}#feature-form{padding-top:0px}.padding-sides-bottom-1{padding:0 1rem 1rem 1rem}.position-relative{position:relative}.esri-editor__prompt--danger{position:relative !important;width:100% !important;background-color:var(--calcite-color-foreground-1) !important}.esri-feature__content-node{background-color:var(--calcite-color-foreground-1) !important}.esri-editor__panel-toolbar{display:none !important}.position-absolute{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto}.esri-editor__panel-content{padding-block:10px !important}.map-height{height:calc(100% - 53px)}.height-full{height:100%}.height-49-px{height:49px}.box-shadow{box-shadow:none !important}.visibility-hidden-1{visibility:hidden;height:1px;}.display-none{display:none}.display-block{display:block}.width-full{width:100%}.width-26{width:26% !important}.height-full{height:100%}.display-flex{display:flex}.border-bottom-1{border-width:0px;border-bottom-width:1px;border-style:solid;border-color:var(--calcite-color-border-3)}.border-right{border-right:1px solid var(--calcite-color-border-3)}.action-bar-size{height:51px;width:100%}.map-list{position:absolute;display:flex;flex-direction:column;animation:calcite-scrim-fade-in var(--calcite-internal-animation-timing-medium) ease-in-out;background-color:var(--calcite-color-background);z-index:1000;width:100%;height:-moz-fit-content;height:fit-content}.display-none{display:none}.align-center{align-items:center}.adjusted-height{max-height:calc(100% - 52px);overflow-y:auto}.map-layer-picker-container{width:100%;align-items:center}.map-layer-picker{position:relative;width:100%;display:inline-block}.padding-bottom-1{padding-bottom:1rem}.layer-picker-dropdown{height:100%;width:100%}.max-width-350{max-width:350px}.height-100{height:100%}.disabled{cursor:default !important;-webkit-user-select:none;-moz-user-select:none;user-select:none;opacity:var(--calcite-opacity-disabled);pointer-events:none}.no-bottom-margin{--calcite-label-margin-bottom:0px}.layer-picker-label-container{align-items:center;display:inline-flex;height:100%;padding-inline-start:1rem;padding-inline-end:1rem}.padding-start-1{padding-inline-start:1rem}.cursor-default{cursor:default}";
 const CrowdsourceManagerStyle0 = crowdsourceManagerCss;
 
@@ -4028,37 +3724,22 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         super();
         this.__registerHost();
         this.selectionChanged = createEvent(this, "selectionChanged", 7);
-        this.appLayout = undefined;
-        this.appProxies = undefined;
         this.mapInfos = [];
         this.open = false;
         this.graphicIndex = 0;
-        this.defaultWebmapId = "";
-        this.defaultLayerId = undefined;
-        this.hidden = undefined;
-        this.mapWidgetsIndex = 0;
         this.enabledLayerIds = [];
         this.enabledTableIds = [];
         this.mapView = undefined;
         this.selectedLayerIds = [];
-        this.showTables = undefined;
-        this.showTablesDisabled = undefined;
-        this.showSingleLayerAsLabel = false;
-        this.type = "select";
-        this._hasMultipleLayers = true;
         this._hasValidLayers = true;
         this._isDropdownOpen = undefined;
         this.ids = [];
         this.selectedName = "";
         this._webMapInfo = undefined;
         this._graphics = undefined;
-        this._hideFooter = false;
-        this._hideTable = false;
         this._layer = undefined;
         this._mapInfo = undefined;
-        this._panelOpen = true;
         this._numSelected = 0;
-        this._showInformationHeader = true;
         this._layerIds = undefined;
         this._alertOpen = false;
         this._editRecordOpen = false;
@@ -4067,9 +3748,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     }
     get el() { return this; }
     defaultLayerHonored = false;
-    _layerElement;
-    _layerNameHash;
-    _tableNameHash;
     _loadedId = "";
     Features;
     _editEnabled = true;
@@ -4078,19 +3756,13 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     _featuresNodeId = 'features-node' + new Date().getMilliseconds().toString();
     reactiveUtils;
     _mapChange;
-    _shouldSetMapView = false;
-    _isMapViewOnLoad = false;
     Editor;
     _editor;
     _editContainer;
-    esriConfig;
     Home;
     MapView;
     WebMap;
-    _defaultWebmapHonored = false;
     _mapDiv;
-    _mapListExpanded = false;
-    _timeout;
     selectionChanged;
     async closeEdit() {
         this._editRecordOpen = false;
@@ -4102,29 +3774,13 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             void this.mapInfoChange(v);
         }
     }
-    async mapInfosWatchHandler(v, oldV) {
-        if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
-            this._webMapSelected(v[0]);
-        }
-    }
     async mapViewWatchHandler() {
         await this._setLayers();
         if (this.ids.length > 0) {
             this._hasValidLayers = true;
-            this._hasMultipleLayers = this.ids.length > 1;
-            this._setSelectedLayer(this.ids[0]);
+            this._setSelectedLayer();
         }
         return await this._initFeaturesWidget();
-    }
-    appLayoutWatchHandler(newAppLayout, oldAppLayout) {
-        if (newAppLayout !== oldAppLayout) {
-            if (this.appLayout === "mapView" && this._layer?.isTable) {
-                this._setSelectedLayer(this.ids[0]);
-            }
-            if (this._isMapViewOnLoad) {
-                this._isMapViewOnLoad = false;
-            }
-        }
     }
     async openWatchHandler(v) {
         console.log("openWatchHandler");
@@ -4168,14 +3824,13 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         }
     }
     async _initModules() {
-        const [Features, reactiveUtils, Editor, WebMap, MapView, Home, esriConfig] = await loadModules([
+        const [Features, reactiveUtils, Editor, WebMap, MapView, Home] = await loadModules([
             "esri/widgets/Features",
             "esri/core/reactiveUtils",
             "esri/widgets/Editor",
             "esri/WebMap",
             "esri/views/MapView",
-            "esri/widgets/Home",
-            "esri/config"
+            "esri/widgets/Home"
         ]);
         this.Features = Features;
         this.reactiveUtils = reactiveUtils;
@@ -4183,7 +3838,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this.WebMap = WebMap;
         this.MapView = MapView;
         this.Home = Home;
-        this.esriConfig = esriConfig;
     }
     async mapChanged(evt) {
         console.log("mapChanged");
@@ -4216,9 +3870,8 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         if (this.ids.length > 0 || this.selectedLayerIds.length === 1) {
             const id = this.selectedLayerIds.length === 1 ? this.selectedLayerIds[0] : this.ids[0];
             if (id !== this.selectedLayerIds[0]) {
-                this._setSelectedLayer(id);
+                this._setSelectedLayer();
             }
-            // update the layer name when changing the layout (for crowdsource manager)
             else {
                 const layer = await getLayerOrTable(this.mapView, this.selectedLayerIds[0]);
                 this.selectedName = layer?.title;
@@ -4226,58 +3879,23 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         }
     }
     render() {
-        const mapClass = this.hidden ? "visibility-hidden-1" : "";
         const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
-        const progressClass = "display-none";
-        const id = "map-layer-picker";
-        let style = { "height": `${"50"}px` } ;
-        style = { ...style, "display": "inline-flex" };
-        return (h$1(Host, { key: 'ea5680dc4584a58716e36fcac518421c45c65907' }, h$1("calcite-shell", { key: '035f03082298cb9c0cb7be48565e8b816b639135', class: "position-relative height-full width-full" }, h$1("calcite-panel", { key: '54572131f35638668dde275f7c4f272a46bedea5', class: `width-full height-full border-width-0`, loading: false }, h$1("calcite-panel", { key: '780300a4cefbc8c47423863496b0ba428db2aa8e', class: "width-full height-full position-absolute" }, h$1("div", { key: '2d6b9bfbf2fe45605721e7b91bff30769fe642ef', class: `width-full height-full overflow-hidden display-flex` }, h$1("div", { key: 'd4de135e26d5c2389dce937d0e4f37b60e7ebe6a', class: `height-full position-relative ${this._panelOpen ? "width-1-3" : "width-0"} overflow-hidden` }, h$1("div", { key: 'e41abf12a2c6ec746b9921bd4efb51b565e85415', class: `adjusted-height-50 overflow-hidden`, id: "card-mapView" }, h$1("div", { key: 'e886531e36ee1e42aef7288e44c03854176877eb', class: "width-full" }, h$1("div", { key: 'd89b9166d20c983275d50d079523ebb20bbb9fc4', class: `width-full` }, this._getToolbar(), this._getMapNameList(this._mapListExpanded), h$1("div", { key: '93f1330ee9dd728be1943f10c193d383949f1806', class: `mapView-header display-flex display-none` }, h$1("div", { key: '6537a3e157e1ccc49cccbff3b1a4ae6f92e42fda', class: `border-end display-block`, id: "solutions-map-layer-picker-container" }, this.mapView &&
-            // <map-layer-picker
-            //   selectedIds={this._layer ? [this._layer.id] : []}
-            //   showSingleLayerAsLabel={true}
-            //   showTables={true}
-            //   showTablesDisabled={true}
-            //   type="dropdown"
-            // />
-            h$1("div", { key: '4dca0f9b8ec37ec0fb2dfa8467b0af3aea84775d', class: "map-layer-picker-container", style: style }, h$1("div", { key: 'ac5ec836399b40085d0b8efd579c44369049a500', class: "map-layer-picker", style: style }, !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
-                this.type === "combobox" ? this._getCombobox(id) :
-                    this.type === "select" ? this._getSelect(id) : this._getDropdown(id))))))), h$1("calcite-progress", { key: '08c103d2bbb2e7f5ef430b64311e76a16882c930', class: progressClass, value: 0 }), h$1("div", { key: 'd149ae4c238649b198bec05489c6c4634c9e1177', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) })), h$1("div", { key: '7b61ec6e7d5242153022da25ce5f2222549a9fc2', class: `calcite-mode-dark height-full position-relative z-index-0 position-sticky` }, h$1("calcite-panel", { key: '900d7ca99221596affa512369f4f4acaacf9cfc1' }, (this._showInformationHeader) || (this._numSelected > 0) ? (h$1("div", { class: `display-flex align-items-center`, slot: "header-content" }, h$1("calcite-icon", { icon: "information", scale: "s" }), h$1("div", { class: "padding-inline-start-75" }, "information"))) : h$1("div", null), this._getCardNode())))))))));
-    }
-    async componentDidRender() {
-        if (this._shouldSetMapView) {
-            this._shouldSetMapView = false;
-            if (this._mapChange) {
-                await this._setMapView();
-            }
-        }
+        return (h$1(Host, { key: '8603319dbe87e8e855dc5f17b90381021d1f5caa' }, h$1("calcite-shell", { key: 'd5eb78171ebb8eb097065fdc66f49d1abfe7d0fd', class: "position-relative height-full width-full" }, h$1("calcite-panel", { key: '0db38fa550ba14219a5fbb08820ba3e8dbc8f21b', class: `width-full height-full border-width-0`, loading: false }, h$1("calcite-panel", { key: '91873d65b1290eb7cfdb076f1c52d5e3c970d323', class: "width-full height-full position-absolute" }, h$1("div", { key: 'f6b26bd7c69b52858d05d25a7d35610e14abed4f', class: `width-full height-full overflow-hidden display-flex` }, h$1("div", { key: 'd3b3ed0f2fcc0b9f0c89bf1e8b249f1420d71668', class: `height-full position-relative width-1-3 overflow-hidden` }, h$1("div", { key: '6cc0a93307125cf8519c925d8980f53535a93303', class: `adjusted-height-50 overflow-hidden`, id: "card-mapView" }, h$1("div", { key: 'e990d4b4ff844b4a367d2a932d8d4934fd3cfe31', class: "width-full" }), h$1("div", { key: 'bcf4add7d46612dc78cd2f4d1d00d66e56cdddc4', class: `${mapHeightClass}`, ref: (el) => (this._mapDiv = el) })), h$1("div", { key: '0ff3f23725c75dbc79dfb6d48b93e5a24905a214', class: `calcite-mode-dark height-full position-relative z-index-0 position-sticky` }, h$1("calcite-panel", { key: '764a04ffc008a7fa4042cee81cdab782a4507775' }, h$1("div", { key: 'f74083d72269e904825d4b126ed6a65dd1983f57', class: `display-flex align-items-center`, slot: "header-content" }, h$1("calcite-icon", { key: '4f6f99be3555ae938a0791312a6667d93306fa4c', icon: "information", scale: "s" }), h$1("div", { key: '0fb08e8738922c4ca3eb8838b6b267f1c6c0e8b5', class: "padding-inline-start-75" }, "information")), this._getCardNode())))))))));
     }
     async componentDidLoad() {
-        this.appLayout = 'splitView';
         console.log("componentDidLoad");
-        const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;
-        if (webMapInfo) {
-            this._webMapSelected(webMapInfo);
-        }
-        if (this.ids.length > 0 || this.selectedLayerIds.length === 1) {
-            const id = this.selectedLayerIds.length === 1 ? this.selectedLayerIds[0] : this.ids[0];
-            if (this.type === "select") {
-                this._layerElement.value = id;
-            }
-            else if (this.type === "dropdown") {
-                this.selectedName = Object.keys(this._layerNameHash).indexOf(id) > -1 ?
-                    this._layerNameHash[id].name : Object.keys(this._tableNameHash).indexOf(id) > -1 ?
-                    this._tableNameHash[id].name : "";
-            }
-        }
+        const webMapInfo = {
+            id: "fb0ad517392a4e2a8a57f6d5256a6e3d",
+            name: "Structures"
+        };
+        this._webMapInfo = webMapInfo;
         if (this._graphics?.length > 0) {
             await this.setGraphics();
         }
     }
     _getCardNode() {
         console.log("_getCardNode");
-        const isTableLayout = this.appLayout === 'tableView';
-        const cardManagerHeight = isTableLayout && this.mapInfos?.length > 1 ? "adjusted-height-100-51" : isTableLayout ? "height-full" : (this._numSelected > 0) ? "height-50" : !this._showInformationHeader ? "adjusted-height-50_25" : "height-50";
+        const cardManagerHeight = "height-50";
         const themeClass = "calcite-mode-light";
         const featureNodeClass = "position-absolute";
         const editButtonClass = (this._editRecordOpen) ? "display-none" : "";
@@ -4354,12 +3972,10 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     }
     async mapInfoChange(evt) {
         const webMapInfo = evt;
-        const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
-        const defaultMap = this.mapInfos?.filter(i => i.id === this.defaultWebmapId);
-        this._webMapInfo = loadDefaultMap && defaultMap ? defaultMap[0] :
-            !webMapInfo?.id && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
+        const loadDefaultMap = false;
+        this._webMapInfo = !webMapInfo?.id && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
         const id = this._webMapInfo.id;
-        const isDefaultMap = loadDefaultMap && webMapInfo?.id === this.defaultWebmapId;
+        const isDefaultMap = false;
         if ((this._loadedId !== id && !loadDefaultMap) || isDefaultMap || !this.mapView) {
             const webMap = new this.WebMap({
                 portalItem: { id }
@@ -4371,7 +3987,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             });
             this._loadedId = id;
             await this.mapView.when(() => {
-                this._defaultWebmapHonored = isDefaultMap ? true : this._defaultWebmapHonored;
                 void this.mapChanged({
                     id: id,
                     mapView: this.mapView
@@ -4379,137 +3994,15 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             });
         }
     }
-    _getMapPicker() {
-        const id = "map-picker-expand-toggle";
-        const mapListIcon = this._mapListExpanded ? "chevron-up" : "chevron-down";
-        return (h$1("div", { class: "width-full" }, h$1("calcite-button", { alignment: "icon-end-space-between", appearance: "transparent", class: "width-full height-full", iconEnd: mapListIcon, iconStart: "map", id: id, kind: "neutral", onClick: () => this._chooseMap(), width: "full" }, this._webMapInfo?.name)));
-    }
-    _getToolbar() {
-        return (h$1("div", { class: "display-flex border-right" }, h$1("calcite-action-bar", { class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: "header" }, this._getMapPicker())));
-    }
-    _getMapNameList(show) {
-        const width = "width-full";
-        const listClass = show ? `map-list border-bottom-1 adjusted-height ${width}` : "display-none";
-        return (h$1("div", { class: listClass }, h$1("calcite-list", { id: "mapList", selectionAppearance: "border", selectionMode: "single" }, this.mapInfos.map(mapInfo => {
-            return (h$1("calcite-list-item", { label: mapInfo.name, onClick: () => this._webMapSelected(mapInfo), selected: mapInfo.id === this._loadedId, value: mapInfo.id }));
-        }))));
-    }
-    _webMapSelected(webMapInfo) {
-        this._mapListExpanded = false;
-        this._webMapInfo = webMapInfo;
-    }
-    _chooseMap() {
-        this._mapListExpanded = !this._mapListExpanded;
-    }
-    _getSingleLayerPlaceholder() {
-        const itemTypeIcon = this._getItemTypeIcon();
-        return (h$1("div", { class: "layer-picker-label-container cursor-default" }, h$1("calcite-icon", { icon: itemTypeIcon, scale: "s" }), h$1("calcite-label", { class: "no-bottom-margin padding-start-1" }, this.selectedName)));
-    }
-    _getSelect(id) {
-        return (h$1("calcite-select", { id: id, label: "", onCalciteSelectChange: () => this._layerSelectionChange(), ref: (el) => { this._layerElement = el; }, scale: "l" }, this._getMapLayerOptions()));
-    }
-    _getCombobox(id) {
-        return (h$1("calcite-combobox", { clearDisabled: true, id: id, label: "", onCalciteComboboxChange: () => this._layerSelectionChange(), "placeholder-icon": "layers", ref: (el) => { this._layerElement = el; }, scale: "l", "selection-mode": "single" }, this._getMapLayerOptions()));
-    }
-    _getDropdown(id) {
-        return (h$1("calcite-dropdown", { class: "layer-picker-dropdown", onCalciteDropdownBeforeClose: () => this._isDropdownOpen = false, onCalciteDropdownBeforeOpen: () => this._isDropdownOpen = true }, this._getActionDropdownButton(id), h$1("calcite-dropdown-group", { "selection-mode": "single" }, this._getMapLayerOptions())));
-    }
-    _getActionDropdownButton(id) {
-        return (h$1("calcite-action", { id: id, slot: "trigger", text: "" }, this._getDropdownButton()));
-    }
-    _getDropdownButton() {
-        const itemTypeIcon = this._getItemTypeIcon();
-        const buttonClass = "max-width-350";
-        const buttonSlot = "";
-        const buttonIcon = this._isDropdownOpen ? "chevron-up" : "chevron-down";
-        return (h$1("calcite-button", { alignment: "icon-end-space-between", appearance: "transparent", class: buttonClass, iconEnd: buttonIcon, iconStart: itemTypeIcon, kind: "neutral", slot: buttonSlot, width: "full" }, h$1("div", null, this.selectedName)));
-    }
-    _getItemTypeIcon() {
-        let itemTypeIcon = "layers";
-        if (this.selectedLayerIds.length > 0) {
-            const id = this.selectedLayerIds[0];
-            itemTypeIcon = Object.keys(this._layerNameHash).indexOf(id) > -1 ? "layers" : "table";
-        }
-        return itemTypeIcon;
-    }
-    _getMapLayerOptions() {
-        return this.ids.reduce((prev, cur) => {
-            if (this._validLayer(cur)) {
-                prev.push(this._getItem(cur, "layer"));
-            }
-            else if (this._validTable(cur)) {
-                prev.push(this._getItem(cur, "table"));
-            }
-            return prev;
-        }, []);
-    }
-    _getItem(id, itemType) {
-        const item = itemType === "layer" ? this._layerNameHash[id] : this._tableNameHash[id];
-        const disabled = !item.supportsUpdate;
-        const name = item.name;
-        const selected = this.selectedLayerIds.indexOf(id) > -1;
-        return this.type === "combobox" ? (h$1("calcite-combobox-item", { disabled: disabled, selected: selected, textLabel: name, value: id })) :
-            this.type === "select" ? (h$1("calcite-option", { disabled: disabled, label: name, selected: selected, value: id })) : (h$1("calcite-dropdown-group", { class: disabled ? "disabled" : "", selectionMode: disabled ? "none" : "single" }, h$1("calcite-dropdown-item", { disabled: itemType === 'table' && this.showTablesDisabled, "icon-start": itemType, onClick: disabled ? undefined : () => void this._setSelectedLayer(id), selected: selected }, name)));
-    }
-    _setSelectedLayer(id) {
-        let item;
-        const hasDefaultLayer = this.defaultLayerId && !this.defaultLayerHonored;
-        if (hasDefaultLayer) {
-            item = this._getLayerFromHash(this.defaultLayerId);
-            this.defaultLayerHonored = item !== undefined;
-            id = this.defaultLayerHonored ? this.defaultLayerId : id;
-        }
-        item = item ? item : this._getLayerFromHash(id);
-        this.selectedName = item?.name;
-        this.selectedLayerIds = [id];
+    _setSelectedLayer() {
+        this.selectedName = "School";
+        this.selectedLayerIds = ["b5826bf43c46464685510f3ae5722aa0"];
         void this.layerSelectionChange(this.selectedLayerIds);
-    }
-    _getLayerFromHash(id) {
-        return Object.keys(this._layerNameHash).indexOf(id) > -1 ?
-            this._layerNameHash[id] : Object.keys(this._tableNameHash).indexOf(id) > -1 ?
-            this._tableNameHash[id] : undefined;
     }
     async _setLayers() {
         if (this.mapView) {
-            await this._initLayerTableHash();
-            const layerIds = this._getEditableIds(this._layerNameHash);
-            const tableIds = this.showTables ? this._getEditableIds(this._tableNameHash) :
-                Object.keys(this._tableNameHash);
-            this.ids = [
-                ...layerIds.reverse().filter(n => this.enabledLayerIds?.length > 0 ? this.enabledLayerIds.reverse().indexOf(n) > -1 : true),
-                ...tableIds.reverse().filter(n => this.enabledTableIds?.length > 0 ? this.enabledTableIds.reverse().indexOf(n) > -1 : true),
-            ];
-            this._layerIds = layerIds;
-        }
-    }
-    _getEditableIds(hash) {
-        return Object.keys(hash).reduce((prev, cur) => {
-            if (hash[cur].supportsUpdate) {
-                prev.push(cur);
-            }
-            return prev;
-        }, []);
-    }
-    async _initLayerTableHash() {
-        this._layerNameHash = await getMapLayerHash(this.mapView, true);
-        this._tableNameHash = this.showTables ? await getMapTableHash(this.mapView, true) : {};
-    }
-    _validLayer(id) {
-        const name = this._layerNameHash[id]?.name;
-        return name && Object.keys(state.managedLayers).indexOf(name) < 0 && (this.enabledLayerIds.length > 0 ?
-            this.enabledLayerIds.indexOf(id) > -1 : true);
-    }
-    _validTable(id) {
-        const name = this._tableNameHash[id]?.name;
-        const validName = name && this.showTables;
-        return validName ? state.managedTables.indexOf(name) < 0 &&
-            (this.enabledTableIds.length > 0 ? this.enabledTableIds.indexOf(id) > -1 : true) : validName;
-    }
-    _layerSelectionChange() {
-        const ids = Array.isArray(this._layerElement.value) ? this._layerElement.value : [this._layerElement.value];
-        if (JSON.stringify(ids) !== JSON.stringify([""])) {
-            this.selectedLayerIds = ids;
-            void this.layerSelectionChange(this.selectedLayerIds);
+            this.ids = ["b5826bf43c46464685510f3ae5722aa0"];
+            this._layerIds = ["b5826bf43c46464685510f3ae5722aa0"];
         }
     }
     async _setMapView() {
@@ -4538,45 +4031,28 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     }
     static get watchers() { return {
         "_webMapInfo": ["_webMapInfoWatchHandler"],
-        "mapInfos": ["mapInfosWatchHandler"],
         "mapView": ["mapViewWatchHandler"],
-        "appLayout": ["appLayoutWatchHandler"],
         "open": ["openWatchHandler"],
         "_graphics": ["_graphicsWatchHandler"]
     }; }
     static get style() { return CrowdsourceManagerStyle0; }
 }, [0, "crowdsource-manager", {
-        "appLayout": [1025, "app-layout"],
-        "appProxies": [8, "app-proxies"],
         "mapInfos": [16],
         "open": [1028],
         "graphicIndex": [2, "graphic-index"],
-        "defaultWebmapId": [1, "default-webmap-id"],
-        "defaultLayerId": [1, "default-layer-id"],
-        "hidden": [4],
-        "mapWidgetsIndex": [2, "map-widgets-index"],
         "enabledLayerIds": [16],
         "enabledTableIds": [16],
         "mapView": [16],
         "selectedLayerIds": [1040],
-        "showTables": [4, "show-tables"],
-        "showTablesDisabled": [4, "show-tables-disabled"],
-        "showSingleLayerAsLabel": [4, "show-single-layer-as-label"],
-        "type": [1],
-        "_hasMultipleLayers": [32],
         "_hasValidLayers": [32],
         "_isDropdownOpen": [32],
         "ids": [32],
         "selectedName": [32],
         "_webMapInfo": [32],
         "_graphics": [32],
-        "_hideFooter": [32],
-        "_hideTable": [32],
         "_layer": [32],
         "_mapInfo": [32],
-        "_panelOpen": [32],
         "_numSelected": [32],
-        "_showInformationHeader": [32],
         "_layerIds": [32],
         "_alertOpen": [32],
         "_editRecordOpen": [32],
@@ -4584,9 +4060,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         "selectedIds": [32]
     }, [[8, "closeEdit", "closeEdit"]], {
         "_webMapInfo": ["_webMapInfoWatchHandler"],
-        "mapInfos": ["mapInfosWatchHandler"],
         "mapView": ["mapViewWatchHandler"],
-        "appLayout": ["appLayoutWatchHandler"],
         "open": ["openWatchHandler"],
         "_graphics": ["_graphicsWatchHandler"]
     }]);

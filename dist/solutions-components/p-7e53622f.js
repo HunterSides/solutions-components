@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { c as commonjsGlobal } from './crowdsource-manager-ac64e850.js';
+import { c as commonjsGlobal } from './p-9fbd1b2f.js';
 
 var purify$2 = {exports: {}};
 
