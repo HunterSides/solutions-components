@@ -4,7 +4,6 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, createEvent, h as h$1, Host, Fragment } from '@stencil/core/internal/client';
-import { g as getLocaleComponentStrings } from './locale.js';
 import { d as defineCustomElement$3, E as ELayoutMode, g as getLayerOrTable, a as getAllLayers } from './map-layer-picker2.js';
 import { l as loadModules, d as defineCustomElement$4 } from './map-card2.js';
 import { g as getDefaultExportFromCjs, c as commonjsGlobal, a as commonjsRequire } from './esri-loader.js';
@@ -1574,8 +1573,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     constructor() {
         super();
         this.__registerHost();
-        this.showIntroductionWindow = createEvent(this, "showIntroductionWindow", 7);
-        this.showCoverPage = createEvent(this, "showCoverPage", 7);
         this.createWorkFlowStarted = createEvent(this, "createWorkFlowStarted", 7);
         this.backFromCreateWorkFlow = createEvent(this, "backFromCreateWorkFlow", 7);
         this.featureOrRecordSubmitted = createEvent(this, "featureOrRecordSubmitted", 7);
@@ -1584,27 +1581,10 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this.appProxies = undefined;
         this.basemapConfig = undefined;
         this.coverPageEnabled = undefined;
-        this.customInfoText = undefined;
-        this.defaultAppLayout = undefined;
-        this.defaultCenter = "";
-        this.defaultGlobalId = "";
-        this.defaultLayer = "";
-        this.defaultLevel = "";
         this.defaultOid = "";
         this.defaultWebmap = "";
-        this.introductionWindowEnabled = false;
         this.enableAutoRefresh = false;
-        this.enableBasemap = true;
         this.enableColumnReorder = true;
-        this.enableCSV = true;
-        this.enableFloorFilter = true;
-        this.enableFullscreen = true;
-        this.enableHome = true;
-        this.enableLegend = true;
-        this.enableSearch = true;
-        this.enableShare = false;
-        this.enableZoom = true;
-        this.locale = undefined;
         this.mapInfos = [];
         this.onlyShowUpdatableLayers = true;
         this.popupHeaderColor = undefined;
@@ -1623,7 +1603,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this._hideTable = false;
         this._isMobile = false;
         this._isPortraitMobile = false;
-        this._translations = undefined;
         this._layer = undefined;
         this._layoutMode = ELayoutMode.GRID;
         this._mapInfo = undefined;
@@ -1678,7 +1657,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     _isMapViewOnLoad = false;
     appLayoutWatchHandler(newAppLayout, oldAppLayout) {
         if (newAppLayout !== oldAppLayout) {
-            this._setActiveLayout(newAppLayout);
+            //this._setActiveLayout(newAppLayout);
             // update the layer if table selected while switching to map view
             if (this.appLayout === "mapView" && this._layer?.isTable) {
                 void this._mapCard.updateLayer();
@@ -1688,23 +1667,10 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             }
         }
     }
-    enableZoomWatchHandler() {
-        this._initMapZoom();
-    }
-    async localeWatchHandler() {
-        // to support url param and language switcher
-        this.el.lang = this.locale;
-        await this._getTranslations();
-    }
-    showIntroductionWindow;
-    showCoverPage;
     async popupClosed() {
         if (this._isPortraitMobile) {
             this.showHideMapPopupAndTable(false);
         }
-    }
-    async layoutChanged(evt) {
-        this._layoutMode = evt.detail;
     }
     async mapChanged(evt) {
         this._mapChange = evt.detail;
@@ -1740,7 +1706,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this._layerIds = evt.detail.layerIds;
     }
     async componentWillLoad() {
-        await this._getTranslations();
         await this._initModules();
         this._resizeObserver = new ResizeObserver(() => this._onResize());
         if (this.selectedFeaturesIds?.length > 0) {
@@ -1751,7 +1716,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h$1(Host, { key: 'e41a9b8d03e31ec1db16002c9d0316b0b673e25c' }, h$1("calcite-shell", { key: '4262711e9f13ed737658dadbcf64a970c7eba532', class: "position-relative height-full width-full" }, h$1("calcite-panel", { key: 'ccf1262f1c5c49bb843415b2e21d73de8465397d', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter())));
+        return (h$1(Host, { key: '8e281fca4dcdcb75032814e58c9260268a5dab5f' }, h$1("calcite-shell", { key: '551903b393abcd331749792beb25bc1e378028fc', class: "position-relative height-full width-full" }, h$1("calcite-panel", { key: '4c269670010df0bc1f55edf68c7cbb87cf87e960', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter())));
     }
     async componentDidRender() {
         if (this._shouldSetMapView) {
@@ -1763,54 +1728,17 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     }
     async componentDidLoad() {
         this._resizeObserver.observe(this.el);
-        if (!this._defaultAppLayoutHonored && this.defaultAppLayout) {
-            this._defaultAppLayoutHonored = true;
-            this.appLayout = this.defaultAppLayout;
-        }
-        else if (!this.appLayout) {
-            this.appLayout = 'splitView';
-        }
-        this._isMapViewOnLoad = this.appLayout === 'mapView';
-        this._setActiveLayout(this.appLayout);
+        this.appLayout = 'splitView';
         if (this._graphics?.length > 0) {
             await this.setGraphics();
         }
     }
     _getFooter() {
         const hasSelectedFeatures = this._numSelected > 0;
-        return this._isPortraitMobile && hasSelectedFeatures && !this._hideFooter ? (h$1("div", { class: `width-100`, slot: "footer" }, h$1("div", { class: "display-flex padding-1-2" }, h$1("calcite-button", { appearance: "solid", id: "solutions-show", onClick: () => this.showHideMapPopupAndTable(true), width: "full" }, this._translations.view.replace("{{n}}", this._numSelected.toString()))))) : undefined;
-    }
-    _setActiveLayout(appLayout) {
-        //When going to splitView layout the panel should be open
-        if (appLayout === 'splitView' && !this._panelOpen) {
-            this._toggleLayout();
-        }
-        //Move the map node based on the selected layout
-        //for mapView layout show map in full view and or all other layout show in the card view
-        //for tableView the map will be hidden using css
-        if (appLayout === 'mapView') {
-            this._showMapInFullView();
-        }
-        else {
-            this._showMapInCardView();
-        }
-    }
-    _getDividerIcon(layoutMode, panelOpen) {
-        let icon = "";
-        switch (layoutMode) {
-            case ELayoutMode.HORIZONTAL:
-                icon = (panelOpen ? "chevrons-up" : "chevrons-down");
-                break;
-            case ELayoutMode.VERTICAL:
-                icon = (panelOpen ? "chevrons-left" : "chevrons-right");
-                break;
-            case ELayoutMode.GRID:
-                icon = (panelOpen ? "chevrons-left" : "chevrons-right");
-                break;
-        }
-        return icon;
+        return this._isPortraitMobile && hasSelectedFeatures && !this._hideFooter ? (h$1("div", { class: `width-100`, slot: "footer" }, h$1("div", { class: "display-flex padding-1-2" }, h$1("calcite-button", { appearance: "solid", id: "solutions-show", onClick: () => this.showHideMapPopupAndTable(true), width: "full" })))) : undefined;
     }
     _getMapSizeClass(layoutMode, panelOpen, hideTable) {
+        console.log(layoutMode);
         let sizeClass = "";
         switch (layoutMode) {
             case ELayoutMode.HORIZONTAL:
@@ -1826,6 +1754,8 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         return sizeClass;
     }
     _getTableSizeClass(layoutMode, panelOpen) {
+        console.log("_getTableSizeClass");
+        console.log(layoutMode);
         let sizeClass = "";
         switch (layoutMode) {
             case ELayoutMode.HORIZONTAL:
@@ -1842,17 +1772,10 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     }
     _getBody(layoutMode, panelOpen, hideTable) {
         console.log("getBody");
+        console.log(layoutMode);
         const contentClass = layoutMode === ELayoutMode.HORIZONTAL ? "" : "display-flex";
-        const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
-        return (h$1("calcite-panel", { class: "width-full height-full position-absolute" }, h$1("div", { class: `width-full height-full overflow-hidden ${contentClass}` }, this._getMapAndCard(layoutMode, panelOpen, hideTable), this._getTable(layoutMode, panelOpen, hideTable)), this.coverPageEnabled &&
-            h$1("div", { class: "floating-container", onClick: this.coverPageButtonClick.bind(this) }, h$1("calcite-button", { appearance: "solid", class: `floating-button ${themeClass}`, "icon-start": "content-minimal", kind: "neutral", label: "", round: true, scale: "l", "split-child": "primary", width: "auto" })), this.introductionWindowEnabled &&
-            h$1("div", { class: "floating-container", onClick: this.infoButtonClick.bind(this) }, h$1("calcite-button", { appearance: "solid", class: `floating-button ${themeClass}`, "icon-start": "information-letter", kind: "neutral", label: "", round: true, scale: "l", "split-child": "primary", width: "auto" }))));
-    }
-    infoButtonClick() {
-        this.showIntroductionWindow.emit();
-    }
-    coverPageButtonClick() {
-        this.showCoverPage.emit();
+        //const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
+        return (h$1("calcite-panel", { class: "width-full height-full position-absolute" }, h$1("div", { class: `width-full height-full overflow-hidden ${contentClass}` }, this._getMapAndCard(layoutMode, panelOpen, hideTable))));
     }
     _getMapAndCard(layoutMode, panelOpen, hideTable) {
         const mapSizeClass = this._getMapSizeClass(layoutMode, panelOpen, hideTable);
@@ -1863,8 +1786,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         const isMapLayout = this.appLayout === 'mapView';
         const isTableLayout = this.appLayout === 'tableView';
         const mapContainerClass = (isMapLayout || isTableLayout) ? "position-absolute-0" : this._layoutMode === ELayoutMode.HORIZONTAL && (!this._isPortraitMobile || panelOpen) ? "" : "adjusted-height-50";
-        const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
-        return (h$1("div", { class: `${mapContainerClass} overflow-hidden`, id: "card-mapView" }, h$1("map-card", { appProxies: this.appProxies, class: "width-full", defaultLayerId: hasMapAndLayer ? this.defaultLayer : "", defaultWebmapId: this.defaultWebmap, hidden: !this._isPortraitMobile && isTableLayout, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._mapCard = el, selectedFeaturesIds: this?.selectedIds, selectedLayer: this._layer })));
+        return (h$1("div", { class: `${mapContainerClass} overflow-hidden`, id: "card-mapView" }, h$1("map-card", { appProxies: this.appProxies, class: "width-full", defaultLayerId: "", defaultWebmapId: this.defaultWebmap, hidden: !this._isPortraitMobile && isTableLayout, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._mapCard = el, selectedFeaturesIds: this?.selectedIds, selectedLayer: this._layer })));
     }
     _getPopupExpandNode() {
         const popupNodeClass = this._isMobile ? "height-full" : "height-full position-relative z-index-0";
@@ -1878,7 +1800,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
                 '--calcite-color-foreground-2': this.popupHeaderHoverColor, /* background color that will be displayed on button when hovered */
                 '--calcite-color-text-3': this.popupHeaderTextColor, /* font color that will be displayed on button */
                 '--calcite-color-text-2': this.popupHeaderTextColor, /* font color that will be displayed on popup header text*/
-            } }, h$1("calcite-panel", null, (!this._isPortraitMobile && this._showInformationHeader) || (this._numSelected > 0 && !this._isPortraitMobile) ? (h$1("div", { class: `display-flex align-items-center ${headerClass}`, slot: "header-content" }, h$1("calcite-icon", { icon: "information", scale: "s" }), h$1("div", { class: "padding-inline-start-75" }, this._translations.information))) : h$1("div", null), this._getCardNode())));
+            } }, h$1("calcite-panel", null, (!this._isPortraitMobile && this._showInformationHeader) || (this._numSelected > 0 && !this._isPortraitMobile) ? (h$1("div", { class: `display-flex align-items-center ${headerClass}`, slot: "header-content" }, h$1("calcite-icon", { icon: "information", scale: "s" }), h$1("div", { class: "padding-inline-start-75" }, "information"))) : h$1("div", null), this._getCardNode())));
     }
     _getCardNode() {
         console.log("_getCardNode");
@@ -1891,17 +1813,38 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         const nextBackDisabled = this._features?.features?.length < 2;
         const nextBackClass = "";
         const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
-        return (h$1("div", { class: `width-50 height-full ${themeClass}` }, h$1("div", { class: `${cardManagerHeight} width-full` }, h$1("div", { class: "overflow-auto height-full" }, h$1("calcite-shell", { class: "position-relative " + featuresClass }, h$1("div", { class: "position-static z-index-500 s-500" }, h$1("calcite-shell", { style: { position: this.position } }, h$1("div", { class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h$1("div", { class: `${editButtonClass} width-100`, slot: "footer" }, h$1("div", { class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, "EDIT")), this.paginationEnabled && !nextBackDisabled && h$1("div", { class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("div", { class: "position-absolute", style: { 'width': "500", "height": "500", "margin-left": "100px" } }, h$1("div", { class: "position-absolute" }, h$1("div", { class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el }))))))))));
+        return (h$1("div", { class: `width-50 height-full ${themeClass}` }, h$1("div", { class: `${cardManagerHeight} width-full` }, h$1("div", { class: "overflow-auto height-full" }, h$1("calcite-shell", { class: "position-relative " + featuresClass }, h$1("div", { class: "position-static z-index-500 s-500" }, h$1("calcite-shell", { style: { position: this.position } }, h$1("div", { class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h$1("div", { class: `${editButtonClass} width-100`, slot: "footer" }, h$1("div", { class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, "EDIT")), this.paginationEnabled && !nextBackDisabled && h$1("div", { class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("div", { class: "position-absolute", style: { 'width': "500", "height": "500", "margin-left": "100px" } }, h$1("div", { class: "position-absolute" }, h$1("div", { class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el, style: { 'width': "500", "height": "500" } }))))))))));
     }
-    _getTable(layoutMode, panelOpen, hideTable) {
-        const isMapLayout = this.appLayout === 'mapView';
-        const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
-        const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
-        const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen);
-        const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
-        const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
-        return (h$1("calcite-shell", { class: `${tableSizeClass} border-bottom` }, !this._isMobile ? (h$1("calcite-action-bar", { class: "border-sides", expandDisabled: true, layout: toggleLayout, slot: toggleSlot }, this.getActions(layoutMode, panelOpen))) : undefined, h$1("div", { class: `width-full height-full position-relative z-index-0 ${tableClass}` }), h$1("div", { class: mapClass, id: "full-map-view" })));
-    }
+    // protected _getTable(
+    //   layoutMode: ELayoutMode,
+    //   panelOpen: boolean,
+    //   hideTable: boolean
+    // ): VNode {
+    //   //const isMapLayout = this.appLayout === 'mapView';
+    //   // const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
+    //   // const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
+    //   // const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen)
+    //   // const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
+    //   // const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
+    //   return (
+    //     // <calcite-shell class={`${tableSizeClass} border-bottom`}>
+    //     //   {
+    //     //     !this._isMobile ? (
+    //     //       <calcite-action-bar
+    //     //         class="border-sides"
+    //     //         expandDisabled={true}
+    //     //         layout={toggleLayout}
+    //     //         slot={toggleSlot}
+    //     //       >
+    //     //         {this.getActions(layoutMode, panelOpen)}
+    //     //       </calcite-action-bar>
+    //     //     ) : undefined
+    //     //   }
+    //     //   <div class={`width-full height-full position-relative z-index-0 ${tableClass}`}/>
+    //     //   <div class={mapClass} id="full-map-view" />
+    //     // </calcite-shell>
+    //   );
+    // }
     async _getFeaturesByIds(ids) {
         // only query if we have some ids...query with no ids will result in all features being returned
         const featureSet = ids.length > 0 ? await queryFeaturesByID(ids, this._layer, [], true, this._mapView?.spatialReference) : [];
@@ -2042,10 +1985,13 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this._editRecordOpen = false;
     }
     getActions(layoutMode, panelOpen) {
-        const icon = this._getDividerIcon(layoutMode, panelOpen);
-        const tooltip = panelOpen ? this._translations.close : this._translations.open;
+        console.log("getActions");
+        console.log(layoutMode);
+        console.log(panelOpen);
         const id = "toggle-layout";
-        return (h$1(Fragment, null, h$1("calcite-action", { active: this.appLayout === 'splitView', class: "toggle-node", icon: "browser", id: "browser-action", onClick: () => { this.appLayout = "splitView"; }, text: "" }), h$1("calcite-tooltip", { placement: "right", "reference-element": "browser-action" }, h$1("span", null, this._translations.splitView)), h$1("calcite-action", { active: this.appLayout === 'tableView', class: "toggle-node", icon: "dock-left", id: "dock-left-action", onClick: () => { this.appLayout = "tableView"; }, text: "" }), h$1("calcite-tooltip", { placement: "right", "reference-element": "dock-left-action" }, h$1("span", null, this._translations.tableView)), h$1("calcite-action", { active: this.appLayout === 'mapView', class: "toggle-node", disabled: this._layerIds?.length === 0, icon: "browser-map", id: "browser-map-action", onClick: () => { this.appLayout = "mapView"; }, text: "" }), h$1("calcite-tooltip", { placement: "right", "reference-element": "browser-map-action" }, h$1("span", null, this._translations.mapView)), h$1("calcite-action", { class: "toggle-node", icon: icon, id: id, onClick: () => this._toggleLayout(), slot: "actions-end", text: "" }), h$1("calcite-tooltip", { placement: "bottom", "reference-element": id }, h$1("span", null, tooltip))));
+        return (h$1(Fragment, null, h$1("calcite-action", { active: this.appLayout === 'splitView', class: "toggle-node", icon: "browser", id: "browser-action", onClick: () => { this.appLayout = "splitView"; }, text: "" }), h$1("calcite-action", { active: this.appLayout === 'tableView', class: "toggle-node", icon: "dock-left", id: "dock-left-action", onClick: () => { this.appLayout = "tableView"; }, text: "" }), h$1("calcite-action", { active: this.appLayout === 'mapView', class: "toggle-node", disabled: this._layerIds?.length === 0, icon: "browser-map", id: "browser-map-action", onClick: () => { this.appLayout = "mapView"; }, text: "" }), h$1("calcite-action", { class: "toggle-node",
+            // icon={icon}
+            id: id, onClick: () => this._toggleLayout(), slot: "actions-end", text: "" })));
     }
     _initLayerExpressions() {
         const layerExpressions = this._mapInfo?.filterConfig?.layerExpressions;
@@ -2109,20 +2055,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         this._mapInfo = this._getMapInfo(this._mapChange.id);
         this._enableCreateFeatures = this._mapInfo.enableCreateFeatures;
         this._mapView = this._mapChange.mapView;
-        this._initMapZoom();
         this._mapView.popupEnabled = true;
-        const center = !this.defaultCenter || this._defaultCenterHonored ?
-            undefined : this.defaultCenter?.split(";").map(v => parseFloat(v));
-        const zoom = !this.defaultLevel || this._defaultLevelHonored ?
-            undefined : parseInt(this.defaultLevel, 10);
-        if (center && zoom) {
-            await this._mapView.goTo({
-                center,
-                zoom
-            });
-            this._defaultCenterHonored = true;
-            this._defaultLevelHonored = true;
-        }
         await this._mapView.when(() => {
             this.reactiveUtils.watch(() => this._mapView.popup?.visible, (open) => {
                 setTimeout(() => {
@@ -2132,26 +2065,8 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
             });
         });
     }
-    _initMapZoom() {
-        if (!this.enableZoom) {
-            this._mapView.ui.remove("zoom");
-        }
-        else if (this.enableZoom) {
-            this._mapView.ui.add({
-                component: "zoom",
-                position: "top-left",
-                index: 0
-            });
-        }
-    }
-    async _getTranslations() {
-        const messages = await getLocaleComponentStrings(this.el);
-        this._translations = messages[0];
-    }
     static get watchers() { return {
         "appLayout": ["appLayoutWatchHandler"],
-        "enableZoom": ["enableZoomWatchHandler"],
-        "locale": ["localeWatchHandler"],
         "open": ["openWatchHandler"],
         "_graphics": ["_graphicsWatchHandler"],
         "_mapView": ["mapViewWatchHandler"]
@@ -2162,27 +2077,10 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         "appProxies": [8, "app-proxies"],
         "basemapConfig": [16],
         "coverPageEnabled": [4, "cover-page-enabled"],
-        "customInfoText": [1, "custom-info-text"],
-        "defaultAppLayout": [1, "default-app-layout"],
-        "defaultCenter": [1, "default-center"],
-        "defaultGlobalId": [1, "default-global-id"],
-        "defaultLayer": [1, "default-layer"],
-        "defaultLevel": [1, "default-level"],
         "defaultOid": [1, "default-oid"],
         "defaultWebmap": [1, "default-webmap"],
-        "introductionWindowEnabled": [4, "introduction-window-enabled"],
         "enableAutoRefresh": [4, "enable-auto-refresh"],
-        "enableBasemap": [4, "enable-basemap"],
         "enableColumnReorder": [4, "enable-column-reorder"],
-        "enableCSV": [4, "enable-c-s-v"],
-        "enableFloorFilter": [4, "enable-floor-filter"],
-        "enableFullscreen": [4, "enable-fullscreen"],
-        "enableHome": [4, "enable-home"],
-        "enableLegend": [4, "enable-legend"],
-        "enableSearch": [4, "enable-search"],
-        "enableShare": [4, "enable-share"],
-        "enableZoom": [4, "enable-zoom"],
-        "locale": [1],
         "mapInfos": [16],
         "onlyShowUpdatableLayers": [4, "only-show-updatable-layers"],
         "popupHeaderColor": [1, "popup-header-color"],
@@ -2213,7 +2111,6 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         "_hideTable": [32],
         "_isMobile": [32],
         "_isPortraitMobile": [32],
-        "_translations": [32],
         "_layer": [32],
         "_layoutMode": [32],
         "_mapInfo": [32],
@@ -2232,10 +2129,8 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
         "_mobileTitle": [32],
         "_showListView": [32],
         "selectedIds": [32]
-    }, [[8, "popupClosed", "popupClosed"], [8, "layoutChanged", "layoutChanged"], [8, "mapChanged", "mapChanged"], [8, "layerSelectionChange", "layerSelectionChange"], [8, "idsFound", "idsFound"], [8, "closeEdit", "closeEdit"]], {
+    }, [[8, "popupClosed", "popupClosed"], [8, "mapChanged", "mapChanged"], [8, "layerSelectionChange", "layerSelectionChange"], [8, "idsFound", "idsFound"], [8, "closeEdit", "closeEdit"]], {
         "appLayout": ["appLayoutWatchHandler"],
-        "enableZoom": ["enableZoomWatchHandler"],
-        "locale": ["localeWatchHandler"],
         "open": ["openWatchHandler"],
         "_graphics": ["_graphicsWatchHandler"],
         "_mapView": ["mapViewWatchHandler"]

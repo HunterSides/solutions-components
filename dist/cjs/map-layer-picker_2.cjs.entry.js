@@ -8,9 +8,8 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index$1 = require('./index-7cbf3c88.js');
-const mapViewUtils = require('./mapViewUtils-6315f00f.js');
+const mapViewUtils = require('./mapViewUtils-8abce493.js');
 const index = require('./index-10cc7ec8.js');
-require('./esri-loader-fce6a9cb.js');
 
 /** @license
  * Copyright 2022 Esri
@@ -65,7 +64,6 @@ const MapLayerPicker = class {
         this.enabledTableIds = [];
         this.height = undefined;
         this.isMobile = undefined;
-        this.locale = undefined;
         this.mapView = undefined;
         this.onlyShowUpdatableLayers = undefined;
         this.placeholderIcon = "";
@@ -80,18 +78,12 @@ const MapLayerPicker = class {
         this._isDropdownOpen = undefined;
         this.ids = [];
         this.selectedName = "";
-        this._translations = undefined;
     }
     get el() { return index$1.getElement(this); }
     defaultLayerHonored = false;
     _layerElement;
     _layerNameHash;
     _tableNameHash;
-    async localeWatchHandler() {
-        // to support url param and language switcher
-        this.el.lang = this.locale;
-        await this._getTranslations();
-    }
     async mapViewWatchHandler() {
         await this._setLayers();
         if (this.ids.length > 0) {
@@ -111,7 +103,6 @@ const MapLayerPicker = class {
     noLayersFound;
     layerSelectionChange;
     async componentWillLoad() {
-        await this._getTranslations();
         await this._setLayers();
     }
     async componentWillRender() {
@@ -131,7 +122,7 @@ const MapLayerPicker = class {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (index$1.h(index$1.Host, { key: 'ea93a5c377c06d156f6d1b3d194cc49f7592019f' }, index$1.h("div", { key: 'fce5fd0d674cefbc1c19a3005de97825b7535b46', class: "map-layer-picker-container", style: style }, index$1.h("div", { key: 'cbcb1110323bd5d302e4a50b61f17c23c551e3d7', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (index$1.h(index$1.Host, { key: 'eb0c9e78a7a6d50dbe65c901586bf11d5767f8e8' }, index$1.h("div", { key: '08d88b01f9ddbda3c2347efdb3ea1538ece36c39', class: "map-layer-picker-container", style: style }, index$1.h("div", { key: '8fb0eed9348afeff67daed3cd55bfabcef396c12', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
@@ -150,7 +141,7 @@ const MapLayerPicker = class {
         }
     }
     _getInvalidPlaceholder() {
-        return (index$1.h("div", null, index$1.h("calcite-notice", { class: "height-100", icon: "exclamation-mark-triangle", id: "no-valid-layers", kind: "danger", open: true }, index$1.h("div", { slot: "message" }, this._translations.noLayersFound)), index$1.h("calcite-tooltip", { label: this._translations.enableEditUpdate, placement: "bottom", "reference-element": "no-valid-layers" }, index$1.h("span", null, this._translations.enableEditUpdate))));
+        return (index$1.h("div", null, index$1.h("calcite-notice", { class: "height-100", icon: "exclamation-mark-triangle", id: "no-valid-layers", kind: "danger", open: true }, index$1.h("div", { slot: "message" }, "noLayersFound"))));
     }
     _getSingleLayerPlaceholder() {
         const itemTypeIcon = this._getItemTypeIcon();
@@ -353,18 +344,7 @@ const MapLayerPicker = class {
             this.layerSelectionChange.emit(this.selectedIds);
         }
     }
-    /**
-     * Fetches the component's translations
-     *
-     * @returns Promise when complete
-     * @protected
-     */
-    async _getTranslations() {
-        const messages = await mapViewUtils.getLocaleComponentStrings(this.el);
-        this._translations = messages[0];
-    }
     static get watchers() { return {
-        "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"]
     }; }
 };
@@ -381,7 +361,6 @@ const MapPicker = class {
         this.mapInfos = [];
         this.isMapLayout = undefined;
         this._mapListExpanded = false;
-        this._translations = undefined;
         this._webMapInfo = undefined;
     }
     get el() { return index$1.getElement(this); }
@@ -391,11 +370,6 @@ const MapPicker = class {
             this._loadedId = v?.id;
             this.mapInfoChange.emit(v);
         }
-    }
-    async localeWatchHandler() {
-        // to support url param and language switcher
-        this.el.lang = this.locale;
-        await this._getTranslations();
     }
     async mapInfosWatchHandler(v, oldV) {
         if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
@@ -417,11 +391,8 @@ const MapPicker = class {
         this._mapListExpanded = mapListExpanded;
     }
     mapInfoChange;
-    async componentWillLoad() {
-        await this._getTranslations();
-    }
     render() {
-        return (index$1.h(index$1.Host, { key: 'e1302caee861d21cd8c760a5b181c4365091f40e' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
+        return (index$1.h(index$1.Host, { key: '5c12f9a6ac922ddbfdb6b4c5feb71726d4ab2ce7' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
     }
     async componentDidLoad() {
         const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;
@@ -432,7 +403,7 @@ const MapPicker = class {
     _getMapPicker() {
         const id = "map-picker-expand-toggle";
         const mapListIcon = this._mapListExpanded ? "chevron-up" : "chevron-down";
-        return (index$1.h("div", { class: "width-full" }, index$1.h("calcite-button", { alignment: "icon-end-space-between", appearance: "transparent", class: "width-full height-full", iconEnd: mapListIcon, iconStart: "map", id: id, kind: "neutral", onClick: () => this._chooseMap(), width: "full" }, this._webMapInfo?.name), index$1.h("calcite-tooltip", { placement: "bottom", "reference-element": id }, index$1.h("span", null, this._translations.switchMap))));
+        return (index$1.h("div", { class: "width-full" }, index$1.h("calcite-button", { alignment: "icon-end-space-between", appearance: "transparent", class: "width-full height-full", iconEnd: mapListIcon, iconStart: "map", id: id, kind: "neutral", onClick: () => this._chooseMap(), width: "full" }, this._webMapInfo?.name)));
     }
     _getToolbar() {
         return (index$1.h("div", { class: "display-flex border-right" }, index$1.h("calcite-action-bar", { class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: "header" }, this._getMapPicker())));
@@ -451,13 +422,8 @@ const MapPicker = class {
     _chooseMap() {
         this._mapListExpanded = !this._mapListExpanded;
     }
-    async _getTranslations() {
-        const messages = await mapViewUtils.getLocaleComponentStrings(this.el);
-        this._translations = messages[0];
-    }
     static get watchers() { return {
         "_webMapInfo": ["_webMapInfoWatchHandler"],
-        "locale": ["localeWatchHandler"],
         "mapInfos": ["mapInfosWatchHandler"]
     }; }
 };

@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, h, Host } from '@stencil/core/internal/client';
-import { g as getMessages } from './locale2.js';
+import { g as getMessages } from './locale.js';
 
 class AppGuideViewModel {
     constructor() {

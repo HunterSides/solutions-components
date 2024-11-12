@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { b as getLocaleComponentStrings } from './locale2.js';
+import { b as getLocaleComponentStrings } from './locale.js';
 import { c as createStore } from './index3.js';
 
 var EInputType;

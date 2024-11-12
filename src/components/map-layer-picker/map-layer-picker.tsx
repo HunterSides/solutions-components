@@ -1,22 +1,4 @@
-/** @license
- * Copyright 2022 Esri
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *    http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 import { Component, Element, Event, EventEmitter, Host, h, Prop, State, VNode, Watch, Method } from "@stencil/core";
-import MapLayerPicker_T9n from "../../assets/t9n/map-layer-picker/resources.json";
-import { getLocaleComponentStrings } from "../../utils/locale";
 import { getLayerOrTable, getMapLayerHash, getMapTableHash } from "../../utils/mapViewUtils";
 import state from "../../utils/publicNotificationStore";
 import { ILayerAndTableIds, ILayerHashInfo, IMapItemHash } from "../../utils/interfaces";
@@ -43,8 +25,6 @@ export class MapLayerPicker {
   @Prop() height: number;
 
   @Prop() isMobile: boolean;
-
-  @Prop() locale: string;
 
   @Prop() mapView: __esri.MapView;
 
@@ -74,8 +54,6 @@ export class MapLayerPicker {
 
   @State() selectedName = "";
 
-  @State() _translations: typeof MapLayerPicker_T9n;
-
   protected defaultLayerHonored = false;
 
   protected _layerElement: any;
@@ -83,13 +61,6 @@ export class MapLayerPicker {
   protected _layerNameHash: IMapItemHash;
 
   protected _tableNameHash: IMapItemHash;
-
-  @Watch("locale")
-  async localeWatchHandler(): Promise<void> {
-    // to support url param and language switcher
-    this.el.lang = this.locale;
-    await this._getTranslations();
-  }
 
   @Watch("mapView")
   async mapViewWatchHandler(): Promise<void> {
@@ -116,7 +87,6 @@ export class MapLayerPicker {
   @Event() layerSelectionChange: EventEmitter<string[]>;
 
   async componentWillLoad(): Promise<void> {
-    await this._getTranslations();
     await this._setLayers();
   }
 
@@ -177,15 +147,8 @@ export class MapLayerPicker {
           kind="danger"
           open
         >
-          <div slot="message">{this._translations.noLayersFound}</div>
+          <div slot="message">{"noLayersFound"}</div>
         </calcite-notice>
-        <calcite-tooltip
-          label={this._translations.enableEditUpdate}
-          placement="bottom"
-          reference-element="no-valid-layers"
-        >
-          <span>{this._translations.enableEditUpdate}</span>
-        </calcite-tooltip>
       </div>
     );
   }
@@ -516,16 +479,5 @@ export class MapLayerPicker {
       this.selectedIds = ids;
       this.layerSelectionChange.emit(this.selectedIds);
     }
-  }
-
-  /**
-   * Fetches the component's translations
-   *
-   * @returns Promise when complete
-   * @protected
-   */
-  protected async _getTranslations(): Promise<void> {
-    const messages = await getLocaleComponentStrings(this.el);
-    this._translations = messages[0] as typeof MapLayerPicker_T9n;
   }
 }

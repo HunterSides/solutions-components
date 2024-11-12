@@ -1,23 +1,5 @@
-/** @license
- * Copyright 2023 Esri
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *    http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 import { Component, Element, Event, EventEmitter, Host, h, Method, Prop, State, VNode, Watch } from '@stencil/core';
 import { IMapInfo } from "../../utils/interfaces";
-import MapPicker_T9n from "../../assets/t9n/map-picker/resources.json";
-import { getLocaleComponentStrings } from "../../utils/locale";
 
 @Component({
   tag: 'map-picker',
@@ -36,8 +18,6 @@ export class MapPicker {
 
   @State() _mapListExpanded = false;
 
-  @State() _translations: typeof MapPicker_T9n;
-
   @State() _webMapInfo: IMapInfo;
 
   protected _loadedId = "";
@@ -48,13 +28,6 @@ export class MapPicker {
       this._loadedId = v?.id;
       this.mapInfoChange.emit(v);
     }
-  }
-
-  @Watch("locale")
-  async localeWatchHandler(): Promise<void> {
-    // to support url param and language switcher
-    this.el.lang = this.locale;
-    await this._getTranslations();
   }
 
   @Watch("mapInfos")
@@ -87,10 +60,6 @@ export class MapPicker {
   }
 
   @Event() mapInfoChange: EventEmitter<IMapInfo>;
-
-  async componentWillLoad(): Promise<void> {
-    await this._getTranslations();
-  }
 
   render() {
     return (
@@ -126,14 +95,6 @@ export class MapPicker {
         >
           {this._webMapInfo?.name}
         </calcite-button>
-        <calcite-tooltip
-          placement="bottom"
-          reference-element={id}
-        >
-          <span>
-            {this._translations.switchMap}
-          </span>
-        </calcite-tooltip>
       </div>
     );
   }
@@ -189,10 +150,5 @@ export class MapPicker {
 
   protected _chooseMap(): void {
     this._mapListExpanded = !this._mapListExpanded;
-  }
-
-  protected async _getTranslations(): Promise<void> {
-    const messages = await getLocaleComponentStrings(this.el);
-    this._translations = messages[0] as typeof MapPicker_T9n;
   }
 }

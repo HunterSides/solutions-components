@@ -6,7 +6,7 @@
 import { proxyCustomElement, HTMLElement, h as h$2, Host } from '@stencil/core/internal/client';
 import { c as createStore } from './index3.js';
 import { l as loadModules } from './loadModules.js';
-import { g as getMessages } from './locale2.js';
+import { g as getMessages } from './locale.js';
 
 const { state, onChange } = createStore({
     timeInfoConfigItems: [],

@@ -1,6 +1,4 @@
 import { Component, Element, Host, h, Listen, Prop, State, VNode, Watch, Event, EventEmitter, Fragment } from "@stencil/core";
-import CrowdsourceManager_T9n from "../../assets/t9n/crowdsource-manager/resources.json";
-import { getLocaleComponentStrings } from "../../utils/locale";
 import { AppLayout, ELayoutMode, IBasemapConfig, IMapChange, IMapInfo, ISearchConfiguration, theme } from "../../utils/interfaces";
 import { getLayerOrTable } from "../../utils/mapViewUtils";
 import { LayerExpression } from "@esri/instant-apps-components";
@@ -39,47 +37,13 @@ export class CrowdsourceManager {
     this.Editor = Editor;
   }
 
-  @Prop() customInfoText: string;
-
-  @Prop() defaultAppLayout: AppLayout;
-
-  @Prop() defaultCenter = "";
-
-  @Prop() defaultGlobalId = "";
-
-  @Prop() defaultLayer = "";
-
-  @Prop() defaultLevel = "";
-
   @Prop() defaultOid = "";
 
   @Prop() defaultWebmap = "";
 
-  @Prop() introductionWindowEnabled = false;
-
   @Prop() enableAutoRefresh = false;
 
-  @Prop() enableBasemap = true;
-
   @Prop() enableColumnReorder = true;
-
-  @Prop() enableCSV = true;
-
-  @Prop() enableFloorFilter = true;
-
-  @Prop() enableFullscreen = true;
-
-  @Prop() enableHome = true;
-
-  @Prop() enableLegend = true;
-
-  @Prop() enableSearch = true;
-
-  @Prop() enableShare = false;
-
-  @Prop() enableZoom = true;
-
-  @Prop() locale: string;
 
   @Prop() mapInfos: IMapInfo[] = [];
 
@@ -116,8 +80,6 @@ export class CrowdsourceManager {
   @State() _isMobile = false;
 
   @State() _isPortraitMobile = false;
-
-  @State() _translations: typeof CrowdsourceManager_T9n;
 
   @State() _layer: __esri.FeatureLayer;
 
@@ -163,7 +125,7 @@ export class CrowdsourceManager {
     oldAppLayout: AppLayout
   ): void {
     if (newAppLayout !== oldAppLayout) {
-      this._setActiveLayout(newAppLayout);
+      //this._setActiveLayout(newAppLayout);
       // update the layer if table selected while switching to map view
       if (this.appLayout === "mapView" && this._layer?.isTable) {
         void this._mapCard.updateLayer()
@@ -174,34 +136,11 @@ export class CrowdsourceManager {
     }
   }
 
-  @Watch("enableZoom")
-  enableZoomWatchHandler(): void {
-    this._initMapZoom();
-  }
-
-  @Watch("locale")
-  async localeWatchHandler(): Promise<void> {
-    // to support url param and language switcher
-    this.el.lang = this.locale;
-    await this._getTranslations();
-  }
-
-  @Event() showIntroductionWindow: EventEmitter<void>;
-
-  @Event() showCoverPage: EventEmitter<void>;
-
   @Listen("popupClosed", { target: "window" })
   async popupClosed(): Promise<void> {
     if (this._isPortraitMobile) {
       this.showHideMapPopupAndTable(false);
     }
-  }
-
-  @Listen("layoutChanged", { target: "window" })
-  async layoutChanged(
-    evt: CustomEvent
-  ): Promise<void> {
-    this._layoutMode = evt.detail;
   }
 
   @Listen("mapChanged", { target: "window" })
@@ -276,7 +215,6 @@ export class CrowdsourceManager {
   }
 
   async componentWillLoad(): Promise<void> {
-    await this._getTranslations();
     await this._initModules();
     this._resizeObserver = new ResizeObserver(() => this._onResize());
     if (this.selectedFeaturesIds?.length > 0) {
@@ -315,14 +253,7 @@ export class CrowdsourceManager {
 
   async componentDidLoad(): Promise<void> {
     this._resizeObserver.observe(this.el);
-    if (!this._defaultAppLayoutHonored && this.defaultAppLayout) {
-      this._defaultAppLayoutHonored = true;
-      this.appLayout = this.defaultAppLayout;
-    } else if (!this.appLayout) {
-      this.appLayout = 'splitView';
-    }
-    this._isMapViewOnLoad = this.appLayout === 'mapView';
-    this._setActiveLayout(this.appLayout);
+    this.appLayout = 'splitView';
     if (this._graphics?.length > 0) {
       await this.setGraphics()
     }
@@ -338,48 +269,10 @@ export class CrowdsourceManager {
             id="solutions-show"
             onClick={() => this.showHideMapPopupAndTable(true)}
             width="full"
-          >
-            {this._translations.view.replace("{{n}}", this._numSelected.toString())}
-          </calcite-button>
+          />
         </div>
       </div>
     ) : undefined;
-  }
-
-  protected _setActiveLayout(
-    appLayout: AppLayout
-  ): void {
-    //When going to splitView layout the panel should be open
-    if (appLayout === 'splitView' && !this._panelOpen) {
-      this._toggleLayout();
-    }
-    //Move the map node based on the selected layout
-    //for mapView layout show map in full view and or all other layout show in the card view
-    //for tableView the map will be hidden using css
-    if (appLayout === 'mapView') {
-      this._showMapInFullView();
-    } else {
-      this._showMapInCardView();
-    }
-  }
-
-  protected _getDividerIcon(
-    layoutMode: ELayoutMode,
-    panelOpen: boolean
-  ): string {
-    let icon = "";
-    switch (layoutMode) {
-      case ELayoutMode.HORIZONTAL:
-        icon = (panelOpen ? "chevrons-up" : "chevrons-down");
-        break;
-      case ELayoutMode.VERTICAL:
-        icon = (panelOpen ? "chevrons-left" : "chevrons-right");
-        break;
-      case ELayoutMode.GRID:
-        icon = (panelOpen ? "chevrons-left" : "chevrons-right");
-        break;
-    }
-    return icon;
   }
 
   protected _getMapSizeClass(
@@ -387,6 +280,7 @@ export class CrowdsourceManager {
     panelOpen: boolean,
     hideTable: boolean
   ): string {
+    console.log(layoutMode)
     let sizeClass = "";
     switch (layoutMode) {
       case ELayoutMode.HORIZONTAL:
@@ -406,6 +300,9 @@ export class CrowdsourceManager {
     layoutMode: ELayoutMode,
     panelOpen: boolean
   ): string {
+    console.log("_getTableSizeClass")
+    console.log(layoutMode)
+
     let sizeClass = "";
     switch (layoutMode) {
       case ELayoutMode.HORIZONTAL:
@@ -427,52 +324,18 @@ export class CrowdsourceManager {
     hideTable: boolean
   ): VNode {
     console.log("getBody")
+    console.log(layoutMode)
+
     const contentClass = layoutMode === ELayoutMode.HORIZONTAL ? "" : "display-flex";
-    const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
+    //const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
     return (
       <calcite-panel class={"width-full height-full position-absolute"}>
         <div class={`width-full height-full overflow-hidden ${contentClass}`}>
           {this._getMapAndCard(layoutMode, panelOpen, hideTable)}
-          {this._getTable(layoutMode, panelOpen, hideTable)}
+          {/* {this._getTable(layoutMode, panelOpen, hideTable)} */}
         </div>
-        {this.coverPageEnabled &&
-          <div class="floating-container" onClick={this.coverPageButtonClick.bind(this)}>
-            <calcite-button
-              appearance="solid"
-              class={`floating-button ${themeClass}`}
-              icon-start="content-minimal"
-              kind="neutral"
-              label=""
-              round
-              scale="l"
-              split-child="primary"
-              width="auto" />
-          </div>
-        }
-        {this.introductionWindowEnabled &&
-          <div class="floating-container" onClick={this.infoButtonClick.bind(this)}>
-            <calcite-button
-              appearance="solid"
-              class={`floating-button ${themeClass}`}
-              icon-start="information-letter"
-              kind="neutral"
-              label=""
-              round
-              scale="l"
-              split-child="primary"
-              width="auto" />
-          </div>
-        }
       </calcite-panel>
     );
-  }
-
-  protected infoButtonClick(): void {
-    this.showIntroductionWindow.emit();
-  }
-
-  protected coverPageButtonClick(): void {
-    this.showCoverPage.emit();
   }
 
   protected _getMapAndCard(
@@ -496,13 +359,12 @@ export class CrowdsourceManager {
     const isMapLayout = this.appLayout === 'mapView';
     const isTableLayout = this.appLayout === 'tableView';
     const mapContainerClass = (isMapLayout || isTableLayout) ? "position-absolute-0" : this._layoutMode === ELayoutMode.HORIZONTAL && (!this._isPortraitMobile || panelOpen) ? "" : "adjusted-height-50";
-    const hasMapAndLayer = this.defaultWebmap && this.defaultLayer;
     return (
       <div class={`${mapContainerClass} overflow-hidden`} id="card-mapView">
         <map-card
           appProxies={this.appProxies}
           class="width-full"
-          defaultLayerId={hasMapAndLayer ? this.defaultLayer : ""}
+          defaultLayerId={""}
           defaultWebmapId={this.defaultWebmap}
           hidden={!this._isPortraitMobile && isTableLayout}
           mapInfo={this._mapInfo}
@@ -541,7 +403,7 @@ export class CrowdsourceManager {
               >
                 <calcite-icon icon="information" scale="s" />
                 <div class="padding-inline-start-75">
-                  {this._translations.information}
+                  {"information"}
                 </div>
               </div>
             ) : <div />
@@ -614,6 +476,7 @@ export class CrowdsourceManager {
                         class="position-absolute"
                         id="feature-form"
                         ref={(el) => this._editContainer = el}
+                        style={{ 'width': "500", "height": "500" }}
                       />
                     </div>
                   </div>
@@ -626,36 +489,36 @@ export class CrowdsourceManager {
     );
   }
 
-  protected _getTable(
-    layoutMode: ELayoutMode,
-    panelOpen: boolean,
-    hideTable: boolean
-  ): VNode {
-    const isMapLayout = this.appLayout === 'mapView';
-    const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
-    const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
-    const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen)
-    const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
-    const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
-    return (
-      <calcite-shell class={`${tableSizeClass} border-bottom`}>
-        {
-          !this._isMobile ? (
-            <calcite-action-bar
-              class="border-sides"
-              expandDisabled={true}
-              layout={toggleLayout}
-              slot={toggleSlot}
-            >
-              {this.getActions(layoutMode, panelOpen)}
-            </calcite-action-bar>
-          ) : undefined
-        }
-        <div class={`width-full height-full position-relative z-index-0 ${tableClass}`}/>
-        <div class={mapClass} id="full-map-view" />
-      </calcite-shell>
-    );
-  }
+  // protected _getTable(
+  //   layoutMode: ELayoutMode,
+  //   panelOpen: boolean,
+  //   hideTable: boolean
+  // ): VNode {
+  //   //const isMapLayout = this.appLayout === 'mapView';
+  //   // const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
+  //   // const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
+  //   // const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen)
+  //   // const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
+  //   // const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
+  //   return (
+  //     // <calcite-shell class={`${tableSizeClass} border-bottom`}>
+  //     //   {
+  //     //     !this._isMobile ? (
+  //     //       <calcite-action-bar
+  //     //         class="border-sides"
+  //     //         expandDisabled={true}
+  //     //         layout={toggleLayout}
+  //     //         slot={toggleSlot}
+  //     //       >
+  //     //         {this.getActions(layoutMode, panelOpen)}
+  //     //       </calcite-action-bar>
+  //     //     ) : undefined
+  //     //   }
+  //     //   <div class={`width-full height-full position-relative z-index-0 ${tableClass}`}/>
+  //     //   <div class={mapClass} id="full-map-view" />
+  //     // </calcite-shell>
+  //   );
+  // }
 
   protected async _getFeaturesByIds(ids: number[]): Promise<__esri.Graphic[]> {
     // only query if we have some ids...query with no ids will result in all features being returned
@@ -849,8 +712,9 @@ export class CrowdsourceManager {
     layoutMode: ELayoutMode,
     panelOpen: boolean,
   ): Node {
-    const icon = this._getDividerIcon(layoutMode, panelOpen);
-    const tooltip = panelOpen ? this._translations.close : this._translations.open;
+    console.log("getActions")
+    console.log(layoutMode)
+    console.log(panelOpen)
     const id = "toggle-layout";
     return (
       <Fragment>
@@ -862,12 +726,6 @@ export class CrowdsourceManager {
           onClick={() => { this.appLayout = "splitView" }}
           text=""
         />
-        <calcite-tooltip
-          placement="right"
-          reference-element={"browser-action"}
-        >
-          <span>{this._translations.splitView}</span>
-        </calcite-tooltip>
 
         <calcite-action
           active={this.appLayout === 'tableView'}
@@ -877,12 +735,6 @@ export class CrowdsourceManager {
           onClick={() => { this.appLayout = "tableView" }}
           text=""
         />
-        <calcite-tooltip
-          placement="right"
-          reference-element={"dock-left-action"}
-        >
-          <span>{this._translations.tableView}</span>
-        </calcite-tooltip>
 
         <calcite-action
           active={this.appLayout === 'mapView'}
@@ -893,27 +745,15 @@ export class CrowdsourceManager {
           onClick={() => { this.appLayout = "mapView" }}
           text=""
         />
-        <calcite-tooltip
-          placement="right"
-          reference-element={"browser-map-action"}
-        >
-          <span>{this._translations.mapView}</span>
-        </calcite-tooltip>
 
         <calcite-action
           class="toggle-node"
-          icon={icon}
+          // icon={icon}
           id={id}
           onClick={() => this._toggleLayout()}
           slot="actions-end"
           text=""
         />
-        <calcite-tooltip
-          placement="bottom"
-          reference-element={id}
-        >
-          <span>{tooltip}</span>
-        </calcite-tooltip>
 
       </Fragment>
     )
@@ -992,20 +832,8 @@ export class CrowdsourceManager {
     this._mapInfo = this._getMapInfo(this._mapChange.id);
     this._enableCreateFeatures = this._mapInfo.enableCreateFeatures;
     this._mapView = this._mapChange.mapView;
-    this._initMapZoom();
+
     this._mapView.popupEnabled = true;
-    const center = !this.defaultCenter || this._defaultCenterHonored ?
-      undefined : this.defaultCenter?.split(";").map(v => parseFloat(v));
-    const zoom = !this.defaultLevel || this._defaultLevelHonored ?
-      undefined : parseInt(this.defaultLevel, 10);
-    if (center && zoom) {
-      await this._mapView.goTo({
-        center,
-        zoom
-      });
-      this._defaultCenterHonored = true;
-      this._defaultLevelHonored = true;
-    }
 
     await this._mapView.when(() => {
       this.reactiveUtils.watch(
@@ -1022,22 +850,5 @@ export class CrowdsourceManager {
   }
 
   @State() selectedIds = [];
-
-  protected _initMapZoom(): void {
-    if (!this.enableZoom) {
-      this._mapView.ui.remove("zoom");
-    } else if (this.enableZoom) {
-      this._mapView.ui.add({
-        component: "zoom",
-        position: "top-left",
-        index: 0
-      });
-    }
-  }
-
-  protected async _getTranslations(): Promise<void> {
-    const messages = await getLocaleComponentStrings(this.el);
-    this._translations = messages[0] as typeof CrowdsourceManager_T9n;
-  }
 
 }

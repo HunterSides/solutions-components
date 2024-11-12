@@ -5,7 +5,7 @@
  */
 import { proxyCustomElement, HTMLElement, forceUpdate, h } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules.js';
-import { g as getMessages } from './locale2.js';
+import { g as getMessages } from './locale.js';
 import { g as getTheme } from './helpers.js';
 import { s as store } from './store.js';
 import { d as defineCustomElement$9 } from './instant-apps-interactive-legend-classic2.js';

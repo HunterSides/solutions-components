@@ -4,7 +4,6 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
-import { g as getLocaleComponentStrings } from './locale.js';
 import { c as createStore } from './index3.js';
 
 /** @license
@@ -266,7 +265,6 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         this.enabledTableIds = [];
         this.height = undefined;
         this.isMobile = undefined;
-        this.locale = undefined;
         this.mapView = undefined;
         this.onlyShowUpdatableLayers = undefined;
         this.placeholderIcon = "";
@@ -281,18 +279,12 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         this._isDropdownOpen = undefined;
         this.ids = [];
         this.selectedName = "";
-        this._translations = undefined;
     }
     get el() { return this; }
     defaultLayerHonored = false;
     _layerElement;
     _layerNameHash;
     _tableNameHash;
-    async localeWatchHandler() {
-        // to support url param and language switcher
-        this.el.lang = this.locale;
-        await this._getTranslations();
-    }
     async mapViewWatchHandler() {
         await this._setLayers();
         if (this.ids.length > 0) {
@@ -312,7 +304,6 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
     noLayersFound;
     layerSelectionChange;
     async componentWillLoad() {
-        await this._getTranslations();
         await this._setLayers();
     }
     async componentWillRender() {
@@ -332,7 +323,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: 'ea93a5c377c06d156f6d1b3d194cc49f7592019f' }, h("div", { key: 'fce5fd0d674cefbc1c19a3005de97825b7535b46', class: "map-layer-picker-container", style: style }, h("div", { key: 'cbcb1110323bd5d302e4a50b61f17c23c551e3d7', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: 'eb0c9e78a7a6d50dbe65c901586bf11d5767f8e8' }, h("div", { key: '08d88b01f9ddbda3c2347efdb3ea1538ece36c39', class: "map-layer-picker-container", style: style }, h("div", { key: '8fb0eed9348afeff67daed3cd55bfabcef396c12', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
@@ -351,7 +342,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         }
     }
     _getInvalidPlaceholder() {
-        return (h("div", null, h("calcite-notice", { class: "height-100", icon: "exclamation-mark-triangle", id: "no-valid-layers", kind: "danger", open: true }, h("div", { slot: "message" }, this._translations.noLayersFound)), h("calcite-tooltip", { label: this._translations.enableEditUpdate, placement: "bottom", "reference-element": "no-valid-layers" }, h("span", null, this._translations.enableEditUpdate))));
+        return (h("div", null, h("calcite-notice", { class: "height-100", icon: "exclamation-mark-triangle", id: "no-valid-layers", kind: "danger", open: true }, h("div", { slot: "message" }, "noLayersFound"))));
     }
     _getSingleLayerPlaceholder() {
         const itemTypeIcon = this._getItemTypeIcon();
@@ -554,18 +545,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
             this.layerSelectionChange.emit(this.selectedIds);
         }
     }
-    /**
-     * Fetches the component's translations
-     *
-     * @returns Promise when complete
-     * @protected
-     */
-    async _getTranslations() {
-        const messages = await getLocaleComponentStrings(this.el);
-        this._translations = messages[0];
-    }
     static get watchers() { return {
-        "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"]
     }; }
     static get style() { return MapLayerPickerStyle0; }
@@ -577,7 +557,6 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         "enabledTableIds": [16],
         "height": [2],
         "isMobile": [4, "is-mobile"],
-        "locale": [1],
         "mapView": [16],
         "onlyShowUpdatableLayers": [4, "only-show-updatable-layers"],
         "placeholderIcon": [1, "placeholder-icon"],
@@ -592,10 +571,8 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         "_isDropdownOpen": [32],
         "ids": [32],
         "selectedName": [32],
-        "_translations": [32],
         "updateLayer": [64]
     }, undefined, {
-        "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"]
     }]);
 function defineCustomElement() {

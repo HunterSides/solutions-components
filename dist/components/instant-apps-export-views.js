@@ -5,7 +5,7 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
 import { l as loadModules } from './loadModules.js';
-import { g as getMessages } from './locale2.js';
+import { g as getMessages } from './locale.js';
 import { g as getMode } from './mode.js';
 
 const printStyling = `

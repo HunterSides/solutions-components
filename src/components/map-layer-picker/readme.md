@@ -16,7 +16,6 @@
 | `enabledTableIds`         | --                           |             | `string[]`                             | `[]`             |
 | `height`                  | `height`                     |             | `number`                               | `undefined`      |
 | `isMobile`                | `is-mobile`                  |             | `boolean`                              | `undefined`      |
-| `locale`                  | `locale`                     |             | `string`                               | `undefined`      |
 | `mapView`                 | --                           |             | `MapView`                              | `undefined`      |
 | `onlyShowUpdatableLayers` | `only-show-updatable-layers` |             | `boolean`                              | `undefined`      |
 | `placeholderIcon`         | `placeholder-icon`           |             | `string`                               | `""`             |

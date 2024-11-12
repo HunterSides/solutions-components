@@ -6,9 +6,7 @@ declare module "preact/src/jsx" {
   namespace JSXInternal {
     interface IntrinsicElements {
       
-      "crowdsource-manager": Omit<JSX.SolutionsCrowdsourceManager, "onShowIntroductionWindow" | "onShowCoverPage" | "onCreateWorkFlowStarted" | "onBackFromCreateWorkFlow" | "onFeatureOrRecordSubmitted" | "onSelectionChanged"> & JSXInternal.HTMLAttributes<HTMLSolutionsCrowdsourceManagerElement> & {
-        "onshowIntroductionWindow"?: (event: CustomEvent<any>) => void;
-        "onshowCoverPage"?: (event: CustomEvent<any>) => void;
+      "crowdsource-manager": Omit<JSX.SolutionsCrowdsourceManager, "onCreateWorkFlowStarted" | "onBackFromCreateWorkFlow" | "onFeatureOrRecordSubmitted" | "onSelectionChanged"> & JSXInternal.HTMLAttributes<HTMLSolutionsCrowdsourceManagerElement> & {
         "oncreateWorkFlowStarted"?: (event: CustomEvent<any>) => void;
         "onbackFromCreateWorkFlow"?: (event: CustomEvent<any>) => void;
         "onfeatureOrRecordSubmitted"?: (event: CustomEvent<any>) => void;

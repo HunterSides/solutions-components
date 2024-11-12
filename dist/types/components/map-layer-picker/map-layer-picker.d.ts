@@ -1,20 +1,4 @@
-/** @license
- * Copyright 2022 Esri
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *    http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 import { EventEmitter, VNode } from "../../stencil-public-runtime";
-import MapLayerPicker_T9n from "../../assets/t9n/map-layer-picker/resources.json";
 import { ILayerAndTableIds, ILayerHashInfo, IMapItemHash } from "../../utils/interfaces";
 export declare class MapLayerPicker {
     el: HTMLMapLayerPickerElement;
@@ -25,7 +9,6 @@ export declare class MapLayerPicker {
     enabledTableIds: string[];
     height: number;
     isMobile: boolean;
-    locale: string;
     mapView: __esri.MapView;
     onlyShowUpdatableLayers: boolean;
     placeholderIcon: string;
@@ -40,12 +23,10 @@ export declare class MapLayerPicker {
     _isDropdownOpen: boolean;
     ids: string[];
     selectedName: string;
-    _translations: typeof MapLayerPicker_T9n;
     protected defaultLayerHonored: boolean;
     protected _layerElement: any;
     protected _layerNameHash: IMapItemHash;
     protected _tableNameHash: IMapItemHash;
-    localeWatchHandler(): Promise<void>;
     mapViewWatchHandler(): Promise<void>;
     updateLayer(): Promise<void>;
     idsFound: EventEmitter<ILayerAndTableIds>;
@@ -159,11 +140,4 @@ export declare class MapLayerPicker {
      * @returns Promise when the operation has completed
      */
     _layerSelectionChange(): void;
-    /**
-     * Fetches the component's translations
-     *
-     * @returns Promise when complete
-     * @protected
-     */
-    protected _getTranslations(): Promise<void>;
 }

@@ -5,7 +5,7 @@
  */
 import { proxyCustomElement, HTMLElement, createEvent, h } from '@stencil/core/internal/client';
 import { S as Sanitizer } from './index2.js';
-import { g as getMessages } from './locale2.js';
+import { g as getMessages } from './locale.js';
 
 /**
  * Creates new instance of @esri/arcgis-html-sanitizer
