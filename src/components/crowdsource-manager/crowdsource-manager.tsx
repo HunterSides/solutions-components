@@ -80,9 +80,13 @@ export class CrowdsourceManager {
         void this._editor.startUpdateWorkflowAtFeatureEdit(this._graphics[this.graphicIndex]);
       }
     }
-    if (!v) {
-      await this._closeEdit();
-    }
+    // if (!v) {
+    //   if (this._editor?.activeWorkflow) {
+    //     this._editor.destroy();
+    //   }
+    //   this._editRecordOpen = false;
+    //   this.open = false;
+    // }
   }
 
   @Watch("_graphics")
@@ -96,7 +100,11 @@ export class CrowdsourceManager {
       this._features.clear();
       this._features.close();
       if (this.open) {
-        await this._closeEdit();
+        if (this._editor?.activeWorkflow) {
+          this._editor.destroy();
+        }
+        this._editRecordOpen = false;
+        this.open = false;
       }
     }
   }
@@ -194,6 +202,12 @@ export class CrowdsourceManager {
       await this.mapView.when(async () => {
         this.mapView.popupEnabled = true;
 
+        const layers = [
+          ...this.mapView.map.allLayers.toArray()
+        ].filter((l) => l.id === "b5826bf43c46464685510f3ae5722aa0");
+
+        this._layer = layers[0] as any;
+
         this.reactiveUtils.watch(
           () => this.mapView.popup?.visible,
           (open) => {
@@ -204,55 +218,29 @@ export class CrowdsourceManager {
           }
         );
 
-        this._layer = await this.getLayerOrTable(this.mapView, "b5826bf43c46464685510f3ae5722aa0");
-
-        // if (this._features?.viewModel) {
-        //   (this._features.viewModel as any).featureMenuOpen = false;
-        //   this._features.close();
-        // }
-        //if (!this._features) {
-          this._features = new this.Features({
-            view: this.mapView,
-            container: this._featuresNodeId,
-            visibleElements: {
-              actionBar: false,
-              closeButton: false,
-              heading: true
-            }
-          });
-          this._features.viewModel.highlightEnabled = true;
-        //}
+        this._features = new this.Features({
+          view: this.mapView,
+          container: this._featuresNodeId,
+          visibleElements: {
+            actionBar: false,
+            closeButton: false,
+            heading: true
+          }
+        });
+        this._features.viewModel.highlightEnabled = true;
       });
     }
   }
 
   async _what(): Promise<void> {
     const ids = this.selectedIds;
-    this._graphics = ids.length > 0 ? await this.queryFeaturesByID(ids, this._layer, [], true, this.mapView?.spatialReference) : [];
-  }
-
-  protected async _closeEdit(): Promise<void> {
-    if (this._editor?.activeWorkflow) {
-      this._editor.destroy();
-    }
-    this._editRecordOpen = false;
-    this.open = false;
-  }
-
-  async getLayerOrTable(
-    mapView: __esri.MapView,
-    id: string
-  ): Promise<__esri.FeatureLayer> {
-    let layers = [];
-    await mapView.when(() => {
-      layers = [
-        ...mapView.map.allLayers.toArray(),
-        ...mapView.map.allTables.toArray()
-      ].filter((l) => {
-        return l.id === id;
-      });
-    });
-    return layers.length > 0 ? layers[0] : undefined;
+    this._graphics = ids.length > 0 ? await this.queryFeaturesByID(
+      ids,
+      this._layer,
+      [],
+      true,
+      this.mapView?.spatialReference
+    ) : [];
   }
 
   async getAllLayers(
