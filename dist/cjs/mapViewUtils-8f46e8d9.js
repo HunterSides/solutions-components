@@ -3,6 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
+'use strict';
+
 /** @license
  * Copyright 2022 Esri
  *
@@ -208,4 +210,7 @@ async function getAllLayers(mapView) {
     return layers;
 }
 
-export { ELayoutMode as E, getAllLayers as a, getMapLayerHash as b, getMapTableHash as c, getLayerOrTable as g };
+exports.getAllLayers = getAllLayers;
+exports.getLayerOrTable = getLayerOrTable;
+exports.getMapLayerHash = getMapLayerHash;
+exports.getMapTableHash = getMapTableHash;

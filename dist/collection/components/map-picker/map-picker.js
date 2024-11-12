@@ -41,7 +41,7 @@ export class MapPicker {
     }
     mapInfoChange;
     render() {
-        return (h(Host, { key: '5c12f9a6ac922ddbfdb6b4c5feb71726d4ab2ce7' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
+        return (h(Host, { key: 'a6f1b0b620b8c19186b1040ae00f7ccf8b0ac795' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
     }
     async componentDidLoad() {
         const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;

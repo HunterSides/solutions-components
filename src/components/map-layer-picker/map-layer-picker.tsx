@@ -165,14 +165,6 @@ export class MapLayerPicker {
     );
   }
 
-  /**
-   * Create a list of layers from the map
-   * Used for selecting a single layer.
-   *
-   * @param id the id for the select component used to support the tooltip
-   *
-   * @returns Calcite Select component with the ids of the layers from the map
-   */
   _getSelect(
     id: string
   ): VNode {
@@ -189,14 +181,6 @@ export class MapLayerPicker {
     );
   }
 
-  /**
-   * Create a list of layer ids from the map
-   * Used for selecting multiple layers
-   *
-   * @param id the id for the combobox component used to support the tooltip
-   *
-   * @returns Calcite ComboBox component with the ids of the layers from the map
-   */
   _getCombobox(
     id: string
   ): VNode {
@@ -216,13 +200,6 @@ export class MapLayerPicker {
     );
   }
 
-  /**
-   * Hydrate a dropdown component with items to display the layer names
-   *
-   * @param id the id for the dropdown component used to support the tooltip
-   *
-   * @returns Array of Dropdown items with layer names
-   */
   _getDropdown(
     id: string
   ): VNode {
@@ -240,11 +217,6 @@ export class MapLayerPicker {
     );
   }
 
-  /**
-   * Get the button that will open the dropdown list wrapped in an action
-   *
-   * @returns the node for the action and button
-   */
   protected _getActionDropdownButton(
     id: string
   ): VNode {
@@ -255,11 +227,6 @@ export class MapLayerPicker {
     )
   }
 
-  /**
-   * Get the button that will open the dropdown list
-   *
-   * @returns the node for the button
-   */
   protected _getDropdownButton(): VNode {
     const itemTypeIcon = this._getItemTypeIcon();
     const buttonClass = this.isMobile ? "" : "max-width-350";
@@ -283,11 +250,6 @@ export class MapLayerPicker {
     )
   }
 
-  /**
-   * Get the appropriate icon based on the selected layer or table
-   *
-   * @returns a string for the appropriate icon
-   */
   _getItemTypeIcon(): string {
     let itemTypeIcon = "layers";
     if (this.selectedIds.length > 0) {
@@ -297,11 +259,6 @@ export class MapLayerPicker {
     return itemTypeIcon;
   }
 
-  /**
-   * Get the appropriate type of dom nodes for each valid layer or table
-   *
-   * @returns Array of dom nodes with the names of the layers and optionally of the tables
-   */
   _getMapLayerOptions(): VNode[] {
     return this.ids.reduce((prev, cur) => {
       if (this._validLayer(cur)) {
@@ -313,11 +270,6 @@ export class MapLayerPicker {
     }, []);
   }
 
-  /**
-   * Get the appropriate type of dom node for the current layer or table id
-   *
-   * @returns A dom node with the name of the layer or table
-   */
   _getItem(
     id: string,
     itemType: "layer" | "table"
@@ -358,9 +310,6 @@ export class MapLayerPicker {
       );
   }
 
-  /**
-   * Store the layer name based on the user selection
-   */
   _setSelectedLayer(
     id: string
   ): void {
@@ -378,11 +327,6 @@ export class MapLayerPicker {
     this.layerSelectionChange.emit(this.selectedIds);
   }
 
-  /**
-   * Fetch layer hash info for the given id
-   *
-   * @returns ILayerHashInfo for the id
-   */
   protected _getLayerFromHash(
     id: string
   ): ILayerHashInfo {
@@ -391,11 +335,6 @@ export class MapLayerPicker {
         this._tableNameHash[id] : undefined;
   }
 
-  /**
-   * Fetch the ids of the layers from the map
-   *
-   * @returns Promise when the operation has completed
-   */
   async _setLayers(): Promise<void> {
     if (this.mapView) {
       await this._initLayerTableHash();
@@ -414,11 +353,6 @@ export class MapLayerPicker {
     }
   }
 
-  /**
-   * Fetch the ids of all layers that support edits with the update capability
-   *
-   * @returns array of layer ids
-   */
   protected _getEditableIds(
     hash: IMapItemHash
   ): string[] {
@@ -430,22 +364,12 @@ export class MapLayerPicker {
     }, []);
   }
 
-  /**
-   * Create a layer id:title hash for layer name display
-   *
-   * @returns Promise when the operation has completed
-   */
   protected async _initLayerTableHash(): Promise<void> {
     this._layerNameHash = await getMapLayerHash(this.mapView, this.onlyShowUpdatableLayers);
     this._tableNameHash = this.showTables ? await getMapTableHash(
       this.mapView, this.onlyShowUpdatableLayers) : {};
   }
 
-  /**
-   * Evaluate if the id exists in the current hash and verify if it should be excluded
-   *
-   * @returns boolean when true the layer will be used in the current layer picker type
-   */
   protected _validLayer(
     id: string
   ): boolean {
@@ -454,11 +378,6 @@ export class MapLayerPicker {
       this.enabledLayerIds.indexOf(id) > -1 : true);
   }
 
-  /**
-   * Evaluate if the id exists in the current hash and verify if it should be excluded
-   *
-   * @returns boolean when true the table will be used in the current layer picker type
-   */
   protected _validTable(
     id: string
   ): boolean {
@@ -468,11 +387,6 @@ export class MapLayerPicker {
       (this.enabledTableIds.length > 0 ? this.enabledTableIds.indexOf(id) > -1 : true) : validName;
   }
 
-  /**
-   * Fetch the ids of the layers from the map
-   *
-   * @returns Promise when the operation has completed
-   */
   _layerSelectionChange(): void {
     const ids = Array.isArray(this._layerElement.value) ? this._layerElement.value : [this._layerElement.value];
     if (JSON.stringify(ids) !== JSON.stringify([""])) {

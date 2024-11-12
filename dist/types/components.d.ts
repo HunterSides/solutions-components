@@ -5,43 +5,16 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "./stencil-public-runtime";
-import { AppLayout, IBasemapConfig, ILayerAndTableIds, IMapChange, IMapInfo, ISearchConfiguration, theme } from "./utils/interfaces";
-export { AppLayout, IBasemapConfig, ILayerAndTableIds, IMapChange, IMapInfo, ISearchConfiguration, theme } from "./utils/interfaces";
+import { AppLayout, ILayerAndTableIds, IMapChange, IMapInfo } from "./utils/interfaces";
+export { AppLayout, ILayerAndTableIds, IMapChange, IMapInfo } from "./utils/interfaces";
 export namespace Components {
     interface CrowdsourceManager {
-        "allowEditing"?: boolean;
         "appLayout": AppLayout;
         "appProxies": any;
-        "basemapConfig": IBasemapConfig;
-        "coverPageEnabled": boolean;
-        "defaultOid": string;
-        "defaultWebmap": string;
-        "enableAutoRefresh": boolean;
-        "enableColumnReorder": boolean;
-        "enableCreateFeatures": boolean;
-        "enableEditGeometry": boolean;
         "graphicIndex": number;
-        "highlightEnabled"?: boolean;
-        "isLoading": boolean;
-        "isMobile": boolean;
         "mapInfos": IMapInfo[];
-        "onlyShowUpdatableLayers": boolean;
         "open": boolean;
-        "paginationEnabled"?: boolean;
-        "popupHeaderColor": string;
-        "popupHeaderHoverColor": string;
-        "popupHeaderHoverTextColor": string;
-        "popupHeaderTextColor": string;
-        "position"?: string;
-        "searchConfiguration": ISearchConfiguration;
         "selectedFeaturesIds": number[];
-        "selectingFeatureFromMap": boolean;
-        "shareIncludeEmbed": boolean;
-        "shareIncludeSocial": boolean;
-        "showNewestFirst": boolean;
-        "theme": theme;
-        "zoomAndScrollToSelected": boolean;
-        "zoomToScale": number;
     }
     interface MapCard {
         "appProxies": any;
@@ -103,8 +76,6 @@ export interface MapPickerCustomEvent<T> extends CustomEvent<T> {
 }
 declare global {
     interface HTMLCrowdsourceManagerElementEventMap {
-        "createWorkFlowStarted": void;
-        "backFromCreateWorkFlow": void;
         "featureOrRecordSubmitted": void;
         "selectionChanged": { selectedFeature: __esri.Graphic[], selectedFeatureIndex: number };
     }
@@ -185,43 +156,14 @@ declare global {
 }
 declare namespace LocalJSX {
     interface CrowdsourceManager {
-        "allowEditing"?: boolean;
         "appLayout"?: AppLayout;
         "appProxies"?: any;
-        "basemapConfig"?: IBasemapConfig;
-        "coverPageEnabled"?: boolean;
-        "defaultOid"?: string;
-        "defaultWebmap"?: string;
-        "enableAutoRefresh"?: boolean;
-        "enableColumnReorder"?: boolean;
-        "enableCreateFeatures"?: boolean;
-        "enableEditGeometry"?: boolean;
         "graphicIndex"?: number;
-        "highlightEnabled"?: boolean;
-        "isLoading"?: boolean;
-        "isMobile"?: boolean;
         "mapInfos"?: IMapInfo[];
-        "onBackFromCreateWorkFlow"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
-        "onCreateWorkFlowStarted"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
         "onFeatureOrRecordSubmitted"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
         "onSelectionChanged"?: (event: CrowdsourceManagerCustomEvent<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>) => void;
-        "onlyShowUpdatableLayers"?: boolean;
         "open"?: boolean;
-        "paginationEnabled"?: boolean;
-        "popupHeaderColor"?: string;
-        "popupHeaderHoverColor"?: string;
-        "popupHeaderHoverTextColor"?: string;
-        "popupHeaderTextColor"?: string;
-        "position"?: string;
-        "searchConfiguration"?: ISearchConfiguration;
         "selectedFeaturesIds"?: number[];
-        "selectingFeatureFromMap"?: boolean;
-        "shareIncludeEmbed"?: boolean;
-        "shareIncludeSocial"?: boolean;
-        "showNewestFirst"?: boolean;
-        "theme"?: theme;
-        "zoomAndScrollToSelected"?: boolean;
-        "zoomToScale"?: number;
     }
     interface MapCard {
         "appProxies"?: any;

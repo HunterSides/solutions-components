@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, g as getElement, h, H as Host } from './p-8ca0df70.js';
-import { g as getLayerOrTable, b as getMapLayerHash, c as getMapTableHash } from './p-49b1b216.js';
+import { g as getLayerOrTable, b as getMapLayerHash, c as getMapTableHash } from './p-66663525.js';
 import { c as createStore } from './p-95f248bc.js';
 
 /** @license
@@ -118,7 +118,7 @@ const MapLayerPicker = class {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: 'eb0c9e78a7a6d50dbe65c901586bf11d5767f8e8' }, h("div", { key: '08d88b01f9ddbda3c2347efdb3ea1538ece36c39', class: "map-layer-picker-container", style: style }, h("div", { key: '8fb0eed9348afeff67daed3cd55bfabcef396c12', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: 'e51e54fa26b71f8d43f8f76650fc0bb5c28f0ef8' }, h("div", { key: '61e7ccb51d413c7ba335872786a1bf74060e353a', class: "map-layer-picker-container", style: style }, h("div", { key: '93b122403725593b5bb8d36c300224ab4217e9d7', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
@@ -143,51 +143,18 @@ const MapLayerPicker = class {
         const itemTypeIcon = this._getItemTypeIcon();
         return (h("div", { class: "layer-picker-label-container cursor-default" }, h("calcite-icon", { icon: itemTypeIcon, scale: "s" }), h("calcite-label", { class: "no-bottom-margin padding-start-1" }, this.selectedName)));
     }
-    /**
-     * Create a list of layers from the map
-     * Used for selecting a single layer.
-     *
-     * @param id the id for the select component used to support the tooltip
-     *
-     * @returns Calcite Select component with the ids of the layers from the map
-     */
     _getSelect(id) {
         return (h("calcite-select", { id: id, label: "", onCalciteSelectChange: () => this._layerSelectionChange(), ref: (el) => { this._layerElement = el; }, scale: this.scale }, this._getMapLayerOptions()));
     }
-    /**
-     * Create a list of layer ids from the map
-     * Used for selecting multiple layers
-     *
-     * @param id the id for the combobox component used to support the tooltip
-     *
-     * @returns Calcite ComboBox component with the ids of the layers from the map
-     */
     _getCombobox(id) {
         return (h("calcite-combobox", { clearDisabled: true, id: id, label: "", onCalciteComboboxChange: () => this._layerSelectionChange(), "placeholder-icon": this.placeholderIcon, ref: (el) => { this._layerElement = el; }, scale: this.scale, "selection-mode": "single" }, this._getMapLayerOptions()));
     }
-    /**
-     * Hydrate a dropdown component with items to display the layer names
-     *
-     * @param id the id for the dropdown component used to support the tooltip
-     *
-     * @returns Array of Dropdown items with layer names
-     */
     _getDropdown(id) {
         return (h("calcite-dropdown", { class: "layer-picker-dropdown", onCalciteDropdownBeforeClose: () => this._isDropdownOpen = false, onCalciteDropdownBeforeOpen: () => this._isDropdownOpen = true }, this.isMobile ? this._getDropdownButton() : this._getActionDropdownButton(id), h("calcite-dropdown-group", { "selection-mode": "single" }, this._getMapLayerOptions())));
     }
-    /**
-     * Get the button that will open the dropdown list wrapped in an action
-     *
-     * @returns the node for the action and button
-     */
     _getActionDropdownButton(id) {
         return (h("calcite-action", { id: id, slot: "trigger", text: "" }, this._getDropdownButton()));
     }
-    /**
-     * Get the button that will open the dropdown list
-     *
-     * @returns the node for the button
-     */
     _getDropdownButton() {
         const itemTypeIcon = this._getItemTypeIcon();
         const buttonClass = this.isMobile ? "" : "max-width-350";
@@ -195,11 +162,6 @@ const MapLayerPicker = class {
         const buttonIcon = this._isDropdownOpen ? "chevron-up" : "chevron-down";
         return (h("calcite-button", { alignment: "icon-end-space-between", appearance: this.appearance, class: buttonClass, iconEnd: buttonIcon, iconStart: itemTypeIcon, kind: "neutral", slot: buttonSlot, width: "full" }, h("div", null, this.selectedName)));
     }
-    /**
-     * Get the appropriate icon based on the selected layer or table
-     *
-     * @returns a string for the appropriate icon
-     */
     _getItemTypeIcon() {
         let itemTypeIcon = "layers";
         if (this.selectedIds.length > 0) {
@@ -208,11 +170,6 @@ const MapLayerPicker = class {
         }
         return itemTypeIcon;
     }
-    /**
-     * Get the appropriate type of dom nodes for each valid layer or table
-     *
-     * @returns Array of dom nodes with the names of the layers and optionally of the tables
-     */
     _getMapLayerOptions() {
         return this.ids.reduce((prev, cur) => {
             if (this._validLayer(cur)) {
@@ -224,11 +181,6 @@ const MapLayerPicker = class {
             return prev;
         }, []);
     }
-    /**
-     * Get the appropriate type of dom node for the current layer or table id
-     *
-     * @returns A dom node with the name of the layer or table
-     */
     _getItem(id, itemType) {
         const item = itemType === "layer" ? this._layerNameHash[id] : this._tableNameHash[id];
         const disabled = this.onlyShowUpdatableLayers ? !item.supportsUpdate : false;
@@ -237,9 +189,6 @@ const MapLayerPicker = class {
         return this.type === "combobox" ? (h("calcite-combobox-item", { disabled: disabled, selected: selected, textLabel: name, value: id })) :
             this.type === "select" ? (h("calcite-option", { disabled: disabled, label: name, selected: selected, value: id })) : (h("calcite-dropdown-group", { class: disabled ? "disabled" : "", selectionMode: disabled ? "none" : "single" }, h("calcite-dropdown-item", { disabled: itemType === 'table' && this.showTablesDisabled, "icon-start": itemType, onClick: disabled ? undefined : () => void this._setSelectedLayer(id), selected: selected }, name)));
     }
-    /**
-     * Store the layer name based on the user selection
-     */
     _setSelectedLayer(id) {
         let item;
         const hasDefaultLayer = this.defaultLayerId && !this.defaultLayerHonored;
@@ -253,21 +202,11 @@ const MapLayerPicker = class {
         this.selectedIds = [id];
         this.layerSelectionChange.emit(this.selectedIds);
     }
-    /**
-     * Fetch layer hash info for the given id
-     *
-     * @returns ILayerHashInfo for the id
-     */
     _getLayerFromHash(id) {
         return Object.keys(this._layerNameHash).indexOf(id) > -1 ?
             this._layerNameHash[id] : Object.keys(this._tableNameHash).indexOf(id) > -1 ?
             this._tableNameHash[id] : undefined;
     }
-    /**
-     * Fetch the ids of the layers from the map
-     *
-     * @returns Promise when the operation has completed
-     */
     async _setLayers() {
         if (this.mapView) {
             await this._initLayerTableHash();
@@ -285,11 +224,6 @@ const MapLayerPicker = class {
             });
         }
     }
-    /**
-     * Fetch the ids of all layers that support edits with the update capability
-     *
-     * @returns array of layer ids
-     */
     _getEditableIds(hash) {
         return Object.keys(hash).reduce((prev, cur) => {
             if (hash[cur].supportsUpdate) {
@@ -298,41 +232,21 @@ const MapLayerPicker = class {
             return prev;
         }, []);
     }
-    /**
-     * Create a layer id:title hash for layer name display
-     *
-     * @returns Promise when the operation has completed
-     */
     async _initLayerTableHash() {
         this._layerNameHash = await getMapLayerHash(this.mapView, this.onlyShowUpdatableLayers);
         this._tableNameHash = this.showTables ? await getMapTableHash(this.mapView, this.onlyShowUpdatableLayers) : {};
     }
-    /**
-     * Evaluate if the id exists in the current hash and verify if it should be excluded
-     *
-     * @returns boolean when true the layer will be used in the current layer picker type
-     */
     _validLayer(id) {
         const name = this._layerNameHash[id]?.name;
         return name && Object.keys(state.managedLayers).indexOf(name) < 0 && (this.enabledLayerIds.length > 0 ?
             this.enabledLayerIds.indexOf(id) > -1 : true);
     }
-    /**
-     * Evaluate if the id exists in the current hash and verify if it should be excluded
-     *
-     * @returns boolean when true the table will be used in the current layer picker type
-     */
     _validTable(id) {
         const name = this._tableNameHash[id]?.name;
         const validName = name && this.showTables;
         return validName ? state.managedTables.indexOf(name) < 0 &&
             (this.enabledTableIds.length > 0 ? this.enabledTableIds.indexOf(id) > -1 : true) : validName;
     }
-    /**
-     * Fetch the ids of the layers from the map
-     *
-     * @returns Promise when the operation has completed
-     */
     _layerSelectionChange() {
         const ids = Array.isArray(this._layerElement.value) ? this._layerElement.value : [this._layerElement.value];
         if (JSON.stringify(ids) !== JSON.stringify([""])) {
@@ -388,7 +302,7 @@ const MapPicker = class {
     }
     mapInfoChange;
     render() {
-        return (h(Host, { key: '5c12f9a6ac922ddbfdb6b4c5feb71726d4ab2ce7' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
+        return (h(Host, { key: 'a6f1b0b620b8c19186b1040ae00f7ccf8b0ac795' }, this._getToolbar(), this._getMapNameList(this._mapListExpanded)));
     }
     async componentDidLoad() {
         const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;

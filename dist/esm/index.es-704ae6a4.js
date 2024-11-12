@@ -3,14 +3,12 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-'use strict';
-
-const esriLoader = require('./esri-loader-fce6a9cb.js');
-const crowdsourceManager_entry = require('./crowdsource-manager-bbc57e70.js');
-require('./index-7cbf3c88.js');
-require('./mapViewUtils-8abce493.js');
-require('./loadModules-f89914cc.js');
-require('./index-f052f656.js');
+import { c as commonjsGlobal, g as getDefaultExportFromCjs } from './esri-loader-3080dcc0.js';
+import { _ as _typeof$1 } from './crowdsource-manager-5421e605.js';
+import './index-6f2db318.js';
+import './mapViewUtils-acbe4aff.js';
+import './loadModules-30acaee1.js';
+import './index-e14fade9.js';
 
 var check = function (it) {
   return it && it.Math == Math && it;
@@ -23,7 +21,7 @@ var global$i =
   check(typeof window == 'object' && window) ||
   // eslint-disable-next-line no-restricted-globals -- safe
   check(typeof self == 'object' && self) ||
-  check(typeof esriLoader.commonjsGlobal == 'object' && esriLoader.commonjsGlobal) ||
+  check(typeof commonjsGlobal == 'object' && commonjsGlobal) ||
   // eslint-disable-next-line no-new-func -- fallback
   (function () { return this; })() || Function('return this')();
 
@@ -2226,7 +2224,7 @@ function _asyncToGenerator(n) {
 module.exports = _asyncToGenerator, module.exports.__esModule = true, module.exports["default"] = module.exports;
 }(asyncToGenerator));
 
-const _asyncToGenerator = /*@__PURE__*/esriLoader.getDefaultExportFromCjs(asyncToGenerator.exports);
+const _asyncToGenerator = /*@__PURE__*/getDefaultExportFromCjs(asyncToGenerator.exports);
 
 var classof$3 = classof$6;
 
@@ -3365,7 +3363,7 @@ var toPropertyKey$1 = {exports: {}};
 var toPrimitive = {exports: {}};
 
 (function (module) {
-var _typeof = crowdsourceManager_entry._typeof.exports["default"];
+var _typeof = _typeof$1.exports["default"];
 function toPrimitive(t, r) {
   if ("object" != _typeof(t) || !t) return t;
   var e = t[Symbol.toPrimitive];
@@ -3380,7 +3378,7 @@ module.exports = toPrimitive, module.exports.__esModule = true, module.exports["
 }(toPrimitive));
 
 (function (module) {
-var _typeof = crowdsourceManager_entry._typeof.exports["default"];
+var _typeof = _typeof$1.exports["default"];
 var toPrimitive$1 = toPrimitive.exports;
 function toPropertyKey(t) {
   var i = toPrimitive$1(t, "string");
@@ -3402,7 +3400,7 @@ function _defineProperty(e, r, t) {
 module.exports = _defineProperty, module.exports.__esModule = true, module.exports["default"] = module.exports;
 }(defineProperty));
 
-const _defineProperty = /*@__PURE__*/esriLoader.getDefaultExportFromCjs(defineProperty.exports);
+const _defineProperty = /*@__PURE__*/getDefaultExportFromCjs(defineProperty.exports);
 
 var aCallable = aCallable$8;
 var toObject = toObject$4;
@@ -3735,10 +3733,10 @@ var performanceNow = {exports: {}};
     loadTime = new Date().getTime();
   }
 
-}).call(esriLoader.commonjsGlobal);
+}).call(commonjsGlobal);
 
 var now = performanceNow.exports
-  , root = typeof window === 'undefined' ? esriLoader.commonjsGlobal : window
+  , root = typeof window === 'undefined' ? commonjsGlobal : window
   , vendors = ['moz', 'webkit']
   , suffix = 'AnimationFrame'
   , raf = root['request' + suffix]
@@ -11215,89 +11213,4 @@ class Canvg {
 
 }
 
-exports.AElement = AElement;
-exports.AnimateColorElement = AnimateColorElement;
-exports.AnimateElement = AnimateElement;
-exports.AnimateTransformElement = AnimateTransformElement;
-exports.BoundingBox = BoundingBox;
-exports.CB1 = CB1;
-exports.CB2 = CB2;
-exports.CB3 = CB3;
-exports.CB4 = CB4;
-exports.Canvg = Canvg;
-exports.CircleElement = CircleElement;
-exports.ClipPathElement = ClipPathElement;
-exports.DefsElement = DefsElement;
-exports.DescElement = DescElement;
-exports.Document = Document;
-exports.Element = Element;
-exports.EllipseElement = EllipseElement;
-exports.FeColorMatrixElement = FeColorMatrixElement;
-exports.FeCompositeElement = FeCompositeElement;
-exports.FeDropShadowElement = FeDropShadowElement;
-exports.FeGaussianBlurElement = FeGaussianBlurElement;
-exports.FeMorphologyElement = FeMorphologyElement;
-exports.FilterElement = FilterElement;
-exports.Font = Font;
-exports.FontElement = FontElement;
-exports.FontFaceElement = FontFaceElement;
-exports.GElement = GElement;
-exports.GlyphElement = GlyphElement;
-exports.GradientElement = GradientElement;
-exports.ImageElement = ImageElement;
-exports.LineElement = LineElement;
-exports.LinearGradientElement = LinearGradientElement;
-exports.MarkerElement = MarkerElement;
-exports.MaskElement = MaskElement;
-exports.Matrix = Matrix;
-exports.MissingGlyphElement = MissingGlyphElement;
-exports.Mouse = Mouse;
-exports.PSEUDO_ZERO = PSEUDO_ZERO;
-exports.Parser = Parser;
-exports.PathElement = PathElement;
-exports.PathParser = PathParser;
-exports.PatternElement = PatternElement;
-exports.Point = Point;
-exports.PolygonElement = PolygonElement;
-exports.PolylineElement = PolylineElement;
-exports.Property = Property;
-exports.QB1 = QB1;
-exports.QB2 = QB2;
-exports.QB3 = QB3;
-exports.RadialGradientElement = RadialGradientElement;
-exports.RectElement = RectElement;
-exports.RenderedElement = RenderedElement;
-exports.Rotate = Rotate;
-exports.SVGElement = SVGElement;
-exports.SVGFontLoader = SVGFontLoader;
-exports.Scale = Scale;
-exports.Screen = Screen;
-exports.Skew = Skew;
-exports.SkewX = SkewX;
-exports.SkewY = SkewY;
-exports.StopElement = StopElement;
-exports.StyleElement = StyleElement;
-exports.SymbolElement = SymbolElement;
-exports.TRefElement = TRefElement;
-exports.TSpanElement = TSpanElement;
-exports.TextElement = TextElement;
-exports.TextPathElement = TextPathElement;
-exports.TitleElement = TitleElement;
-exports.Transform = Transform;
-exports.Translate = Translate;
-exports.UnknownElement = UnknownElement;
-exports.UseElement = UseElement;
-exports.ViewPort = ViewPort;
-exports.compressSpaces = compressSpaces;
-exports['default'] = Canvg;
-exports.getSelectorSpecificity = getSelectorSpecificity;
-exports.normalizeAttributeName = normalizeAttributeName;
-exports.normalizeColor = normalizeColor;
-exports.parseExternalUrl = parseExternalUrl;
-exports.presets = index;
-exports.toNumbers = toNumbers;
-exports.trimLeft = trimLeft;
-exports.trimRight = trimRight;
-exports.vectorMagnitude = vectorMagnitude;
-exports.vectorsAngle = vectorsAngle;
-exports.vectorsRatio = vectorsRatio;
+export { AElement, AnimateColorElement, AnimateElement, AnimateTransformElement, BoundingBox, CB1, CB2, CB3, CB4, Canvg, CircleElement, ClipPathElement, DefsElement, DescElement, Document, Element, EllipseElement, FeColorMatrixElement, FeCompositeElement, FeDropShadowElement, FeGaussianBlurElement, FeMorphologyElement, FilterElement, Font, FontElement, FontFaceElement, GElement, GlyphElement, GradientElement, ImageElement, LineElement, LinearGradientElement, MarkerElement, MaskElement, Matrix, MissingGlyphElement, Mouse, PSEUDO_ZERO, Parser, PathElement, PathParser, PatternElement, Point, PolygonElement, PolylineElement, Property, QB1, QB2, QB3, RadialGradientElement, RectElement, RenderedElement, Rotate, SVGElement, SVGFontLoader, Scale, Screen, Skew, SkewX, SkewY, StopElement, StyleElement, SymbolElement, TRefElement, TSpanElement, TextElement, TextPathElement, TitleElement, Transform, Translate, UnknownElement, UseElement, ViewPort, compressSpaces, Canvg as default, getSelectorSpecificity, normalizeAttributeName, normalizeColor, parseExternalUrl, index as presets, toNumbers, trimLeft, trimRight, vectorMagnitude, vectorsAngle, vectorsRatio };

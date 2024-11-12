@@ -208,4 +208,4 @@ async function getAllLayers(mapView) {
     return layers;
 }
 
-export { ELayoutMode as E, getAllLayers as a, getMapLayerHash as b, getMapTableHash as c, getLayerOrTable as g };
+export { getAllLayers as a, getMapLayerHash as b, getMapTableHash as c, getLayerOrTable as g };

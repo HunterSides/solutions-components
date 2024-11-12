@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h as h$1, H as Host, F as Fragment } from './index-6f2db318.js';
-import { E as ELayoutMode, g as getLayerOrTable, a as getAllLayers } from './mapViewUtils-dfaf3827.js';
+import { r as registerInstance, c as createEvent, g as getElement, h as h$1, H as Host } from './index-6f2db318.js';
+import { g as getLayerOrTable, a as getAllLayers } from './mapViewUtils-acbe4aff.js';
 import { l as loadModules } from './loadModules-30acaee1.js';
 import { g as getDefaultExportFromCjs, c as commonjsGlobal, a as commonjsRequire } from './esri-loader-3080dcc0.js';
 import './index-e14fade9.js';
@@ -1194,7 +1194,7 @@ function(t){var e=function(t){for(var e=t.length,r=new Uint8Array(e),n=0;n<e;n++
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  * ====================================================================
  */
-function(t){function e(){return (n.canvg?Promise.resolve(n.canvg):import('./index.es-42e2afd8.js')).catch((function(t){return Promise.reject(new Error("Could not load canvg: "+t))})).then((function(t){return t.default?t.default:t}))}E.API.addSvgAsImage=function(t,r,n,i,o,s,c,u){if(isNaN(r)||isNaN(n))throw a.error("jsPDF.addSvgAsImage: Invalid coordinates",arguments),new Error("Invalid coordinates passed to jsPDF.addSvgAsImage");if(isNaN(i)||isNaN(o))throw a.error("jsPDF.addSvgAsImage: Invalid measurements",arguments),new Error("Invalid measurements (width and/or height) passed to jsPDF.addSvgAsImage");var h=document.createElement("canvas");h.width=i,h.height=o;var l=h.getContext("2d");l.fillStyle="#fff",l.fillRect(0,0,h.width,h.height);var f={ignoreMouse:!0,ignoreAnimation:!0,ignoreDimensions:!0},d=this;return e().then((function(e){return e.fromString(l,t,f)}),(function(){return Promise.reject(new Error("Could not load canvg."))})).then((function(t){return t.render(f)})).then((function(){d.addImage(h.toDataURL("image/jpeg",1),r,n,i,o,c,u);}))};}(),E.API.putTotalPages=function(t){var e,r=0;parseInt(this.internal.getFont().id.substr(1),10)<15?(e=new RegExp(t,"g"),r=this.internal.getNumberOfPages()):(e=new RegExp(this.pdfEscape16(t,this.internal.getFont()),"g"),r=this.pdfEscape16(this.internal.getNumberOfPages()+"",this.internal.getFont()));for(var n=1;n<=this.internal.getNumberOfPages();n++)for(var i=0;i<this.internal.pages[n].length;i++)this.internal.pages[n][i]=this.internal.pages[n][i].replace(e,r);return this},E.API.viewerPreferences=function(e,r){var n;e=e||{},r=r||!1;var i,a,o,s={HideToolbar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideMenubar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideWindowUI:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},FitWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},CenterWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},DisplayDocTitle:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.4},NonFullScreenPageMode:{defaultValue:"UseNone",value:"UseNone",type:"name",explicitSet:!1,valueSet:["UseNone","UseOutlines","UseThumbs","UseOC"],pdfVersion:1.3},Direction:{defaultValue:"L2R",value:"L2R",type:"name",explicitSet:!1,valueSet:["L2R","R2L"],pdfVersion:1.3},ViewArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},ViewClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintScaling:{defaultValue:"AppDefault",value:"AppDefault",type:"name",explicitSet:!1,valueSet:["AppDefault","None"],pdfVersion:1.6},Duplex:{defaultValue:"",value:"none",type:"name",explicitSet:!1,valueSet:["Simplex","DuplexFlipShortEdge","DuplexFlipLongEdge","none"],pdfVersion:1.7},PickTrayByPDFSize:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.7},PrintPageRange:{defaultValue:"",value:"",type:"array",explicitSet:!1,valueSet:null,pdfVersion:1.7},NumCopies:{defaultValue:1,value:1,type:"integer",explicitSet:!1,valueSet:null,pdfVersion:1.7}},c=Object.keys(s),u=[],h=0,l=0,f=0;function d(t,e){var r,n=!1;for(r=0;r<t.length;r+=1)t[r]===e&&(n=!0);return n}if(void 0===this.internal.viewerpreferences&&(this.internal.viewerpreferences={},this.internal.viewerpreferences.configuration=JSON.parse(JSON.stringify(s)),this.internal.viewerpreferences.isSubscribed=!1),n=this.internal.viewerpreferences.configuration,"reset"===e||!0===r){var p=c.length;for(f=0;f<p;f+=1)n[c[f]].value=n[c[f]].defaultValue,n[c[f]].explicitSet=!1;}if("object"===t(e))for(a in e)if(o=e[a],d(c,a)&&void 0!==o){if("boolean"===n[a].type&&"boolean"==typeof o)n[a].value=o;else if("name"===n[a].type&&d(n[a].valueSet,o))n[a].value=o;else if("integer"===n[a].type&&Number.isInteger(o))n[a].value=o;else if("array"===n[a].type){for(h=0;h<o.length;h+=1)if(i=!0,1===o[h].length&&"number"==typeof o[h][0])u.push(String(o[h]-1));else if(o[h].length>1){for(l=0;l<o[h].length;l+=1)"number"!=typeof o[h][l]&&(i=!1);!0===i&&u.push([o[h][0]-1,o[h][1]-1].join(" "));}n[a].value="["+u.join(" ")+"]";}else n[a].value=n[a].defaultValue;n[a].explicitSet=!0;}return !1===this.internal.viewerpreferences.isSubscribed&&(this.internal.events.subscribe("putCatalog",(function(){var t,e=[];for(t in n)!0===n[t].explicitSet&&("name"===n[t].type?e.push("/"+t+" /"+n[t].value):e.push("/"+t+" "+n[t].value));0!==e.length&&this.internal.write("/ViewerPreferences\n<<\n"+e.join("\n")+"\n>>");})),this.internal.viewerpreferences.isSubscribed=!0),this.internal.viewerpreferences.configuration=n,this},
+function(t){function e(){return (n.canvg?Promise.resolve(n.canvg):import('./index.es-704ae6a4.js')).catch((function(t){return Promise.reject(new Error("Could not load canvg: "+t))})).then((function(t){return t.default?t.default:t}))}E.API.addSvgAsImage=function(t,r,n,i,o,s,c,u){if(isNaN(r)||isNaN(n))throw a.error("jsPDF.addSvgAsImage: Invalid coordinates",arguments),new Error("Invalid coordinates passed to jsPDF.addSvgAsImage");if(isNaN(i)||isNaN(o))throw a.error("jsPDF.addSvgAsImage: Invalid measurements",arguments),new Error("Invalid measurements (width and/or height) passed to jsPDF.addSvgAsImage");var h=document.createElement("canvas");h.width=i,h.height=o;var l=h.getContext("2d");l.fillStyle="#fff",l.fillRect(0,0,h.width,h.height);var f={ignoreMouse:!0,ignoreAnimation:!0,ignoreDimensions:!0},d=this;return e().then((function(e){return e.fromString(l,t,f)}),(function(){return Promise.reject(new Error("Could not load canvg."))})).then((function(t){return t.render(f)})).then((function(){d.addImage(h.toDataURL("image/jpeg",1),r,n,i,o,c,u);}))};}(),E.API.putTotalPages=function(t){var e,r=0;parseInt(this.internal.getFont().id.substr(1),10)<15?(e=new RegExp(t,"g"),r=this.internal.getNumberOfPages()):(e=new RegExp(this.pdfEscape16(t,this.internal.getFont()),"g"),r=this.pdfEscape16(this.internal.getNumberOfPages()+"",this.internal.getFont()));for(var n=1;n<=this.internal.getNumberOfPages();n++)for(var i=0;i<this.internal.pages[n].length;i++)this.internal.pages[n][i]=this.internal.pages[n][i].replace(e,r);return this},E.API.viewerPreferences=function(e,r){var n;e=e||{},r=r||!1;var i,a,o,s={HideToolbar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideMenubar:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},HideWindowUI:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},FitWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},CenterWindow:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.3},DisplayDocTitle:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.4},NonFullScreenPageMode:{defaultValue:"UseNone",value:"UseNone",type:"name",explicitSet:!1,valueSet:["UseNone","UseOutlines","UseThumbs","UseOC"],pdfVersion:1.3},Direction:{defaultValue:"L2R",value:"L2R",type:"name",explicitSet:!1,valueSet:["L2R","R2L"],pdfVersion:1.3},ViewArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},ViewClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:!1,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintScaling:{defaultValue:"AppDefault",value:"AppDefault",type:"name",explicitSet:!1,valueSet:["AppDefault","None"],pdfVersion:1.6},Duplex:{defaultValue:"",value:"none",type:"name",explicitSet:!1,valueSet:["Simplex","DuplexFlipShortEdge","DuplexFlipLongEdge","none"],pdfVersion:1.7},PickTrayByPDFSize:{defaultValue:!1,value:!1,type:"boolean",explicitSet:!1,valueSet:[!0,!1],pdfVersion:1.7},PrintPageRange:{defaultValue:"",value:"",type:"array",explicitSet:!1,valueSet:null,pdfVersion:1.7},NumCopies:{defaultValue:1,value:1,type:"integer",explicitSet:!1,valueSet:null,pdfVersion:1.7}},c=Object.keys(s),u=[],h=0,l=0,f=0;function d(t,e){var r,n=!1;for(r=0;r<t.length;r+=1)t[r]===e&&(n=!0);return n}if(void 0===this.internal.viewerpreferences&&(this.internal.viewerpreferences={},this.internal.viewerpreferences.configuration=JSON.parse(JSON.stringify(s)),this.internal.viewerpreferences.isSubscribed=!1),n=this.internal.viewerpreferences.configuration,"reset"===e||!0===r){var p=c.length;for(f=0;f<p;f+=1)n[c[f]].value=n[c[f]].defaultValue,n[c[f]].explicitSet=!1;}if("object"===t(e))for(a in e)if(o=e[a],d(c,a)&&void 0!==o){if("boolean"===n[a].type&&"boolean"==typeof o)n[a].value=o;else if("name"===n[a].type&&d(n[a].valueSet,o))n[a].value=o;else if("integer"===n[a].type&&Number.isInteger(o))n[a].value=o;else if("array"===n[a].type){for(h=0;h<o.length;h+=1)if(i=!0,1===o[h].length&&"number"==typeof o[h][0])u.push(String(o[h]-1));else if(o[h].length>1){for(l=0;l<o[h].length;l+=1)"number"!=typeof o[h][l]&&(i=!1);!0===i&&u.push([o[h][0]-1,o[h][1]-1].join(" "));}n[a].value="["+u.join(" ")+"]";}else n[a].value=n[a].defaultValue;n[a].explicitSet=!0;}return !1===this.internal.viewerpreferences.isSubscribed&&(this.internal.events.subscribe("putCatalog",(function(){var t,e=[];for(t in n)!0===n[t].explicitSet&&("name"===n[t].type?e.push("/"+t+" /"+n[t].value):e.push("/"+t+" "+n[t].value));0!==e.length&&this.internal.write("/ViewerPreferences\n<<\n"+e.join("\n")+"\n>>");})),this.internal.viewerpreferences.isSubscribed=!0),this.internal.viewerpreferences.configuration=n,this},
 /** ====================================================================
  * @license
  * jsPDF XMP metadata plugin
@@ -1571,68 +1571,45 @@ const CrowdsourceManagerStyle0 = crowdsourceManagerCss;
 const CrowdsourceManager = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.createWorkFlowStarted = createEvent(this, "createWorkFlowStarted", 7);
-        this.backFromCreateWorkFlow = createEvent(this, "backFromCreateWorkFlow", 7);
         this.featureOrRecordSubmitted = createEvent(this, "featureOrRecordSubmitted", 7);
         this.selectionChanged = createEvent(this, "selectionChanged", 7);
         this.appLayout = undefined;
         this.appProxies = undefined;
-        this.basemapConfig = undefined;
-        this.coverPageEnabled = undefined;
-        this.defaultOid = "";
-        this.defaultWebmap = "";
-        this.enableAutoRefresh = false;
-        this.enableColumnReorder = true;
         this.mapInfos = [];
-        this.onlyShowUpdatableLayers = true;
-        this.popupHeaderColor = undefined;
-        this.popupHeaderHoverColor = undefined;
-        this.popupHeaderHoverTextColor = undefined;
-        this.popupHeaderTextColor = undefined;
-        this.searchConfiguration = undefined;
-        this.shareIncludeEmbed = undefined;
-        this.shareIncludeSocial = undefined;
-        this.showNewestFirst = true;
-        this.theme = "light";
-        this.zoomAndScrollToSelected = false;
-        this.zoomToScale = undefined;
-        this._enableCreateFeatures = true;
+        this.selectedFeaturesIds = undefined;
+        this.open = false;
+        this.graphicIndex = 0;
+        this._graphics = undefined;
         this._hideFooter = false;
         this._hideTable = false;
-        this._isMobile = false;
-        this._isPortraitMobile = false;
         this._layer = undefined;
-        this._layoutMode = ELayoutMode.GRID;
         this._mapInfo = undefined;
         this._mapView = undefined;
         this._panelOpen = true;
         this._numSelected = 0;
-        this._filterOpen = false;
         this._showInformationHeader = true;
         this._layerIds = undefined;
-        this.enableEditGeometry = false;
-        this.isMobile = undefined;
-        this.selectedFeaturesIds = undefined;
-        this.enableCreateFeatures = true;
-        this.selectingFeatureFromMap = undefined;
-        this._cardLoading = false;
-        this._graphics = undefined;
-        this._showCreateFeatureComponent = false;
-        this._showSubmitBtn = false;
-        this.open = false;
-        this.graphicIndex = 0;
-        this.allowEditing = true;
-        this.highlightEnabled = true;
-        this.paginationEnabled = true;
-        this.position = 'absolute';
         this._alertOpen = false;
         this._editRecordOpen = false;
         this._mobileTitle = "";
-        this._showListView = false;
-        this.isLoading = false;
         this.selectedIds = [];
     }
     get el() { return getElement(this); }
+    Features;
+    _editEnabled = true;
+    _features;
+    _popupUtils;
+    _featuresNodeId = 'features-node' + new Date().getMilliseconds().toString();
+    reactiveUtils;
+    _mapChange;
+    _shouldSetMapView = false;
+    _filterList;
+    _mapCard;
+    _isMapViewOnLoad = false;
+    Editor;
+    _editor;
+    _editContainer;
+    featureOrRecordSubmitted;
     async _initModules() {
         const [Features, reactiveUtils, Editor] = await loadModules([
             "esri/widgets/Features",
@@ -1643,20 +1620,8 @@ const CrowdsourceManager = class {
         this.reactiveUtils = reactiveUtils;
         this.Editor = Editor;
     }
-    _defaultAppLayoutHonored = false;
-    _defaultCenterHonored = false;
-    _defaultLevelHonored = false;
-    _mapChange;
-    _resizeObserver;
-    _shouldSetMapView = false;
-    _layerExpressions;
-    _filterList;
-    _mapCard;
-    _isMapViewOnLoad = false;
     appLayoutWatchHandler(newAppLayout, oldAppLayout) {
         if (newAppLayout !== oldAppLayout) {
-            //this._setActiveLayout(newAppLayout);
-            // update the layer if table selected while switching to map view
             if (this.appLayout === "mapView" && this._layer?.isTable) {
                 void this._mapCard.updateLayer();
             }
@@ -1665,36 +1630,20 @@ const CrowdsourceManager = class {
             }
         }
     }
-    async popupClosed() {
-        if (this._isPortraitMobile) {
-            this.showHideMapPopupAndTable(false);
-        }
-    }
     async mapChanged(evt) {
         this._mapChange = evt.detail;
         await this._mapChange.mapView.when(async () => {
             await this._setMapView();
         });
     }
-    _isFeatureCreated = false;
-    createWorkFlowStarted;
-    backFromCreateWorkFlow;
-    featureOrRecordSubmitted;
     async featureSelectionChange(ids) {
         console.log("featureSelectionChange");
-        if (this._showCreateFeatureComponent && !this._isFeatureCreated) {
-            void this._backFromCreateFeature();
-        }
         this._graphics = await this._getFeaturesByIds(ids);
         this._numSelected = ids?.length;
     }
     async layerSelectionChange(evt) {
-        if (this._showCreateFeatureComponent) {
-            void this._backFromCreateFeature();
-        }
         const id = evt.detail[0];
         this._layer = await getLayerOrTable(this._mapView, id);
-        this._showListView = false;
         if (this._features?.viewModel) {
             this._features.viewModel.featureMenuOpen = false;
             this._features.close();
@@ -1705,16 +1654,13 @@ const CrowdsourceManager = class {
     }
     async componentWillLoad() {
         await this._initModules();
-        this._resizeObserver = new ResizeObserver(() => this._onResize());
         if (this.selectedFeaturesIds?.length > 0) {
             this._graphics = await this._getFeaturesByIds(this.selectedFeaturesIds);
         }
         this._popupUtils = new PopupUtils();
     }
     render() {
-        // only avoid border when we have a header color that is not white
-        const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h$1(Host, { key: '8e281fca4dcdcb75032814e58c9260268a5dab5f' }, h$1("calcite-shell", { key: '551903b393abcd331749792beb25bc1e378028fc', class: "position-relative height-full width-full" }, h$1("calcite-panel", { key: '4c269670010df0bc1f55edf68c7cbb87cf87e960', class: `width-full height-full ${borderClass}`, loading: false }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter())));
+        return (h$1(Host, { key: '0b8ff3b4d1d70df350916fe9b90f65f2f7750711' }, h$1("calcite-shell", { key: '8c24fbd8420a2f648eb3b0d2a1b00d77522c9e81', class: "position-relative height-full width-full" }, h$1("calcite-panel", { key: 'e80e0a2b0cc2f3829e1fd406a5c99144105499f5', class: `width-full height-full border-width-0`, loading: false }, h$1("calcite-panel", { key: '36615982791c1c8c568ee0fb3c4cd384ca32f61a', class: "width-full height-full position-absolute" }, h$1("div", { key: '61baf094cffd14355eba7fbaa9265e41d03bf35f', class: `width-full height-full overflow-hidden display-flex` }, h$1("div", { key: '9f425ecf7a908a1cac16220ed87347fd8741a69c', class: `height-full position-relative ${this._panelOpen ? "width-1-3" : "width-0"} overflow-hidden` }, h$1("div", { key: '0aa6c4ff8d6753d9832ed9438b4cb50bd140423a', class: `adjusted-height-50 overflow-hidden`, id: "card-mapView" }, h$1("map-card", { key: 'e0d0270570b3a7dfca8c46eff82b3bfb08d777b3', appProxies: this.appProxies, class: "width-full", defaultLayerId: "", defaultWebmapId: "", hidden: false, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, onlyShowUpdatableLayers: true, ref: (el) => this._mapCard = el, selectedFeaturesIds: this?.selectedIds, selectedLayer: this._layer })), h$1("div", { key: 'f35bac50a69dc5a8065314d12587b7fe628b6363', class: `calcite-mode-dark height-full position-relative z-index-0 position-sticky` }, h$1("calcite-panel", { key: '936658d277081351ae00914a19f8b9aeac324101' }, (this._showInformationHeader) || (this._numSelected > 0) ? (h$1("div", { class: `display-flex align-items-center`, slot: "header-content" }, h$1("calcite-icon", { icon: "information", scale: "s" }), h$1("div", { class: "padding-inline-start-75" }, "information"))) : h$1("div", null), this._getCardNode())))))))));
     }
     async componentDidRender() {
         if (this._shouldSetMapView) {
@@ -1725,145 +1671,31 @@ const CrowdsourceManager = class {
         }
     }
     async componentDidLoad() {
-        this._resizeObserver.observe(this.el);
         this.appLayout = 'splitView';
         if (this._graphics?.length > 0) {
             await this.setGraphics();
         }
     }
-    _getFooter() {
-        const hasSelectedFeatures = this._numSelected > 0;
-        return this._isPortraitMobile && hasSelectedFeatures && !this._hideFooter ? (h$1("div", { class: `width-100`, slot: "footer" }, h$1("div", { class: "display-flex padding-1-2" }, h$1("calcite-button", { appearance: "solid", id: "solutions-show", onClick: () => this.showHideMapPopupAndTable(true), width: "full" })))) : undefined;
-    }
-    _getMapSizeClass(layoutMode, panelOpen, hideTable) {
-        console.log(layoutMode);
-        let sizeClass = "";
-        switch (layoutMode) {
-            case ELayoutMode.HORIZONTAL:
-                sizeClass = `${panelOpen && !hideTable ? "height-1-2 display-grid" : panelOpen && hideTable ? "height-full" : "height-0"} width-full position-relative`;
-                break;
-            case ELayoutMode.GRID:
-                sizeClass = `height-full position-relative ${panelOpen ? "width-1-3" : "width-0"}`;
-                break;
-            case ELayoutMode.VERTICAL:
-                sizeClass = `height-full position-relative ${panelOpen ? "width-1-2" : "width-0"}`;
-                break;
-        }
-        return sizeClass;
-    }
-    _getTableSizeClass(layoutMode, panelOpen) {
-        console.log("_getTableSizeClass");
-        console.log(layoutMode);
-        let sizeClass = "";
-        switch (layoutMode) {
-            case ELayoutMode.HORIZONTAL:
-                sizeClass = `${panelOpen ? "height-1-2" : "height-full"} width-full display-flex flex-column`;
-                break;
-            case ELayoutMode.GRID:
-                sizeClass = `${panelOpen ? "width-2-3" : "width-full"} height-full display-flex`;
-                break;
-            case ELayoutMode.VERTICAL:
-                sizeClass = `${panelOpen ? "width-1-2" : "width-full"} height-full display-flex`;
-                break;
-        }
-        return sizeClass;
-    }
-    _getBody(layoutMode, panelOpen, hideTable) {
-        console.log("getBody");
-        console.log(layoutMode);
-        const contentClass = layoutMode === ELayoutMode.HORIZONTAL ? "" : "display-flex";
-        //const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
-        return (h$1("calcite-panel", { class: "width-full height-full position-absolute" }, h$1("div", { class: `width-full height-full overflow-hidden ${contentClass}` }, this._getMapAndCard(layoutMode, panelOpen, hideTable))));
-    }
-    _getMapAndCard(layoutMode, panelOpen, hideTable) {
-        const mapSizeClass = this._getMapSizeClass(layoutMode, panelOpen, hideTable);
-        const borderRight = !this._isPortraitMobile && this._isMobile ? "border-right" : "";
-        return (h$1("div", { class: `${mapSizeClass} overflow-hidden ${borderRight}` }, this._getMapNode(panelOpen), this._getPopupExpandNode()));
-    }
-    _getMapNode(panelOpen) {
-        const isMapLayout = this.appLayout === 'mapView';
-        const isTableLayout = this.appLayout === 'tableView';
-        const mapContainerClass = (isMapLayout || isTableLayout) ? "position-absolute-0" : this._layoutMode === ELayoutMode.HORIZONTAL && (!this._isPortraitMobile || panelOpen) ? "" : "adjusted-height-50";
-        return (h$1("div", { class: `${mapContainerClass} overflow-hidden`, id: "card-mapView" }, h$1("map-card", { appProxies: this.appProxies, class: "width-full", defaultLayerId: "", defaultWebmapId: this.defaultWebmap, hidden: !this._isPortraitMobile && isTableLayout, mapInfo: this._mapInfo, mapInfos: this.mapInfos?.filter(mapInfo => mapInfo.visible !== false), mapWidgetsIndex: 0, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, ref: (el) => this._mapCard = el, selectedFeaturesIds: this?.selectedIds, selectedLayer: this._layer })));
-    }
-    _getPopupExpandNode() {
-        const popupNodeClass = this._isMobile ? "height-full" : "height-full position-relative z-index-0";
-        const headerClass = this._isPortraitMobile && this._showInformationHeader ? "display-none height-0" : "";
-        const headerTheme = this.popupHeaderColor ? "" : !this._isPortraitMobile ? "calcite-mode-dark" : "calcite-mode-light";
-        const containerClass = this._isPortraitMobile && this._hideTable ? "position-absolute-0 width-full height-full" : this._isPortraitMobile ? "display-none height-0" : "";
-        const tableViewClass = this.mapInfos?.length > 1 && this.appLayout === "tableView" ? "position-relative top-51" : "";
-        // position-sticky added to avoid an issue where this dialog would overlap the delete message modal in some small screens
-        return (h$1("div", { class: `${headerTheme} ${popupNodeClass} ${containerClass} ${tableViewClass} position-sticky`, style: {
-                '--calcite-color-foreground-1': this.popupHeaderColor, /* background color that will be displayed on the popup header */
-                '--calcite-color-foreground-2': this.popupHeaderHoverColor, /* background color that will be displayed on button when hovered */
-                '--calcite-color-text-3': this.popupHeaderTextColor, /* font color that will be displayed on button */
-                '--calcite-color-text-2': this.popupHeaderTextColor, /* font color that will be displayed on popup header text*/
-            } }, h$1("calcite-panel", null, (!this._isPortraitMobile && this._showInformationHeader) || (this._numSelected > 0 && !this._isPortraitMobile) ? (h$1("div", { class: `display-flex align-items-center ${headerClass}`, slot: "header-content" }, h$1("calcite-icon", { icon: "information", scale: "s" }), h$1("div", { class: "padding-inline-start-75" }, "information"))) : h$1("div", null), this._getCardNode())));
-    }
     _getCardNode() {
         console.log("_getCardNode");
         const isMapLayout = this.appLayout === 'mapView';
         const isTableLayout = this.appLayout === 'tableView';
-        const cardManagerHeight = isTableLayout && this.mapInfos?.length > 1 ? "adjusted-height-100-51" : isMapLayout || isTableLayout ? "height-full" : (this._numSelected > 0 && !this._isMobile) ? "height-50" : !this._showInformationHeader ? "adjusted-height-50_25" : !this._isPortraitMobile ? "height-50" : "height-full";
-        const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
-        const featureNodeClass = this.isLoading || this._editRecordOpen ? "visibility-hidden" : "position-absolute";
-        const editButtonClass = (!this.isLoading && this._editRecordOpen) || this._showListView ? "display-none" : "";
+        const cardManagerHeight = isTableLayout && this.mapInfos?.length > 1 ? "adjusted-height-100-51" : isMapLayout || isTableLayout ? "height-full" : (this._numSelected > 0) ? "height-50" : !this._showInformationHeader ? "adjusted-height-50_25" : "height-50";
+        const themeClass = "calcite-mode-light";
+        const featureNodeClass = "position-absolute";
+        const editButtonClass = (this._editRecordOpen) ? "display-none" : "";
         const nextBackDisabled = this._features?.features?.length < 2;
         const nextBackClass = "";
         const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
-        return (h$1("div", { class: `width-50 height-full ${themeClass}` }, h$1("div", { class: `${cardManagerHeight} width-full` }, h$1("div", { class: "overflow-auto height-full" }, h$1("calcite-shell", { class: "position-relative " + featuresClass }, h$1("div", { class: "position-static z-index-500 s-500" }, h$1("calcite-shell", { style: { position: this.position } }, h$1("div", { class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), h$1("div", { class: `${editButtonClass} width-100`, slot: "footer" }, h$1("div", { class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, "EDIT")), this.paginationEnabled && !nextBackDisabled && h$1("div", { class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("div", { class: "position-absolute", style: { 'width': "500", "height": "500", "margin-left": "100px" } }, h$1("div", { class: "position-absolute" }, h$1("div", { class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el, style: { 'width': "500", "height": "500" } }))))))))));
+        return (h$1("div", { class: `width-50 height-full ${themeClass}` }, h$1("div", { class: `${cardManagerHeight} width-full` }, h$1("div", { class: "overflow-auto height-full" }, h$1("calcite-shell", { class: "position-relative " + featuresClass }, h$1("div", { class: "position-static z-index-500 s-500" }, h$1("calcite-shell", { style: { position: 'absolute' } }, h$1("div", { class: "esri-widget feature-node height-full" + featureNodeClass, id: this._featuresNodeId }), h$1("div", { class: `${editButtonClass} width-100`, slot: "footer" }, h$1("div", { class: "display-flex top-border padding-1-2" }, h$1("calcite-button", { appearance: "solid", id: "solutions-edit", onClick: () => {
+                this._openEditRecord();
+            }, width: "full" }, "EDIT")), !nextBackDisabled && h$1("div", { class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` })), h$1("div", { class: "position-absolute", style: { 'width': "500", "height": "500", "margin-left": "100px" } }, h$1("div", { class: "position-absolute" }, h$1("div", { class: "position-absolute", id: "feature-form", ref: (el) => this._editContainer = el, style: { 'width': "500", "height": "500" } }))))))))));
     }
-    // protected _getTable(
-    //   layoutMode: ELayoutMode,
-    //   panelOpen: boolean,
-    //   hideTable: boolean
-    // ): VNode {
-    //   //const isMapLayout = this.appLayout === 'mapView';
-    //   // const tableClass = hideTable && this._isPortraitMobile ? "visibility-hidden" : isMapLayout ? "display-none" : "";
-    //   // const mapClass = isMapLayout ? "height-full width-full z-index-0" : "display-none";
-    //   // const tableSizeClass = this._getTableSizeClass(layoutMode, panelOpen)
-    //   // const toggleLayout = layoutMode === ELayoutMode.HORIZONTAL ? "horizontal" : "vertical";
-    //   // const toggleSlot = layoutMode === ELayoutMode.HORIZONTAL ? "header" : "panel-start";
-    //   return (
-    //     // <calcite-shell class={`${tableSizeClass} border-bottom`}>
-    //     //   {
-    //     //     !this._isMobile ? (
-    //     //       <calcite-action-bar
-    //     //         class="border-sides"
-    //     //         expandDisabled={true}
-    //     //         layout={toggleLayout}
-    //     //         slot={toggleSlot}
-    //     //       >
-    //     //         {this.getActions(layoutMode, panelOpen)}
-    //     //       </calcite-action-bar>
-    //     //     ) : undefined
-    //     //   }
-    //     //   <div class={`width-full height-full position-relative z-index-0 ${tableClass}`}/>
-    //     //   <div class={mapClass} id="full-map-view" />
-    //     // </calcite-shell>
-    //   );
-    // }
     async _getFeaturesByIds(ids) {
         // only query if we have some ids...query with no ids will result in all features being returned
         const featureSet = ids.length > 0 ? await queryFeaturesByID(ids, this._layer, [], true, this._mapView?.spatialReference) : [];
         // https://github.com/Esri/solutions-components/issues/365
         return featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
-    }
-    _createFeatureBtnClicked() {
-        this._showCreateFeatureComponent = true;
-        this.createWorkFlowStarted.emit();
-    }
-    async _backFromCreateFeature() {
-        this._showSubmitBtn = false;
-    }
-    _featureCreated() {
-        this._showCreateFeatureComponent = false;
-        this._showSubmitBtn = false;
-        this._isFeatureCreated = true;
-        this.featureOrRecordSubmitted.emit();
-        setTimeout(() => {
-            this._showCreateFeatureComponent = true;
-        }, 50);
     }
     async _closeEdit() {
         if (this._editor?.activeWorkflow) {
@@ -1871,9 +1703,6 @@ const CrowdsourceManager = class {
         }
         await this.closeEdit();
     }
-    Editor;
-    _editor;
-    _editContainer;
     async openWatchHandler(v) {
         console.log("openWatchHandler");
         if (v && this._graphics?.length > 0 && this.graphicIndex > -1) {
@@ -1938,7 +1767,7 @@ const CrowdsourceManager = class {
                         heading: true
                     }
                 });
-                this._features.viewModel.highlightEnabled = this.highlightEnabled;
+                this._features.viewModel.highlightEnabled = true;
                 this.reactiveUtils.watch(() => this._features.selectedFeatureIndex, (i) => {
                     if (i > -1) {
                         this.selectionChanged.emit({ selectedFeature: [this._features.selectedFeature], selectedFeatureIndex: this._features.selectedFeatureIndex });
@@ -1963,12 +1792,6 @@ const CrowdsourceManager = class {
             this._alertOpen = true;
         }
     }
-    Features;
-    _editEnabled = true;
-    _features;
-    _popupUtils;
-    _featuresNodeId = 'features-node' + new Date().getMilliseconds().toString();
-    reactiveUtils;
     async _graphicsWatchHandler() {
         await this.setGraphics();
         if (this._graphics.length === 0 && this.open) {
@@ -1982,76 +1805,15 @@ const CrowdsourceManager = class {
     async closeEdit() {
         this._editRecordOpen = false;
     }
-    getActions(layoutMode, panelOpen) {
-        console.log("getActions");
-        console.log(layoutMode);
-        console.log(panelOpen);
-        const id = "toggle-layout";
-        return (h$1(Fragment, null, h$1("calcite-action", { active: this.appLayout === 'splitView', class: "toggle-node", icon: "browser", id: "browser-action", onClick: () => { this.appLayout = "splitView"; }, text: "" }), h$1("calcite-action", { active: this.appLayout === 'tableView', class: "toggle-node", icon: "dock-left", id: "dock-left-action", onClick: () => { this.appLayout = "tableView"; }, text: "" }), h$1("calcite-action", { active: this.appLayout === 'mapView', class: "toggle-node", disabled: this._layerIds?.length === 0, icon: "browser-map", id: "browser-map-action", onClick: () => { this.appLayout = "mapView"; }, text: "" }), h$1("calcite-action", { class: "toggle-node",
-            // icon={icon}
-            id: id, onClick: () => this._toggleLayout(), slot: "actions-end", text: "" })));
-    }
-    _initLayerExpressions() {
-        const layerExpressions = this._mapInfo?.filterConfig?.layerExpressions;
-        this._layerExpressions = layerExpressions ? layerExpressions.filter((exp) => exp.id === this._layer?.id) : [];
-        this._filterList.layerExpressions = this._layerExpressions;
-        this._layerExpressions.filter(lyrExp => {
-            return lyrExp.expressions.filter(exp => exp.active).length > 0;
-        }).length > 0;
-    }
-    _onResize() {
-        const isMobile = this.el.offsetWidth < 1024;
-        const forceOpen = !this._isMobile && isMobile;
-        this._isMobile = isMobile;
-        if (forceOpen) {
-            this._panelOpen = true;
-        }
-        if (this._isMobile) {
-            this.showHideMapPopupAndTable(!this._isMobile);
-            this._isPortraitMobile = !!window.matchMedia("(orientation: portrait)").matches;
-            this.appLayout = "splitView";
-        }
-        else {
-            this._isPortraitMobile = false;
-        }
-        this._layoutMode = this._isPortraitMobile ? ELayoutMode.HORIZONTAL : ELayoutMode.GRID;
-    }
-    _toggleLayout() {
-        this._panelOpen = !this._panelOpen;
-    }
-    _showMapInCardView() {
-        if (this.appLayout !== "mapView") {
-            const fullMapView = document.getElementById('full-map-view')?.childNodes[0];
-            const splitMapClass = document.getElementById('card-mapView');
-            if (fullMapView) {
-                splitMapClass.appendChild(fullMapView);
-            }
-        }
-    }
-    _showMapInFullView() {
-        const splitMap = document.getElementById('card-mapView')?.childNodes[0];
-        const fullMapViewClass = document.getElementById('full-map-view');
-        if (splitMap) {
-            fullMapViewClass.appendChild(splitMap);
-        }
-    }
-    showHideMapPopupAndTable(show) {
-        this._hideTable = show;
-        this._hideFooter = show;
-    }
-    _getMapInfo(id) {
+    async _setMapView() {
         let mapInfo;
         this.mapInfos.some(mi => {
-            if (mi.id === id) {
+            if (mi.id === this._mapChange.id) {
                 mapInfo = mi;
                 return true;
             }
         });
-        return { ...mapInfo };
-    }
-    async _setMapView() {
-        this._mapInfo = this._getMapInfo(this._mapChange.id);
-        this._enableCreateFeatures = this._mapInfo.enableCreateFeatures;
+        this._mapInfo = { ...mapInfo };
         this._mapView = this._mapChange.mapView;
         this._mapView.popupEnabled = true;
         await this._mapView.when(() => {

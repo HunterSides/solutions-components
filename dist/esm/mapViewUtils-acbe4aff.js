@@ -3,8 +3,6 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-'use strict';
-
 /** @license
  * Copyright 2022 Esri
  *
@@ -25,12 +23,12 @@ var EImageDisplayType;
     EImageDisplayType["GRID"] = "GRID";
     EImageDisplayType["GALLERY"] = "GALLERY";
 })(EImageDisplayType || (EImageDisplayType = {}));
-exports.ELayoutMode = void 0;
+var ELayoutMode;
 (function (ELayoutMode) {
     ELayoutMode["GRID"] = "GRID";
     ELayoutMode["HORIZONTAL"] = "HORIZONTAL";
     ELayoutMode["VERTICAL"] = "VERTICAL";
-})(exports.ELayoutMode || (exports.ELayoutMode = {}));
+})(ELayoutMode || (ELayoutMode = {}));
 /**
  * Resource update types
  */
@@ -210,7 +208,4 @@ async function getAllLayers(mapView) {
     return layers;
 }
 
-exports.getAllLayers = getAllLayers;
-exports.getLayerOrTable = getLayerOrTable;
-exports.getMapLayerHash = getMapLayerHash;
-exports.getMapTableHash = getMapTableHash;
+export { getAllLayers as a, getMapLayerHash as b, getMapTableHash as c, getLayerOrTable as g };
