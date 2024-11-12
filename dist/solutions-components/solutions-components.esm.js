@@ -21,5 +21,5 @@ var patchBrowser = () => {
 
 patchBrowser().then(async (options) => {
   await globalScripts();
-  return bootstrapLazy([["p-1e3b2bf5",[[0,"crowdsource-manager",{"open":[1028],"graphicIndex":[2,"graphic-index"],"mapView":[16],"selectedLayerIds":[1040],"_graphics":[32],"_layer":[32],"_numSelected":[32],"_editRecordOpen":[32],"selectedIds":[32]},null,{"mapView":["mapViewWatchHandler"],"open":["openWatchHandler"],"_graphics":["_graphicsWatchHandler"]}]]]], options);
+  return bootstrapLazy([["p-45e15d9c",[[0,"crowdsource-manager",{"open":[1028],"graphicIndex":[2,"graphic-index"],"mapView":[16],"_graphics":[32],"_layer":[32],"_editRecordOpen":[32],"selectedIds":[32]},null,{"open":["openWatchHandler"],"_graphics":["_graphicsWatchHandler"]}]]]], options);
 });

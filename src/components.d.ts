@@ -10,7 +10,6 @@ export namespace Components {
         "graphicIndex": number;
         "mapView": __esri.MapView;
         "open": boolean;
-        "selectedLayerIds": string[];
     }
 }
 declare global {
@@ -29,7 +28,6 @@ declare namespace LocalJSX {
         "graphicIndex"?: number;
         "mapView"?: __esri.MapView;
         "open"?: boolean;
-        "selectedLayerIds"?: string[];
     }
     interface IntrinsicElements {
         "crowdsource-manager": CrowdsourceManager;

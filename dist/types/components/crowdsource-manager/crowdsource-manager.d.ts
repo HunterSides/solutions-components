@@ -1,13 +1,10 @@
-import { IPopupUtils } from "../../utils/interfaces";
 export declare class CrowdsourceManager {
     el: HTMLCrowdsourceManagerElement;
     open: boolean;
     graphicIndex: number;
     mapView: __esri.MapView;
-    selectedLayerIds: string[];
     _graphics: __esri.Graphic[];
     _layer: __esri.FeatureLayer;
-    _numSelected: number;
     _editRecordOpen: boolean;
     selectedIds: any[];
     protected Features: typeof import("esri/widgets/Features");
@@ -18,19 +15,16 @@ export declare class CrowdsourceManager {
     protected reactiveUtils: typeof import("esri/core/reactiveUtils");
     protected _editEnabled: boolean;
     protected _features: __esri.Features;
-    protected _popupUtils: IPopupUtils;
     protected _featuresNodeId: string;
     protected _editor: __esri.Editor;
     protected _editContainer: HTMLDivElement;
     protected _mapDiv: HTMLDivElement;
-    mapViewWatchHandler(): Promise<void>;
     openWatchHandler(v: boolean): Promise<void>;
     _graphicsWatchHandler(): Promise<void>;
     componentWillLoad(): Promise<void>;
     render(): any;
     componentDidLoad(): Promise<void>;
     _what(): Promise<void>;
-    protected _getFeaturesByIds(ids: number[]): Promise<__esri.Graphic[]>;
     protected _closeEdit(): Promise<void>;
     protected _initFeaturesWidget(): Promise<void>;
 }

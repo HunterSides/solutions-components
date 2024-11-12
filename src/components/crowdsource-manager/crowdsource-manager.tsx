@@ -2,7 +2,6 @@ import { Component, Element, Host, h, Prop, State, Watch } from "@stencil/core";
 import { getLayerOrTable } from "../../utils/mapViewUtils";
 import { loadModules } from "../../utils/loadModules";
 import { queryFeaturesByID } from "../../utils/queryUtils";
-import { IPopupUtils } from "../../utils/interfaces";
 import { getAllLayers } from "../../utils/mapViewUtils";
 
 @Component({
@@ -20,13 +19,9 @@ export class CrowdsourceManager {
 
   @Prop() mapView: __esri.MapView;
 
-  @Prop({ mutable: true }) selectedLayerIds: string[] = [];
-
   @State() _graphics: __esri.Graphic[];
 
   @State() _layer: __esri.FeatureLayer;
-
-  @State() _numSelected = 0;
 
   @State() _editRecordOpen = false;
 
@@ -48,8 +43,6 @@ export class CrowdsourceManager {
 
   protected _features: __esri.Features;
 
-  protected _popupUtils: IPopupUtils;
-
   protected _featuresNodeId: string = 'features-node' + new Date().getMilliseconds().toString();
 
   protected _editor: __esri.Editor;
@@ -57,18 +50,6 @@ export class CrowdsourceManager {
   protected _editContainer: HTMLDivElement;
 
   protected _mapDiv: HTMLDivElement;
-
-  @Watch("mapView")
-  async mapViewWatchHandler(): Promise<void> {
-    const id: string = this.selectedLayerIds[0];
-    this._layer = await getLayerOrTable(this.mapView, id);
-
-    if (this._features?.viewModel) {
-      (this._features.viewModel as any).featureMenuOpen = false;
-      this._features.close();
-    }
-    return await this._initFeaturesWidget();
-  }
 
   @Watch("open")
   async openWatchHandler(v: boolean): Promise<void> {
@@ -110,11 +91,14 @@ export class CrowdsourceManager {
   @Watch("_graphics")
   async _graphicsWatchHandler(): Promise<void> {
     if (!this._features) {
+      console.log("how about this")
       await this._initFeaturesWidget();
+    } else {
+      console.log("ORthis")
+
     }
     if (this._graphics.length > 0) {
       this._layer = (this._graphics[0]?.layer as __esri.FeatureLayer);
-      this._editEnabled = this._layer.editingEnabled && this._layer.capabilities.operations.supportsUpdate;
       this._features.open({
         features: this._graphics
       });
@@ -162,7 +146,6 @@ export class CrowdsourceManager {
               <div class={`width-full height-full overflow-hidden display-flex`}>
                 <div class={`height-full position-relative width-1-3 overflow-hidden`}>
                   <div class={`adjusted-height-50 overflow-hidden`} id="card-mapView">
-                    <div class={"width-full"} />
                     <div class={`${mapHeightClass}`} ref={(el) => (this._mapDiv = el)} />
                   </div>
                   <div class={`calcite-mode-dark height-full position-relative z-index-0 position-sticky`}>
@@ -178,32 +161,24 @@ export class CrowdsourceManager {
                                     id={this._featuresNodeId}
                                   />
                                   <div class={`${editButtonClass} width-100`} slot="footer">
-                                    <div class="display-flex top-border padding-1-2">
-                                      <calcite-button
-                                        appearance="solid"
-                                        id="solutions-edit"
-                                        onClick={() => {
-                                          if (this._editEnabled) {
-                                            this._editRecordOpen = true;
-                                            this.open = true
-                                          }
-                                        }}
-                                        width="full"
-                                      >
-                                        {"EDIT"}
-                                      </calcite-button>
-                                    </div>
+                                    <calcite-button
+                                      appearance="solid"
+                                      id="solutions-edit"
+                                      onClick={() => {
+                                        this._editRecordOpen = true;
+                                        this.open = true
+                                      }}
+                                      width="full"
+                                    >
+                                      {"EDIT"}
+                                    </calcite-button>
+
                                   </div>
-                                  <div class="position-absolute" style={{ 'width': "500", "height": "500", "margin-left": "100px" }}>
-                                    <div class="position-absolute">
-                                      <div
-                                        class="position-absolute"
-                                        id="feature-form"
-                                        ref={(el) => this._editContainer = el}
-                                        style={{ 'width': "500", "height": "500", "z-index": "1" }}
-                                      />
-                                    </div>
-                                  </div>
+                                  <div
+                                    id="feature-form"
+                                    ref={(el) => this._editContainer = el}
+                                    style={{ 'width': "500", "height": "500", "z-index": "1" }}
+                                  />
                                 </calcite-shell>
                               </div>
                             </calcite-shell >
@@ -222,18 +197,9 @@ export class CrowdsourceManager {
   }
 
   async componentDidLoad(): Promise<void> {
-    console.log("componentDidLoad")
-    const webMapInfo = {
-      id: "fb0ad517392a4e2a8a57f6d5256a6e3d",
-      name: "Structures"
-    } as any;
-
-    this.selectedLayerIds = ["b5826bf43c46464685510f3ae5722aa0"];
-
-    const id = webMapInfo.id;
     if (!this.mapView) {
       const webMap = new this.WebMap({
-        portalItem: { id }
+        portalItem: { id: "fb0ad517392a4e2a8a57f6d5256a6e3d" }
       });
 
       this.mapView = new this.MapView({
@@ -245,9 +211,6 @@ export class CrowdsourceManager {
       await this.mapView.when(async () => {
         this.mapView.popupEnabled = true;
 
-        if (this.selectedIds?.length > 0) {
-          this._graphics = await this._getFeaturesByIds(this.selectedIds);
-        }
         this.reactiveUtils.watch(
           () => this.mapView.popup?.visible,
           (open) => {
@@ -257,18 +220,22 @@ export class CrowdsourceManager {
             }, 500)
           }
         );
+
+        this._layer = await getLayerOrTable(this.mapView, "b5826bf43c46464685510f3ae5722aa0");
+
+        if (this._features?.viewModel) {
+          (this._features.viewModel as any).featureMenuOpen = false;
+          this._features.close();
+        }
+        return await this._initFeaturesWidget();
       });
     }
   }
 
   async _what(): Promise<void> {
-    this._graphics = await this._getFeaturesByIds(this.selectedIds);
-    this._numSelected = this.selectedIds?.length;
-  }
-
-  protected async _getFeaturesByIds(ids: number[]): Promise<__esri.Graphic[]> {
+    const ids = this.selectedIds;
     const featureSet = ids.length > 0 ? await queryFeaturesByID(ids, this._layer, [], true, this.mapView?.spatialReference) : [];
-    return featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
+    this._graphics = featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
   }
 
   protected async _closeEdit(): Promise<void> {
