@@ -1,9 +1,8 @@
-import { Component, Element, Host, h, Listen, Prop, State, VNode, Watch, Event, EventEmitter } from "@stencil/core";
+import { Component, Element, Host, h, Prop, State, Watch, Event, EventEmitter } from "@stencil/core";
 import { IMapChange, IMapInfo } from "../../utils/interfaces";
 import { getLayerOrTable } from "../../utils/mapViewUtils";
 import { loadModules } from "../../utils/loadModules";
 import { queryFeaturesByID } from "../../utils/queryUtils";
-import { PopupUtils } from "../../utils/popupUtils";
 import { IPopupUtils } from "../../utils/interfaces";
 import { getAllLayers } from "../../utils/mapViewUtils";
 
@@ -22,17 +21,9 @@ export class CrowdsourceManager {
 
   @Prop() graphicIndex = 0;
 
-  @Prop() enabledLayerIds: string[] = [];
-
-  @Prop() enabledTableIds: string[] = [];
-
   @Prop() mapView: __esri.MapView;
 
   @Prop({ mutable: true }) selectedLayerIds: string[] = [];
-
-  @State() _hasValidLayers = true;
-
-  @State() _isDropdownOpen: boolean;
 
   @State() ids: string[] = [];
 
@@ -44,23 +35,13 @@ export class CrowdsourceManager {
 
   @State() _layer: __esri.FeatureLayer;
 
-  @State() _mapInfo: IMapInfo;
-
   @State() _numSelected = 0;
 
   @State() _layerIds: string[];
 
-  @State() _alertOpen = false;
-
   @State() _editRecordOpen = false;
 
-  @State() _mobileTitle = "";
-
   @State() selectedIds = [];
-
-  protected defaultLayerHonored = false;
-
-  protected _loadedId = "";
 
   protected Features: typeof import("esri/widgets/Features");
 
@@ -92,26 +73,12 @@ export class CrowdsourceManager {
 
   @Event() selectionChanged: EventEmitter<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>;
 
-  @Listen("closeEdit", { target: "window" })
-  async closeEdit(): Promise<void> {
-    this._editRecordOpen = false;
-  }
-
-  @Watch("_webMapInfo")
-  _webMapInfoWatchHandler(v: IMapInfo, oldV: IMapInfo): void {
-    console.log("_webMapInfoWatchHandler")
-    if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
-      this._loadedId = v?.id;
-      void this.mapInfoChange(v);
-    }
-  }
-
   @Watch("mapView")
   async mapViewWatchHandler(): Promise<void> {
-    await this._setLayers();
+    this.ids = ["b5826bf43c46464685510f3ae5722aa0"];
+    this._layerIds = ["b5826bf43c46464685510f3ae5722aa0"];
     if (this.ids.length > 0) {
-      this._hasValidLayers = true;
-      this._setSelectedLayer();
+      await this._setSelectedLayer();
     }
     return await this._initFeaturesWidget();
   }
@@ -179,16 +146,6 @@ export class CrowdsourceManager {
     this.Home = Home;
   }
 
-  async mapChanged(
-    evt: any
-  ): Promise<void> {
-    console.log("mapChanged")
-    this._mapChange = evt;
-    await this._mapChange.mapView.when(async () => {
-      await this._setMapView();
-    });
-  }
-
   async featureSelectionChange(
     ids: number[]
   ): Promise<void> {
@@ -197,24 +154,9 @@ export class CrowdsourceManager {
     this._numSelected = ids?.length;
   }
 
-  async layerSelectionChange(
-    evt: any
-  ): Promise<void> {
-    console.log("layerSelectionChange")
-
-    const id: string = evt[0];
-    this._layer = await getLayerOrTable(this.mapView, id);
-
-    if (this._features?.viewModel) {
-      (this._features.viewModel as any).featureMenuOpen = false;
-      this._features.close();
-    }
-  }
-
   async componentWillLoad(): Promise<void> {
     console.log("componentWillLoad")
     await this._initModules();
-    this._popupUtils = new PopupUtils();
   }
 
   async componentWillRender(): Promise<void> {
@@ -223,7 +165,7 @@ export class CrowdsourceManager {
     if (this.ids.length > 0 || this.selectedLayerIds.length === 1) {
       const id = this.selectedLayerIds.length === 1 ? this.selectedLayerIds[0] : this.ids[0];
       if (id !== this.selectedLayerIds[0]) {
-        this._setSelectedLayer();
+        await this._setSelectedLayer();
       }
       else {
         const layer = await getLayerOrTable(this.mapView, this.selectedLayerIds[0]);
@@ -236,6 +178,11 @@ export class CrowdsourceManager {
     const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
     let style: any = 50 > 0 ? { "height": `${"50"}px` } : {};
     style = { ...style, "display": "inline-flex" }
+    const editButtonClass = (this._editRecordOpen) ? "display-none" : "";
+    // const nextBackDisabled = this._features?.features?.length < 2;
+    // const nextBackClass = "";
+
+    const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
     return (
       <Host>
         <calcite-shell class="position-relative height-full width-full">
@@ -247,21 +194,55 @@ export class CrowdsourceManager {
               <div class={`width-full height-full overflow-hidden display-flex`}>
                 <div class={`height-full position-relative width-1-3 overflow-hidden`}>
                   <div class={`adjusted-height-50 overflow-hidden`} id="card-mapView">
-                    <div class={"width-full"}/>
+                    <div class={"width-full"} />
                     <div class={`${mapHeightClass}`} ref={(el) => (this._mapDiv = el)} />
                   </div>
                   <div class={`calcite-mode-dark height-full position-relative z-index-0 position-sticky`}>
                     <calcite-panel>
-                      <div
-                        class={`display-flex align-items-center`}
-                        slot="header-content"
-                      >
-                        <calcite-icon icon="information" scale="s" />
-                        <div class="padding-inline-start-75">
-                          {"information"}
+                      <div class={`width-50 height-full calcite-mode-light`}>
+                        <div class={`height-50 width-full`}>
+                          <div class="overflow-auto height-full">
+                            <calcite-shell class={"position-relative " + featuresClass}>
+                              <div class="position-static z-index-500 s-500">
+                                <calcite-shell style={{ position: 'absolute' }}>
+                                  <div
+                                    class={"esri-widget feature-node height-full position-absolute"}
+                                    id={this._featuresNodeId}
+                                  />
+                                  <div class={`${editButtonClass} width-100`} slot="footer">
+                                    <div class="display-flex top-border padding-1-2">
+                                      <calcite-button
+                                        appearance="solid"
+                                        id="solutions-edit"
+                                        onClick={() => {
+                                          if (this._editEnabled) {
+                                            this._editRecordOpen = true;
+                                            this.open = true
+                                          }
+                                        }}
+                                        width="full"
+                                      >
+                                        {"EDIT"}
+                                      </calcite-button>
+                                    </div>
+                                    {/* {!nextBackDisabled && <div class={`display-flex padding-1-2 button-container top-border ${nextBackClass}`} />} */}
+                                  </div>
+                                  <div class="position-absolute" style={{ 'width': "500", "height": "500", "margin-left": "100px" }}>
+                                    <div class="position-absolute">
+                                      <div
+                                        class="position-absolute"
+                                        id="feature-form"
+                                        ref={(el) => this._editContainer = el}
+                                        style={{ 'width': "500", "height": "500", "z-index": "1" }}
+                                      />
+                                    </div>
+                                  </div>
+                                </calcite-shell>
+                              </div>
+                            </calcite-shell >
+                          </div>
                         </div>
                       </div>
-                      {this._getCardNode()}
                     </calcite-panel>
                   </div>
                 </div>
@@ -281,64 +262,58 @@ export class CrowdsourceManager {
     } as any;
 
     this._webMapInfo = webMapInfo
+    const id = this._webMapInfo.id;
+    if (!this.mapView) {
+      const webMap = new this.WebMap({
+        portalItem: { id }
+      });
+
+      this.mapView = new this.MapView({
+        container: this._mapDiv,
+        map: webMap,
+        resizeAlign: "center"
+      });
+
+      await this.mapView.when(async () => {
+        this._mapChange = {
+          id: id,
+          mapView: this.mapView
+        };
+        await this._mapChange.mapView.when(async () => {
+          this.mapInfos.some(mi => {
+            if (mi.id === this._mapChange.id) {
+              return true;
+            }
+          });
+
+          this.mapView = this._mapChange.mapView;
+
+          this.mapView.popupEnabled = true;
+
+          this.ids = ["b5826bf43c46464685510f3ae5722aa0"];
+          this._layerIds = ["b5826bf43c46464685510f3ae5722aa0"];
+          if (this.selectedIds?.length > 0) {
+            this._graphics = await this._getFeaturesByIds(this.selectedIds);
+          }
+
+          await this.mapView.when(() => {
+            this.reactiveUtils.watch(
+              () => this.mapView.popup?.visible,
+              (open) => {
+                setTimeout(() => {
+                  this.selectedIds = open ? [this.mapView.popup.selectedFeature?.getObjectId()] : [];
+                  void this.featureSelectionChange(this.selectedIds)
+                }, 500)
+              }
+            );
+          });
+        });
+      });
+    }
+
     if (this._graphics?.length > 0) {
       await this.setGraphics()
     }
-  }
-
-  protected _getCardNode(): VNode {
-    console.log("_getCardNode")
-    const cardManagerHeight = "height-50";
-    const themeClass = "calcite-mode-light";
-    const featureNodeClass = "position-absolute";
-    const editButtonClass = (this._editRecordOpen) ? "display-none" : "";
-    const nextBackDisabled = this._features?.features?.length < 2;
-    const nextBackClass = "";
-
-    const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
-    return (
-      <div class={`width-50 height-full ${themeClass}`}>
-        <div class={`${cardManagerHeight} width-full`}>
-          <div class="overflow-auto height-full">
-            <calcite-shell class={"position-relative " + featuresClass}>
-              <div class="position-static z-index-500 s-500">
-                <calcite-shell style={{ position: 'absolute' }}>
-                  <div
-                    class={"esri-widget feature-node height-full" + featureNodeClass}
-                    id={this._featuresNodeId}
-                  />
-                  <div class={`${editButtonClass} width-100`} slot="footer">
-                    <div class="display-flex top-border padding-1-2">
-                      <calcite-button
-                        appearance="solid"
-                        id="solutions-edit"
-                        onClick={() => {
-                          this._openEditRecord()
-                        }}
-                        width="full"
-                      >
-                        {"EDIT"}
-                      </calcite-button>
-                    </div>
-                    {!nextBackDisabled && <div class={`display-flex padding-1-2 button-container top-border ${nextBackClass}`} />}
-                  </div>
-                  <div class="position-absolute" style={{ 'width': "500", "height": "500", "margin-left": "100px" }}>
-                    <div class="position-absolute">
-                      <div
-                        class="position-absolute"
-                        id="feature-form"
-                        ref={(el) => this._editContainer = el}
-                        style={{ 'width': "500", "height": "500", "z-index": "1" }}
-                      />
-                    </div>
-                  </div>
-                </calcite-shell>
-              </div>
-            </calcite-shell >
-          </div>
-        </div>
-      </div>
-    );
   }
 
   protected async _getFeaturesByIds(ids: number[]): Promise<__esri.Graphic[]> {
@@ -350,7 +325,8 @@ export class CrowdsourceManager {
     if (this._editor?.activeWorkflow) {
       this._editor.destroy();
     }
-    await this.closeEdit();
+    this._editRecordOpen = false;
+    this.open = false;
   }
 
   protected async setGraphics(): Promise<void> {
@@ -360,7 +336,6 @@ export class CrowdsourceManager {
     if (this._graphics.length > 0) {
       this._layer = (this._graphics[0]?.layer as __esri.FeatureLayer);
       this._editEnabled = this._layer.editingEnabled && this._layer.capabilities.operations.supportsUpdate;
-      this._mobileTitle = await this._popupUtils.getPopupTitle(this._graphics[0], this.mapView.map);
       this._features.open({
         features: this._graphics
       });
@@ -392,6 +367,7 @@ export class CrowdsourceManager {
             }
           });
       } else {
+        console.log("-------------------------------------------------------------------------------------")
         this._features.view = this.mapView;
         this._features.visibleElements.actionBar = false;
         this._features.visibleElements.closeButton = false;
@@ -400,93 +376,15 @@ export class CrowdsourceManager {
     });
   }
 
-  protected _openEditRecord(): void {
-    console.log("_openEditRecord")
-    if (this._editEnabled) {
-      this._editRecordOpen = true;
-      this.open = true
-    } else {
-      this._alertOpen = true;
-    }
-  }
-
-  async mapInfoChange(
-    evt: any
-  ): Promise<void> {
-    const webMapInfo = evt as IMapInfo;
-    const loadDefaultMap = false;
-    const defaultMap = [];
-
-    this._webMapInfo = loadDefaultMap && defaultMap ? defaultMap[0] :
-      !webMapInfo?.id && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
-
-    const id = this._webMapInfo.id;
-    const isDefaultMap = false;
-
-    if ((this._loadedId !== id && !loadDefaultMap) || isDefaultMap || !this.mapView) {
-      const webMap = new this.WebMap({
-        portalItem: { id }
-      });
-
-      this.mapView = new this.MapView({
-        container: this._mapDiv,
-        map: webMap,
-        resizeAlign: "center"
-      });
-
-      this._loadedId = id;
-
-      await this.mapView.when(() => {
-        void this.mapChanged({
-          id: id,
-          mapView: this.mapView
-        });
-      });
-    }
-  }
-
-  _setSelectedLayer(): void {
+  async _setSelectedLayer(): Promise<void> {
     this.selectedName = "School";
     this.selectedLayerIds = ["b5826bf43c46464685510f3ae5722aa0"];
-    void this.layerSelectionChange(this.selectedLayerIds);
-  }
+    const id: string = this.selectedLayerIds[0];
+    this._layer = await getLayerOrTable(this.mapView, id);
 
-  async _setLayers(): Promise<void> {
-    if (this.mapView) {
-      this.ids = ["b5826bf43c46464685510f3ae5722aa0"];
-      this._layerIds = ["b5826bf43c46464685510f3ae5722aa0"];
+    if (this._features?.viewModel) {
+      (this._features.viewModel as any).featureMenuOpen = false;
+      this._features.close();
     }
-  }
-
-  protected async _setMapView(): Promise<void> {
-    let mapInfo: IMapInfo;
-    this.mapInfos.some(mi => {
-      if (mi.id === this._mapChange.id) {
-        mapInfo = mi;
-        return true;
-      }
-    });
-    this._mapInfo = { ...mapInfo }
-
-    this.mapView = this._mapChange.mapView;
-
-    this.mapView.popupEnabled = true;
-
-    await this._setLayers();
-    if (this.selectedIds?.length > 0) {
-      this._graphics = await this._getFeaturesByIds(this.selectedIds);
-    }
-
-    await this.mapView.when(() => {
-      this.reactiveUtils.watch(
-        () => this.mapView.popup?.visible,
-        (open) => {
-          setTimeout(() => {
-            this.selectedIds = open ? [this.mapView.popup.selectedFeature?.getObjectId()] : [];
-            void this.featureSelectionChange(this.selectedIds)
-          }, 500)
-        }
-      );
-    });
   }
 }

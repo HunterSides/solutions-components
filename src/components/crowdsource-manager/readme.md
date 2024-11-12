@@ -9,8 +9,6 @@
 
 | Property           | Attribute       | Description | Type         | Default     |
 | ------------------ | --------------- | ----------- | ------------ | ----------- |
-| `enabledLayerIds`  | --              |             | `string[]`   | `[]`        |
-| `enabledTableIds`  | --              |             | `string[]`   | `[]`        |
 | `graphicIndex`     | `graphic-index` |             | `number`     | `0`         |
 | `mapInfos`         | --              |             | `IMapInfo[]` | `[]`        |
 | `mapView`          | --              |             | `MapView`    | `undefined` |

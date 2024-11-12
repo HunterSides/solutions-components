@@ -9,8 +9,6 @@ import { IMapInfo } from "./utils/interfaces";
 export { IMapInfo } from "./utils/interfaces";
 export namespace Components {
     interface CrowdsourceManager {
-        "enabledLayerIds": string[];
-        "enabledTableIds": string[];
         "graphicIndex": number;
         "mapInfos": IMapInfo[];
         "mapView": __esri.MapView;
@@ -46,8 +44,6 @@ declare global {
 }
 declare namespace LocalJSX {
     interface CrowdsourceManager {
-        "enabledLayerIds"?: string[];
-        "enabledTableIds"?: string[];
         "graphicIndex"?: number;
         "mapInfos"?: IMapInfo[];
         "mapView"?: __esri.MapView;
