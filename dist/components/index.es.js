@@ -3,8 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { c as commonjsGlobal, g as getDefaultExportFromCjs } from './esri-loader.js';
-import { _ as _typeof$1 } from './crowdsource-manager.js';
+import { c as commonjsGlobal, g as getDefaultExportFromCjs, _ as _typeof$1 } from './crowdsource-manager.js';
 
 var check = function (it) {
   return it && it.Math == Math && it;

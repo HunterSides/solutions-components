@@ -18,6 +18,8 @@
   display: block;
   --calcite-label-margin-bottom: 0px;
   --solutions-theme-foreground-color: var(--calcite-color-foreground-1);
+  --calcite-label-margin-bottom: 0;
+  --calcite-block-padding: 0;
 }
 
 .padding-1-2 {
@@ -417,4 +419,148 @@ card-manager {
 /* override the padding of the feature form */
 .esri-editor__panel-content {
   padding-block: 10px !important;
+}
+
+.map-height {
+  height: calc(100% - 53px);
+}
+
+.height-full {
+  height: 100%;
+}
+
+.height-49-px {
+  height: 49px;
+}
+
+.box-shadow {
+  box-shadow: none !important;
+}
+
+.visibility-hidden-1 {
+  visibility: hidden;
+  height: 1px;
+  /* setting to 1 as 0 would cause the editor to not load in some cases */
+}
+
+.display-none {
+  display: none;
+}
+
+.display-block {
+  display: block;
+}
+
+.width-full {
+  width: 100%;
+}
+
+.width-26 {
+  width: 26% !important;
+}
+
+.height-full {
+  height: 100%;
+}
+
+.display-flex {
+  display: flex;
+}
+
+.border-bottom-1 {
+  border-width: 0px;
+  border-bottom-width: 1px;
+  border-style: solid;
+  border-color: var(--calcite-color-border-3);
+}
+
+.border-right {
+  border-right: 1px solid var(--calcite-color-border-3);
+}
+
+.action-bar-size {
+  height: 51px;
+  width: 100%;
+}
+
+.map-list {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  animation: calcite-scrim-fade-in var(--calcite-internal-animation-timing-medium) ease-in-out;
+  background-color: var(--calcite-color-background);
+  z-index: 1000;
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+
+.display-none {
+  display: none;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.adjusted-height {
+  max-height: calc(100% - 52px);
+  overflow-y: auto;
+}
+
+.map-layer-picker-container {
+  width: 100%;
+  align-items: center;
+}
+
+.map-layer-picker {
+  position: relative;
+  width: 100%;
+  display: inline-block;
+}
+
+.padding-bottom-1 {
+  padding-bottom: 1rem;
+}
+
+.layer-picker-dropdown {
+  height: 100%;
+  width: 100%;
+}
+
+.max-width-350 {
+  max-width: 350px;
+}
+
+.height-100 {
+  height: 100%;
+}
+
+.disabled {
+  cursor: default !important;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  opacity: var(--calcite-opacity-disabled);
+  pointer-events: none;
+}
+
+.no-bottom-margin {
+  --calcite-label-margin-bottom: 0px;
+}
+
+.layer-picker-label-container {
+  align-items: center;
+  display: inline-flex;
+  height: 100%;
+  padding-inline-start: 1rem;
+  padding-inline-end: 1rem;
+}
+
+.padding-start-1 {
+  padding-inline-start: 1rem;
+}
+
+.cursor-default {
+  cursor: default;
 }

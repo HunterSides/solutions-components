@@ -7,38 +7,33 @@
 
 ## Properties
 
-| Property              | Attribute       | Description | Type                                      | Default     |
-| --------------------- | --------------- | ----------- | ----------------------------------------- | ----------- |
-| `appLayout`           | `app-layout`    |             | `"mapView" \| "splitView" \| "tableView"` | `undefined` |
-| `appProxies`          | `app-proxies`   |             | `any`                                     | `undefined` |
-| `graphicIndex`        | `graphic-index` |             | `number`                                  | `0`         |
-| `mapInfos`            | --              |             | `IMapInfo[]`                              | `[]`        |
-| `open`                | `open`          |             | `boolean`                                 | `false`     |
-| `selectedFeaturesIds` | --              |             | `number[]`                                | `undefined` |
+| Property                 | Attribute                    | Description | Type                                      | Default     |
+| ------------------------ | ---------------------------- | ----------- | ----------------------------------------- | ----------- |
+| `appLayout`              | `app-layout`                 |             | `"mapView" \| "splitView" \| "tableView"` | `undefined` |
+| `appProxies`             | `app-proxies`                |             | `any`                                     | `undefined` |
+| `defaultLayerId`         | `default-layer-id`           |             | `string`                                  | `undefined` |
+| `defaultWebmapId`        | `default-webmap-id`          |             | `string`                                  | `""`        |
+| `enabledLayerIds`        | --                           |             | `string[]`                                | `[]`        |
+| `enabledTableIds`        | --                           |             | `string[]`                                | `[]`        |
+| `graphicIndex`           | `graphic-index`              |             | `number`                                  | `0`         |
+| `hidden`                 | `hidden`                     |             | `boolean`                                 | `undefined` |
+| `mapInfos`               | --                           |             | `IMapInfo[]`                              | `[]`        |
+| `mapView`                | --                           |             | `MapView`                                 | `undefined` |
+| `mapWidgetsIndex`        | `map-widgets-index`          |             | `number`                                  | `0`         |
+| `open`                   | `open`                       |             | `boolean`                                 | `false`     |
+| `selectedLayerIds`       | --                           |             | `string[]`                                | `[]`        |
+| `showSingleLayerAsLabel` | `show-single-layer-as-label` |             | `boolean`                                 | `false`     |
+| `showTables`             | `show-tables`                |             | `boolean`                                 | `undefined` |
+| `showTablesDisabled`     | `show-tables-disabled`       |             | `boolean`                                 | `undefined` |
+| `type`                   | `type`                       |             | `"combobox" \| "dropdown" \| "select"`    | `"select"`  |
 
 
 ## Events
 
-| Event                      | Description | Type                                                                         |
-| -------------------------- | ----------- | ---------------------------------------------------------------------------- |
-| `featureOrRecordSubmitted` |             | `CustomEvent<void>`                                                          |
-| `selectionChanged`         |             | `CustomEvent<{ selectedFeature: Graphic[]; selectedFeatureIndex: number; }>` |
+| Event              | Description | Type                                                                         |
+| ------------------ | ----------- | ---------------------------------------------------------------------------- |
+| `selectionChanged` |             | `CustomEvent<{ selectedFeature: Graphic[]; selectedFeatureIndex: number; }>` |
 
-
-## Dependencies
-
-### Depends on
-
-- [map-card](../map-card)
-
-### Graph
-```mermaid
-graph TD;
-  crowdsource-manager --> map-card
-  map-card --> map-picker
-  map-card --> map-layer-picker
-  style crowdsource-manager fill:#f9f,stroke:#333,stroke-width:4px
-```
 
 ----------------------------------------------
 

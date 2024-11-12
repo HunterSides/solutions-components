@@ -5,78 +5,35 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "./stencil-public-runtime";
-import { AppLayout, ILayerAndTableIds, IMapChange, IMapInfo } from "./utils/interfaces";
-export { AppLayout, ILayerAndTableIds, IMapChange, IMapInfo } from "./utils/interfaces";
+import { AppLayout, IMapInfo } from "./utils/interfaces";
+export { AppLayout, IMapInfo } from "./utils/interfaces";
 export namespace Components {
     interface CrowdsourceManager {
         "appLayout": AppLayout;
         "appProxies": any;
-        "graphicIndex": number;
-        "mapInfos": IMapInfo[];
-        "open": boolean;
-        "selectedFeaturesIds": number[];
-    }
-    interface MapCard {
-        "appProxies": any;
         "defaultLayerId": string;
         "defaultWebmapId": string;
+        "enabledLayerIds": string[];
+        "enabledTableIds": string[];
+        "graphicIndex": number;
         "hidden": boolean;
-        "mapInfo": IMapInfo;
         "mapInfos": IMapInfo[];
         "mapView": __esri.MapView;
         "mapWidgetsIndex": number;
-        "onlyShowUpdatableLayers": boolean;
-        "selectedFeaturesIds": number[];
-        "selectedLayer": __esri.FeatureLayer;
-        "updateLayer": () => Promise<void>;
-    }
-    interface MapLayerPicker {
-        "appearance": "transparent" | "solid";
-        "defaultLayerId": string;
-        "display": "inline-flex" | "inline-block";
-        "enabledLayerIds": string[];
-        "enabledTableIds": string[];
-        "height": number;
-        "isMobile": boolean;
-        "mapView": __esri.MapView;
-        "onlyShowUpdatableLayers": boolean;
-        "placeholderIcon": string;
-        "scale": "s" | "m" | "l";
-        "selectedIds": string[];
+        "open": boolean;
+        "selectedLayerIds": string[];
         "showSingleLayerAsLabel": boolean;
         "showTables": boolean;
         "showTablesDisabled": boolean;
         "type": "select" | "combobox" | "dropdown";
-        "updateLayer": () => Promise<void>;
-    }
-    interface MapPicker {
-        "close": () => Promise<void>;
-        "isMapLayout"?: boolean;
-        "locale": string;
-        "mapInfos": IMapInfo[];
-        "setMapByID": (id: string) => Promise<void>;
-        "toggle": (mapListExpanded: boolean) => Promise<void>;
     }
 }
 export interface CrowdsourceManagerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCrowdsourceManagerElement;
 }
-export interface MapCardCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLMapCardElement;
-}
-export interface MapLayerPickerCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLMapLayerPickerElement;
-}
-export interface MapPickerCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLMapPickerElement;
-}
 declare global {
     interface HTMLCrowdsourceManagerElementEventMap {
-        "featureOrRecordSubmitted": void;
         "selectionChanged": { selectedFeature: __esri.Graphic[], selectedFeatureIndex: number };
     }
     interface HTMLCrowdsourceManagerElement extends Components.CrowdsourceManager, HTMLStencilElement {
@@ -93,125 +50,33 @@ declare global {
         prototype: HTMLCrowdsourceManagerElement;
         new (): HTMLCrowdsourceManagerElement;
     };
-    interface HTMLMapCardElementEventMap {
-        "mapChanged": IMapChange;
-        "beforeMapChanged": void;
-    }
-    interface HTMLMapCardElement extends Components.MapCard, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMapCardElementEventMap>(type: K, listener: (this: HTMLMapCardElement, ev: MapCardCustomEvent<HTMLMapCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMapCardElementEventMap>(type: K, listener: (this: HTMLMapCardElement, ev: MapCardCustomEvent<HTMLMapCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLMapCardElement: {
-        prototype: HTMLMapCardElement;
-        new (): HTMLMapCardElement;
-    };
-    interface HTMLMapLayerPickerElementEventMap {
-        "idsFound": ILayerAndTableIds;
-        "noLayersFound": void;
-        "layerSelectionChange": string[];
-    }
-    interface HTMLMapLayerPickerElement extends Components.MapLayerPicker, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMapLayerPickerElementEventMap>(type: K, listener: (this: HTMLMapLayerPickerElement, ev: MapLayerPickerCustomEvent<HTMLMapLayerPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMapLayerPickerElementEventMap>(type: K, listener: (this: HTMLMapLayerPickerElement, ev: MapLayerPickerCustomEvent<HTMLMapLayerPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLMapLayerPickerElement: {
-        prototype: HTMLMapLayerPickerElement;
-        new (): HTMLMapLayerPickerElement;
-    };
-    interface HTMLMapPickerElementEventMap {
-        "mapInfoChange": IMapInfo;
-    }
-    interface HTMLMapPickerElement extends Components.MapPicker, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMapPickerElementEventMap>(type: K, listener: (this: HTMLMapPickerElement, ev: MapPickerCustomEvent<HTMLMapPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMapPickerElementEventMap>(type: K, listener: (this: HTMLMapPickerElement, ev: MapPickerCustomEvent<HTMLMapPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLMapPickerElement: {
-        prototype: HTMLMapPickerElement;
-        new (): HTMLMapPickerElement;
-    };
     interface HTMLElementTagNameMap {
         "crowdsource-manager": HTMLCrowdsourceManagerElement;
-        "map-card": HTMLMapCardElement;
-        "map-layer-picker": HTMLMapLayerPickerElement;
-        "map-picker": HTMLMapPickerElement;
     }
 }
 declare namespace LocalJSX {
     interface CrowdsourceManager {
         "appLayout"?: AppLayout;
         "appProxies"?: any;
-        "graphicIndex"?: number;
-        "mapInfos"?: IMapInfo[];
-        "onFeatureOrRecordSubmitted"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
-        "onSelectionChanged"?: (event: CrowdsourceManagerCustomEvent<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>) => void;
-        "open"?: boolean;
-        "selectedFeaturesIds"?: number[];
-    }
-    interface MapCard {
-        "appProxies"?: any;
         "defaultLayerId"?: string;
         "defaultWebmapId"?: string;
+        "enabledLayerIds"?: string[];
+        "enabledTableIds"?: string[];
+        "graphicIndex"?: number;
         "hidden"?: boolean;
-        "mapInfo"?: IMapInfo;
         "mapInfos"?: IMapInfo[];
         "mapView"?: __esri.MapView;
         "mapWidgetsIndex"?: number;
-        "onBeforeMapChanged"?: (event: MapCardCustomEvent<void>) => void;
-        "onMapChanged"?: (event: MapCardCustomEvent<IMapChange>) => void;
-        "onlyShowUpdatableLayers"?: boolean;
-        "selectedFeaturesIds"?: number[];
-        "selectedLayer"?: __esri.FeatureLayer;
-    }
-    interface MapLayerPicker {
-        "appearance"?: "transparent" | "solid";
-        "defaultLayerId"?: string;
-        "display"?: "inline-flex" | "inline-block";
-        "enabledLayerIds"?: string[];
-        "enabledTableIds"?: string[];
-        "height"?: number;
-        "isMobile"?: boolean;
-        "mapView"?: __esri.MapView;
-        "onIdsFound"?: (event: MapLayerPickerCustomEvent<ILayerAndTableIds>) => void;
-        "onLayerSelectionChange"?: (event: MapLayerPickerCustomEvent<string[]>) => void;
-        "onNoLayersFound"?: (event: MapLayerPickerCustomEvent<void>) => void;
-        "onlyShowUpdatableLayers"?: boolean;
-        "placeholderIcon"?: string;
-        "scale"?: "s" | "m" | "l";
-        "selectedIds"?: string[];
+        "onSelectionChanged"?: (event: CrowdsourceManagerCustomEvent<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>) => void;
+        "open"?: boolean;
+        "selectedLayerIds"?: string[];
         "showSingleLayerAsLabel"?: boolean;
         "showTables"?: boolean;
         "showTablesDisabled"?: boolean;
         "type"?: "select" | "combobox" | "dropdown";
     }
-    interface MapPicker {
-        "isMapLayout"?: boolean;
-        "locale"?: string;
-        "mapInfos"?: IMapInfo[];
-        "onMapInfoChange"?: (event: MapPickerCustomEvent<IMapInfo>) => void;
-    }
     interface IntrinsicElements {
         "crowdsource-manager": CrowdsourceManager;
-        "map-card": MapCard;
-        "map-layer-picker": MapLayerPicker;
-        "map-picker": MapPicker;
     }
 }
 export { LocalJSX as JSX };
@@ -219,9 +84,6 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             "crowdsource-manager": LocalJSX.CrowdsourceManager & JSXBase.HTMLAttributes<HTMLCrowdsourceManagerElement>;
-            "map-card": LocalJSX.MapCard & JSXBase.HTMLAttributes<HTMLMapCardElement>;
-            "map-layer-picker": LocalJSX.MapLayerPicker & JSXBase.HTMLAttributes<HTMLMapLayerPickerElement>;
-            "map-picker": LocalJSX.MapPicker & JSXBase.HTMLAttributes<HTMLMapPickerElement>;
         }
     }
 }

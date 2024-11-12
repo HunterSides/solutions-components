@@ -1,54 +1,12 @@
 {
   "entries": [
-    "components/crowdsource-manager/crowdsource-manager.js",
-    "components/map-card/map-card.js",
-    "components/map-layer-picker/map-layer-picker.js",
-    "components/map-picker/map-picker.js"
+    "components/crowdsource-manager/crowdsource-manager.js"
   ],
   "compiler": {
     "name": "@stencil/core",
     "version": "4.20.0",
     "typescriptVersion": "5.5.3"
   },
-  "collections": [
-    {
-      "name": "@esri/instant-apps-components",
-      "tags": [
-        "instant-apps-app-guide",
-        "instant-apps-ckeditor-wrapper",
-        "instant-apps-control-panel",
-        "instant-apps-create",
-        "instant-apps-export",
-        "instant-apps-export-views",
-        "instant-apps-filter-list",
-        "instant-apps-header",
-        "instant-apps-interactive-legend",
-        "instant-apps-interactive-legend-classic",
-        "instant-apps-interactive-legend-count",
-        "instant-apps-interactive-legend-group-legend-element",
-        "instant-apps-interactive-legend-group-legend-element-caption",
-        "instant-apps-interactive-legend-layer-element",
-        "instant-apps-interactive-legend-layer-element-caption",
-        "instant-apps-interactive-legend-legend-element",
-        "instant-apps-interactive-legend-legend-element-caption",
-        "instant-apps-interactive-legend-relationship",
-        "instant-apps-keyboard-shortcuts",
-        "instant-apps-landing-page",
-        "instant-apps-language-switcher",
-        "instant-apps-language-translator",
-        "instant-apps-language-translator-item",
-        "instant-apps-language-translator-search",
-        "instant-apps-measurement",
-        "instant-apps-measurement-tool",
-        "instant-apps-popover",
-        "instant-apps-popovers",
-        "instant-apps-scoreboard",
-        "instant-apps-sign-in",
-        "instant-apps-social-share",
-        "instant-apps-splash",
-        "instant-apps-time-filter"
-      ]
-    }
-  ],
+  "collections": [],
   "bundles": []
 }

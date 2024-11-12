@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { c as commonjsGlobal } from './esri-loader.js';
+import { c as commonjsGlobal } from './crowdsource-manager.js';
 
 var html2canvas$2 = {exports: {}};
 
