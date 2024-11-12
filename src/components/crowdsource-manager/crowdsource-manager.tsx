@@ -1,8 +1,5 @@
 import { Component, Element, Host, h, Prop, State, Watch } from "@stencil/core";
-import { getLayerOrTable } from "../../utils/mapViewUtils";
 import { loadModules } from "../../utils/loadModules";
-import { queryFeaturesByID } from "../../utils/queryUtils";
-import { getAllLayers } from "../../utils/mapViewUtils";
 
 @Component({
   tag: "crowdsource-manager",
@@ -60,7 +57,7 @@ export class CrowdsourceManager {
           this._editor.destroy();
         }
         const container = document.createElement("div");
-        const layers = await getAllLayers(this.mapView)
+        const layers = await this.getAllLayers(this.mapView)
         const layerInfos = layers.map(layer => {
           return {
             layer,
@@ -90,13 +87,6 @@ export class CrowdsourceManager {
 
   @Watch("_graphics")
   async _graphicsWatchHandler(): Promise<void> {
-    if (!this._features) {
-      console.log("how about this")
-      await this._initFeaturesWidget();
-    } else {
-      console.log("ORthis")
-
-    }
     if (this._graphics.length > 0) {
       this._layer = (this._graphics[0]?.layer as __esri.FeatureLayer);
       this._features.open({
@@ -105,9 +95,9 @@ export class CrowdsourceManager {
     } else {
       this._features.clear();
       this._features.close();
-    }
-    if (this._graphics.length === 0 && this.open) {
-      await this._closeEdit();
+      if (this.open) {
+        await this._closeEdit();
+      }
     }
   }
 
@@ -150,41 +140,34 @@ export class CrowdsourceManager {
                   </div>
                   <div class={`calcite-mode-dark height-full position-relative z-index-0 position-sticky`}>
                     <calcite-panel>
-                      <div class={`width-50 height-full calcite-mode-light`}>
-                        <div class={`height-50 width-full`}>
-                          <div class="overflow-auto height-full">
-                            <calcite-shell class={"position-relative " + featuresClass}>
-                              <div class="position-static z-index-500 s-500">
-                                <calcite-shell style={{ position: 'absolute' }}>
-                                  <div
-                                    class={"esri-widget feature-node height-full position-absolute"}
-                                    id={this._featuresNodeId}
-                                  />
-                                  <div class={`${editButtonClass} width-100`} slot="footer">
-                                    <calcite-button
-                                      appearance="solid"
-                                      id="solutions-edit"
-                                      onClick={() => {
-                                        this._editRecordOpen = true;
-                                        this.open = true
-                                      }}
-                                      width="full"
-                                    >
-                                      {"EDIT"}
-                                    </calcite-button>
-
-                                  </div>
-                                  <div
-                                    id="feature-form"
-                                    ref={(el) => this._editContainer = el}
-                                    style={{ 'width': "500", "height": "500", "z-index": "1" }}
-                                  />
-                                </calcite-shell>
-                              </div>
-                            </calcite-shell >
-                          </div>
+                      <calcite-shell class={"position-relative " + featuresClass}>
+                        <div class="position-static z-index-500 s-500">
+                          <calcite-shell style={{ position: 'absolute' }}>
+                            <div
+                              class={"esri-widget feature-node height-full position-absolute"}
+                              id={this._featuresNodeId}
+                            />
+                            <div class={`${editButtonClass} width-100`} slot="footer">
+                              <calcite-button
+                                appearance="solid"
+                                id="solutions-edit"
+                                onClick={() => {
+                                  this._editRecordOpen = true;
+                                  this.open = true
+                                }}
+                                width="full"
+                              >
+                                {"EDIT"}
+                              </calcite-button>
+                            </div>
+                            <div
+                              id="feature-form"
+                              ref={(el) => this._editContainer = el}
+                              style={{ 'width': "500", "height": "500", "z-index": "1" }}
+                            />
+                          </calcite-shell>
                         </div>
-                      </div>
+                      </calcite-shell >
                     </calcite-panel>
                   </div>
                 </div>
@@ -221,21 +204,31 @@ export class CrowdsourceManager {
           }
         );
 
-        this._layer = await getLayerOrTable(this.mapView, "b5826bf43c46464685510f3ae5722aa0");
+        this._layer = await this.getLayerOrTable(this.mapView, "b5826bf43c46464685510f3ae5722aa0");
 
-        if (this._features?.viewModel) {
-          (this._features.viewModel as any).featureMenuOpen = false;
-          this._features.close();
-        }
-        return await this._initFeaturesWidget();
+        // if (this._features?.viewModel) {
+        //   (this._features.viewModel as any).featureMenuOpen = false;
+        //   this._features.close();
+        // }
+        //if (!this._features) {
+          this._features = new this.Features({
+            view: this.mapView,
+            container: this._featuresNodeId,
+            visibleElements: {
+              actionBar: false,
+              closeButton: false,
+              heading: true
+            }
+          });
+          this._features.viewModel.highlightEnabled = true;
+        //}
       });
     }
   }
 
   async _what(): Promise<void> {
     const ids = this.selectedIds;
-    const featureSet = ids.length > 0 ? await queryFeaturesByID(ids, this._layer, [], true, this.mapView?.spatialReference) : [];
-    this._graphics = featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
+    this._graphics = ids.length > 0 ? await this.queryFeaturesByID(ids, this._layer, [], true, this.mapView?.spatialReference) : [];
   }
 
   protected async _closeEdit(): Promise<void> {
@@ -246,20 +239,70 @@ export class CrowdsourceManager {
     this.open = false;
   }
 
-  protected async _initFeaturesWidget(): Promise<void> {
-    return await this.mapView?.when(() => {
-      if (!this._features) {
-        this._features = new this.Features({
-          view: this.mapView,
-          container: this._featuresNodeId,
-          visibleElements: {
-            actionBar: false,
-            closeButton: false,
-            heading: true
-          }
-        });
-        this._features.viewModel.highlightEnabled = true;
-      }
+  async getLayerOrTable(
+    mapView: __esri.MapView,
+    id: string
+  ): Promise<__esri.FeatureLayer> {
+    let layers = [];
+    await mapView.when(() => {
+      layers = [
+        ...mapView.map.allLayers.toArray(),
+        ...mapView.map.allTables.toArray()
+      ].filter((l) => {
+        return l.id === id;
+      });
     });
+    return layers.length > 0 ? layers[0] : undefined;
+  }
+
+  async getAllLayers(
+    mapView: __esri.MapView
+  ): Promise<__esri.Layer[]> {
+    const layers = mapView.map.allLayers.toArray();
+    let layerViewPromises;
+    await mapView.when(() => {
+      // eslint-disable-next-line @typescript-eslint/no-floating-promises
+      layerViewPromises = layers.map(l => mapView.whenLayerView(l));
+    });
+    await Promise.allSettled(layerViewPromises);
+    return layers;
+  }
+
+  async queryFeaturesByID(
+    ids: number[],
+    layer: __esri.FeatureLayer,
+    graphics: __esri.Graphic[],
+    returnGeometry: boolean,
+    outSpatialReference?: __esri.SpatialReference,
+    fields?: string[]
+  ): Promise<__esri.Graphic[]> {
+    const num = layer.capabilities?.query.maxRecordCount;
+    const start = 0;
+
+    if (ids.length === 0) {
+      ids = await layer.queryObjectIds();
+    }
+
+    const q = layer.createQuery();
+    q.returnGeometry = returnGeometry;
+    q.objectIds = ids.slice(start, num);
+
+    if (outSpatialReference) {
+      q.outSpatialReference = outSpatialReference;
+    }
+    if (fields) {
+      q.outFields = fields;
+    }
+
+    const result = await layer.queryFeatures(q);
+
+    graphics = graphics.concat(
+      result.features
+    );
+
+    const remainingIds = ids.slice(num, ids.length);
+    return remainingIds.length > 0 ?
+      this.queryFeaturesByID(remainingIds, layer, graphics, returnGeometry, outSpatialReference, fields) :
+      Promise.resolve(graphics);
   }
 }
