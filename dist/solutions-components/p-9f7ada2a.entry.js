@@ -357,7 +357,13 @@ const CrowdsourceManager = class {
                     this._editor.destroy();
                 }
                 const container = document.createElement("div");
-                const layers = await this.getAllLayers(this.mapView);
+                const layers = this.mapView.map.allLayers.toArray();
+                let layerViewPromises;
+                await this.mapView.when(() => {
+                    // eslint-disable-next-line @typescript-eslint/no-floating-promises
+                    layerViewPromises = layers.map(l => this.mapView.whenLayerView(l));
+                });
+                await Promise.allSettled(layerViewPromises);
                 const layerInfos = layers.map(layer => {
                     return {
                         layer,
@@ -379,13 +385,6 @@ const CrowdsourceManager = class {
                 void this._editor.startUpdateWorkflowAtFeatureEdit(this._graphics[this.graphicIndex]);
             }
         }
-        // if (!v) {
-        //   if (this._editor?.activeWorkflow) {
-        //     this._editor.destroy();
-        //   }
-        //   this._editRecordOpen = false;
-        //   this.open = false;
-        // }
     }
     async _graphicsWatchHandler() {
         if (this._graphics.length > 0) {
@@ -426,10 +425,10 @@ const CrowdsourceManager = class {
         const mapHeightClass = "height-full";
         const editButtonClass = (this._editRecordOpen) ? "display-none" : "";
         const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
-        return (h(Host, { key: 'b0dd1c3cf633d21d91d676f6989afc8b19a237c9' }, h("calcite-shell", { key: 'e8e38c9ac5c9294b3775f6a1188622d859e5a3db', class: "position-relative height-full width-full" }, h("calcite-panel", { key: '42c25e390d9d916eabaa23687c91f6b735286ad8', class: `width-full height-full border-width-0`, loading: false }, h("calcite-panel", { key: 'de95783a90d9e0c5c9a69d8d87ab49a08cf42b62', class: "width-full height-full position-absolute" }, h("div", { key: '5bc4f8bfa3331454c55b13b58abed725ae822380', class: `width-full height-full overflow-hidden display-flex` }, h("div", { key: '692c7b823b100c47fd628e698a8acb57e0839e2c', class: `height-full position-relative width-1-3 overflow-hidden` }, h("div", { key: 'd49ba153a234319d6e04ef8de170f45a19562d49', class: `adjusted-height-50 overflow-hidden`, id: "card-mapView" }, h("div", { key: '1375755a72a10387ee782764686ad21a79919449', class: `${mapHeightClass}`, ref: (el) => (this._mapDiv = el) })), h("div", { key: 'e812ac882aa864c563bf73ac9337e314d742c9e5', class: `calcite-mode-dark height-full position-relative z-index-0 position-sticky` }, h("calcite-panel", { key: '3cae5a3a25ad2fdbdc2ba22823d67a0950e7a0f9' }, h("calcite-shell", { key: '1a962233ff27f0c6e2849a7e7121f90195533139', class: "position-relative " + featuresClass }, h("div", { key: 'a42053f3644d6ebcd2335c7770ffe759ef41f550', class: "position-static z-index-500 s-500" }, h("calcite-shell", { key: '20cf6b68f3f70c570c52a57e49dde3d7747a56b6', style: { position: 'absolute' } }, h("div", { key: '405c5e3ebedbcbd11dc2ce494708d66686a29930', class: "esri-widget feature-node height-full position-absolute", id: this._featuresNodeId }), h("div", { key: 'c1139c1ccc42806379ae878e5d5c5e785ec34db0', class: `${editButtonClass} width-100`, slot: "footer" }, h("calcite-button", { key: 'be36c336b16d3fe0b4088aaa32b1b90cf0308609', appearance: "solid", id: "solutions-edit", onClick: () => {
+        return (h(Host, { key: '4a4949e3c1535a51f6463d7d55efc3658159c78b' }, h("calcite-shell", { key: 'c2ab7562bd492c911f7ea98855c70b5434e1431a', class: "position-relative height-full width-full" }, h("calcite-panel", { key: '1504ab7fbcc3e1269787e225fd50ffb4c4a5da62', class: `width-full height-full border-width-0`, loading: false }, h("calcite-panel", { key: '9bf7545ab06a2a4f4af24b649fe67c4d17662c29', class: "width-full height-full position-absolute" }, h("div", { key: '64daad6a4d66583f7b460f81fc6f3696b6d5ee5f', class: `width-full height-full overflow-hidden display-flex` }, h("div", { key: '877389991c658cdfe850a1337afb0264b2b50724', class: `height-full position-relative width-1-3 overflow-hidden` }, h("div", { key: 'ee4f9dd843ea1ff5511fc99b4dcb2c30cebea177', class: `adjusted-height-50 overflow-hidden`, id: "card-mapView" }, h("div", { key: '7fd8c180a441377ca8fb304010b5e1d7c1e261c8', class: `${mapHeightClass}`, ref: (el) => (this._mapDiv = el) })), h("div", { key: '36060ff2ee17905596ab1bd488f9a08ee9b74bfe', class: `height-full position-relative z-index-0 position-sticky` }, h("calcite-panel", { key: 'd1ab1c4f6f2d86894d799eebc85d56c9338145bd' }, h("calcite-shell", { key: 'd2888f6d6d958a97d605e6e80f540d8c1d3c8533', class: "position-relative " + featuresClass }, h("div", { key: '3f2714e72b9c42ffce2adf76e780ee91fd08b8e4', class: "position-static z-index-500 s-500" }, h("calcite-shell", { key: 'a0b6c29ed4e3ccaa19420eac63d7bd5fd82f8ecf', style: { position: 'absolute' } }, h("div", { key: '5421aa3130a9c512ae4b005d854ddc45ade5aa79', class: "esri-widget feature-node height-full position-absolute", id: this._featuresNodeId }), h("div", { key: 'd1ecb691f2e28d9c8a7dd66884992e2c7d0156af', class: `${editButtonClass} width-100`, slot: "footer" }, h("calcite-button", { key: 'd858f0cf432c0faecf8600bfb1008cd3e508a8ba', appearance: "solid", id: "solutions-edit", onClick: () => {
                 this._editRecordOpen = true;
                 this.open = true;
-            }, width: "full" }, "EDIT")), h("div", { key: '0dcd685e823a754a941c6a466c41aabb1293f35f', id: "feature-form", ref: (el) => this._editContainer = el, style: { 'width': "500", "height": "500", "z-index": "1" } })))))))))))));
+            }, width: "full" }, "EDIT")), h("div", { key: '10d97af25e505b8db31b323943d54bcaa652794f', id: "feature-form", ref: (el) => this._editContainer = el, style: { 'width': "500", "height": "500", "z-index": "1" } })))))))))))));
     }
     async componentDidLoad() {
         if (!this.mapView) {
@@ -468,39 +467,12 @@ const CrowdsourceManager = class {
     }
     async _what() {
         const ids = this.selectedIds;
-        this._graphics = ids.length > 0 ? await this.queryFeaturesByID(ids, this._layer, [], true, this.mapView?.spatialReference) : [];
-    }
-    async getAllLayers(mapView) {
-        const layers = mapView.map.allLayers.toArray();
-        let layerViewPromises;
-        await mapView.when(() => {
-            // eslint-disable-next-line @typescript-eslint/no-floating-promises
-            layerViewPromises = layers.map(l => mapView.whenLayerView(l));
-        });
-        await Promise.allSettled(layerViewPromises);
-        return layers;
-    }
-    async queryFeaturesByID(ids, layer, graphics, returnGeometry, outSpatialReference, fields) {
-        const num = layer.capabilities?.query.maxRecordCount;
-        const start = 0;
-        if (ids.length === 0) {
-            ids = await layer.queryObjectIds();
-        }
-        const q = layer.createQuery();
-        q.returnGeometry = returnGeometry;
-        q.objectIds = ids.slice(start, num);
-        if (outSpatialReference) {
-            q.outSpatialReference = outSpatialReference;
-        }
-        if (fields) {
-            q.outFields = fields;
-        }
-        const result = await layer.queryFeatures(q);
-        graphics = graphics.concat(result.features);
-        const remainingIds = ids.slice(num, ids.length);
-        return remainingIds.length > 0 ?
-            this.queryFeaturesByID(remainingIds, layer, graphics, returnGeometry, outSpatialReference, fields) :
-            Promise.resolve(graphics);
+        const q = this._layer.createQuery();
+        q.returnGeometry = true;
+        q.objectIds = ids;
+        q.outSpatialReference = this.mapView?.spatialReference;
+        const result = await this._layer.queryFeatures(q);
+        this._graphics = result.features;
     }
     static get watchers() { return {
         "open": ["openWatchHandler"],

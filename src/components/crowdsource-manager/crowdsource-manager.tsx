@@ -57,7 +57,15 @@ export class CrowdsourceManager {
           this._editor.destroy();
         }
         const container = document.createElement("div");
-        const layers = await this.getAllLayers(this.mapView)
+
+        const layers = this.mapView.map.allLayers.toArray();
+        let layerViewPromises;
+        await this.mapView.when(() => {
+          // eslint-disable-next-line @typescript-eslint/no-floating-promises
+          layerViewPromises = layers.map(l => this.mapView.whenLayerView(l));
+        });
+        await Promise.allSettled(layerViewPromises);
+
         const layerInfos = layers.map(layer => {
           return {
             layer,
@@ -80,13 +88,6 @@ export class CrowdsourceManager {
         void this._editor.startUpdateWorkflowAtFeatureEdit(this._graphics[this.graphicIndex]);
       }
     }
-    // if (!v) {
-    //   if (this._editor?.activeWorkflow) {
-    //     this._editor.destroy();
-    //   }
-    //   this._editRecordOpen = false;
-    //   this.open = false;
-    // }
   }
 
   @Watch("_graphics")
@@ -146,7 +147,7 @@ export class CrowdsourceManager {
                   <div class={`adjusted-height-50 overflow-hidden`} id="card-mapView">
                     <div class={`${mapHeightClass}`} ref={(el) => (this._mapDiv = el)} />
                   </div>
-                  <div class={`calcite-mode-dark height-full position-relative z-index-0 position-sticky`}>
+                  <div class={`height-full position-relative z-index-0 position-sticky`}>
                     <calcite-panel>
                       <calcite-shell class={"position-relative " + featuresClass}>
                         <div class="position-static z-index-500 s-500">
@@ -234,63 +235,12 @@ export class CrowdsourceManager {
 
   async _what(): Promise<void> {
     const ids = this.selectedIds;
-    this._graphics = ids.length > 0 ? await this.queryFeaturesByID(
-      ids,
-      this._layer,
-      [],
-      true,
-      this.mapView?.spatialReference
-    ) : [];
-  }
+    const q = this._layer.createQuery();
+    q.returnGeometry = true;
+    q.objectIds = ids;
+    q.outSpatialReference = this.mapView?.spatialReference;
 
-  async getAllLayers(
-    mapView: __esri.MapView
-  ): Promise<__esri.Layer[]> {
-    const layers = mapView.map.allLayers.toArray();
-    let layerViewPromises;
-    await mapView.when(() => {
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      layerViewPromises = layers.map(l => mapView.whenLayerView(l));
-    });
-    await Promise.allSettled(layerViewPromises);
-    return layers;
-  }
-
-  async queryFeaturesByID(
-    ids: number[],
-    layer: __esri.FeatureLayer,
-    graphics: __esri.Graphic[],
-    returnGeometry: boolean,
-    outSpatialReference?: __esri.SpatialReference,
-    fields?: string[]
-  ): Promise<__esri.Graphic[]> {
-    const num = layer.capabilities?.query.maxRecordCount;
-    const start = 0;
-
-    if (ids.length === 0) {
-      ids = await layer.queryObjectIds();
-    }
-
-    const q = layer.createQuery();
-    q.returnGeometry = returnGeometry;
-    q.objectIds = ids.slice(start, num);
-
-    if (outSpatialReference) {
-      q.outSpatialReference = outSpatialReference;
-    }
-    if (fields) {
-      q.outFields = fields;
-    }
-
-    const result = await layer.queryFeatures(q);
-
-    graphics = graphics.concat(
-      result.features
-    );
-
-    const remainingIds = ids.slice(num, ids.length);
-    return remainingIds.length > 0 ?
-      this.queryFeaturesByID(remainingIds, layer, graphics, returnGeometry, outSpatialReference, fields) :
-      Promise.resolve(graphics);
+    const result = await this._layer.queryFeatures(q);
+    this._graphics = result.features;
   }
 }
