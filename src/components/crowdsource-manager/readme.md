@@ -7,20 +7,12 @@
 
 ## Properties
 
-| Property           | Attribute       | Description | Type         | Default     |
-| ------------------ | --------------- | ----------- | ------------ | ----------- |
-| `graphicIndex`     | `graphic-index` |             | `number`     | `0`         |
-| `mapInfos`         | --              |             | `IMapInfo[]` | `[]`        |
-| `mapView`          | --              |             | `MapView`    | `undefined` |
-| `open`             | `open`          |             | `boolean`    | `false`     |
-| `selectedLayerIds` | --              |             | `string[]`   | `[]`        |
-
-
-## Events
-
-| Event              | Description | Type                                                                         |
-| ------------------ | ----------- | ---------------------------------------------------------------------------- |
-| `selectionChanged` |             | `CustomEvent<{ selectedFeature: Graphic[]; selectedFeatureIndex: number; }>` |
+| Property           | Attribute       | Description | Type       | Default     |
+| ------------------ | --------------- | ----------- | ---------- | ----------- |
+| `graphicIndex`     | `graphic-index` |             | `number`   | `0`         |
+| `mapView`          | --              |             | `MapView`  | `undefined` |
+| `open`             | `open`          |             | `boolean`  | `false`     |
+| `selectedLayerIds` | --              |             | `string[]` | `[]`        |
 
 
 ----------------------------------------------

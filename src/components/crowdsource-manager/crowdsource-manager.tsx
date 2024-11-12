@@ -1,5 +1,4 @@
-import { Component, Element, Host, h, Prop, State, Watch, Event, EventEmitter } from "@stencil/core";
-import { IMapChange, IMapInfo } from "../../utils/interfaces";
+import { Component, Element, Host, h, Prop, State, Watch } from "@stencil/core";
 import { getLayerOrTable } from "../../utils/mapViewUtils";
 import { loadModules } from "../../utils/loadModules";
 import { queryFeaturesByID } from "../../utils/queryUtils";
@@ -15,8 +14,6 @@ export class CrowdsourceManager {
 
   @Element() el: HTMLCrowdsourceManagerElement;
 
-  @Prop() mapInfos: IMapInfo[] = [];
-
   @Prop({ mutable: true }) open = false;
 
   @Prop() graphicIndex = 0;
@@ -25,25 +22,27 @@ export class CrowdsourceManager {
 
   @Prop({ mutable: true }) selectedLayerIds: string[] = [];
 
-  @State() ids: string[] = [];
-
-  @State() selectedName = "";
-
-  @State() _webMapInfo: IMapInfo;
-
   @State() _graphics: __esri.Graphic[];
 
   @State() _layer: __esri.FeatureLayer;
 
   @State() _numSelected = 0;
 
-  @State() _layerIds: string[];
-
   @State() _editRecordOpen = false;
 
   @State() selectedIds = [];
 
   protected Features: typeof import("esri/widgets/Features");
+
+  protected Editor: typeof import("esri/widgets/Editor");
+
+  protected Home: typeof import("esri/widgets/Home");
+
+  protected MapView: typeof import("esri/views/MapView");
+
+  protected WebMap: typeof import("esri/WebMap");
+
+  protected reactiveUtils: typeof import("esri/core/reactiveUtils");
 
   protected _editEnabled: boolean = true;
 
@@ -53,32 +52,20 @@ export class CrowdsourceManager {
 
   protected _featuresNodeId: string = 'features-node' + new Date().getMilliseconds().toString();
 
-  protected reactiveUtils: typeof import("esri/core/reactiveUtils");
-
-  protected _mapChange: IMapChange;
-
-  protected Editor: typeof import("esri/widgets/Editor");
-
   protected _editor: __esri.Editor;
 
   protected _editContainer: HTMLDivElement;
 
-  protected Home: typeof import("esri/widgets/Home");
-
-  protected MapView: typeof import("esri/views/MapView");
-
-  protected WebMap: typeof import("esri/WebMap");
-
   protected _mapDiv: HTMLDivElement;
-
-  @Event() selectionChanged: EventEmitter<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>;
 
   @Watch("mapView")
   async mapViewWatchHandler(): Promise<void> {
-    this.ids = ["b5826bf43c46464685510f3ae5722aa0"];
-    this._layerIds = ["b5826bf43c46464685510f3ae5722aa0"];
-    if (this.ids.length > 0) {
-      await this._setSelectedLayer();
+    const id: string = this.selectedLayerIds[0];
+    this._layer = await getLayerOrTable(this.mapView, id);
+
+    if (this._features?.viewModel) {
+      (this._features.viewModel as any).featureMenuOpen = false;
+      this._features.close();
     }
     return await this._initFeaturesWidget();
   }
@@ -109,7 +96,6 @@ export class CrowdsourceManager {
           container
         });
 
-        // had issues with destroy before adding like this
         this._editContainer.appendChild(container);
       }
       if (this.graphicIndex > -1 && this._graphics.length > 0 && this.open) {
@@ -123,13 +109,25 @@ export class CrowdsourceManager {
 
   @Watch("_graphics")
   async _graphicsWatchHandler(): Promise<void> {
-    await this.setGraphics()
+    if (!this._features) {
+      await this._initFeaturesWidget();
+    }
+    if (this._graphics.length > 0) {
+      this._layer = (this._graphics[0]?.layer as __esri.FeatureLayer);
+      this._editEnabled = this._layer.editingEnabled && this._layer.capabilities.operations.supportsUpdate;
+      this._features.open({
+        features: this._graphics
+      });
+    } else {
+      this._features.clear();
+      this._features.close();
+    }
     if (this._graphics.length === 0 && this.open) {
       await this._closeEdit();
     }
   }
 
-  protected async _initModules(): Promise<void> {
+  async componentWillLoad(): Promise<void> {
     const [Features, reactiveUtils, Editor, WebMap, MapView, Home] = await loadModules([
       "esri/widgets/Features",
       "esri/core/reactiveUtils",
@@ -146,41 +144,11 @@ export class CrowdsourceManager {
     this.Home = Home;
   }
 
-  async featureSelectionChange(
-    ids: number[]
-  ): Promise<void> {
-    console.log("featureSelectionChange")
-    this._graphics = await this._getFeaturesByIds(ids);
-    this._numSelected = ids?.length;
-  }
-
-  async componentWillLoad(): Promise<void> {
-    console.log("componentWillLoad")
-    await this._initModules();
-  }
-
-  async componentWillRender(): Promise<void> {
-    console.log("componentWillRender")
-
-    if (this.ids.length > 0 || this.selectedLayerIds.length === 1) {
-      const id = this.selectedLayerIds.length === 1 ? this.selectedLayerIds[0] : this.ids[0];
-      if (id !== this.selectedLayerIds[0]) {
-        await this._setSelectedLayer();
-      }
-      else {
-        const layer = await getLayerOrTable(this.mapView, this.selectedLayerIds[0]);
-        this.selectedName = layer?.title;
-      }
-    }
-  }
-
   render() {
-    const mapHeightClass = this.mapInfos?.length > 1 ? "map-height" : "height-full";
+    const mapHeightClass = "height-full";
     let style: any = 50 > 0 ? { "height": `${"50"}px` } : {};
     style = { ...style, "display": "inline-flex" }
-    const editButtonClass = (this._editRecordOpen) ? "display-none" : "";
-    // const nextBackDisabled = this._features?.features?.length < 2;
-    // const nextBackClass = "";
+    const editButtonClass = (this._editRecordOpen) ? "display-none" : "";;
 
     const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
     return (
@@ -225,7 +193,6 @@ export class CrowdsourceManager {
                                         {"EDIT"}
                                       </calcite-button>
                                     </div>
-                                    {/* {!nextBackDisabled && <div class={`display-flex padding-1-2 button-container top-border ${nextBackClass}`} />} */}
                                   </div>
                                   <div class="position-absolute" style={{ 'width': "500", "height": "500", "margin-left": "100px" }}>
                                     <div class="position-absolute">
@@ -261,8 +228,9 @@ export class CrowdsourceManager {
       name: "Structures"
     } as any;
 
-    this._webMapInfo = webMapInfo
-    const id = this._webMapInfo.id;
+    this.selectedLayerIds = ["b5826bf43c46464685510f3ae5722aa0"];
+
+    const id = webMapInfo.id;
     if (!this.mapView) {
       const webMap = new this.WebMap({
         portalItem: { id }
@@ -275,45 +243,27 @@ export class CrowdsourceManager {
       });
 
       await this.mapView.when(async () => {
-        this._mapChange = {
-          id: id,
-          mapView: this.mapView
-        };
-        await this._mapChange.mapView.when(async () => {
-          this.mapInfos.some(mi => {
-            if (mi.id === this._mapChange.id) {
-              return true;
-            }
-          });
+        this.mapView.popupEnabled = true;
 
-          this.mapView = this._mapChange.mapView;
-
-          this.mapView.popupEnabled = true;
-
-          this.ids = ["b5826bf43c46464685510f3ae5722aa0"];
-          this._layerIds = ["b5826bf43c46464685510f3ae5722aa0"];
-          if (this.selectedIds?.length > 0) {
-            this._graphics = await this._getFeaturesByIds(this.selectedIds);
+        if (this.selectedIds?.length > 0) {
+          this._graphics = await this._getFeaturesByIds(this.selectedIds);
+        }
+        this.reactiveUtils.watch(
+          () => this.mapView.popup?.visible,
+          (open) => {
+            setTimeout(() => {
+              this.selectedIds = open ? [this.mapView.popup.selectedFeature?.getObjectId()] : [];
+              void this._what();
+            }, 500)
           }
-
-          await this.mapView.when(() => {
-            this.reactiveUtils.watch(
-              () => this.mapView.popup?.visible,
-              (open) => {
-                setTimeout(() => {
-                  this.selectedIds = open ? [this.mapView.popup.selectedFeature?.getObjectId()] : [];
-                  void this.featureSelectionChange(this.selectedIds)
-                }, 500)
-              }
-            );
-          });
-        });
+        );
       });
     }
+  }
 
-    if (this._graphics?.length > 0) {
-      await this.setGraphics()
-    }
+  async _what(): Promise<void> {
+    this._graphics = await this._getFeaturesByIds(this.selectedIds);
+    this._numSelected = this.selectedIds?.length;
   }
 
   protected async _getFeaturesByIds(ids: number[]): Promise<__esri.Graphic[]> {
@@ -329,22 +279,6 @@ export class CrowdsourceManager {
     this.open = false;
   }
 
-  protected async setGraphics(): Promise<void> {
-    if (!this._features) {
-      await this._initFeaturesWidget();
-    }
-    if (this._graphics.length > 0) {
-      this._layer = (this._graphics[0]?.layer as __esri.FeatureLayer);
-      this._editEnabled = this._layer.editingEnabled && this._layer.capabilities.operations.supportsUpdate;
-      this._features.open({
-        features: this._graphics
-      });
-    } else {
-      this._features.clear();
-      this._features.close();
-    }
-  }
-
   protected async _initFeaturesWidget(): Promise<void> {
     return await this.mapView?.when(() => {
       if (!this._features) {
@@ -358,33 +292,7 @@ export class CrowdsourceManager {
           }
         });
         this._features.viewModel.highlightEnabled = true;
-
-        this.reactiveUtils.watch(
-          () => this._features.selectedFeatureIndex,
-          (i) => {
-            if (i > -1) {
-              this.selectionChanged.emit({ selectedFeature: [this._features.selectedFeature], selectedFeatureIndex: this._features.selectedFeatureIndex });
-            }
-          });
-      } else {
-        console.log("-------------------------------------------------------------------------------------")
-        this._features.view = this.mapView;
-        this._features.visibleElements.actionBar = false;
-        this._features.visibleElements.closeButton = false;
-        this._features.visibleElements.heading = true;
       }
     });
-  }
-
-  async _setSelectedLayer(): Promise<void> {
-    this.selectedName = "School";
-    this.selectedLayerIds = ["b5826bf43c46464685510f3ae5722aa0"];
-    const id: string = this.selectedLayerIds[0];
-    this._layer = await getLayerOrTable(this.mapView, id);
-
-    if (this._features?.viewModel) {
-      (this._features.viewModel as any).featureMenuOpen = false;
-      this._features.close();
-    }
   }
 }
