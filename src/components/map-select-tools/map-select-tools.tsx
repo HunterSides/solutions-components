@@ -168,6 +168,16 @@ export class MapSelectTools {
    */
   @Prop() sketchPolygonSymbol: __esri.SimpleFillSymbol;
 
+  /**
+   * boolean: when true buffer tools controls are enabled
+   */
+  @Prop() searchDistanceEnabled = false;
+
+  /**
+   * boolean: when true drawn graphics will be used to select features
+   */
+  @Prop() useLayerFeaturesEnabled = false;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -178,11 +188,6 @@ export class MapSelectTools {
    * number: The number of selected features
    */
   @State() _numSelected = 0;
-
-  /**
-   * boolean: when true buffer tools controls are enabled
-   */
-  @State() _searchDistanceEnabled = false;
 
   /**
    * string: Text entered by the end user.
@@ -200,11 +205,6 @@ export class MapSelectTools {
    * All UI strings should be defined here.
    */
   @State() protected _translations: typeof MapSelectTools_T9n;
-
-  /**
-   * boolean: when true drawn graphics will be used to select features
-   */
-  @State() _useLayerFeaturesEnabled = false;
 
   //--------------------------------------------------------------------------
   //
@@ -436,9 +436,9 @@ export class MapSelectTools {
       graphics: this._graphics,
       selectLayers: this.layerViews,
       skipGeomOIDs: this._skipGeomOIDs,
-      searchDistanceEnabled: this._searchDistanceEnabled,
+      searchDistanceEnabled: this.searchDistanceEnabled,
       workflowType: this._workflowType,
-      useLayerFeaturesEnabled: this._useLayerFeaturesEnabled,
+      useLayerFeaturesEnabled: this.useLayerFeaturesEnabled,
       sketchGraphic: this._sketchGraphic
     } as ISelectionSet;
   }
@@ -518,7 +518,7 @@ export class MapSelectTools {
             <map-draw-tools
               active={true}
               class={mapToolsClass}
-              editGraphicsEnabled={!this._useLayerFeaturesEnabled}
+              editGraphicsEnabled={!this.useLayerFeaturesEnabled}
               graphics={this._graphics}
               locale={this.locale}
               mapView={this.mapView}
@@ -544,10 +544,10 @@ export class MapSelectTools {
    */
   protected _getBufferOptions(): VNode {
     if (this.enableSearchDistanceOnLoad) {
-      this._searchDistanceEnabled = true;
+      this.searchDistanceEnabled = true;
       this.enableSearchDistanceOnLoad = false;
     }
-    const showBufferToolsClass = this._searchDistanceEnabled ? "search-distance" : "div-not-visible";
+    const showBufferToolsClass = this.searchDistanceEnabled ? "search-distance" : "div-not-visible";
     const bufferDistance = typeof this.selectionSet?.distance === "number" ? this.selectionSet.distance : this.defaultBufferDistance;
     return (
       <div>
@@ -575,13 +575,13 @@ export class MapSelectTools {
             <span class="tooltip-message">{this._translations.useSearchDistanceTootip}</span>
           </calcite-popover>
           <calcite-switch
-            checked={this._searchDistanceEnabled}
-            onCalciteSwitchChange={() => this._searchDistanceEnabled = !this._searchDistanceEnabled}
+            checked={this.searchDistanceEnabled}
+            onCalciteSwitchChange={() => this.searchDistanceEnabled = !this.searchDistanceEnabled}
           />
         </div>
         <div class={showBufferToolsClass}>
           <buffer-tools
-            disabled={!this._searchDistanceEnabled}
+            disabled={!this.searchDistanceEnabled}
             distance={bufferDistance}
             geometries={this.geometries}
             locale={this.locale}
@@ -599,10 +599,10 @@ export class MapSelectTools {
    */
   protected _getUseLayerFeaturesOptions(): VNode {
     if (this.enableLayerFeaturesOnLoad) {
-      this._useLayerFeaturesEnabled = true;
+      this.useLayerFeaturesEnabled = true;
       this.enableLayerFeaturesOnLoad = false;
     }
-    const useLayerFeaturesClass = this._useLayerFeaturesEnabled ? "div-visible" : "div-not-visible";
+    const useLayerFeaturesClass = this.useLayerFeaturesEnabled ? "div-visible" : "div-not-visible";
     return (
       <div>
         <div class="padding-top-1 display-flex">
@@ -629,7 +629,7 @@ export class MapSelectTools {
             <span class="tooltip-message">{this._translations.useLayerFeaturesTooltip}</span>
           </calcite-popover>
           <calcite-switch
-            checked={this._useLayerFeaturesEnabled}
+            checked={this.useLayerFeaturesEnabled}
             onCalciteSwitchChange={() => { this._useLayerFeaturesEnabledChanged() }}
           />
         </div>
@@ -777,8 +777,8 @@ export class MapSelectTools {
       this._selectLayers = this.selectionSet.selectLayers;
       this._selectedIds = this.selectionSet.selectedIds;
       this._skipGeomOIDs = this.selectionSet.skipGeomOIDs;
-      this._searchDistanceEnabled = this.selectionSet.searchDistanceEnabled;
-      this._useLayerFeaturesEnabled = this.selectionSet.useLayerFeaturesEnabled;
+      this.searchDistanceEnabled = this.selectionSet.searchDistanceEnabled;
+      this.useLayerFeaturesEnabled = this.selectionSet.useLayerFeaturesEnabled;
       this._distance = this.selectionSet.searchDistanceEnabled ? this.selectionSet.distance : 0;
       this._unit = this.selectionSet.unit;
       this._workflowType = this.selectionSet.workflowType;
@@ -801,7 +801,7 @@ export class MapSelectTools {
 
       this._selectionLabel = this.selectionSet?.label;
 
-      if (!this._useLayerFeaturesEnabled) {
+      if (!this.useLayerFeaturesEnabled) {
         await this._drawTools?.updateGraphics();
       }
 
@@ -1045,7 +1045,7 @@ export class MapSelectTools {
         this._sketchGraphic = graphics[0];
       }
 
-      this._workflowType = this._useLayerFeaturesEnabled ? EWorkflowType.SELECT : EWorkflowType.SKETCH;
+      this._workflowType = this.useLayerFeaturesEnabled ? EWorkflowType.SELECT : EWorkflowType.SKETCH;
 
       if (this._workflowType === EWorkflowType.SKETCH) {
         await this._drawTools.updateGraphics();
@@ -1053,7 +1053,7 @@ export class MapSelectTools {
 
       await this._updateLabel();
       this._clearSearchWidget();
-      if (this._useLayerFeaturesEnabled && !forceUpdate) {
+      if (this.useLayerFeaturesEnabled && !forceUpdate) {
         // Will only ever be a single graphic
         const geometries = Array.isArray(graphics) ? graphics.map(g => g.geometry) : this.geometries;
         await this._selectLayerFeatures(geometries[0]);
@@ -1430,7 +1430,7 @@ export class MapSelectTools {
    * @protected
    */
   protected _useLayerFeaturesEnabledChanged(): void {
-    this._useLayerFeaturesEnabled = !this._useLayerFeaturesEnabled;
+    this.useLayerFeaturesEnabled = !this.useLayerFeaturesEnabled;
     if (this._sketchGraphic) {
       void this._sketchGraphicsChanged({
         detail: {

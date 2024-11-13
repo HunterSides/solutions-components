@@ -1405,6 +1405,10 @@ export namespace Components {
          */
         "searchConfiguration": ISearchConfiguration;
         /**
+          * boolean: when true buffer tools controls are enabled
+         */
+        "searchDistanceEnabled": boolean;
+        /**
           * esri/views/layers/FeatureLayerView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-FeatureLayerView.html
          */
         "selectLayerView": __esri.FeatureLayerView;
@@ -1428,6 +1432,10 @@ export namespace Components {
           * esri/symbols/SimpleFillSymbol | JSON representation: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleFillSymbol.html
          */
         "sketchPolygonSymbol": __esri.SimpleFillSymbol;
+        /**
+          * boolean: when true drawn graphics will be used to select features
+         */
+        "useLayerFeaturesEnabled": boolean;
     }
     interface MapTools {
         /**
@@ -4213,6 +4221,10 @@ declare namespace LocalJSX {
          */
         "searchConfiguration"?: ISearchConfiguration;
         /**
+          * boolean: when true buffer tools controls are enabled
+         */
+        "searchDistanceEnabled"?: boolean;
+        /**
           * esri/views/layers/FeatureLayerView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-FeatureLayerView.html
          */
         "selectLayerView"?: __esri.FeatureLayerView;
@@ -4236,6 +4248,10 @@ declare namespace LocalJSX {
           * esri/symbols/SimpleFillSymbol | JSON representation: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleFillSymbol.html
          */
         "sketchPolygonSymbol"?: __esri.SimpleFillSymbol;
+        /**
+          * boolean: when true drawn graphics will be used to select features
+         */
+        "useLayerFeaturesEnabled"?: boolean;
     }
     interface MapTools {
         /**

@@ -991,11 +991,13 @@ export class PublicNotification {
             onSelectionSetChange={(evt) => this._updateForSelection(evt)}
             ref={(el) => { this._selectTools = el }}
             searchConfiguration={this._searchConfiguration}
+            searchDistanceEnabled={this.enableSearchDistanceOnLoad}
             selectionLayerIds={this.selectionLayerIds}
             selectionSet={this._activeSelection}
             sketchLineSymbol={this.sketchLineSymbol}
             sketchPointSymbol={this.sketchPointSymbol}
             sketchPolygonSymbol={this.sketchPolygonSymbol}
+            useLayerFeaturesEnabled={this.enableLayerFeaturesOnLoad}
           />
         </div>
         {
