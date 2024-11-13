@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.10.46] - November 13th 2024
+Patch issue with setting enableLayerFeaturesOnLoad and enableSearchDistanceOnLoad from config
+
 ## [0.10.45] - November 8th 2024
 Edit time field and move delete dialog
 
@@ -902,4 +905,5 @@ Recover from test releases
 [0.10.43]: https://github.com/Esri/solution.js/compare/v0.10.42...v0.10.43 "v0.10.43"
 [0.10.44]: https://github.com/Esri/solution.js/compare/v0.10.43...v0.10.44 "v0.10.44"
 [0.10.45]: https://github.com/Esri/solution.js/compare/v0.10.44...v0.10.45 "v0.10.45"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.45...HEAD "Unreleased Changes"
+[0.10.46]: https://github.com/Esri/solution.js/compare/v0.10.45...v0.10.46 "v0.10.46"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.46...HEAD "Unreleased Changes"
