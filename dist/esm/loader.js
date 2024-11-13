@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { b as bootstrapLazy } from './index-ec74e037.js';
-export { s as setNonce } from './index-ec74e037.js';
+import { b as bootstrapLazy } from './index-b78d0cf9.js';
+export { s as setNonce } from './index-b78d0cf9.js';
 import { g as globalScripts } from './app-globals-7cccfb46.js';
 
 const defineCustomElements = async (win, options) => {

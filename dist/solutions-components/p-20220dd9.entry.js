@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, g as getElement, h, H as Host } from './p-7faec701.js';
+import { r as registerInstance, g as getElement, h, H as Host } from './p-2ceaaff6.js';
 
 var commonjsGlobal = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : typeof global !== 'undefined' ? global : typeof self !== 'undefined' ? self : {};
 
@@ -332,34 +332,25 @@ const CrowdsourceManager = class {
     }
     get el() { return getElement(this); }
     Editor;
-    Home;
     MapView;
     WebMap;
-    reactiveUtils;
     _editor;
     _layers;
-    _btn;
     _mapDiv;
     async componentWillLoad() {
-        console.log("componentWillLoad");
-        const [reactiveUtils, Editor, WebMap, MapView, Home] = await loadModules([
-            "esri/core/reactiveUtils",
+        const [Editor, WebMap, MapView] = await loadModules([
             "esri/widgets/Editor",
             "esri/WebMap",
-            "esri/views/MapView",
-            "esri/widgets/Home"
+            "esri/views/MapView"
         ]);
-        this.reactiveUtils = reactiveUtils;
         this.Editor = Editor;
         this.WebMap = WebMap;
         this.MapView = MapView;
-        this.Home = Home;
     }
     render() {
-        return (h(Host, { key: 'b59574eb246bd4bd8c83b5484cb07a6b10b8ca00' }, h("div", { key: '736c2d20e79d776f785cfa91213e70889d06c665', class: "width-full height-full display-flex flex-column" }, h("div", { key: 'ce64df9a71a5a3a72bdc8837a47a1f00c333b129', class: "width-full height-full", ref: (el) => this._mapDiv = el }), h("calcite-button", { key: 'c0320e44010bfc85ba1ce4d8e7543a97a075a210', class: "width-100px height-50px", disabled: true, id: "btn", onClick: () => void this._btnClick(), ref: (el) => this._btn = el }, "Start Update Workflow"))));
+        return (h(Host, { key: '232b609edb2e1adcea13e5b80e32e0db1d0a45a1' }, h("div", { key: '1e8cdf87480ae002889c17d31c5219f284c7c3c1', class: "width-full height-full display-flex flex-column" }, h("div", { key: '020195ad0b8aa17772e1f8223a29255f0440560d', class: "width-full height-full", ref: (el) => this._mapDiv = el }))));
     }
     async componentDidLoad() {
-        console.log("componentDidLoad");
         const webMap = new this.WebMap({
             portalItem: { id: "fb0ad517392a4e2a8a57f6d5256a6e3d" }
         });
@@ -374,18 +365,9 @@ const CrowdsourceManager = class {
             const layerViewPromises = this._layers.map((l) => this.mapView.whenLayerView(l));
             await Promise.allSettled(layerViewPromises);
             this._initEditorWidget(this._layers);
-            this.reactiveUtils.watch(() => this.mapView.popup?.visible, (open) => {
-                setTimeout(() => {
-                    this._btn.disabled = !open;
-                }, 500);
-            });
         });
     }
     _initEditorWidget(layers) {
-        console.log("_initEditorWidget");
-        if (this._editor) {
-            this._editor.destroy();
-        }
         const layerInfos = layers.map((layer) => {
             return {
                 layer,
@@ -401,11 +383,6 @@ const CrowdsourceManager = class {
             }
         });
         this.mapView.ui.add(this._editor, "top-right");
-    }
-    async _btnClick() {
-        console.log(this.mapView.popup.selectedFeature);
-        this._initEditorWidget(this._layers);
-        await this._editor.startUpdateWorkflowAtFeatureEdit(this.mapView.popup.selectedFeature);
     }
 };
 CrowdsourceManager.style = CrowdsourceManagerStyle0;

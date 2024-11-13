@@ -7,7 +7,7 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-0eb247cd.js');
+const index = require('./index-8e0113fb.js');
 const appGlobals = require('./app-globals-f12cf78c.js');
 
 const defineCustomElements = async (win, options) => {

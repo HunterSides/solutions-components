@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { p as promiseResolve, b as bootstrapLazy } from './p-7faec701.js';
-export { s as setNonce } from './p-7faec701.js';
+import { p as promiseResolve, b as bootstrapLazy } from './p-2ceaaff6.js';
+export { s as setNonce } from './p-2ceaaff6.js';
 import { g as globalScripts } from './p-c545b14f.js';
 
 /*
@@ -21,5 +21,5 @@ var patchBrowser = () => {
 
 patchBrowser().then(async (options) => {
   await globalScripts();
-  return bootstrapLazy([["p-60dda196",[[0,"crowdsource-manager",{"mapView":[16]}]]]], options);
+  return bootstrapLazy([["p-20220dd9",[[0,"crowdsource-manager",{"mapView":[16]}]]]], options);
 });
