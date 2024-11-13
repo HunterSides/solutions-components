@@ -7,11 +7,10 @@
 
 ## Properties
 
-| Property       | Attribute       | Description | Type      | Default     |
-| -------------- | --------------- | ----------- | --------- | ----------- |
-| `graphicIndex` | `graphic-index` |             | `number`  | `0`         |
-| `mapView`      | --              |             | `MapView` | `undefined` |
-| `open`         | `open`          |             | `boolean` | `false`     |
+| Property  | Attribute | Description | Type      | Default     |
+| --------- | --------- | ----------- | --------- | ----------- |
+| `mapView` | --        |             | `MapView` | `undefined` |
+| `open`    | `open`    |             | `boolean` | `false`     |
 
 
 ----------------------------------------------

@@ -12,8 +12,6 @@ export class CrowdsourceManager {
 
   @Prop({ mutable: true }) open = false;
 
-  @Prop() graphicIndex = 0;
-
   @Prop() mapView: __esri.MapView;
 
   @State() _graphics: __esri.Graphic[];
@@ -51,27 +49,24 @@ export class CrowdsourceManager {
   @Watch("open")
   async openWatchHandler(v: boolean): Promise<void> {
     console.log("openWatchHandler")
-    if (v && this._graphics?.length > 0 && this.graphicIndex > -1) {
+    if (v && this._graphics?.length > 0) {
       if (this.mapView && this._graphics && this._graphics.length > 0 && this._graphics[0]) {
         if (this._editor) {
           this._editor.destroy();
         }
         const container = document.createElement("div");
-
-        const layers = this.mapView.map.allLayers.toArray();
-        let layerViewPromises;
-        await this.mapView.when(() => {
-          // eslint-disable-next-line @typescript-eslint/no-floating-promises
-          layerViewPromises = layers.map(l => this.mapView.whenLayerView(l));
-        });
-        await Promise.allSettled(layerViewPromises);
-
-        const layerInfos = layers.map(layer => {
-          return {
-            layer,
+        //const layers = await this.getAllLayers(this.mapView);
+        // const layerInfos = layers.map(layer => {
+        //   return {
+        //     layer,
+        //     geometryUpdatesEnabled: true
+        //   } as __esri.LayerInfo
+        // });
+        const l = this.getLayerOrTable(this.mapView, "b5826bf43c46464685510f3ae5722aa0")
+        const layerInfos = [{
+            layer: l,
             geometryUpdatesEnabled: true
-          } as __esri.LayerInfo
-        });
+          }] as any;
         this._editor = new this.Editor({
           allowedWorkflows: "update",
           view: this.mapView,
@@ -84,9 +79,12 @@ export class CrowdsourceManager {
 
         this._editContainer.appendChild(container);
       }
-      if (this.graphicIndex > -1 && this._graphics.length > 0 && this.open) {
-        void this._editor.startUpdateWorkflowAtFeatureEdit(this._graphics[this.graphicIndex]);
+      if (this._graphics.length > 0 && this.open) {
+        void this._editor.startUpdateWorkflowAtFeatureEdit(this._graphics[0]);
       }
+    }
+    if (!v) {
+      await this._closeEdit();
     }
   }
 
@@ -101,11 +99,7 @@ export class CrowdsourceManager {
       this._features.clear();
       this._features.close();
       if (this.open) {
-        if (this._editor?.activeWorkflow) {
-          this._editor.destroy();
-        }
-        this._editRecordOpen = false;
-        this.open = false;
+        await this._closeEdit();
       }
     }
   }
@@ -147,7 +141,7 @@ export class CrowdsourceManager {
                   <div class={`adjusted-height-50 overflow-hidden`} id="card-mapView">
                     <div class={`${mapHeightClass}`} ref={(el) => (this._mapDiv = el)} />
                   </div>
-                  <div class={`height-full position-relative z-index-0 position-sticky`}>
+                  <div class={`calcite-mode-dark height-full position-relative z-index-0 position-sticky`}>
                     <calcite-panel>
                       <calcite-shell class={"position-relative " + featuresClass}>
                         <div class="position-static z-index-500 s-500">
@@ -203,12 +197,6 @@ export class CrowdsourceManager {
       await this.mapView.when(async () => {
         this.mapView.popupEnabled = true;
 
-        const layers = [
-          ...this.mapView.map.allLayers.toArray()
-        ].filter((l) => l.id === "b5826bf43c46464685510f3ae5722aa0");
-
-        this._layer = layers[0] as any;
-
         this.reactiveUtils.watch(
           () => this.mapView.popup?.visible,
           (open) => {
@@ -219,28 +207,106 @@ export class CrowdsourceManager {
           }
         );
 
-        this._features = new this.Features({
-          view: this.mapView,
-          container: this._featuresNodeId,
-          visibleElements: {
-            actionBar: false,
-            closeButton: false,
-            heading: true
-          }
-        });
-        this._features.viewModel.highlightEnabled = true;
+        this._layer = await this.getLayerOrTable(this.mapView, "b5826bf43c46464685510f3ae5722aa0");
+
+        if (this._features?.viewModel) {
+          (this._features.viewModel as any).featureMenuOpen = false;
+          this._features.close();
+        }
+        if (!this._features) {
+          this._features = new this.Features({
+            view: this.mapView,
+            container: this._featuresNodeId,
+            visibleElements: {
+              actionBar: false,
+              closeButton: false,
+              heading: true
+            }
+          });
+          this._features.viewModel.highlightEnabled = true;
+        }
       });
     }
   }
 
   async _what(): Promise<void> {
     const ids = this.selectedIds;
-    const q = this._layer.createQuery();
-    q.returnGeometry = true;
-    q.objectIds = ids;
-    q.outSpatialReference = this.mapView?.spatialReference;
+    const featureSet = ids.length > 0 ? await this.queryFeaturesByID(ids, this._layer, [], true, this.mapView?.spatialReference) : [];
+    this._graphics = featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
+  }
 
-    const result = await this._layer.queryFeatures(q);
-    this._graphics = result.features;
+  protected async _closeEdit(): Promise<void> {
+    if (this._editor?.activeWorkflow) {
+      this._editor.destroy();
+    }
+    this._editRecordOpen = false;
+    this.open = false;
+  }
+
+  async getLayerOrTable(
+    mapView: __esri.MapView,
+    id: string
+  ): Promise<__esri.FeatureLayer> {
+    let layers = [];
+    await mapView.when(() => {
+      layers = [
+        ...mapView.map.allLayers.toArray(),
+        ...mapView.map.allTables.toArray()
+      ].filter((l) => {
+        return l.id === id;
+      });
+    });
+    return layers.length > 0 ? layers[0] : undefined;
+  }
+
+  async getAllLayers(
+    mapView: __esri.MapView
+  ): Promise<__esri.Layer[]> {
+    const layers = mapView.map.allLayers.toArray();
+    let layerViewPromises;
+    await mapView.when(() => {
+      // eslint-disable-next-line @typescript-eslint/no-floating-promises
+      layerViewPromises = layers.map(l => mapView.whenLayerView(l));
+    });
+    await Promise.allSettled(layerViewPromises);
+    return layers;
+  }
+
+  async queryFeaturesByID(
+    ids: number[],
+    layer: __esri.FeatureLayer,
+    graphics: __esri.Graphic[],
+    returnGeometry: boolean,
+    outSpatialReference?: __esri.SpatialReference,
+    fields?: string[]
+  ): Promise<__esri.Graphic[]> {
+    const num = layer.capabilities?.query.maxRecordCount;
+    const start = 0;
+
+    if (ids.length === 0) {
+      ids = await layer.queryObjectIds();
+    }
+
+    const q = layer.createQuery();
+    q.returnGeometry = returnGeometry;
+    q.objectIds = ids.slice(start, num);
+
+    if (outSpatialReference) {
+      q.outSpatialReference = outSpatialReference;
+    }
+    if (fields) {
+      q.outFields = fields;
+    }
+
+    const result = await layer.queryFeatures(q);
+
+    graphics = graphics.concat(
+      result.features
+    );
+
+    const remainingIds = ids.slice(num, ids.length);
+    return remainingIds.length > 0 ?
+      this.queryFeaturesByID(remainingIds, layer, graphics, returnGeometry, outSpatialReference, fields) :
+      Promise.resolve(graphics);
   }
 }

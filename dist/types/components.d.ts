@@ -7,7 +7,6 @@
 import { HTMLStencilElement, JSXBase } from "./stencil-public-runtime";
 export namespace Components {
     interface CrowdsourceManager {
-        "graphicIndex": number;
         "mapView": __esri.MapView;
         "open": boolean;
     }
@@ -25,7 +24,6 @@ declare global {
 }
 declare namespace LocalJSX {
     interface CrowdsourceManager {
-        "graphicIndex"?: number;
         "mapView"?: __esri.MapView;
         "open"?: boolean;
     }
