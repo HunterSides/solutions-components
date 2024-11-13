@@ -10,7 +10,6 @@
 | Property  | Attribute | Description | Type      | Default     |
 | --------- | --------- | ----------- | --------- | ----------- |
 | `mapView` | --        |             | `MapView` | `undefined` |
-| `open`    | `open`    |             | `boolean` | `false`     |
 
 
 ----------------------------------------------
