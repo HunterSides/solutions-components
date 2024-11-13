@@ -23,9 +23,6 @@ export declare class CrowdsourceManager {
     componentWillLoad(): Promise<void>;
     render(): any;
     componentDidLoad(): Promise<void>;
-    _what(): Promise<void>;
+    _what(open: boolean): Promise<void>;
     protected _closeEdit(): Promise<void>;
-    getLayerOrTable(mapView: __esri.MapView, id: string): Promise<__esri.FeatureLayer>;
-    getAllLayers(mapView: __esri.MapView): Promise<__esri.Layer[]>;
-    queryFeaturesByID(ids: number[], layer: __esri.FeatureLayer, returnGeometry: boolean, fields?: string[]): Promise<__esri.Graphic[]>;
 }

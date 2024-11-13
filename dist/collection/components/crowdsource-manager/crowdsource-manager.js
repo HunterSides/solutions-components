@@ -28,23 +28,14 @@ export class CrowdsourceManager {
     _editContainer;
     _mapDiv;
     async openWatchHandler(v) {
-        console.log("openWatchHandler");
         if (v && this._graphics?.length > 0) {
             if (this.mapView && this._graphics && this._graphics.length > 0 && this._graphics[0]) {
                 if (this._editor) {
                     this._editor.destroy();
                 }
                 const container = document.createElement("div");
-                //const layers = await this.getAllLayers(this.mapView);
-                // const layerInfos = layers.map(layer => {
-                //   return {
-                //     layer,
-                //     geometryUpdatesEnabled: true
-                //   } as __esri.LayerInfo
-                // });
-                const l = this.getLayerOrTable(this.mapView, "b5826bf43c46464685510f3ae5722aa0");
                 const layerInfos = [{
-                        layer: l,
+                        layer: this._layer,
                         geometryUpdatesEnabled: true
                     }];
                 this._editor = new this.Editor({
@@ -104,10 +95,10 @@ export class CrowdsourceManager {
         const editButtonClass = (this._editRecordOpen) ? "display-none" : "";
         ;
         const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
-        return (h(Host, { key: 'db52ece4f10e7564427607ab049705eebcc51a5e' }, h("calcite-shell", { key: '85ec07d47268955e0be349fe420396c8c89f9a44', class: "position-relative height-full width-full" }, h("calcite-panel", { key: '1ef4bf21316543e8d6d9de4c734231d69936c1e0', class: `width-full height-full border-width-0`, loading: false }, h("calcite-panel", { key: '9fd9ed1b3ed87a9db99c8dcbfc66ad29cf11d014', class: "width-full height-full position-absolute" }, h("div", { key: '71f395ace4f9941b98cbf001bb16954a8d39ef99', class: `width-full height-full overflow-hidden display-flex` }, h("div", { key: '9a144e62d40bdc91c67d36d3358165992f17dc1f', class: `height-full position-relative width-1-3 overflow-hidden` }, h("div", { key: 'c06fb53defecf29493b33db77606c33c01641ee1', class: `adjusted-height-50 overflow-hidden`, id: "card-mapView" }, h("div", { key: 'd24e8776d3893f92ef0c6436cc1083efb5b12ad0', class: `${mapHeightClass}`, ref: (el) => (this._mapDiv = el) })), h("div", { key: 'ad6e1b5e7ad05aab9a9411ed22af9d98e1738142', class: `calcite-mode-dark height-full position-relative z-index-0 position-sticky` }, h("calcite-panel", { key: '868fdd017794fab75f2554b27586ae4fae2bbcd9' }, h("calcite-shell", { key: '6fd8c74e9663eb790955185685b0eaca03c12773', class: "position-relative " + featuresClass }, h("div", { key: '41b3e2dc1bcb7714aba7e37a1c666650f81b04e8', class: "position-static z-index-500 s-500" }, h("calcite-shell", { key: '430949799c1b01fb6dbeb45a1fb03bf31dd964d3', style: { position: 'absolute' } }, h("div", { key: 'a9d48ab03a7bb00f28633a7f58a9e5f3da575e7a', class: "esri-widget feature-node height-full position-absolute", id: this._featuresNodeId }), h("div", { key: '67c430edb8fed70123dc2f36f64c90ae43a43ce2', class: `${editButtonClass} width-100`, slot: "footer" }, h("calcite-button", { key: '727439f9e6a341f8b938d222825d734433518c82', appearance: "solid", id: "solutions-edit", onClick: () => {
+        return (h(Host, { key: '12e9ba258a9624adc8229a01b87fd681b6471a2f' }, h("calcite-shell", { key: '6797af36fc0218e560ca56647cc181f705e4fb91', class: "position-relative height-full width-full" }, h("calcite-panel", { key: '9b0902d92cbbc24286bf1c6d34706d95f4259225', class: `width-full height-full border-width-0`, loading: false }, h("calcite-panel", { key: '5c17afcda23d373a8a45ee7961d4b71b9cf9e183', class: "width-full height-full position-absolute" }, h("div", { key: '5ddd75cd3ebc7f4f9dbb6688a68de947fb6c60e6', class: `width-full height-full overflow-hidden display-flex` }, h("div", { key: '95833176c505c6a1ba24a29810317fbd3e77647b', class: `height-full position-relative width-1-3 overflow-hidden` }, h("div", { key: 'bc283f25b137fa0dbd991ab11de939cb4585dc99', class: `adjusted-height-50 overflow-hidden`, id: "card-mapView" }, h("div", { key: '374bac7a70ecad6786dfc5f8cbf4523fbec437fc', class: `${mapHeightClass}`, ref: (el) => (this._mapDiv = el) })), h("div", { key: 'f526222887f56aca114895979b04470f64672ed1', class: `height-full position-relative z-index-0 position-sticky` }, h("calcite-panel", { key: '086f23c7a5d12a00038a907e82db88443565fa38' }, h("calcite-shell", { key: '7f808e288d01e5bd7b0129b948e4415233d1b86b', class: "position-relative " + featuresClass }, h("div", { key: '373299f7e6e5f6b4f74ea3ba7d290199493737f3', class: "position-static z-index-500 s-500" }, h("calcite-shell", { key: 'ce1715f375f0b3b9b054ae771d22de36454666cb', style: { position: 'absolute' } }, h("div", { key: '5a14f31f52dd38f95fe9d43e80096f582d063c55', class: "esri-widget feature-node height-full position-absolute", id: this._featuresNodeId }), h("div", { key: '3d995fe2681b542711b378e950d00f690b5792e2', class: `${editButtonClass} width-100`, slot: "footer" }, h("calcite-button", { key: '09363f6ab5ec38486066ea938637aca22b050a5e', appearance: "solid", id: "solutions-edit", onClick: () => {
                 this._editRecordOpen = true;
                 this.open = true;
-            }, width: "full" }, "EDIT")), h("div", { key: '4ab547a430f5eff382db4c4027ebd72f5f778a78', id: "feature-form", ref: (el) => this._editContainer = el, style: { 'width': "500", "height": "500", "z-index": "1" } })))))))))))));
+            }, width: "full" }, "EDIT")), h("div", { key: '06af522287fb7de20b1825a0ca78de6996c4136d', id: "feature-form", ref: (el) => this._editContainer = el, style: { 'width': "500", "height": "500", "z-index": "1" } })))))))))))));
     }
     async componentDidLoad() {
         if (!this.mapView) {
@@ -123,11 +114,15 @@ export class CrowdsourceManager {
                 this.mapView.popupEnabled = true;
                 this.reactiveUtils.watch(() => this.mapView.popup?.visible, (open) => {
                     setTimeout(() => {
-                        this.selectedIds = open ? [this.mapView.popup.selectedFeature?.getObjectId()] : [];
-                        void this._what();
+                        void this._what(open);
                     }, 500);
                 });
-                this._layer = await this.getLayerOrTable(this.mapView, "b5826bf43c46464685510f3ae5722aa0");
+                this.mapView.map.allLayers.toArray().some((l) => {
+                    if (l.id === "b5826bf43c46464685510f3ae5722aa0") {
+                        this._layer = l;
+                        return true;
+                    }
+                });
                 if (this._features?.viewModel) {
                     this._features.viewModel.featureMenuOpen = false;
                     this._features.close();
@@ -147,10 +142,18 @@ export class CrowdsourceManager {
             });
         }
     }
-    async _what() {
-        const ids = this.selectedIds;
-        const featureSet = ids.length > 0 ? await this.queryFeaturesByID(ids, this._layer, true) : [];
-        this._graphics = featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
+    async _what(open) {
+        this.selectedIds = open ? [this.mapView.popup.selectedFeature?.getObjectId()] : [];
+        if (open) {
+            const q = this._layer.createQuery();
+            q.returnGeometry = true;
+            q.objectIds = this.selectedIds;
+            const result = await this._layer.queryFeatures(q);
+            this._graphics = result.features;
+        }
+        else {
+            this._graphics = [];
+        }
     }
     async _closeEdit() {
         if (this._editor?.activeWorkflow) {
@@ -158,51 +161,6 @@ export class CrowdsourceManager {
         }
         this._editRecordOpen = false;
         this.open = false;
-    }
-    async getLayerOrTable(mapView, id) {
-        let layers = [];
-        await mapView.when(() => {
-            layers = [
-                ...mapView.map.allLayers.toArray(),
-                ...mapView.map.allTables.toArray()
-            ].filter((l) => {
-                return l.id === id;
-            });
-        });
-        return layers.length > 0 ? layers[0] : undefined;
-    }
-    async getAllLayers(mapView) {
-        const layers = mapView.map.allLayers.toArray();
-        let layerViewPromises;
-        await mapView.when(() => {
-            // eslint-disable-next-line @typescript-eslint/no-floating-promises
-            layerViewPromises = layers.map(l => mapView.whenLayerView(l));
-        });
-        await Promise.allSettled(layerViewPromises);
-        return layers;
-    }
-    async queryFeaturesByID(ids, layer, 
-    //graphics: __esri.Graphic[],
-    returnGeometry, 
-    //outSpatialReference?: __esri.SpatialReference,
-    fields) {
-        const num = layer.capabilities?.query.maxRecordCount;
-        const start = 0;
-        if (ids.length === 0) {
-            ids = await layer.queryObjectIds();
-        }
-        const q = layer.createQuery();
-        q.returnGeometry = returnGeometry;
-        q.objectIds = ids.slice(start, num);
-        // if (outSpatialReference) {
-        //   q.outSpatialReference = outSpatialReference;
-        // }
-        if (fields) {
-            q.outFields = fields;
-        }
-        const result = await layer.queryFeatures(q);
-        //const remainingIds = ids.slice(num, ids.length);
-        return Promise.resolve(result.features);
     }
     static get is() { return "crowdsource-manager"; }
     static get originalStyleUrls() {
