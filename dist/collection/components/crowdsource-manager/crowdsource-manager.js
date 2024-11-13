@@ -149,7 +149,7 @@ export class CrowdsourceManager {
     }
     async _what() {
         const ids = this.selectedIds;
-        const featureSet = ids.length > 0 ? await this.queryFeaturesByID(ids, this._layer, [], true, this.mapView?.spatialReference) : [];
+        const featureSet = ids.length > 0 ? await this.queryFeaturesByID(ids, this._layer, true) : [];
         this._graphics = featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
     }
     async _closeEdit() {
@@ -181,7 +181,11 @@ export class CrowdsourceManager {
         await Promise.allSettled(layerViewPromises);
         return layers;
     }
-    async queryFeaturesByID(ids, layer, graphics, returnGeometry, outSpatialReference, fields) {
+    async queryFeaturesByID(ids, layer, 
+    //graphics: __esri.Graphic[],
+    returnGeometry, 
+    //outSpatialReference?: __esri.SpatialReference,
+    fields) {
         const num = layer.capabilities?.query.maxRecordCount;
         const start = 0;
         if (ids.length === 0) {
@@ -190,18 +194,15 @@ export class CrowdsourceManager {
         const q = layer.createQuery();
         q.returnGeometry = returnGeometry;
         q.objectIds = ids.slice(start, num);
-        if (outSpatialReference) {
-            q.outSpatialReference = outSpatialReference;
-        }
+        // if (outSpatialReference) {
+        //   q.outSpatialReference = outSpatialReference;
+        // }
         if (fields) {
             q.outFields = fields;
         }
         const result = await layer.queryFeatures(q);
-        graphics = graphics.concat(result.features);
-        const remainingIds = ids.slice(num, ids.length);
-        return remainingIds.length > 0 ?
-            this.queryFeaturesByID(remainingIds, layer, graphics, returnGeometry, outSpatialReference, fields) :
-            Promise.resolve(graphics);
+        //const remainingIds = ids.slice(num, ids.length);
+        return Promise.resolve(result.features);
     }
     static get is() { return "crowdsource-manager"; }
     static get originalStyleUrls() {

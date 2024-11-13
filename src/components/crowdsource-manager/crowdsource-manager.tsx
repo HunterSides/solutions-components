@@ -231,7 +231,7 @@ export class CrowdsourceManager {
 
   async _what(): Promise<void> {
     const ids = this.selectedIds;
-    const featureSet = ids.length > 0 ? await this.queryFeaturesByID(ids, this._layer, [], true, this.mapView?.spatialReference) : [];
+    const featureSet = ids.length > 0 ? await this.queryFeaturesByID(ids, this._layer, true) : [];
     this._graphics = featureSet.sort((a, b) => ids.indexOf(a.getObjectId()) - ids.indexOf(b.getObjectId()));
   }
 
@@ -275,9 +275,9 @@ export class CrowdsourceManager {
   async queryFeaturesByID(
     ids: number[],
     layer: __esri.FeatureLayer,
-    graphics: __esri.Graphic[],
+    //graphics: __esri.Graphic[],
     returnGeometry: boolean,
-    outSpatialReference?: __esri.SpatialReference,
+    //outSpatialReference?: __esri.SpatialReference,
     fields?: string[]
   ): Promise<__esri.Graphic[]> {
     const num = layer.capabilities?.query.maxRecordCount;
@@ -291,22 +291,15 @@ export class CrowdsourceManager {
     q.returnGeometry = returnGeometry;
     q.objectIds = ids.slice(start, num);
 
-    if (outSpatialReference) {
-      q.outSpatialReference = outSpatialReference;
-    }
+    // if (outSpatialReference) {
+    //   q.outSpatialReference = outSpatialReference;
+    // }
     if (fields) {
       q.outFields = fields;
     }
 
     const result = await layer.queryFeatures(q);
-
-    graphics = graphics.concat(
-      result.features
-    );
-
-    const remainingIds = ids.slice(num, ids.length);
-    return remainingIds.length > 0 ?
-      this.queryFeaturesByID(remainingIds, layer, graphics, returnGeometry, outSpatialReference, fields) :
-      Promise.resolve(graphics);
+    //const remainingIds = ids.slice(num, ids.length);
+    return Promise.resolve(result.features);
   }
 }
