@@ -12,7 +12,9 @@ export class CrowdsourceManager {
 
   @Prop() view: __esri.MapView;
 
-  protected Editor: typeof import("esri/widgets/Editor");
+  @Prop() Editor;
+
+  //protected Editor: typeof import("esri/widgets/Editor");
 
   protected MapView: typeof import("esri/views/MapView");
 
@@ -29,14 +31,14 @@ export class CrowdsourceManager {
   protected _mapDiv: HTMLDivElement;
 
   async componentWillLoad(): Promise<void> {
-    const [Editor, WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
-      "esri/widgets/Editor",
+    const [WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
+      //"esri/widgets/Editor",
       "esri/WebMap",
       "esri/views/MapView",
       "esri/popup/content/TextContent",
       "esri/core/reactiveUtils"
     ]);
-    this.Editor = Editor;
+    //this.Editor = Editor;
     this.WebMap = WebMap;
     this.MapView = MapView;
     this.TextContent = TextContent;

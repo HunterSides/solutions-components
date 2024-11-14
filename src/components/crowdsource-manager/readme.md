@@ -9,6 +9,7 @@
 
 | Property | Attribute | Description | Type      | Default     |
 | -------- | --------- | ----------- | --------- | ----------- |
+| `Editor` | `editor`  |             | `any`     | `undefined` |
 | `view`   | --        |             | `MapView` | `undefined` |
 
 

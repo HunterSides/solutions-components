@@ -8,9 +8,10 @@ import { loadModules } from "../../utils/loadModules";
 export class CrowdsourceManager {
     constructor() {
         this.view = undefined;
+        this.Editor = undefined;
     }
     el;
-    Editor;
+    //protected Editor: typeof import("esri/widgets/Editor");
     MapView;
     WebMap;
     TextContent;
@@ -19,21 +20,21 @@ export class CrowdsourceManager {
     layers;
     _mapDiv;
     async componentWillLoad() {
-        const [Editor, WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
-            "esri/widgets/Editor",
+        const [WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
+            //"esri/widgets/Editor",
             "esri/WebMap",
             "esri/views/MapView",
             "esri/popup/content/TextContent",
             "esri/core/reactiveUtils"
         ]);
-        this.Editor = Editor;
+        //this.Editor = Editor;
         this.WebMap = WebMap;
         this.MapView = MapView;
         this.TextContent = TextContent;
         this.reactiveUtils = reactiveUtils;
     }
     render() {
-        return (h(Host, { key: 'aa6d41acf6b4e827284da2d6c3ea0d2d793bbe55' }, h("div", { key: '0546fb86a743af29da96fddd9319b8b42ec14bd8', class: "width-full height-full display-flex flex-column" }, h("div", { key: '16480a9101816a10c480d32a02d0f4f1196f14ee', class: "width-full height-full", ref: (el) => this._mapDiv = el }))));
+        return (h(Host, { key: 'b3196e434a462e44def9b93c93ee971bc6dbe703' }, h("div", { key: '014b84ed2a966c437782077692a7ef1a77be0daf', class: "width-full height-full display-flex flex-column" }, h("div", { key: '6a5cac667ad7621029368317492851797a20102b', class: "width-full height-full", ref: (el) => this._mapDiv = el }))));
     }
     async componentDidLoad() {
         const map = new this.WebMap({
@@ -158,6 +159,23 @@ export class CrowdsourceManager {
                     "tags": [],
                     "text": ""
                 }
+            },
+            "Editor": {
+                "type": "any",
+                "mutable": false,
+                "complexType": {
+                    "original": "any",
+                    "resolved": "any",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": ""
+                },
+                "attribute": "editor",
+                "reflect": false
             }
         };
     }
