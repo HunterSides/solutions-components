@@ -21,5 +21,5 @@ var patchBrowser = () => {
 
 patchBrowser().then(async (options) => {
   await globalScripts();
-  return bootstrapLazy([["p-f2cd3ae7",[[0,"crowdsource-manager",{"view":[16],"Editor":[8,"editor"]}]]]], options);
+  return bootstrapLazy([["p-c7dbe104",[[0,"crowdsource-manager",{"view":[16],"editord":[8]}]]]], options);
 });

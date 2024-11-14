@@ -329,39 +329,38 @@ const CrowdsourceManager = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.view = undefined;
-        this.Editor = undefined;
+        this.editord = undefined;
     }
     get el() { return getElement(this); }
-    //protected Editor: typeof import("esri/widgets/Editor");
+    Editor;
     MapView;
     WebMap;
     TextContent;
     reactiveUtils;
-    editor;
     layers;
     _mapDiv;
     async componentWillLoad() {
-        const [WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
-            //"esri/widgets/Editor",
+        const [Editor, WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
+            "esri/widgets/Editor",
             "esri/WebMap",
             "esri/views/MapView",
             "esri/popup/content/TextContent",
             "esri/core/reactiveUtils"
         ]);
-        //this.Editor = Editor;
+        this.Editor = Editor;
         this.WebMap = WebMap;
         this.MapView = MapView;
         this.TextContent = TextContent;
         this.reactiveUtils = reactiveUtils;
     }
     render() {
-        return (h(Host, { key: 'b3196e434a462e44def9b93c93ee971bc6dbe703' }, h("div", { key: '014b84ed2a966c437782077692a7ef1a77be0daf', class: "width-full height-full display-flex flex-column" }, h("div", { key: '6a5cac667ad7621029368317492851797a20102b', class: "width-full height-full", ref: (el) => this._mapDiv = el }))));
+        return (h(Host, { key: '650658165bfd22b1611a26c148585aa5c2404111' }, h("div", { key: '0d814ed47bc268830742512e27b0fbe1e13a6acf', class: "width-full height-full display-flex flex-column" }, h("div", { key: '43d982b029d5bf63bd6803f30559560c9d339ca2', class: "width-full height-full", ref: (el) => this._mapDiv = el }))));
     }
     async componentDidLoad() {
         const map = new this.WebMap({
             portalItem: { id: "fb0ad517392a4e2a8a57f6d5256a6e3d" }
         });
-        let editor, features, featureLayer;
+        let _editor, features, featureLayer;
         const editThisAction = {
             title: "Edit feature",
             id: "edit-this",
@@ -401,20 +400,20 @@ const CrowdsourceManager = class {
                     attachmentsOnUpdateEnabled: true
                 };
             });
-            editor = new this.Editor({
+            _editor = new this.Editor({
                 view: view,
                 visibleElements: { snappingControls: false },
                 container: document.createElement("div"),
                 layerInfos
             });
             function editThis() {
-                if (!editor.activeWorkFlow) {
+                if (!_editor.activeWorkFlow) {
                     view.popup.visible = false;
-                    editor.startUpdateWorkflowAtFeatureEdit(view.popup.selectedFeature);
-                    view.ui.add(editor, "top-right");
+                    _editor.startUpdateWorkflowAtFeatureEdit(view.popup.selectedFeature);
+                    view.ui.add(_editor, "top-right");
                 }
-                this.reactiveUtils.when(() => editor.viewModel.state === "ready", async () => {
-                    view.ui.remove(editor);
+                this.reactiveUtils.when(() => _editor.viewModel.state === "ready", async () => {
+                    view.ui.remove(_editor);
                     await view.openPopup({
                         fetchFeatures: true,
                         shouldFocus: true
@@ -427,7 +426,7 @@ const CrowdsourceManager = class {
                 }
             });
             featureLayer.on("apply-edits", () => {
-                view.ui.remove(editor);
+                view.ui.remove(_editor);
                 features.forEach((feature) => {
                     feature.popupTemplate = template;
                 });
@@ -436,11 +435,11 @@ const CrowdsourceManager = class {
                         features: features
                     });
                 }
-                editor.viewModel.cancelWorkflow();
+                _editor.viewModel.cancelWorkflow();
             });
         });
         this.reactiveUtils.watch(() => view.popup?.visible, () => {
-            if (editor.viewModel.state === "editing-existing-feature") {
+            if (_editor.viewModel.state === "editing-existing-feature") {
                 view.closePopup();
             }
             else {

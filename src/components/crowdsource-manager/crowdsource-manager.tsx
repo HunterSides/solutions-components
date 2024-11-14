@@ -12,9 +12,9 @@ export class CrowdsourceManager {
 
   @Prop() view: __esri.MapView;
 
-  @Prop() Editor;
+  @Prop() editord;
 
-  //protected Editor: typeof import("esri/widgets/Editor");
+  protected Editor: typeof import("esri/widgets/Editor");
 
   protected MapView: typeof import("esri/views/MapView");
 
@@ -24,21 +24,19 @@ export class CrowdsourceManager {
 
   protected reactiveUtils: typeof import("esri/core/reactiveUtils");
 
-  protected editor: __esri.Editor;
-
   protected layers: __esri.FeatureLayer[];
 
   protected _mapDiv: HTMLDivElement;
 
   async componentWillLoad(): Promise<void> {
-    const [WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
-      //"esri/widgets/Editor",
+    const [Editor, WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
+      "esri/widgets/Editor",
       "esri/WebMap",
       "esri/views/MapView",
       "esri/popup/content/TextContent",
       "esri/core/reactiveUtils"
     ]);
-    //this.Editor = Editor;
+    this.Editor = Editor;
     this.WebMap = WebMap;
     this.MapView = MapView;
     this.TextContent = TextContent;
@@ -59,7 +57,7 @@ export class CrowdsourceManager {
     const map = new this.WebMap({
       portalItem: { id: "fb0ad517392a4e2a8a57f6d5256a6e3d" }
     });
-    let editor, features, featureLayer;
+    let _editor, features, featureLayer;
 
     const editThisAction = {
       title: "Edit feature",
@@ -107,7 +105,7 @@ export class CrowdsourceManager {
         } as any;
       });
 
-      editor = new this.Editor({
+      _editor = new this.Editor({
         view: view,
         visibleElements: { snappingControls: false },
         container: document.createElement("div"),
@@ -115,16 +113,16 @@ export class CrowdsourceManager {
       });
 
       function editThis() {
-        if (!editor.activeWorkFlow) {
+        if (!_editor.activeWorkFlow) {
           view.popup.visible = false;
-          editor.startUpdateWorkflowAtFeatureEdit(view.popup.selectedFeature);
-          view.ui.add(editor, "top-right");
+          _editor.startUpdateWorkflowAtFeatureEdit(view.popup.selectedFeature);
+          view.ui.add(_editor, "top-right");
         }
 
         this.reactiveUtils.when(
-          () => editor.viewModel.state === "ready",
+          () => _editor.viewModel.state === "ready",
           async () => {
-            view.ui.remove(editor);
+            view.ui.remove(_editor);
             await view.openPopup({
               fetchFeatures: true,
               shouldFocus: true
@@ -144,7 +142,7 @@ export class CrowdsourceManager {
       );
 
       featureLayer.on("apply-edits", () => {
-        view.ui.remove(editor);
+        view.ui.remove(_editor);
 
         features.forEach((feature) => {
             feature.popupTemplate = template;
@@ -154,14 +152,14 @@ export class CrowdsourceManager {
               features: features
             });
           }
-          editor.viewModel.cancelWorkflow();
+          _editor.viewModel.cancelWorkflow();
         });
     });
 
     this.reactiveUtils.watch(
       () => view.popup?.visible,
       () => {
-        if (editor.viewModel.state === "editing-existing-feature") {
+        if (_editor.viewModel.state === "editing-existing-feature") {
           view.closePopup();
         } else {
           features = view.popup.features;

@@ -24,7 +24,7 @@ var patchBrowser = () => {
 
 patchBrowser().then(async (options) => {
   await appGlobals.globalScripts();
-  return index.bootstrapLazy([["crowdsource-manager.cjs",[[0,"crowdsource-manager",{"view":[16],"Editor":[8,"editor"]}]]]], options);
+  return index.bootstrapLazy([["crowdsource-manager.cjs",[[0,"crowdsource-manager",{"view":[16],"editord":[8]}]]]], options);
 });
 
 exports.setNonce = index.setNonce;

@@ -7,10 +7,10 @@
 
 ## Properties
 
-| Property | Attribute | Description | Type      | Default     |
-| -------- | --------- | ----------- | --------- | ----------- |
-| `Editor` | `editor`  |             | `any`     | `undefined` |
-| `view`   | --        |             | `MapView` | `undefined` |
+| Property  | Attribute | Description | Type      | Default     |
+| --------- | --------- | ----------- | --------- | ----------- |
+| `editord` | `editord` |             | `any`     | `undefined` |
+| `view`    | --        |             | `MapView` | `undefined` |
 
 
 ----------------------------------------------
