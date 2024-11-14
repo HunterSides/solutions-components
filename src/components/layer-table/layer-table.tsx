@@ -444,6 +444,11 @@ export class LayerTable {
   protected _searchExpression: string;
 
   /**
+   * boolean: When true we will not evaluate if the editor has any pending edits
+   */
+  protected _skipEditCheck = false;
+
+  /**
    * number[]: selected features from table
    */
   protected _tempSelectedIds: number[];
@@ -1689,7 +1694,7 @@ export class LayerTable {
   protected _showDelete(): void {
     this.showDelete.emit({
       ids: this._getIds()
-    })
+    });
   }
 
   /**
@@ -1905,6 +1910,15 @@ export class LayerTable {
   }
 
   protected async _handleOnChange(evt: any): Promise<void> {
+    const handleOnChange = await this._validateActiveEdits(
+      [...evt.added],
+      [...evt.removed]
+    );
+
+    if (!handleOnChange) {
+      return;
+    }
+
     const ids = [...this._table.highlightIds.toArray()];
     if (!this._skipOnChange) {
       if ((!this._ctrlIsPressed && !this._shiftIsPressed) || (this._selectionFromMap && this._shiftIsPressed)) {
@@ -1978,6 +1992,46 @@ export class LayerTable {
     }
     this._currentId = [...this._table.highlightIds.toArray()].reverse()[0];
     this._selectionFromMap = false;
+  }
+
+  /**
+   * Validate is the editor has any pending edits
+   *
+   * @param added ids added as a result of selection change
+   * @param removed ids removed as a result of selection change
+   *
+   * @returns a promise with a boolean value that represents if selection change should be handled normally
+   */
+  protected async _validateActiveEdits(
+    added: number[],
+    removed: number[]
+  ): Promise<boolean> {
+    let handleOnChange = true;
+    if (this._editor && !this._skipEditCheck) {
+      const vmHasEdits = (this._editor.viewModel as any)?.hasPendingEdits;
+      const awHasEdits = (this._editor.activeWorkflow as any)?.activeWorkflow?.hasPendingEdits;
+      if (vmHasEdits || awHasEdits) {
+        let continueEditing = false;
+        try {
+          await(this._editor as any).cancelWorkflow({ force: false });
+        } catch (error) {
+          continueEditing = error.name === "workflow:cancel-denied";
+        }
+        if (continueEditing) {
+          handleOnChange = false;
+          this._skipEditCheck = true;
+          if (added.length > 0) {
+            this._table.highlightIds.removeMany(added);
+          } else if (removed.length > 0) {
+            this._table.highlightIds.addMany(removed);
+          }
+        }
+      }
+    } else {
+      handleOnChange = !this._skipEditCheck;
+      this._skipEditCheck = false;
+    }
+    return handleOnChange;
   }
 
   /**

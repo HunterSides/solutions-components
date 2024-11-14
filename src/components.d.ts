@@ -2240,6 +2240,7 @@ declare global {
     };
     interface HTMLEditCardElementEventMap {
         "closeEdit": void;
+        "editorInitialized": __esri.Editor;
         "editsComplete": void;
         "refreshGraphics": __esri.Graphic[];
     }
@@ -3410,6 +3411,10 @@ declare namespace LocalJSX {
           * Emitted on demand when the Editor widget should be closed
          */
         "onCloseEdit"?: (event: EditCardCustomEvent<void>) => void;
+        /**
+          * Emit the Editor when it is initialized
+         */
+        "onEditorInitialized"?: (event: EditCardCustomEvent<__esri.Editor>) => void;
         /**
           * Emitted on demand when edits are completed on current edit layer
          */
