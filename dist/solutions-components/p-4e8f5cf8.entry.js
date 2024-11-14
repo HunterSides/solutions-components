@@ -328,61 +328,124 @@ const CrowdsourceManagerStyle0 = crowdsourceManagerCss;
 const CrowdsourceManager = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.mapView = undefined;
+        this.view = undefined;
     }
     get el() { return getElement(this); }
     Editor;
     MapView;
     WebMap;
-    _editor;
-    _layers;
+    TextContent;
+    reactiveUtils;
+    editor;
+    layers;
     _mapDiv;
     async componentWillLoad() {
-        const [Editor, WebMap, MapView] = await loadModules([
+        const [Editor, WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
             "esri/widgets/Editor",
             "esri/WebMap",
-            "esri/views/MapView"
+            "esri/views/MapView",
+            "esri/popup/content/TextContent",
+            "esri/core/reactiveUtils"
         ]);
         this.Editor = Editor;
         this.WebMap = WebMap;
         this.MapView = MapView;
+        this.TextContent = TextContent;
+        this.reactiveUtils = reactiveUtils;
     }
     render() {
-        return (h(Host, { key: '232b609edb2e1adcea13e5b80e32e0db1d0a45a1' }, h("div", { key: '1e8cdf87480ae002889c17d31c5219f284c7c3c1', class: "width-full height-full display-flex flex-column" }, h("div", { key: '020195ad0b8aa17772e1f8223a29255f0440560d', class: "width-full height-full", ref: (el) => this._mapDiv = el }))));
+        return (h(Host, { key: 'aa6d41acf6b4e827284da2d6c3ea0d2d793bbe55' }, h("div", { key: '0546fb86a743af29da96fddd9319b8b42ec14bd8', class: "width-full height-full display-flex flex-column" }, h("div", { key: '16480a9101816a10c480d32a02d0f4f1196f14ee', class: "width-full height-full", ref: (el) => this._mapDiv = el }))));
     }
     async componentDidLoad() {
-        const webMap = new this.WebMap({
+        const map = new this.WebMap({
             portalItem: { id: "fb0ad517392a4e2a8a57f6d5256a6e3d" }
         });
-        this.mapView = new this.MapView({
+        let editor, features, featureLayer;
+        const editThisAction = {
+            title: "Edit feature",
+            id: "edit-this",
+            className: "esri-icon-edit"
+        };
+        const template = {
+            title: "Test",
+            content: difficultyLevel,
+            fieldInfos: [],
+            actions: [editThisAction]
+        };
+        function difficultyLevel() {
+            const textElement = new this.TextContent();
+            textElement.text = "Not the point";
+            return [textElement];
+        }
+        const view = new this.MapView({
             container: this._mapDiv,
-            map: webMap,
-            resizeAlign: "center"
+            map: map
         });
-        await this.mapView.when(async () => {
-            this.mapView.popupEnabled = true;
-            this._layers = this.mapView.map.allLayers.toArray();
-            const layerViewPromises = this._layers.map((l) => this.mapView.whenLayerView(l));
+        await view.when(async () => {
+            const layers = view.map.allLayers.toArray();
+            const layerViewPromises = layers.map((l) => view.whenLayerView(l));
             await Promise.allSettled(layerViewPromises);
-            this._initEditorWidget(this._layers);
+            const layerInfos = layers.map((layer) => {
+                if (layer.title === "School") {
+                    featureLayer = layer;
+                    layer.popupTemplate = template;
+                }
+                return {
+                    layer,
+                    geometryUpdatesEnabled: true,
+                    enabled: true,
+                    updateEnabled: true,
+                    deleteEnabled: true,
+                    attributeUpdatesEnabled: true,
+                    attachmentsOnUpdateEnabled: true
+                };
+            });
+            editor = new this.Editor({
+                view: view,
+                visibleElements: { snappingControls: false },
+                container: document.createElement("div"),
+                layerInfos
+            });
+            function editThis() {
+                if (!editor.activeWorkFlow) {
+                    view.popup.visible = false;
+                    editor.startUpdateWorkflowAtFeatureEdit(view.popup.selectedFeature);
+                    view.ui.add(editor, "top-right");
+                }
+                this.reactiveUtils.when(() => editor.viewModel.state === "ready", async () => {
+                    view.ui.remove(editor);
+                    await view.openPopup({
+                        fetchFeatures: true,
+                        shouldFocus: true
+                    });
+                });
+            }
+            this.reactiveUtils.on(() => view.popup, "trigger-action", (event) => {
+                if (event.action.id === "edit-this") {
+                    editThis();
+                }
+            });
+            featureLayer.on("apply-edits", () => {
+                view.ui.remove(editor);
+                features.forEach((feature) => {
+                    feature.popupTemplate = template;
+                });
+                if (features) {
+                    void view.openPopup({
+                        features: features
+                    });
+                }
+                editor.viewModel.cancelWorkflow();
+            });
         });
-    }
-    _initEditorWidget(layers) {
-        const layerInfos = layers.map((layer) => {
-            return {
-                layer,
-                geometryUpdatesEnabled: true
-            };
-        });
-        this._editor = new this.Editor({
-            allowedWorkflows: "update",
-            view: this.mapView,
-            layerInfos,
-            visibleElements: {
-                snappingControls: false
+        this.reactiveUtils.watch(() => view.popup?.visible, () => {
+            if (editor.viewModel.state === "editing-existing-feature") {
+                view.closePopup();
+            }
+            else {
+                features = view.popup.features;
             }
         });
-        this.mapView.ui.add(this._editor, "top-right");
     }
 };
 CrowdsourceManager.style = CrowdsourceManagerStyle0;

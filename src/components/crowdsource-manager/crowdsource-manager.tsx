@@ -10,7 +10,7 @@ export class CrowdsourceManager {
 
   @Element() el: HTMLCrowdsourceManagerElement;
 
-  @Prop() mapView: __esri.MapView;
+  @Prop() view: __esri.MapView;
 
   protected Editor: typeof import("esri/widgets/Editor");
 
@@ -18,21 +18,29 @@ export class CrowdsourceManager {
 
   protected WebMap: typeof import("esri/WebMap");
 
-  protected _editor: __esri.Editor;
+  protected TextContent: typeof import("esri/popup/content/TextContent");
 
-  protected _layers: __esri.FeatureLayer[];
+  protected reactiveUtils: typeof import("esri/core/reactiveUtils");
+
+  protected editor: __esri.Editor;
+
+  protected layers: __esri.FeatureLayer[];
 
   protected _mapDiv: HTMLDivElement;
 
   async componentWillLoad(): Promise<void> {
-    const [Editor, WebMap, MapView] = await loadModules([
+    const [Editor, WebMap, MapView, TextContent, reactiveUtils] = await loadModules([
       "esri/widgets/Editor",
       "esri/WebMap",
-      "esri/views/MapView"
+      "esri/views/MapView",
+      "esri/popup/content/TextContent",
+      "esri/core/reactiveUtils"
     ]);
     this.Editor = Editor;
     this.WebMap = WebMap;
     this.MapView = MapView;
+    this.TextContent = TextContent;
+    this.reactiveUtils = reactiveUtils;
   }
 
   render() {
@@ -46,45 +54,117 @@ export class CrowdsourceManager {
   }
 
   async componentDidLoad(): Promise<void> {
-    const webMap = new this.WebMap({
+    const map = new this.WebMap({
       portalItem: { id: "fb0ad517392a4e2a8a57f6d5256a6e3d" }
     });
+    let editor, features, featureLayer;
 
-    this.mapView = new this.MapView({
+    const editThisAction = {
+      title: "Edit feature",
+      id: "edit-this",
+      className: "esri-icon-edit"
+    };
+
+    const template = {
+      title: "Test",
+      content: difficultyLevel,
+      fieldInfos: [],
+      actions: [editThisAction]
+    };
+
+    function difficultyLevel() {
+      const textElement = new this.TextContent();
+      textElement.text = "Not the point";
+      return [textElement];
+    }
+
+    const view = new this.MapView({
       container: this._mapDiv,
-      map: webMap,
-      resizeAlign: "center"
+      map: map
     });
 
-    await this.mapView.when(async () => {
-      this.mapView.popupEnabled = true;
-
-      this._layers = this.mapView.map.allLayers.toArray() as __esri.FeatureLayer[];
-      const layerViewPromises = this._layers.map((l) => this.mapView.whenLayerView(l));
+    await view.when(async () => {
+      const layers = view.map.allLayers.toArray();
+      const layerViewPromises = layers.map((l) => view.whenLayerView(l));
       await Promise.allSettled(layerViewPromises);
 
-      this._initEditorWidget(this._layers);
-    });
-  }
+      const layerInfos = layers.map((layer) => {
+        if (layer.title === "School") {
+          featureLayer = layer;
+          (layer as any).popupTemplate = template;
+        }
 
-  _initEditorWidget(
-    layers: __esri.FeatureLayer[]
-  ): void {
-    const layerInfos = layers.map((layer) => {
-      return {
-        layer,
-        geometryUpdatesEnabled: true
-      } as any;
-    });
+        return {
+          layer,
+          geometryUpdatesEnabled: true,
+          enabled: true,
+          updateEnabled: true,
+          deleteEnabled: true,
+          attributeUpdatesEnabled: true,
+          attachmentsOnUpdateEnabled: true
+        } as any;
+      });
 
-    this._editor = new this.Editor({
-      allowedWorkflows: "update",
-      view: this.mapView,
-      layerInfos,
-      visibleElements: {
-        snappingControls: false
+      editor = new this.Editor({
+        view: view,
+        visibleElements: { snappingControls: false },
+        container: document.createElement("div"),
+        layerInfos
+      });
+
+      function editThis() {
+        if (!editor.activeWorkFlow) {
+          view.popup.visible = false;
+          editor.startUpdateWorkflowAtFeatureEdit(view.popup.selectedFeature);
+          view.ui.add(editor, "top-right");
+        }
+
+        this.reactiveUtils.when(
+          () => editor.viewModel.state === "ready",
+          async () => {
+            view.ui.remove(editor);
+            await view.openPopup({
+              fetchFeatures: true,
+              shouldFocus: true
+            });
+          }
+        );
       }
+
+      this.reactiveUtils.on(
+        () => view.popup,
+        "trigger-action",
+        (event) => {
+          if (event.action.id === "edit-this") {
+            editThis();
+          }
+        }
+      );
+
+      featureLayer.on("apply-edits", () => {
+        view.ui.remove(editor);
+
+        features.forEach((feature) => {
+            feature.popupTemplate = template;
+          });
+          if (features) {
+            void view.openPopup({
+              features: features
+            });
+          }
+          editor.viewModel.cancelWorkflow();
+        });
     });
-    this.mapView.ui.add(this._editor, "top-right");
+
+    this.reactiveUtils.watch(
+      () => view.popup?.visible,
+      () => {
+        if (editor.viewModel.state === "editing-existing-feature") {
+          view.closePopup();
+        } else {
+          features = view.popup.features;
+        }
+      }
+    );
   }
 }

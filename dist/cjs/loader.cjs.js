@@ -13,7 +13,7 @@ const appGlobals = require('./app-globals-f12cf78c.js');
 const defineCustomElements = async (win, options) => {
   if (typeof window === 'undefined') return undefined;
   await appGlobals.globalScripts();
-  return index.bootstrapLazy([["crowdsource-manager.cjs",[[0,"crowdsource-manager",{"mapView":[16]}]]]], options);
+  return index.bootstrapLazy([["crowdsource-manager.cjs",[[0,"crowdsource-manager",{"view":[16]}]]]], options);
 };
 
 exports.setNonce = index.setNonce;

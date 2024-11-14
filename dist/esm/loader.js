@@ -10,7 +10,7 @@ import { g as globalScripts } from './app-globals-7cccfb46.js';
 const defineCustomElements = async (win, options) => {
   if (typeof window === 'undefined') return undefined;
   await globalScripts();
-  return bootstrapLazy([["crowdsource-manager",[[0,"crowdsource-manager",{"mapView":[16]}]]]], options);
+  return bootstrapLazy([["crowdsource-manager",[[0,"crowdsource-manager",{"view":[16]}]]]], options);
 };
 
 export { defineCustomElements };

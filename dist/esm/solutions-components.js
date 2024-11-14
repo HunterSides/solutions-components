@@ -21,5 +21,5 @@ var patchBrowser = () => {
 
 patchBrowser().then(async (options) => {
   await globalScripts();
-  return bootstrapLazy([["crowdsource-manager",[[0,"crowdsource-manager",{"mapView":[16]}]]]], options);
+  return bootstrapLazy([["crowdsource-manager",[[0,"crowdsource-manager",{"view":[16]}]]]], options);
 });
