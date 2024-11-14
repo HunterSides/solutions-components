@@ -222,6 +222,11 @@ export class EditCard {
   @Event() closeEdit: EventEmitter<void>;
 
   /**
+   * Emit the Editor when it is initialized
+   */
+  @Event() editorInitialized: EventEmitter<__esri.Editor>;
+
+  /**
    * Emitted on demand when edits are completed on current edit layer
    */
   @Event() editsComplete: EventEmitter<void>;
@@ -398,6 +403,8 @@ export class EditCard {
 
       // had issues with destroy before adding like this
       this._editContainer.appendChild(container);
+
+      this.editorInitialized.emit(this._editor);
     }
   }
 

@@ -303,6 +303,12 @@ export class LayerTable {
   protected _deleteEnabled: boolean;
 
   /**
+   * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
+   * The Editor instance
+   */
+  protected _editor: __esri.Editor;
+
+  /**
    * HTMLInstantAppsFilterListElement: Component from Instant Apps that supports interacting with the current filter config
    */
   protected _filterList: HTMLInstantAppsFilterListElement;
@@ -685,6 +691,20 @@ export class LayerTable {
    * Emitted on demand when when the delete dialog should be shown
    */
   @Event() showDelete: EventEmitter<IDeleteIds>;
+
+  /**
+   * Get the Editor instance after it's been initialized
+   *
+   * @param evt CustomEvent that contains the editor instance
+   *
+   * @returns a promise when the operation has completed
+   */
+  @Listen("editorInitialized", { target: "window" })
+  async editorInitialized(
+    evt: CustomEvent
+  ): Promise<void> {
+    this._editor = evt.detail;
+  }
 
   /**
    * Scroll and zoom to the selected feature from the Features widget.
