@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.10.47] - November 15th 2024
+Watch for changes to layerExpressions prop.
+Handle translation updates to layerExpressions
+
 ## [0.10.46] - November 13th 2024
 Patch issue with setting enableLayerFeaturesOnLoad and enableSearchDistanceOnLoad from config
 

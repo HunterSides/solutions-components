@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, Host, h, Prop, VNode, State, Watch, Event, EventEmitter, Fragment } from "@stencil/core";
+import { Component, Element, Host, h, Prop, VNode, State, Watch, Event, EventEmitter, Fragment, Method } from "@stencil/core";
 import { ILayerExpression, IMapChange, IMapClick, IMapInfo, IReportingOption, IReportingOptions, ISearchConfiguration, ISortingInfo, theme } from "../../utils/interfaces";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { loadModules } from "../../utils/loadModules";
@@ -477,6 +477,11 @@ export class CrowdsourceReporter {
    */
   protected _initDefExpressions: { [key: string]: string };
 
+  /**
+   * ILayerExpression[]: translated values for layerExpressions
+   */
+  protected _t9nLayerExpressions: ILayerExpression[];
+
   //--------------------------------------------------------------------------
   //
   //  Watch handlers
@@ -558,11 +563,37 @@ export class CrowdsourceReporter {
     }
   }
 
+  /**
+   * Called each time the layerExpressions prop is changed
+  */
+  @Watch('layerExpressions')
+    async layerExpressionsWatchHandler(): Promise<void> {
+      this.resetFilterList();
+      await this.handleSelectedLayersFilter();
+      await this._featureList?.refresh();
+    }
+  
   //--------------------------------------------------------------------------
   //
   //  Methods (public)
   //
   //--------------------------------------------------------------------------
+
+  /**
+  * Method to update layerExpressions with the translated values
+  */
+  @Method()
+  async updateLayerExpressionsT9n(t9nLayerExpressions: ILayerExpression[]): Promise<void> {
+    this._t9nLayerExpressions = t9nLayerExpressions ? t9nLayerExpressions : this.layerExpressions;
+    if (this._filterList != null) {
+      await this._filterList.handleUpdatingT9nData(this._t9nLayerExpressions);
+    } else if (this._currentLayerExpressions != null) {
+      const currentLayerExpressions = structuredClone(this._currentLayerExpressions);
+      this.handleLayerExpressionsT9n(currentLayerExpressions, this._t9nLayerExpressions);
+      this._currentLayerExpressions = currentLayerExpressions;
+    }
+    return Promise.resolve();
+  }
 
   //--------------------------------------------------------------------------
   //
@@ -2021,7 +2052,11 @@ export class CrowdsourceReporter {
    */
   protected async handleSelectedLayersFilter(): Promise<void> {
     if (this._selectedLayer) {
-      this._currentLayerExpressions = this.layerExpressions ? this.layerExpressions.filter(exp => exp.id === this._selectedLayerId) : [];
+      const currentLayerExpressions = this.layerExpressions ? structuredClone(this.layerExpressions.filter(exp => exp.id === this._selectedLayerId)) : [];
+      if (this._t9nLayerExpressions != null) {
+        this.handleLayerExpressionsT9n(currentLayerExpressions, this._t9nLayerExpressions);
+      }
+      this._currentLayerExpressions = currentLayerExpressions;
       this.setActiveDefinitionExpressions();
     }
   }
@@ -2107,6 +2142,25 @@ export class CrowdsourceReporter {
 
       const fl = layer as __esri.FeatureLayer;
       this._initDefExpressions[fl.id] = fl.definitionExpression;
+    });
+  }
+
+  /**
+   * Handles updating the layer expressions with the translated strings
+   * @protected
+   */
+  protected handleLayerExpressionsT9n(layerExpressions: ILayerExpression[], layerExpressionsT9n: ILayerExpression[]): void {
+    layerExpressions?.forEach(layerExpression => {
+      const t9nLayerExpression = layerExpressionsT9n?.find(t9nLayerExpression => t9nLayerExpression.id === layerExpression.id);
+      if (t9nLayerExpression != null) {
+        layerExpression.title = t9nLayerExpression.title;
+        layerExpression.expressions?.forEach(expression => {
+          const t9nExpression = t9nLayerExpression.expressions?.find(t9nExpression => t9nExpression.id === expression.id);
+          if (t9nExpression != null) {
+            expression.name = t9nExpression.name;
+          }
+        });
+      }
     });
   }
 }

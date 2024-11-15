@@ -52,6 +52,25 @@
 | `togglePanel` | Emitted when toggle panel button is clicked in reporter | `CustomEvent<{ panelState: boolean; isFormOpen: boolean; }>` |
 
 
+## Methods
+
+### `updateLayerExpressionsT9n(t9nLayerExpressions: ILayerExpression[]) => Promise<void>`
+
+Method to update layerExpressions with the translated values
+
+#### Parameters
+
+| Name                  | Type                 | Description |
+| --------------------- | -------------------- | ----------- |
+| `t9nLayerExpressions` | `ILayerExpression[]` |             |
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
 ## Dependencies
 
 ### Depends on

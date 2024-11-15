@@ -512,6 +512,10 @@ export namespace Components {
          */
         "theme": theme;
         /**
+          * Method to update layerExpressions with the translated values
+         */
+        "updateLayerExpressionsT9n": (t9nLayerExpressions: ILayerExpression[]) => Promise<void>;
+        /**
           * number: default scale to zoom to when zooming to a single point feature
          */
         "zoomToScale": number;
