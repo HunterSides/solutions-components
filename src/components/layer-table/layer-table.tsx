@@ -1069,10 +1069,9 @@ export class LayerTable {
     slot?: string
   ): VNode {
     const id = "more-table-options";
-    const toolbarClass = this._canShowFullTextSearch() ? "border-bottom" : "";
     return (
       <div
-        class={`display-flex height-51-px ${toolbarClass}`}
+        class={`display-flex height-51-px border-bottom`}
         ref={(el) => this._toolbar = el}
         slot={slot}
       >
@@ -1859,7 +1858,8 @@ export class LayerTable {
           visibleElements: {
             columnDescriptions: false,
             header: false,
-            menu: false
+            menu: false,
+            progress: false
           },
           tableTemplate: {
             columnTemplates
