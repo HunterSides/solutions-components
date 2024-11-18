@@ -1669,7 +1669,7 @@ export class LayerTable {
   protected _showDelete(): void {
     this.showDelete.emit({
       ids: this._getIds()
-    })
+    });
   }
 
   /**
@@ -1923,7 +1923,6 @@ export class LayerTable {
           }, []);
 
           const oids = await queryAllOidsWithQueryFeatures(0, this._layer, [], orderBy);
-
           let isBetween = false;
           const _start = this._table.viewModel.getObjectIdIndex(this._previousCurrentId);
           const _end = this._table.viewModel.getObjectIdIndex(this._currentId);
@@ -2017,7 +2016,6 @@ export class LayerTable {
     // When this issue occurs we will wait for 1 second and attempt to finish the loading process
     setTimeout(() => {
       if (!this._loaded) {
-        console.log(`table.state: ${this._table.state}`)
         void this.finishLoading();
       }
     }, 1000);
@@ -2036,7 +2034,7 @@ export class LayerTable {
     try {
       this._loaded = true;
       this._table.highlightIds.removeAll();
-      this._table.clearSelectionFilter();
+      (this._table as any).objectIds.removeAll();
       this._resetColumnTemplates();
       this._showOnlySelected = false;
       await this._handleDefaults();
@@ -2383,7 +2381,7 @@ export class LayerTable {
     if (this._showOnlySelected) {
       this._table.filterBySelection();
     } else {
-      this._table.clearSelectionFilter();
+      (this._table as any).objectIds.removeAll();
     }
   }
 
