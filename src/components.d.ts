@@ -14,8 +14,6 @@ export { IReportingOptions as IReportingOptions1 } from "./components";
 export { ILayerItemsHash } from "./components/layer-list/layer-list";
 export { UserSession } from "@esri/solution-common";
 export namespace Components {
-    interface ArcgisLogin {
-    }
     interface BasemapGallery {
         /**
           * IBasemapConfig: List of any basemaps to filter out from the basemap widget
@@ -2046,12 +2044,6 @@ export interface StoreManagerCustomEvent<T> extends CustomEvent<T> {
     target: HTMLStoreManagerElement;
 }
 declare global {
-    interface HTMLArcgisLoginElement extends Components.ArcgisLogin, HTMLStencilElement {
-    }
-    var HTMLArcgisLoginElement: {
-        prototype: HTMLArcgisLoginElement;
-        new (): HTMLArcgisLoginElement;
-    };
     interface HTMLBasemapGalleryElement extends Components.BasemapGallery, HTMLStencilElement {
     }
     var HTMLBasemapGalleryElement: {
@@ -2713,7 +2705,6 @@ declare global {
         new (): HTMLStoreManagerElement;
     };
     interface HTMLElementTagNameMap {
-        "arcgis-login": HTMLArcgisLoginElement;
         "basemap-gallery": HTMLBasemapGalleryElement;
         "buffer-tools": HTMLBufferToolsElement;
         "card-manager": HTMLCardManagerElement;
@@ -2764,8 +2755,6 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    interface ArcgisLogin {
-    }
     interface BasemapGallery {
         /**
           * IBasemapConfig: List of any basemaps to filter out from the basemap widget
@@ -4704,7 +4693,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     interface IntrinsicElements {
-        "arcgis-login": ArcgisLogin;
         "basemap-gallery": BasemapGallery;
         "buffer-tools": BufferTools;
         "card-manager": CardManager;
@@ -4758,7 +4746,6 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "arcgis-login": LocalJSX.ArcgisLogin & JSXBase.HTMLAttributes<HTMLArcgisLoginElement>;
             "basemap-gallery": LocalJSX.BasemapGallery & JSXBase.HTMLAttributes<HTMLBasemapGalleryElement>;
             "buffer-tools": LocalJSX.BufferTools & JSXBase.HTMLAttributes<HTMLBufferToolsElement>;
             "card-manager": LocalJSX.CardManager & JSXBase.HTMLAttributes<HTMLCardManagerElement>;
