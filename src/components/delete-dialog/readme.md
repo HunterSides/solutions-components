@@ -32,17 +32,26 @@
 
 ### Depends on
 
-- calcite-modal
+- calcite-dialog
 - calcite-button
 
 ### Graph
 ```mermaid
 graph TD;
-  delete-dialog --> calcite-modal
+  delete-dialog --> calcite-dialog
   delete-dialog --> calcite-button
-  calcite-modal --> calcite-scrim
-  calcite-modal --> calcite-icon
+  calcite-dialog --> calcite-scrim
+  calcite-dialog --> calcite-panel
   calcite-scrim --> calcite-loader
+  calcite-panel --> calcite-action
+  calcite-panel --> calcite-action-menu
+  calcite-panel --> calcite-scrim
+  calcite-action --> calcite-loader
+  calcite-action --> calcite-icon
+  calcite-action-menu --> calcite-action
+  calcite-action-menu --> calcite-popover
+  calcite-popover --> calcite-action
+  calcite-popover --> calcite-icon
   calcite-button --> calcite-loader
   calcite-button --> calcite-icon
   crowdsource-manager --> delete-dialog

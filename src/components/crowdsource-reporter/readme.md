@@ -52,6 +52,25 @@
 | `togglePanel` | Emitted when toggle panel button is clicked in reporter | `CustomEvent<{ panelState: boolean; isFormOpen: boolean; }>` |
 
 
+## Methods
+
+### `updateLayerExpressionsT9n(t9nLayerExpressions: ILayerExpression[]) => Promise<void>`
+
+Method to update layerExpressions with the translated values
+
+#### Parameters
+
+| Name                  | Type                 | Description |
+| --------------------- | -------------------- | ----------- |
+| `t9nLayerExpressions` | `ILayerExpression[]` |             |
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
 ## Dependencies
 
 ### Depends on
@@ -200,10 +219,10 @@ graph TD;
   delete-button --> calcite-action
   delete-button --> calcite-tooltip
   delete-button --> delete-dialog
-  delete-dialog --> calcite-modal
+  delete-dialog --> calcite-dialog
   delete-dialog --> calcite-button
-  calcite-modal --> calcite-scrim
-  calcite-modal --> calcite-icon
+  calcite-dialog --> calcite-scrim
+  calcite-dialog --> calcite-panel
   edit-card --> calcite-notice
   edit-card --> calcite-loader
   create-related-feature --> calcite-notice

@@ -711,7 +711,6 @@ export class PublicNotification {
             active={this._pageType === pageType}
             alignment="center"
             class="width-full height-full"
-            compact={false}
             icon={icon}
             id={icon}
             onClick={() => { this._setPageType(pageType) }}

@@ -14,8 +14,6 @@ export { IReportingOptions as IReportingOptions1 } from "./components";
 export { ILayerItemsHash } from "./components/layer-list/layer-list";
 export { UserSession } from "@esri/solution-common";
 export namespace Components {
-    interface ArcgisLogin {
-    }
     interface BasemapGallery {
         /**
           * IBasemapConfig: List of any basemaps to filter out from the basemap widget
@@ -512,6 +510,10 @@ export namespace Components {
          */
         "theme": theme;
         /**
+          * Method to update layerExpressions with the translated values
+         */
+        "updateLayerExpressionsT9n": (t9nLayerExpressions: ILayerExpression[]) => Promise<void>;
+        /**
           * number: default scale to zoom to when zooming to a single point feature
          */
         "zoomToScale": number;
@@ -524,7 +526,7 @@ export namespace Components {
          */
         "buttonType": ButtonType;
         /**
-          * calcite-modal: Use this prop when using the button within a parent like a dropdown that would constrain the modal and that is not desired
+          * calcite-dialog: Use this prop when using the button within a parent like a dropdown that would constrain the dialog and that is not desired
          */
         "deleteDialog": any;
         /**
@@ -2042,12 +2044,6 @@ export interface StoreManagerCustomEvent<T> extends CustomEvent<T> {
     target: HTMLStoreManagerElement;
 }
 declare global {
-    interface HTMLArcgisLoginElement extends Components.ArcgisLogin, HTMLStencilElement {
-    }
-    var HTMLArcgisLoginElement: {
-        prototype: HTMLArcgisLoginElement;
-        new (): HTMLArcgisLoginElement;
-    };
     interface HTMLBasemapGalleryElement extends Components.BasemapGallery, HTMLStencilElement {
     }
     var HTMLBasemapGalleryElement: {
@@ -2710,7 +2706,6 @@ declare global {
         new (): HTMLStoreManagerElement;
     };
     interface HTMLElementTagNameMap {
-        "arcgis-login": HTMLArcgisLoginElement;
         "basemap-gallery": HTMLBasemapGalleryElement;
         "buffer-tools": HTMLBufferToolsElement;
         "card-manager": HTMLCardManagerElement;
@@ -2761,8 +2756,6 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    interface ArcgisLogin {
-    }
     interface BasemapGallery {
         /**
           * IBasemapConfig: List of any basemaps to filter out from the basemap widget
@@ -3332,7 +3325,7 @@ declare namespace LocalJSX {
          */
         "buttonType"?: ButtonType;
         /**
-          * calcite-modal: Use this prop when using the button within a parent like a dropdown that would constrain the modal and that is not desired
+          * calcite-dialog: Use this prop when using the button within a parent like a dropdown that would constrain the dialog and that is not desired
          */
         "deleteDialog"?: any;
         /**
@@ -4705,7 +4698,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     interface IntrinsicElements {
-        "arcgis-login": ArcgisLogin;
         "basemap-gallery": BasemapGallery;
         "buffer-tools": BufferTools;
         "card-manager": CardManager;
@@ -4759,7 +4751,6 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "arcgis-login": LocalJSX.ArcgisLogin & JSXBase.HTMLAttributes<HTMLArcgisLoginElement>;
             "basemap-gallery": LocalJSX.BasemapGallery & JSXBase.HTMLAttributes<HTMLBasemapGalleryElement>;
             "buffer-tools": LocalJSX.BufferTools & JSXBase.HTMLAttributes<HTMLBufferToolsElement>;
             "card-manager": LocalJSX.CardManager & JSXBase.HTMLAttributes<HTMLCardManagerElement>;
