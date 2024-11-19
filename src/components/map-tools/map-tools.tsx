@@ -541,7 +541,6 @@ export class MapTools {
         <calcite-action
           alignment="center"
           class={`${sizeClass} ${stackClass} border-bottom ${shadowClass}`}
-          compact={false}
           disabled={disabled}
           icon={icon}
           id={icon}

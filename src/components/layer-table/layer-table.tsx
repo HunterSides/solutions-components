@@ -1804,7 +1804,6 @@ export class LayerTable {
         {(
           <calcite-action
             appearance="solid"
-            compact={true}
             disabled={_disabled}
             id={icon}
             onClick={func}

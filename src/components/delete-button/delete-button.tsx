@@ -190,7 +190,6 @@ export class DeleteButton {
         ) : (
           <calcite-action
             appearance="solid"
-            compact={true}
             disabled={!this._deleteEndabled}
             id={this.icon}
             onClick={() => this._delete()}

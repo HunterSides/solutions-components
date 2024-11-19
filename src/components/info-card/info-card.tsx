@@ -412,7 +412,7 @@ export class InfoCard {
                   <span>{this._translations.edit}</span>
                 </calcite-tooltip>
                 {
-                  this.isMobile ? (
+                  this.isMobile && deleteEnabled ? (
                     <calcite-tooltip placement="bottom" reference-element="solutions-delete">
                       <span>{this._translations.delete}</span>
                     </calcite-tooltip>
