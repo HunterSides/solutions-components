@@ -144,29 +144,22 @@ export class DeleteDialog {
 
     return (
       <Host>
-        <calcite-modal
-          aria-labelledby="modal-title"
-          class="delete-modal"
+        <calcite-dialog
+          heading={this._translations?.deleteFeature}
           kind="danger"
-          onCalciteModalClose={() => this._close()}
+          modal={true}
+          onCalciteDialogClose={() => this._close()}
           open={this.open}
           widthScale="s"
         >
-          <div
-            class="display-flex align-center"
-            id="modal-title"
-            slot="header"
-          >
-            {this._translations?.deleteFeature}
-          </div>
-          <div slot="content">
+          <div>
             {confirmMessage}
           </div>
           <calcite-button
             appearance="outline"
             kind="danger"
             onClick={() => this._close()}
-            slot="secondary"
+            slot="footer-end"
             width="full"
           >
             {this._translations?.cancel}
@@ -175,10 +168,11 @@ export class DeleteDialog {
             kind="danger"
             loading={this._isDeleting}
             onClick={() => void this._deleteFeatures()}
-            slot="primary" width="full">
+            slot="footer-end"
+            width="full">
             {this._translations?.delete}
           </calcite-button>
-        </calcite-modal>
+        </calcite-dialog>
       </Host>
     );
   }

@@ -528,7 +528,7 @@ export namespace Components {
          */
         "buttonType": ButtonType;
         /**
-          * calcite-modal: Use this prop when using the button within a parent like a dropdown that would constrain the modal and that is not desired
+          * calcite-dialog: Use this prop when using the button within a parent like a dropdown that would constrain the dialog and that is not desired
          */
         "deleteDialog": any;
         /**
@@ -3335,7 +3335,7 @@ declare namespace LocalJSX {
          */
         "buttonType"?: ButtonType;
         /**
-          * calcite-modal: Use this prop when using the button within a parent like a dropdown that would constrain the modal and that is not desired
+          * calcite-dialog: Use this prop when using the button within a parent like a dropdown that would constrain the dialog and that is not desired
          */
         "deleteDialog"?: any;
         /**

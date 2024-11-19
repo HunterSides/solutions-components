@@ -2270,37 +2270,31 @@ export class LayerTable {
    * @protected
    */
   protected _filterModal(): VNode {
+    alert("_filterModal how does this one get hit??")
     return (
-      <calcite-modal
-        aria-labelledby="modal-title"
-        class="modal"
+      <calcite-dialog
+        class="filter-content-space"
+        heading={this._translations?.filter?.replace("{{title}}", this._layer?.title)}
+        id="solutions-filter-dialog"
         kind="brand"
-        onCalciteModalClose={() => void this._closeFilter()}
+        modal={true}
+        onCalciteDialogClose={() => void this._closeFilter()}
         open={this._filterOpen}
         widthScale="s"
       >
-        <div
-          class="display-flex align-center"
-          id="modal-title"
-          slot="header"
-        >
-          {this._translations?.filter?.replace("{{title}}", this._layer?.title)}
-        </div>
-        <div slot="content">
-          <instant-apps-filter-list
-            autoUpdateUrl={false}
-            closeBtn={true}
-            closeBtnOnClick={async () => this._closeFilter()}
-            comboboxOverlayPositioning="fixed"
-            layerExpressions={this._layerExpressions}
-            onFilterListReset={() => void this._handleFilterListReset()}
-            onFilterUpdate={() => void this._handleFilterUpdate(this._filterList.filterCount > 0)}
-            ref={(el) => this._filterList = el}
-            view={this.mapView}
-            zoomBtn={false}
-          />
-        </div>
-      </calcite-modal>
+        <instant-apps-filter-list
+          autoUpdateUrl={false}
+          closeBtn={true}
+          closeBtnOnClick={async () => this._closeFilter()}
+          comboboxOverlayPositioning="fixed"
+          layerExpressions={this._layerExpressions}
+          onFilterListReset={() => void this._handleFilterListReset()}
+          onFilterUpdate={() => void this._handleFilterUpdate(this._filterList.filterCount > 0)}
+          ref={(el) => this._filterList = el}
+          view={this.mapView}
+          zoomBtn={false}
+        />
+      </calcite-dialog>
     );
   }
 

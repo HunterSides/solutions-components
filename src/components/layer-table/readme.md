@@ -99,6 +99,7 @@ Type: `Promise<void>`
 
 ### Depends on
 
+- calcite-scrim
 - calcite-shell
 - calcite-panel
 - calcite-input
@@ -112,12 +113,13 @@ Type: `Promise<void>`
 - calcite-button
 - instant-apps-social-share
 - calcite-tooltip
-- calcite-modal
+- calcite-dialog
 - instant-apps-filter-list
 
 ### Graph
 ```mermaid
 graph TD;
+  layer-table --> calcite-scrim
   layer-table --> calcite-shell
   layer-table --> calcite-panel
   layer-table --> calcite-input
@@ -131,8 +133,9 @@ graph TD;
   layer-table --> calcite-button
   layer-table --> instant-apps-social-share
   layer-table --> calcite-tooltip
-  layer-table --> calcite-modal
+  layer-table --> calcite-dialog
   layer-table --> instant-apps-filter-list
+  calcite-scrim --> calcite-loader
   calcite-panel --> calcite-action
   calcite-panel --> calcite-action-menu
   calcite-panel --> calcite-scrim
@@ -142,7 +145,6 @@ graph TD;
   calcite-action-menu --> calcite-popover
   calcite-popover --> calcite-action
   calcite-popover --> calcite-icon
-  calcite-scrim --> calcite-loader
   calcite-input --> calcite-progress
   calcite-input --> calcite-icon
   calcite-action-bar --> calcite-action-group
@@ -175,8 +177,8 @@ graph TD;
   instant-apps-social-share --> calcite-button
   instant-apps-social-share --> calcite-icon
   instant-apps-social-share --> calcite-action
-  calcite-modal --> calcite-scrim
-  calcite-modal --> calcite-icon
+  calcite-dialog --> calcite-scrim
+  calcite-dialog --> calcite-panel
   instant-apps-filter-list --> calcite-panel
   instant-apps-filter-list --> calcite-loader
   instant-apps-filter-list --> calcite-checkbox
