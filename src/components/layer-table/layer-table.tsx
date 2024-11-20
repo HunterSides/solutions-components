@@ -815,18 +815,18 @@ export class LayerTable {
    * Refresh the table when
    */
   @Listen("noLayersFound", { target: "window" })
-  noLayersFound(): void {
+  async noLayersFound(): Promise<void> {
     this._layer = undefined;
     this._allIds = [];
-    this._clearSelection();
+    await this._clearSelection();
   }
 
   /**
    * Clears the selection from table
    */
   @Listen("clearSelection", { target: "window" })
-  clearSelection(): void {
-    this._clearSelection();
+  async clearSelection(): Promise<void> {
+    await this._clearSelection();
   }
 
   //--------------------------------------------------------------------------
@@ -982,7 +982,7 @@ export class LayerTable {
       selectedIds = this._tempSelectedIds;
       showSelected = true;
     } else {
-      this._clearSelection();
+      await this._clearSelection();
       this._tempSelectedIds = [];
     }
     //always clear previous search definition
@@ -1334,7 +1334,7 @@ export class LayerTable {
           icon: "erase",
           indicator: false,
           label: this._translations.clearSelection,
-          func: () => this._clearSelection(),
+          func: async () => await this._clearSelection(),
           disabled: !featuresSelected,
           isOverflow: false
         }, {
@@ -1349,7 +1349,7 @@ export class LayerTable {
           active: false,
           icon: "list-check-all",
           indicator: false,
-          func: () => this._selectAll(),
+          func: async () => await this._selectAll(),
           label: this._translations.selectAll,
           disabled: featuresEmpty,
           isOverflow: false
@@ -1357,7 +1357,7 @@ export class LayerTable {
           active: false,
           icon: "compare",
           indicator: false,
-          func: () => this._switchSelected(),
+          func: async () => await this._switchSelected(),
           label: this._translations.switchSelected,
           disabled: featuresEmpty,
           isOverflow: false
@@ -1936,7 +1936,7 @@ export class LayerTable {
           const reAdd = this.selectedIds.length > 1 && evt.removed.length === 1;
           const newIds = reAdd ? evt.removed : ids.filter(id => this.selectedIds.indexOf(id) < 0);
           this._tempSelectedIds = newIds.length ? [...newIds] : [...this.selectedIds];
-          this._clearSelection();
+          await this._clearSelection();
           this.selectedIds = [...newIds];
           if (newIds.length > 0) {
             this._table.highlightIds.add(newIds[0]);
@@ -2088,7 +2088,7 @@ export class LayerTable {
    */
   protected async _resetTable(): Promise<void> {
     this._loaded = false;
-    this._clearSelection();
+    await this._clearSelection();
     this._allIds = await queryAllIds(this._layer);
 
     if (!this._table) {
@@ -2440,7 +2440,7 @@ export class LayerTable {
         this._table.filterBySelection();
       }
     } else {
-      this._clearSelection();
+      await this._clearSelection();
     }
   }
 
@@ -2448,14 +2448,20 @@ export class LayerTable {
    * Select or deselect all rows
    * @protected
    */
-  protected _selectAll(): void {
+  protected async _selectAll(): Promise<void> {
     const ids = this._allIds;
-    this._table.highlightIds.removeAll();
-    this._skipOnChange = true;
-    this._table.highlightIds.addMany(ids);
-    this.selectedIds = ids;
-    this._finishOnChange();
-    this._selectAllActive = true;
+    const addedIds = ids.filter(id => this.selectedIds.indexOf(id) < 0);
+    const v = await this._validateActiveEdits(addedIds, this.selectedIds);
+    if (v) {
+      this._table.highlightIds.removeAll();
+      this._skipOnChange = true;
+      this._table.highlightIds.addMany(ids);
+      this.selectedIds = ids;
+      this._finishOnChange();
+      this._selectAllActive = true;
+    } else {
+      this._skipEditCheck = false;
+    }
   }
 
   /**
@@ -2476,11 +2482,14 @@ export class LayerTable {
    * Clears the selected indexes
    * @protected
    */
-  protected _clearSelection(): void {
-    this.selectedIds = [];
-    this._table?.highlightIds.removeAll();
-    (this._table as any)?.rowHighlightIds.removeAll();
-    this._finishOnChange();
+  protected async _clearSelection(): Promise<void> {
+    const v = await this._validateActiveEdits([], this.selectedIds);
+    if (v) {
+      this.selectedIds = [];
+      this._table?.highlightIds.removeAll();
+      (this._table as any)?.rowHighlightIds.removeAll();
+      this._finishOnChange();
+    }
   }
 
   /**
@@ -2510,19 +2519,24 @@ export class LayerTable {
    * Select all rows that are not currently selectd
    * @protected
    */
-  protected _switchSelected(): void {
+  protected async _switchSelected(): Promise<void> {
     const currentIndexes = [...this.selectedIds];
-    this._table.highlightIds.removeAll();
     const ids = this._allIds.reduce((prev, _cur) => {
       if (currentIndexes.indexOf(_cur) < 0) {
         prev.push(_cur);
       }
       return prev;
     }, []).sort((a, b) => a - b);
-    this._skipOnChange = true;
-    this._table.highlightIds.addMany(ids);
-    this.selectedIds = ids;
-    this._finishOnChange();
+    const v = await this._validateActiveEdits(ids, currentIndexes);
+    if (v) {
+      this._table.highlightIds.removeAll();
+      this._skipOnChange = true;
+      this._table.highlightIds.addMany(ids);
+      this.selectedIds = ids;
+      this._finishOnChange();
+    } else {
+      this._skipEditCheck = false;
+    }
   }
 
   /**
