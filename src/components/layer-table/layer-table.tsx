@@ -2679,16 +2679,19 @@ export class LayerTable {
   protected async _layerSelectionChanged(
     evt: CustomEvent
   ): Promise<void> {
-    const id: string = evt.detail[0];
-    if (id !== this._layer?.id || this._featuresEmpty()) {
-      this._fetchingData = true;
-      const layer = await getLayerOrTable(this.mapView, id);
-      layer && await layer.when(() => {
-        this._layer = layer;
-        this._getFullTextSearchInfo();
-      });
+    const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+    if (editsDiscarded) {
+      const id: string = evt.detail[0];
+      if (id !== this._layer?.id || this._featuresEmpty()) {
+        this._fetchingData = true;
+        const layer = await getLayerOrTable(this.mapView, id);
+        layer && await layer.when(() => {
+          this._layer = layer;
+          this._getFullTextSearchInfo();
+        });
+      }
+      this._fetchingData = false;
     }
-    this._fetchingData = false;
   }
 
   /**
