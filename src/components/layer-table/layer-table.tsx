@@ -711,6 +711,23 @@ export class LayerTable {
   @Event() showDelete: EventEmitter<IDeleteIds>;
 
   /**
+   * Listen for changes to map info and load the appropriate map
+   */
+  @Listen("beforeMapInfoChange", { target: "window", capture: true })
+  async beforeMapInfoChange(
+    evt: CustomEvent
+  ): Promise<void> {
+    const mapPicker: HTMLMapPickerElement = evt.detail.ref;
+    const mapInfo: IMapInfo = evt.detail.mapInfo;
+    const hasPendingEdits = this._hasPendingEdits();
+    if (hasPendingEdits) {
+      evt.preventDefault();
+      const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+      await mapPicker.setMapByID(editsDiscarded ? mapInfo.id : evt.detail.currentId, !editsDiscarded);
+    }
+  }
+
+  /**
    * Get the Editor instance after it's been initialized
    *
    * @param evt CustomEvent that contains the editor instance
@@ -2052,9 +2069,8 @@ export class LayerTable {
   ): Promise<boolean> {
     let handleOnChange = true;
     if (this._editor && !this._skipEditCheck) {
-      const vmHasEdits = (this._editor.viewModel as any)?.hasPendingEdits;
-      const awHasEdits = (this._editor.activeWorkflow as any)?.activeWorkflow?.hasPendingEdits;
-      if (vmHasEdits || awHasEdits) {
+      const hasPendingEdits = this._hasPendingEdits();
+      if (hasPendingEdits) {
         let continueEditing = false;
         try {
           await(this._editor as any).cancelWorkflow({ force: false });
@@ -2076,6 +2092,15 @@ export class LayerTable {
       this._skipEditCheck = false;
     }
     return handleOnChange;
+  }
+
+  /**
+   * Check if the editor has any pending edits
+   */
+  protected _hasPendingEdits(): boolean {
+    const vmHasEdits = (this._editor?.viewModel as any)?.hasPendingEdits;
+    const awHasEdits = (this._editor?.activeWorkflow as any)?.activeWorkflow?.hasPendingEdits;
+    return vmHasEdits || awHasEdits;
   }
 
   /**

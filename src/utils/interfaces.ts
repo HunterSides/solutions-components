@@ -480,6 +480,12 @@ export interface IMediaCardValues {
   url: string;
 }
 
+export interface IBeforeMapChange {
+  currentId: string;
+  mapInfo: IMapInfo;
+  ref: HTMLMapPickerElement;
+}
+
 export interface IMapInfo {
   id: string;
   name: string;
