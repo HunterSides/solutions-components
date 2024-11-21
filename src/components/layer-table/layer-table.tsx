@@ -646,6 +646,14 @@ export class LayerTable {
   //--------------------------------------------------------------------------
 
   /**
+   * Closes the filter
+   */
+  @Method()
+  async closeFilter(): Promise<void> {
+    await this._closeFilter();
+  }
+
+  /**
    * Reset the filter
    */
   @Method()
@@ -667,8 +675,8 @@ export class LayerTable {
    * Closes the filter
    */
   @Method()
-  async closeFilter(): Promise<void> {
-    await this._closeFilter();
+  async validateActiveEdits(): Promise<boolean> {
+    return this._validateActiveEdits([], this.selectedIds);
   }
 
   /**
@@ -818,7 +826,10 @@ export class LayerTable {
   async noLayersFound(): Promise<void> {
     this._layer = undefined;
     this._allIds = [];
-    await this._clearSelection();
+    const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+    if (editsDiscarded) {
+      this._clearSelection();
+    }
   }
 
   /**
@@ -826,7 +837,10 @@ export class LayerTable {
    */
   @Listen("clearSelection", { target: "window" })
   async clearSelection(): Promise<void> {
-    await this._clearSelection();
+    const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+    if (editsDiscarded) {
+     this._clearSelection();
+    }
   }
 
   //--------------------------------------------------------------------------
@@ -982,8 +996,13 @@ export class LayerTable {
       selectedIds = this._tempSelectedIds;
       showSelected = true;
     } else {
-      await this._clearSelection();
-      this._tempSelectedIds = [];
+      const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+      if (editsDiscarded) {
+       this._clearSelection();
+       this._tempSelectedIds = [];
+      } else {
+        return;
+      }
     }
     //always clear previous search definition
     if (this._searchExpression) {
@@ -1334,7 +1353,13 @@ export class LayerTable {
           icon: "erase",
           indicator: false,
           label: this._translations.clearSelection,
-          func: async () => await this._clearSelection(),
+          func: async () => {
+            const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+            if (editsDiscarded) {
+               this._clearSelection()
+            }
+            return Promise.resolve();
+          },
           disabled: !featuresSelected,
           isOverflow: false
         }, {
@@ -1902,9 +1927,10 @@ export class LayerTable {
       });
 
       await this._table.when(() => {
-        this._table.highlightIds.on("change", (evt) => {
+        const changeHandle = this._table.highlightIds.on("change", (evt) => {
           void this._handleOnChange(evt);
         });
+        this._table.viewModel.addHandles(changeHandle);
 
         //Add handle to watch size of the table and update the state to reflect the total count
         const handle = this.reactiveUtils.watch(
@@ -1936,7 +1962,7 @@ export class LayerTable {
           const reAdd = this.selectedIds.length > 1 && evt.removed.length === 1;
           const newIds = reAdd ? evt.removed : ids.filter(id => this.selectedIds.indexOf(id) < 0);
           this._tempSelectedIds = newIds.length ? [...newIds] : [...this.selectedIds];
-          await this._clearSelection();
+          this._clearSelection();
           this.selectedIds = [...newIds];
           if (newIds.length > 0) {
             this._table.highlightIds.add(newIds[0]);
@@ -2088,7 +2114,7 @@ export class LayerTable {
    */
   protected async _resetTable(): Promise<void> {
     this._loaded = false;
-    await this._clearSelection();
+    this._clearSelection();
     this._allIds = await queryAllIds(this._layer);
 
     if (!this._table) {
@@ -2440,7 +2466,10 @@ export class LayerTable {
         this._table.filterBySelection();
       }
     } else {
-      await this._clearSelection();
+      const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+      if (editsDiscarded) {
+       this._clearSelection();
+      }
     }
   }
 
@@ -2451,8 +2480,8 @@ export class LayerTable {
   protected async _selectAll(): Promise<void> {
     const ids = this._allIds;
     const addedIds = ids.filter(id => this.selectedIds.indexOf(id) < 0);
-    const v = await this._validateActiveEdits(addedIds, this.selectedIds);
-    if (v) {
+    const editsDiscarded = await this._validateActiveEdits(addedIds, this.selectedIds);
+    if (editsDiscarded) {
       this._table.highlightIds.removeAll();
       this._skipOnChange = true;
       this._table.highlightIds.addMany(ids);
@@ -2482,14 +2511,11 @@ export class LayerTable {
    * Clears the selected indexes
    * @protected
    */
-  protected async _clearSelection(): Promise<void> {
-    const v = await this._validateActiveEdits([], this.selectedIds);
-    if (v) {
-      this.selectedIds = [];
-      this._table?.highlightIds.removeAll();
-      (this._table as any)?.rowHighlightIds.removeAll();
-      this._finishOnChange();
-    }
+  protected _clearSelection(): void {
+    this.selectedIds = [];
+    this._table?.highlightIds.removeAll();
+    (this._table as any)?.rowHighlightIds.removeAll();
+    this._finishOnChange();
   }
 
   /**
@@ -2527,8 +2553,8 @@ export class LayerTable {
       }
       return prev;
     }, []).sort((a, b) => a - b);
-    const v = await this._validateActiveEdits(ids, currentIndexes);
-    if (v) {
+    const editsDiscarded = await this._validateActiveEdits(ids, currentIndexes);
+    if (editsDiscarded) {
       this._table.highlightIds.removeAll();
       this._skipOnChange = true;
       this._table.highlightIds.addMany(ids);
@@ -2641,7 +2667,7 @@ export class LayerTable {
   }
 
   /**
-   * Get any columnt templates for the current map
+   * Get any column templates for the current map
    *
    * @param id item ID of the current map
    *

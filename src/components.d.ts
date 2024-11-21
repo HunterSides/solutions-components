@@ -962,6 +962,10 @@ export namespace Components {
          */
         "showNewestFirst": boolean;
         /**
+          * Closes the filter
+         */
+        "validateActiveEdits": () => Promise<boolean>;
+        /**
           * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
          */
         "zoomAndScrollToSelected": boolean;

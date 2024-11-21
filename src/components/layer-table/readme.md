@@ -90,6 +90,16 @@ Type: `Promise<void>`
 
 
 
+### `validateActiveEdits() => Promise<boolean>`
+
+Closes the filter
+
+#### Returns
+
+Type: `Promise<boolean>`
+
+
+
 
 ## Dependencies
 
