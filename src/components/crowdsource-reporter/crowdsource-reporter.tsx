@@ -567,11 +567,19 @@ export class CrowdsourceReporter {
    * Called each time the layerExpressions prop is changed
   */
   @Watch('layerExpressions')
-    async layerExpressionsWatchHandler(): Promise<void> {
-      this.resetFilterList();
-      await this.handleSelectedLayersFilter();
-      await this._featureList?.refresh();
-    }
+  async layerExpressionsWatchHandler(): Promise<void> {
+    this.resetFilterList();
+    await this.handleSelectedLayersFilter();
+    await this._featureList?.refresh();
+  }
+
+  /**
+  * Called each time the showFeatureSymbol prop is changed
+  */
+  @Watch('showFeatureSymbol')
+  async showFeatureSymbolWatchHandler(): Promise<void> {
+    await this._featureList?.refresh();
+  }
   
   //--------------------------------------------------------------------------
   //
