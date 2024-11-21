@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.10.48] - November 15th 2024
+Watch for changes to showFeatureSymbol prop.
+
 ## [0.10.47] - November 15th 2024
 Watch for changes to layerExpressions prop.
 Handle translation updates to layerExpressions
@@ -911,4 +914,5 @@ Recover from test releases
 [0.10.45]: https://github.com/Esri/solution.js/compare/v0.10.44...v0.10.45 "v0.10.45"
 [0.10.46]: https://github.com/Esri/solution.js/compare/v0.10.45...v0.10.46 "v0.10.46"
 [0.10.47]: https://github.com/Esri/solution.js/compare/v0.10.46...v0.10.47 "v0.10.47"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.47...HEAD "Unreleased Changes"
+[0.10.48]: https://github.com/Esri/solution.js/compare/v0.10.47...v0.10.48 "v0.10.48"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.48...HEAD "Unreleased Changes"
