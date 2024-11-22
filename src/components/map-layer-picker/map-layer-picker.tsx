@@ -19,7 +19,7 @@ import MapLayerPicker_T9n from "../../assets/t9n/map-layer-picker/resources.json
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { getLayerOrTable, getMapLayerHash, getMapTableHash } from "../../utils/mapViewUtils";
 import state from "../../utils/publicNotificationStore";
-import { ILayerAndTableIds, ILayerHashInfo, IMapItemHash } from "../../utils/interfaces";
+import { IBeforeLayerSelectionChange, ILayerAndTableIds, ILayerHashInfo, IMapItemHash } from "../../utils/interfaces";
 
 @Component({
   tag: "map-layer-picker",
@@ -189,6 +189,11 @@ export class MapLayerPicker {
   protected _layerNameHash: IMapItemHash;
 
   /**
+   * boolean: when true we will not test for any active edits on layer selection change
+   */
+  protected _skipEditCheck = false;
+
+  /**
    * IMapItemHash: id/name lookup
    */
   protected _tableNameHash: IMapItemHash;
@@ -232,6 +237,32 @@ export class MapLayerPicker {
   //--------------------------------------------------------------------------
 
   /**
+   * Set the layer by id
+   */
+  @Method()
+  async setLayerById(
+    id: string,
+    skipEditCheck = false
+  ): Promise<void> {
+    this._skipEditCheck = skipEditCheck;
+    this._setSelectedLayer(id);
+    this._skipEditCheck = false;
+  }
+
+  /**
+   * Set the layers by ids
+   */
+  @Method()
+  async setLayerByIds(
+    ids: string[],
+    skipEditCheck = false
+  ): Promise<void> {
+    this._skipEditCheck = skipEditCheck;
+    this._layerSelectionChange(ids);
+    this._skipEditCheck = false;
+  }
+
+  /**
    * updates the layers
    */
   @Method()
@@ -244,6 +275,15 @@ export class MapLayerPicker {
   //  Events (public)
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Emitted before a new map is loaded
+   */
+  @Event({
+    composed: true,
+    cancelable: true,
+    bubbles: true
+  }) beforeLayerSelectionChange: EventEmitter<IBeforeLayerSelectionChange>;
 
   /**
    * Emitted on demand when valid layers are found
@@ -592,6 +632,17 @@ export class MapLayerPicker {
     }
     item = item ? item : this._getLayerFromHash(id);
 
+    if (!this._skipEditCheck) {
+      const evt = this.beforeLayerSelectionChange.emit({
+        currentId: this.selectedIds[0],
+        newId: id,
+        ref: this.el
+      });
+
+      if (evt.defaultPrevented) {
+        return;
+      }
+    }
     this.selectedName = item?.name;
     this.selectedIds = [id];
     this.layerSelectionChange.emit(this.selectedIds);
@@ -692,10 +743,23 @@ export class MapLayerPicker {
    *
    * @returns Promise when the operation has completed
    */
-  _layerSelectionChange(): void {
-    const ids = Array.isArray(this._layerElement.value) ? this._layerElement.value : [this._layerElement.value];
-    if (JSON.stringify(ids) !== JSON.stringify([""])) {
-      this.selectedIds = ids;
+  _layerSelectionChange(
+    ids?: string[]
+  ): void {
+    const _ids = ids ? ids :
+      Array.isArray(this._layerElement.value) ? this._layerElement.value : [this._layerElement.value];
+    if (JSON.stringify(_ids) !== JSON.stringify([""])) {
+      if (!this._skipEditCheck) {
+        const evt = this.beforeLayerSelectionChange.emit({
+          currentIds: this.selectedIds,
+          newIds: _ids,
+          ref: this.el
+        });
+        if (evt.defaultPrevented) {
+          return;
+        }
+      }
+      this.selectedIds = _ids;
       this.layerSelectionChange.emit(this.selectedIds);
     }
   }

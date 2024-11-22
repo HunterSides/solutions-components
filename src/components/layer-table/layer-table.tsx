@@ -778,6 +778,25 @@ export class LayerTable {
   }
 
   /**
+   * Handles before layer selection change
+   *
+   * @param evt CustomEvent the id for the current layer
+   */
+  @Listen("beforeLayerSelectionChange", { target: "window" })
+  async beforeLayerSelectionChange(
+    evt: CustomEvent
+  ): Promise<void> {
+    const hasPendingEdits = this._hasPendingEdits();
+    if (hasPendingEdits) {
+      evt.preventDefault();
+      const mapLayerPicker: HTMLMapLayerPickerElement = evt.detail.ref;
+      const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+      return evt.detail.selectedIds ? await mapLayerPicker.setLayerByIds(editsDiscarded ? evt.detail.newIds: evt.detail.currentIds, true)
+       : await mapLayerPicker.setLayerById(editsDiscarded ? evt.detail.newId: evt.detail.currentId, true);
+    }
+  }
+
+  /**
    * Handles layer selection change to show new table
    *
    * @param evt CustomEvent the id for the current layer
@@ -2679,19 +2698,16 @@ export class LayerTable {
   protected async _layerSelectionChanged(
     evt: CustomEvent
   ): Promise<void> {
-    const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
-    if (editsDiscarded) {
-      const id: string = evt.detail[0];
-      if (id !== this._layer?.id || this._featuresEmpty()) {
-        this._fetchingData = true;
-        const layer = await getLayerOrTable(this.mapView, id);
-        layer && await layer.when(() => {
-          this._layer = layer;
-          this._getFullTextSearchInfo();
-        });
-      }
-      this._fetchingData = false;
+    const id: string = evt.detail[0];
+    if (id !== this._layer?.id || this._featuresEmpty()) {
+      this._fetchingData = true;
+      const layer = await getLayerOrTable(this.mapView, id);
+      layer && await layer.when(() => {
+        this._layer = layer;
+        this._getFullTextSearchInfo();
+      });
     }
+    this._fetchingData = false;
   }
 
   /**

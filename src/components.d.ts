@@ -5,11 +5,11 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
+import { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeLayerSelectionChange, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
 import { IReportingOptions as IReportingOptions1 } from "./components";
 import { ILayerItemsHash } from "./components/layer-list/layer-list";
 import { UserSession } from "@esri/solution-common";
-export { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
+export { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeLayerSelectionChange, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
 export { IReportingOptions as IReportingOptions1 } from "./components";
 export { ILayerItemsHash } from "./components/layer-list/layer-list";
 export { UserSession } from "@esri/solution-common";
@@ -1248,6 +1248,14 @@ export namespace Components {
          */
         "selectedIds": string[];
         /**
+          * Set the layer by id
+         */
+        "setLayerById": (id: string, skipEditCheck?: boolean) => Promise<void>;
+        /**
+          * Set the layers by ids
+         */
+        "setLayerByIds": (ids: string[], skipEditCheck?: boolean) => Promise<void>;
+        /**
           * boolean: when true a map with a single layer will show a label rather than a dropdown Used in conjunction with _hasMultipleLayers
          */
         "showSingleLayerAsLabel": boolean;
@@ -2434,6 +2442,7 @@ declare global {
         new (): HTMLMapFullscreenElement;
     };
     interface HTMLMapLayerPickerElementEventMap {
+        "beforeLayerSelectionChange": IBeforeLayerSelectionChange;
         "idsFound": ILayerAndTableIds;
         "noLayersFound": void;
         "layerSelectionChange": string[];
@@ -4047,6 +4056,10 @@ declare namespace LocalJSX {
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView"?: __esri.MapView;
+        /**
+          * Emitted before a new map is loaded
+         */
+        "onBeforeLayerSelectionChange"?: (event: MapLayerPickerCustomEvent<IBeforeLayerSelectionChange>) => void;
         /**
           * Emitted on demand when valid layers are found
          */
