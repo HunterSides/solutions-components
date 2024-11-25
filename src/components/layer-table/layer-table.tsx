@@ -1524,7 +1524,7 @@ export class LayerTable {
           return prev;
         }, 0);
 
-        const skipControls = ["solutions-more", "solutions-map-layer-picker-container", "solutions-action-share"];
+        const skipControls = ["solutions-more", "solutions-map-layer-picker-container", "map-picker", "solutions-action-share"];
         if (controlsWidth > toolbarWidth) {
           if (this._toolbarSizeInfos.length > 0) {
             const controlsThatFit = [...this._toolbarSizeInfos].reverse().reduce((prev, cur) => {
