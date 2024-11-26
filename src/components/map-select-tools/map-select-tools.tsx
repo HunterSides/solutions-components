@@ -866,12 +866,12 @@ export class MapSelectTools {
       const oid = resultFeature?.getObjectId();
 
       let resultLayerSourceUrl;
-      if (resultLayer.sourceJSON?.isView) {
+      if (resultLayer?.sourceJSON?.isView) {
         resultLayerSourceUrl = await this._getViewSourceUrl(resultLayer.url);
       }
 
       let selectLayerSourceUrl;
-      if (selectLayer.sourceJSON?.isView) {
+      if (selectLayer?.sourceJSON?.isView) {
         selectLayerSourceUrl = await this._getViewSourceUrl(selectLayer.url);
       }
 
