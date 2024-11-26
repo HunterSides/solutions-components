@@ -1,6 +1,6 @@
 {
   "name": "@esri/solutions-components",
-  "version": "0.10.48",
+  "version": "0.10.49",
   "description": "Web Components for Esri's Solutions Applications",
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",
@@ -40,7 +40,7 @@
     "@esri/calcite-components": "^2.13.2",
     "@esri/calcite-design-tokens": "^2.2.0",
     "@esri/eslint-plugin-calcite-components": "^1.2.1",
-    "@esri/instant-apps-components": "^1.0.0-beta.300",
+    "@esri/instant-apps-components": "^1.0.0-beta.303",
     "@esri/solution-common": "5.6.7",
     "@esri/telemetry": "8.0.0",
     "@esri/telemetry-amazon": "3.0.1",
@@ -50,7 +50,7 @@
     "@stencil/sass": "^3.0.12",
     "@stencil/store": "^2.0.16",
     "@types/jest": "^29.5.14",
-    "@types/node": "^22.9.0",
+    "@types/node": "^22.10.0",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
     "@typescript-eslint/typescript-estree": "^8.14.0",
@@ -63,7 +63,7 @@
     "eslint-plugin-jest": "^28.9.0",
     "eslint-plugin-prettier": "5.2.1",
     "eslint-plugin-react": "7.37.2",
-    "eslint-plugin-unicorn": "^56.0.0",
+    "eslint-plugin-unicorn": "^56.0.1",
     "esri-loader": "^3.7.0",
     "form-request-submit-polyfill": "^2.0.0",
     "gh-release": "^7.0.2",
@@ -83,7 +83,7 @@
     "workbox-build": "^7.1.1"
   },
   "dependencies": {
-    "@arcgis/core": "^4.31.2",
+    "@arcgis/core": "^4.31.6",
     "@esri/arcgis-html-sanitizer": "^4.0.3",
     "@esri/arcgis-rest-auth": "^3.7.0",
     "@esri/arcgis-rest-feature-layer": "^3.7.0",
