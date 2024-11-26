@@ -236,6 +236,11 @@ export class LayerTable {
    */
   @State() _size: number = 0;
 
+  /**
+   * boolean: When true a loading indicator will be shown in place of the layer table
+   */
+  @State() _queryingData = false;
+
   //--------------------------------------------------------------------------
   //
   //  Properties (protected)
@@ -825,6 +830,7 @@ export class LayerTable {
   render() {
     const tableNodeClass = this._fetchingData ? "display-none" : "";
     const loadingClass = this._fetchingData ? "" : "display-none";
+    const scrimClass = this._queryingData ? "" : "display-none";
     const total = this._size.toString();
     const selected = this.selectedIds.length.toString();
     const tableHeightClass = this.isMobile ? "height-full" : "height-full-adjusted";
@@ -832,46 +838,49 @@ export class LayerTable {
     this._validateActiveActions();
     return (
       <Host>
-        <calcite-shell>
-          {this._getTableControlRow("header")}
-          <div class={`width-full ${tableHeightClass}`}>
-            <calcite-panel class="height-full width-full">
-              {showSearch &&
-                <div class={"search-container"}>
-                  <calcite-input
-                    class={"search"}
-                    clearable
-                    icon="search"
-                    onCalciteInputChange={(evt) => void this._searchTextChanged(evt)}
-                    placeholder={this._searchPlaceHolder}
-                    title={this._searchPlaceHolder}
-                    type="search" />
-                </div>}
+        <div>
+          <calcite-scrim class={scrimClass} loading={this._queryingData} />
+          <calcite-shell>
+            {this._getTableControlRow("header")}
+            <div class={`width-full ${tableHeightClass}`}>
+              <calcite-panel class="height-full width-full">
+                {showSearch &&
+                  <div class={"search-container"}>
+                    <calcite-input
+                      class={"search"}
+                      clearable
+                      icon="search"
+                      onCalciteInputChange={(evt) => void this._searchTextChanged(evt)}
+                      placeholder={this._searchPlaceHolder}
+                      title={this._searchPlaceHolder}
+                      type="search" />
+                  </div>}
 
-              <calcite-loader
-                class={loadingClass}
-                label={this._translations.fetchingData}
-                scale="l"
-              />
-              <div
-                class={tableNodeClass}
-                ref={this.onTableNodeCreate}
-              />
-            </calcite-panel>
-          </div>
-          {
-            !this.isMobile ? (
-              <div class="bottom-left text-color height-19">
-                {
-                  this._translations.recordsSelected
-                    .replace("{{total}}", total)
-                    .replace("{{selected}}", selected)
-                }
-              </div>
-            ) : undefined
-          }
-        </calcite-shell>
-        {this.createFilterModal && this._filterModal()}
+                <calcite-loader
+                  class={loadingClass}
+                  label={this._translations.fetchingData}
+                  scale="l"
+                />
+                <div
+                  class={tableNodeClass}
+                  ref={this.onTableNodeCreate}
+                />
+              </calcite-panel>
+            </div>
+            {
+              !this.isMobile ? (
+                <div class="bottom-left text-color height-19">
+                  {
+                    this._translations.recordsSelected
+                      .replace("{{total}}", total)
+                      .replace("{{selected}}", selected)
+                  }
+                </div>
+              ) : undefined
+            }
+          </calcite-shell>
+          {this.createFilterModal && this._filterModal()}
+        </div>
       </Host>
     );
   }
@@ -1069,10 +1078,9 @@ export class LayerTable {
     slot?: string
   ): VNode {
     const id = "more-table-options";
-    const toolbarClass = this._canShowFullTextSearch() ? "border-bottom" : "";
     return (
       <div
-        class={`display-flex height-51-px ${toolbarClass}`}
+        class={`display-flex height-51-px border-bottom`}
         ref={(el) => this._toolbar = el}
         slot={slot}
       >
@@ -1669,7 +1677,7 @@ export class LayerTable {
   protected _showDelete(): void {
     this.showDelete.emit({
       ids: this._getIds()
-    })
+    });
   }
 
   /**
@@ -1796,7 +1804,6 @@ export class LayerTable {
         {(
           <calcite-action
             appearance="solid"
-            compact={true}
             disabled={_disabled}
             id={icon}
             onClick={func}
@@ -1859,7 +1866,8 @@ export class LayerTable {
           visibleElements: {
             columnDescriptions: false,
             header: false,
-            menu: false
+            menu: false,
+            progress: false
           },
           tableTemplate: {
             columnTemplates
@@ -1922,7 +1930,17 @@ export class LayerTable {
             return prev;
           }, []);
 
+          // when dealing with a feature layer with many features shift-select can take a very long time.
+          // don't allow the user to make additional interactions with the table if it takes more than 500 miliseconds
+          let queryComplete = false;
+          setTimeout(() => {
+            if (!queryComplete) {
+              this._queryingData = true;
+            }
+          }, 500);
           const oids = await queryAllOidsWithQueryFeatures(0, this._layer, [], orderBy);
+          queryComplete = true;
+          this._queryingData = false;
 
           let isBetween = false;
           const _start = this._table.viewModel.getObjectIdIndex(this._previousCurrentId);
@@ -2017,7 +2035,6 @@ export class LayerTable {
     // When this issue occurs we will wait for 1 second and attempt to finish the loading process
     setTimeout(() => {
       if (!this._loaded) {
-        console.log(`table.state: ${this._table.state}`)
         void this.finishLoading();
       }
     }, 1000);
@@ -2036,7 +2053,7 @@ export class LayerTable {
     try {
       this._loaded = true;
       this._table.highlightIds.removeAll();
-      this._table.clearSelectionFilter();
+      (this._table as any).objectIds.removeAll();
       this._resetColumnTemplates();
       this._showOnlySelected = false;
       await this._handleDefaults();
@@ -2252,37 +2269,31 @@ export class LayerTable {
    * @protected
    */
   protected _filterModal(): VNode {
+    alert("_filterModal how does this one get hit??")
     return (
-      <calcite-modal
-        aria-labelledby="modal-title"
-        class="modal"
+      <calcite-dialog
+        class="filter-content-space"
+        heading={this._translations?.filter?.replace("{{title}}", this._layer?.title)}
+        id="solutions-filter-dialog"
         kind="brand"
-        onCalciteModalClose={() => void this._closeFilter()}
+        modal={true}
+        onCalciteDialogClose={() => void this._closeFilter()}
         open={this._filterOpen}
         widthScale="s"
       >
-        <div
-          class="display-flex align-center"
-          id="modal-title"
-          slot="header"
-        >
-          {this._translations?.filter?.replace("{{title}}", this._layer?.title)}
-        </div>
-        <div slot="content">
-          <instant-apps-filter-list
-            autoUpdateUrl={false}
-            closeBtn={true}
-            closeBtnOnClick={async () => this._closeFilter()}
-            comboboxOverlayPositioning="fixed"
-            layerExpressions={this._layerExpressions}
-            onFilterListReset={() => void this._handleFilterListReset()}
-            onFilterUpdate={() => void this._handleFilterUpdate(this._filterList.filterCount > 0)}
-            ref={(el) => this._filterList = el}
-            view={this.mapView}
-            zoomBtn={false}
-          />
-        </div>
-      </calcite-modal>
+        <instant-apps-filter-list
+          autoUpdateUrl={false}
+          closeBtn={true}
+          closeBtnOnClick={async () => this._closeFilter()}
+          comboboxOverlayPositioning="fixed"
+          layerExpressions={this._layerExpressions}
+          onFilterListReset={() => void this._handleFilterListReset()}
+          onFilterUpdate={() => void this._handleFilterUpdate(this._filterList.filterCount > 0)}
+          ref={(el) => this._filterList = el}
+          view={this.mapView}
+          zoomBtn={false}
+        />
+      </calcite-dialog>
     );
   }
 
@@ -2383,7 +2394,7 @@ export class LayerTable {
     if (this._showOnlySelected) {
       this._table.filterBySelection();
     } else {
-      this._table.clearSelectionFilter();
+      (this._table as any).objectIds.removeAll();
     }
   }
 

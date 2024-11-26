@@ -75,17 +75,11 @@ graph TD;
   delete-button --> delete-dialog
   calcite-action --> calcite-loader
   calcite-action --> calcite-icon
-  delete-dialog --> calcite-modal
+  delete-dialog --> calcite-dialog
   delete-dialog --> calcite-button
-  calcite-modal --> calcite-scrim
-  calcite-modal --> calcite-icon
+  calcite-dialog --> calcite-scrim
+  calcite-dialog --> calcite-panel
   calcite-scrim --> calcite-loader
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
-  calcite-notice --> calcite-icon
-  calcite-alert --> calcite-icon
-  calcite-alert --> calcite-chip
-  calcite-chip --> calcite-icon
   calcite-panel --> calcite-action
   calcite-panel --> calcite-action-menu
   calcite-panel --> calcite-scrim
@@ -93,6 +87,12 @@ graph TD;
   calcite-action-menu --> calcite-popover
   calcite-popover --> calcite-action
   calcite-popover --> calcite-icon
+  edit-card --> calcite-notice
+  edit-card --> calcite-loader
+  calcite-notice --> calcite-icon
+  calcite-alert --> calcite-icon
+  calcite-alert --> calcite-chip
+  calcite-chip --> calcite-icon
   calcite-flow-item --> calcite-action
   calcite-flow-item --> calcite-panel
   create-feature --> calcite-notice

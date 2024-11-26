@@ -1,5 +1,4 @@
 src\assets\t9n\add-record-modal
-src\assets\t9n\arcgis-login
 src\assets\t9n\buffer-tools
 src\assets\t9n\card-manager
 src\assets\t9n\comment-card

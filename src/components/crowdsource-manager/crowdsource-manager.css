@@ -227,3 +227,7 @@
 .z-index-1 {
   z-index: 1 !important;
 }
+
+.filter-content-space {
+  --calcite-dialog-content-space: 0px;
+}

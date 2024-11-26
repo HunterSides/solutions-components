@@ -358,7 +358,6 @@ export class EditCard {
         } as __esri.LayerInfo
       });
       this._editor = new this.Editor({
-        allowedWorkflows: "update",
         view: this.mapView,
         layerInfos,
         visibleElements: {

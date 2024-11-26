@@ -1175,43 +1175,36 @@ export class CrowdsourceManager {
    */
   protected _filterModal(): VNode {
     return (
-      <calcite-modal
-        aria-labelledby="modal-title"
-        class="modal"
+      <calcite-dialog
+        class="filter-content-space"
+        heading={this._translations?.filter?.replace("{{title}}", this._layer?.title)}
+        id="solutions-filter-dialog"
         kind="brand"
-        onCalciteModalClose={() => void this._closeFilter()}
+        modal={true}
+        onCalciteDialogClose={() => void this._closeFilter()}
         open={this._filterOpen}
         widthScale="s"
       >
-        <div
-          class="display-flex align-center"
-          id="modal-title"
-          slot="header"
-        >
-          {this._translations?.filter?.replace("{{title}}", this._layer?.title)}
-        </div>
-        <div slot="content">
-          <instant-apps-filter-list
-            autoUpdateUrl={false}
-            closeBtn={true}
-            closeBtnOnClick={async () => this._closeFilter()}
-            comboboxOverlayPositioning="fixed"
-            layerExpressions={this._layerExpressions}
-            onFilterListReset={() => {
-              this._handleFilterListReset();
-              void this._mapCard.resetFilter();
-            }}
-            onFilterUpdate={async () => {
-              const active = this._filterList.filterCount > 0;
-              await this._layerTable?.filterUpdate(active);
-              await this._mapCard.updateFilterState(active);
-            }}
-            ref={(el) => this._filterList = el}
-            view={this._mapView}
-            zoomBtn={false}
-          />
-        </div>
-      </calcite-modal>
+        <instant-apps-filter-list
+          autoUpdateUrl={false}
+          closeBtn={true}
+          closeBtnOnClick={async () => this._closeFilter()}
+          comboboxOverlayPositioning="fixed"
+          layerExpressions={this._layerExpressions}
+          onFilterListReset={() => {
+            this._handleFilterListReset();
+            void this._mapCard.resetFilter();
+          }}
+          onFilterUpdate={async () => {
+            const active = this._filterList.filterCount > 0;
+            await this._layerTable?.filterUpdate(active);
+            await this._mapCard.updateFilterState(active);
+          }}
+          ref={(el) => this._filterList = el}
+          view={this._mapView}
+          zoomBtn={false}
+        />
+      </calcite-dialog>
     );
   }
 
