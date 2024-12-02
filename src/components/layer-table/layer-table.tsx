@@ -862,10 +862,7 @@ export class LayerTable {
   async noLayersFound(): Promise<void> {
     this._layer = undefined;
     this._allIds = [];
-    const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
-    if (editsDiscarded) {
-      this._clearSelection();
-    }
+    this._clearSelection();
   }
 
   /**
@@ -1389,13 +1386,7 @@ export class LayerTable {
           icon: "erase",
           indicator: false,
           label: this._translations.clearSelection,
-          func: async () => {
-            const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
-            if (editsDiscarded) {
-               this._clearSelection()
-            }
-            return Promise.resolve();
-          },
+          func: () => void this.clearSelection(),
           disabled: !featuresSelected,
           isOverflow: false
         }, {
@@ -2510,10 +2501,7 @@ export class LayerTable {
         this._table.filterBySelection();
       }
     } else {
-      const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
-      if (editsDiscarded) {
-       this._clearSelection();
-      }
+      await this.clearSelection();
     }
   }
 
