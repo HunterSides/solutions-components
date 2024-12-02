@@ -2657,9 +2657,12 @@ export class LayerTable {
    * @protected
    */
   protected async _refresh(): Promise<void> {
-    await this._table.refresh();
-    this._allIds = await queryAllIds(this._layer);
-    this.featureSelectionChange.emit(this.selectedIds);
+    const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+    if (editsDiscarded) {
+      await this._table.refresh();
+      this._allIds = await queryAllIds(this._layer);
+      this.featureSelectionChange.emit(this.selectedIds);
+    }
   }
 
   /**
