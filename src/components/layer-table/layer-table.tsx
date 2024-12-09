@@ -672,7 +672,7 @@ export class LayerTable {
   }
 
   /**
-   * Closes the filter
+   * Validate if the editor has any pending edits
    */
   @Method()
   async validateActiveEdits(): Promise<boolean> {
@@ -2066,7 +2066,7 @@ export class LayerTable {
   }
 
   /**
-   * Validate is the editor has any pending edits
+   * Validate if the editor has any pending edits
    *
    * @param added ids added as a result of selection change
    * @param removed ids removed as a result of selection change

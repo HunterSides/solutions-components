@@ -92,7 +92,7 @@ Type: `Promise<void>`
 
 ### `validateActiveEdits() => Promise<boolean>`
 
-Closes the filter
+Validate if the editor has any pending edits
 
 #### Returns
 

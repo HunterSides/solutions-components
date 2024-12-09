@@ -962,7 +962,7 @@ export namespace Components {
          */
         "showNewestFirst": boolean;
         /**
-          * Closes the filter
+          * Validate if the editor has any pending edits
          */
         "validateActiveEdits": () => Promise<boolean>;
         /**
