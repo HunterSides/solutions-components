@@ -15,7 +15,7 @@
  */
 
 import { Component, Element, Event, EventEmitter, Host, h, Method, Prop, State, VNode, Watch } from '@stencil/core';
-import { IMapInfo } from "../../utils/interfaces";
+import { IBeforeMapChange, IMapInfo } from "../../utils/interfaces";
 import MapPicker_T9n from "../../assets/t9n/map-picker/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
 
@@ -92,6 +92,11 @@ export class MapPicker {
    */
   protected _loadedId = "";
 
+  /**
+   * boolean: when true we will not test for any active edits onBeforeMapChange
+   */
+  protected _skipEditCheck = false;
+
   //--------------------------------------------------------------------------
   //
   //  Watch handlers
@@ -137,12 +142,15 @@ export class MapPicker {
 
   @Method()
   async setMapByID(
-    id: string
+    id: string,
+    skipEditCheck = false
   ): Promise<void> {
+    this._skipEditCheck = skipEditCheck;
     const mapInfos = this.mapInfos?.filter(i => i.id === id);
     if (id && mapInfos?.length > 0) {
-      this._webMapSelected(mapInfos[0])
+      this._webMapSelected(mapInfos[0]);
     }
+    this._skipEditCheck = false;
   }
 
   /**
@@ -160,7 +168,7 @@ export class MapPicker {
    */
   @Method()
   async toggle(mapListExpanded: boolean): Promise<void> {
-    this._mapListExpanded = mapListExpanded
+    this._mapListExpanded = mapListExpanded;
   }
 
   //--------------------------------------------------------------------------
@@ -168,6 +176,15 @@ export class MapPicker {
   //  Events (public)
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Emitted before a new map is loaded
+   */
+  @Event({
+    composed: true,
+    cancelable: true,
+    bubbles: true
+  }) beforeMapInfoChange: EventEmitter<IBeforeMapChange>;
 
   /**
    * Emitted when a new map is loaded
@@ -322,8 +339,21 @@ export class MapPicker {
   protected _webMapSelected(
     webMapInfo: IMapInfo
   ): void {
+    const currentId = this._loadedId;
+    this._loadedId = webMapInfo.id;
+    if (this._skipEditCheck) {
+      this._webMapInfo = webMapInfo;
+    } else {
+      const evt = this.beforeMapInfoChange.emit({
+        currentId,
+        mapInfo: webMapInfo,
+        ref: this.el
+      });
+      if (!evt.defaultPrevented) {
+        this._webMapInfo = webMapInfo;
+      }
+    }
     this._mapListExpanded = false;
-    this._webMapInfo = webMapInfo;
   }
 
   /**

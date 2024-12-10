@@ -90,6 +90,16 @@ Type: `Promise<void>`
 
 
 
+### `validateActiveEdits() => Promise<boolean>`
+
+Validate if the editor has any pending edits
+
+#### Returns
+
+Type: `Promise<boolean>`
+
+
+
 
 ## Dependencies
 

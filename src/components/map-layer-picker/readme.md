@@ -30,14 +30,49 @@
 
 ## Events
 
-| Event                  | Description                                      | Type                             |
-| ---------------------- | ------------------------------------------------ | -------------------------------- |
-| `idsFound`             | Emitted on demand when valid layers are found    | `CustomEvent<ILayerAndTableIds>` |
-| `layerSelectionChange` | Emitted on demand when a layer is selected       | `CustomEvent<string[]>`          |
-| `noLayersFound`        | Emitted on demand when no valid layers are found | `CustomEvent<void>`              |
+| Event                        | Description                                      | Type                                       |
+| ---------------------------- | ------------------------------------------------ | ------------------------------------------ |
+| `beforeLayerSelectionChange` | Emitted before a new map is loaded               | `CustomEvent<IBeforeLayerSelectionChange>` |
+| `idsFound`                   | Emitted on demand when valid layers are found    | `CustomEvent<ILayerAndTableIds>`           |
+| `layerSelectionChange`       | Emitted on demand when a layer is selected       | `CustomEvent<string[]>`                    |
+| `noLayersFound`              | Emitted on demand when no valid layers are found | `CustomEvent<void>`                        |
 
 
 ## Methods
+
+### `setLayerById(id: string, skipEditCheck?: boolean) => Promise<void>`
+
+Set the layer by id
+
+#### Parameters
+
+| Name            | Type      | Description |
+| --------------- | --------- | ----------- |
+| `id`            | `string`  |             |
+| `skipEditCheck` | `boolean` |             |
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setLayerByIds(ids: string[], skipEditCheck?: boolean) => Promise<void>`
+
+Set the layers by ids
+
+#### Parameters
+
+| Name            | Type       | Description |
+| --------------- | ---------- | ----------- |
+| `ids`           | `string[]` |             |
+| `skipEditCheck` | `boolean`  |             |
+
+#### Returns
+
+Type: `Promise<void>`
+
+
 
 ### `updateLayer() => Promise<void>`
 

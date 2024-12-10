@@ -5,11 +5,11 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
+import { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeLayerSelectionChange, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
 import { IReportingOptions as IReportingOptions1 } from "./components";
 import { ILayerItemsHash } from "./components/layer-list/layer-list";
 import { UserSession } from "@esri/solution-common";
-export { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
+export { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeLayerSelectionChange, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
 export { IReportingOptions as IReportingOptions1 } from "./components";
 export { ILayerItemsHash } from "./components/layer-list/layer-list";
 export { UserSession } from "@esri/solution-common";
@@ -962,6 +962,10 @@ export namespace Components {
          */
         "showNewestFirst": boolean;
         /**
+          * Validate if the editor has any pending edits
+         */
+        "validateActiveEdits": () => Promise<boolean>;
+        /**
           * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
          */
         "zoomAndScrollToSelected": boolean;
@@ -1244,6 +1248,14 @@ export namespace Components {
          */
         "selectedIds": string[];
         /**
+          * Set the layer by id
+         */
+        "setLayerById": (id: string, skipEditCheck?: boolean) => Promise<void>;
+        /**
+          * Set the layers by ids
+         */
+        "setLayerByIds": (ids: string[], skipEditCheck?: boolean) => Promise<void>;
+        /**
           * boolean: when true a map with a single layer will show a label rather than a dropdown Used in conjunction with _hasMultipleLayers
          */
         "showSingleLayerAsLabel": boolean;
@@ -1291,7 +1303,7 @@ export namespace Components {
           * IMapInfo[]: array of map infos (name and id)
          */
         "mapInfos": IMapInfo[];
-        "setMapByID": (id: string) => Promise<void>;
+        "setMapByID": (id: string, skipEditCheck?: boolean) => Promise<void>;
         /**
           * Expands the list
          */
@@ -1679,8 +1691,6 @@ export namespace Components {
           * esri/symbols/SimpleFillSymbol | JSON representation: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleFillSymbol.html
          */
         "sketchPolygonSymbol": __esri.SimpleFillSymbol;
-    }
-    interface ShareItem {
     }
     interface SolutionConfiguration {
         /**
@@ -2236,6 +2246,7 @@ declare global {
     };
     interface HTMLEditCardElementEventMap {
         "closeEdit": void;
+        "editorInitialized": __esri.Editor;
         "editsComplete": void;
         "refreshGraphics": __esri.Graphic[];
     }
@@ -2429,6 +2440,7 @@ declare global {
         new (): HTMLMapFullscreenElement;
     };
     interface HTMLMapLayerPickerElementEventMap {
+        "beforeLayerSelectionChange": IBeforeLayerSelectionChange;
         "idsFound": ILayerAndTableIds;
         "noLayersFound": void;
         "layerSelectionChange": string[];
@@ -2454,6 +2466,7 @@ declare global {
         new (): HTMLMapLegendElement;
     };
     interface HTMLMapPickerElementEventMap {
+        "beforeMapInfoChange": IBeforeMapChange;
         "mapInfoChange": IMapInfo;
     }
     interface HTMLMapPickerElement extends Components.MapPicker, HTMLStencilElement {
@@ -2545,12 +2558,6 @@ declare global {
     var HTMLRefineSelectionElement: {
         prototype: HTMLRefineSelectionElement;
         new (): HTMLRefineSelectionElement;
-    };
-    interface HTMLShareItemElement extends Components.ShareItem, HTMLStencilElement {
-    }
-    var HTMLShareItemElement: {
-        prototype: HTMLShareItemElement;
-        new (): HTMLShareItemElement;
     };
     interface HTMLSolutionConfigurationElement extends Components.SolutionConfiguration, HTMLStencilElement {
     }
@@ -2737,7 +2744,6 @@ declare global {
         "pdf-download": HTMLPdfDownloadElement;
         "public-notification": HTMLPublicNotificationElement;
         "refine-selection": HTMLRefineSelectionElement;
-        "share-item": HTMLShareItemElement;
         "solution-configuration": HTMLSolutionConfigurationElement;
         "solution-contents": HTMLSolutionContentsElement;
         "solution-item": HTMLSolutionItemElement;
@@ -3404,6 +3410,10 @@ declare namespace LocalJSX {
          */
         "onCloseEdit"?: (event: EditCardCustomEvent<void>) => void;
         /**
+          * Emit the Editor when it is initialized
+         */
+        "onEditorInitialized"?: (event: EditCardCustomEvent<__esri.Editor>) => void;
+        /**
           * Emitted on demand when edits are completed on current edit layer
          */
         "onEditsComplete"?: (event: EditCardCustomEvent<void>) => void;
@@ -4038,6 +4048,10 @@ declare namespace LocalJSX {
          */
         "mapView"?: __esri.MapView;
         /**
+          * Emitted before a new map is loaded
+         */
+        "onBeforeLayerSelectionChange"?: (event: MapLayerPickerCustomEvent<IBeforeLayerSelectionChange>) => void;
+        /**
           * Emitted on demand when valid layers are found
          */
         "onIdsFound"?: (event: MapLayerPickerCustomEvent<ILayerAndTableIds>) => void;
@@ -4105,6 +4119,10 @@ declare namespace LocalJSX {
           * IMapInfo[]: array of map infos (name and id)
          */
         "mapInfos"?: IMapInfo[];
+        /**
+          * Emitted before a new map is loaded
+         */
+        "onBeforeMapInfoChange"?: (event: MapPickerCustomEvent<IBeforeMapChange>) => void;
         /**
           * Emitted when a new map is loaded
          */
@@ -4480,8 +4498,6 @@ declare namespace LocalJSX {
          */
         "sketchPolygonSymbol"?: __esri.SimpleFillSymbol;
     }
-    interface ShareItem {
-    }
     interface SolutionConfiguration {
         /**
           * Credentials for requests, which can be a serialized UserSession
@@ -4725,7 +4741,6 @@ declare namespace LocalJSX {
         "pdf-download": PdfDownload;
         "public-notification": PublicNotification;
         "refine-selection": RefineSelection;
-        "share-item": ShareItem;
         "solution-configuration": SolutionConfiguration;
         "solution-contents": SolutionContents;
         "solution-item": SolutionItem;
@@ -4778,7 +4793,6 @@ declare module "@stencil/core" {
             "pdf-download": LocalJSX.PdfDownload & JSXBase.HTMLAttributes<HTMLPdfDownloadElement>;
             "public-notification": LocalJSX.PublicNotification & JSXBase.HTMLAttributes<HTMLPublicNotificationElement>;
             "refine-selection": LocalJSX.RefineSelection & JSXBase.HTMLAttributes<HTMLRefineSelectionElement>;
-            "share-item": LocalJSX.ShareItem & JSXBase.HTMLAttributes<HTMLShareItemElement>;
             "solution-configuration": LocalJSX.SolutionConfiguration & JSXBase.HTMLAttributes<HTMLSolutionConfigurationElement>;
             "solution-contents": LocalJSX.SolutionContents & JSXBase.HTMLAttributes<HTMLSolutionContentsElement>;
             "solution-item": LocalJSX.SolutionItem & JSXBase.HTMLAttributes<HTMLSolutionItemElement>;

@@ -308,6 +308,12 @@ export class LayerTable {
   protected _deleteEnabled: boolean;
 
   /**
+   * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
+   * The Editor instance
+   */
+  protected _editor: __esri.Editor;
+
+  /**
    * HTMLInstantAppsFilterListElement: Component from Instant Apps that supports interacting with the current filter config
    */
   protected _filterList: HTMLInstantAppsFilterListElement;
@@ -441,6 +447,11 @@ export class LayerTable {
    * string the current search expression
    */
   protected _searchExpression: string;
+
+  /**
+   * boolean: When true we will not evaluate if the editor has any pending edits
+   */
+  protected _skipEditCheck = false;
 
   /**
    * number[]: selected features from table
@@ -635,6 +646,14 @@ export class LayerTable {
   //--------------------------------------------------------------------------
 
   /**
+   * Closes the filter
+   */
+  @Method()
+  async closeFilter(): Promise<void> {
+    await this._closeFilter();
+  }
+
+  /**
    * Reset the filter
    */
   @Method()
@@ -653,11 +672,11 @@ export class LayerTable {
   }
 
   /**
-   * Closes the filter
+   * Validate if the editor has any pending edits
    */
   @Method()
-  async closeFilter(): Promise<void> {
-    await this._closeFilter();
+  async validateActiveEdits(): Promise<boolean> {
+    return this._validateActiveEdits([], this.selectedIds);
   }
 
   /**
@@ -692,6 +711,37 @@ export class LayerTable {
   @Event() showDelete: EventEmitter<IDeleteIds>;
 
   /**
+   * Listen for changes to map info and load the appropriate map
+   */
+  @Listen("beforeMapInfoChange", { target: "window", capture: true })
+  async beforeMapInfoChange(
+    evt: CustomEvent
+  ): Promise<void> {
+    const mapPicker: HTMLMapPickerElement = evt.detail.ref;
+    const mapInfo: IMapInfo = evt.detail.mapInfo;
+    const hasPendingEdits = this._hasPendingEdits();
+    if (hasPendingEdits) {
+      evt.preventDefault();
+      const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+      await mapPicker.setMapByID(editsDiscarded ? mapInfo.id : evt.detail.currentId, !editsDiscarded);
+    }
+  }
+
+  /**
+   * Get the Editor instance after it's been initialized
+   *
+   * @param evt CustomEvent that contains the editor instance
+   *
+   * @returns a promise when the operation has completed
+   */
+  @Listen("editorInitialized", { target: "window" })
+  async editorInitialized(
+    evt: CustomEvent
+  ): Promise<void> {
+    this._editor = evt.detail;
+  }
+
+  /**
    * Scroll and zoom to the selected feature from the Features widget.
    *
    * @param evt CustomEvent the graphic for the current selection
@@ -724,6 +774,25 @@ export class LayerTable {
       if (layerView) {
         await goToSelection([oid], layerView, this.mapView, true, undefined, this.zoomToScale);
       }
+    }
+  }
+
+  /**
+   * Handles before layer selection change
+   *
+   * @param evt CustomEvent the id for the current layer
+   */
+  @Listen("beforeLayerSelectionChange", { target: "window" })
+  async beforeLayerSelectionChange(
+    evt: CustomEvent
+  ): Promise<void> {
+    const hasPendingEdits = this._hasPendingEdits();
+    if (hasPendingEdits) {
+      evt.preventDefault();
+      const mapLayerPicker: HTMLMapLayerPickerElement = evt.detail.ref;
+      const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+      return evt.detail.selectedIds ? await mapLayerPicker.setLayerByIds(editsDiscarded ? evt.detail.newIds: evt.detail.currentIds, true)
+       : await mapLayerPicker.setLayerById(editsDiscarded ? evt.detail.newId: evt.detail.currentId, true);
     }
   }
 
@@ -790,7 +859,7 @@ export class LayerTable {
    * Refresh the table when
    */
   @Listen("noLayersFound", { target: "window" })
-  noLayersFound(): void {
+  async noLayersFound(): Promise<void> {
     this._layer = undefined;
     this._allIds = [];
     this._clearSelection();
@@ -800,8 +869,11 @@ export class LayerTable {
    * Clears the selection from table
    */
   @Listen("clearSelection", { target: "window" })
-  clearSelection(): void {
-    this._clearSelection();
+  async clearSelection(): Promise<void> {
+    const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+    if (editsDiscarded) {
+     this._clearSelection();
+    }
   }
 
   //--------------------------------------------------------------------------
@@ -957,8 +1029,13 @@ export class LayerTable {
       selectedIds = this._tempSelectedIds;
       showSelected = true;
     } else {
-      this._clearSelection();
-      this._tempSelectedIds = [];
+      const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+      if (editsDiscarded) {
+       this._clearSelection();
+       this._tempSelectedIds = [];
+      } else {
+        return;
+      }
     }
     //always clear previous search definition
     if (this._searchExpression) {
@@ -1309,7 +1386,7 @@ export class LayerTable {
           icon: "erase",
           indicator: false,
           label: this._translations.clearSelection,
-          func: () => this._clearSelection(),
+          func: () => void this.clearSelection(),
           disabled: !featuresSelected,
           isOverflow: false
         }, {
@@ -1324,7 +1401,7 @@ export class LayerTable {
           active: false,
           icon: "list-check-all",
           indicator: false,
-          func: () => this._selectAll(),
+          func: async () => await this._selectAll(),
           label: this._translations.selectAll,
           disabled: featuresEmpty,
           isOverflow: false
@@ -1332,7 +1409,7 @@ export class LayerTable {
           active: false,
           icon: "compare",
           indicator: false,
-          func: () => this._switchSelected(),
+          func: async () => await this._switchSelected(),
           label: this._translations.switchSelected,
           disabled: featuresEmpty,
           isOverflow: false
@@ -1438,7 +1515,7 @@ export class LayerTable {
           return prev;
         }, 0);
 
-        const skipControls = ["solutions-more", "solutions-map-layer-picker-container", "solutions-action-share"];
+        const skipControls = ["solutions-more", "solutions-map-layer-picker-container", "map-picker", "solutions-action-share"];
         if (controlsWidth > toolbarWidth) {
           if (this._toolbarSizeInfos.length > 0) {
             const controlsThatFit = [...this._toolbarSizeInfos].reverse().reduce((prev, cur) => {
@@ -1877,9 +1954,10 @@ export class LayerTable {
       });
 
       await this._table.when(() => {
-        this._table.highlightIds.on("change", (evt) => {
+        const changeHandle = this._table.highlightIds.on("change", (evt) => {
           void this._handleOnChange(evt);
         });
+        this._table.viewModel.addHandles(changeHandle);
 
         //Add handle to watch size of the table and update the state to reflect the total count
         const handle = this.reactiveUtils.watch(
@@ -1893,6 +1971,15 @@ export class LayerTable {
   }
 
   protected async _handleOnChange(evt: any): Promise<void> {
+    const handleOnChange = await this._validateActiveEdits(
+      [...evt.added],
+      [...evt.removed]
+    );
+
+    if (!handleOnChange) {
+      return;
+    }
+
     const ids = [...this._table.highlightIds.toArray()];
     if (!this._skipOnChange) {
       if ((!this._ctrlIsPressed && !this._shiftIsPressed) || (this._selectionFromMap && this._shiftIsPressed)) {
@@ -1976,6 +2063,54 @@ export class LayerTable {
     }
     this._currentId = [...this._table.highlightIds.toArray()].reverse()[0];
     this._selectionFromMap = false;
+  }
+
+  /**
+   * Validate if the editor has any pending edits
+   *
+   * @param added ids added as a result of selection change
+   * @param removed ids removed as a result of selection change
+   *
+   * @returns a promise with a boolean value that represents if selection change should be handled normally
+   */
+  protected async _validateActiveEdits(
+    added: number[],
+    removed: number[]
+  ): Promise<boolean> {
+    let handleOnChange = true;
+    if (this._editor && !this._skipEditCheck) {
+      const hasPendingEdits = this._hasPendingEdits();
+      if (hasPendingEdits) {
+        let continueEditing = false;
+        try {
+          await(this._editor as any).cancelWorkflow({ force: false });
+        } catch (error) {
+          continueEditing = error.name === "workflow:cancel-denied";
+        }
+        if (continueEditing) {
+          handleOnChange = false;
+          this._skipEditCheck = true;
+          if (added.length > 0) {
+            this._table.highlightIds.removeMany(added);
+          } else if (removed.length > 0) {
+            this._table.highlightIds.addMany(removed);
+          }
+        }
+      }
+    } else {
+      handleOnChange = !this._skipEditCheck;
+      this._skipEditCheck = false;
+    }
+    return handleOnChange;
+  }
+
+  /**
+   * Check if the editor has any pending edits
+   */
+  protected _hasPendingEdits(): boolean {
+    const vmHasEdits = (this._editor?.viewModel as any)?.hasPendingEdits;
+    const awHasEdits = (this._editor?.activeWorkflow as any)?.activeWorkflow?.hasPendingEdits;
+    return vmHasEdits || awHasEdits;
   }
 
   /**
@@ -2366,7 +2501,7 @@ export class LayerTable {
         this._table.filterBySelection();
       }
     } else {
-      this._clearSelection();
+      await this.clearSelection();
     }
   }
 
@@ -2374,14 +2509,20 @@ export class LayerTable {
    * Select or deselect all rows
    * @protected
    */
-  protected _selectAll(): void {
+  protected async _selectAll(): Promise<void> {
     const ids = this._allIds;
-    this._table.highlightIds.removeAll();
-    this._skipOnChange = true;
-    this._table.highlightIds.addMany(ids);
-    this.selectedIds = ids;
-    this._finishOnChange();
-    this._selectAllActive = true;
+    const addedIds = ids.filter(id => this.selectedIds.indexOf(id) < 0);
+    const editsDiscarded = await this._validateActiveEdits(addedIds, this.selectedIds);
+    if (editsDiscarded) {
+      this._table.highlightIds.removeAll();
+      this._skipOnChange = true;
+      this._table.highlightIds.addMany(ids);
+      this.selectedIds = ids;
+      this._finishOnChange();
+      this._selectAllActive = true;
+    } else {
+      this._skipEditCheck = false;
+    }
   }
 
   /**
@@ -2436,19 +2577,24 @@ export class LayerTable {
    * Select all rows that are not currently selectd
    * @protected
    */
-  protected _switchSelected(): void {
+  protected async _switchSelected(): Promise<void> {
     const currentIndexes = [...this.selectedIds];
-    this._table.highlightIds.removeAll();
     const ids = this._allIds.reduce((prev, _cur) => {
       if (currentIndexes.indexOf(_cur) < 0) {
         prev.push(_cur);
       }
       return prev;
     }, []).sort((a, b) => a - b);
-    this._skipOnChange = true;
-    this._table.highlightIds.addMany(ids);
-    this.selectedIds = ids;
-    this._finishOnChange();
+    const editsDiscarded = await this._validateActiveEdits(ids, currentIndexes);
+    if (editsDiscarded) {
+      this._table.highlightIds.removeAll();
+      this._skipOnChange = true;
+      this._table.highlightIds.addMany(ids);
+      this.selectedIds = ids;
+      this._finishOnChange();
+    } else {
+      this._skipEditCheck = false;
+    }
   }
 
   /**
@@ -2511,9 +2657,12 @@ export class LayerTable {
    * @protected
    */
   protected async _refresh(): Promise<void> {
-    await this._table.refresh();
-    this._allIds = await queryAllIds(this._layer);
-    this.featureSelectionChange.emit(this.selectedIds);
+    const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+    if (editsDiscarded) {
+      await this._table.refresh();
+      this._allIds = await queryAllIds(this._layer);
+      this.featureSelectionChange.emit(this.selectedIds);
+    }
   }
 
   /**
@@ -2553,7 +2702,7 @@ export class LayerTable {
   }
 
   /**
-   * Get any columnt templates for the current map
+   * Get any column templates for the current map
    *
    * @param id item ID of the current map
    *

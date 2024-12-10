@@ -890,13 +890,14 @@ export class MapCard {
       >
         <map-picker
           class={mapPickerClass}
+          id="map-picker"
           isMapLayout={this.isMapLayout}
           locale={this.locale}
           mapInfos={this.mapInfos}
           ref={(el) => this._mapPicker = el} />
 
-        <div class={`mapView-header display-flex ${headerElements}`}>
-          <div class={`border-end ${containerClass} ${mobileClass}`} id="solutions-map-layer-picker-container">
+        <div class={`mapView-header display-flex ${headerElements}`} id="solutions-map-layer-picker-container">
+          <div class={`border-end ${containerClass} ${mobileClass}`}>
             {this.mapView && <map-layer-picker
               appearance="transparent"
               defaultLayerId={this.defaultLayerId}
