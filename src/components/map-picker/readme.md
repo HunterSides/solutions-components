@@ -16,9 +16,10 @@
 
 ## Events
 
-| Event           | Description                      | Type                    |
-| --------------- | -------------------------------- | ----------------------- |
-| `mapInfoChange` | Emitted when a new map is loaded | `CustomEvent<IMapInfo>` |
+| Event                 | Description                        | Type                            |
+| --------------------- | ---------------------------------- | ------------------------------- |
+| `beforeMapInfoChange` | Emitted before a new map is loaded | `CustomEvent<IBeforeMapChange>` |
+| `mapInfoChange`       | Emitted when a new map is loaded   | `CustomEvent<IMapInfo>`         |
 
 
 ## Methods
@@ -33,15 +34,16 @@ Type: `Promise<void>`
 
 
 
-### `setMapByID(id: string) => Promise<void>`
+### `setMapByID(id: string, skipEditCheck?: boolean) => Promise<void>`
 
 
 
 #### Parameters
 
-| Name | Type     | Description |
-| ---- | -------- | ----------- |
-| `id` | `string` |             |
+| Name            | Type      | Description |
+| --------------- | --------- | ----------- |
+| `id`            | `string`  |             |
+| `skipEditCheck` | `boolean` |             |
 
 #### Returns
 

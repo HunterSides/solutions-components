@@ -33,7 +33,6 @@ src\assets\t9n\media-card
 src\assets\t9n\pdf-download
 src\assets\t9n\public-notification
 src\assets\t9n\refine-selection
-src\assets\t9n\share-item
 src\assets\t9n\solution-configuration
 src\assets\t9n\solution-item
 src\assets\t9n\solution-item-details
