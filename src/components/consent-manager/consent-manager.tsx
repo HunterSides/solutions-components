@@ -14,11 +14,12 @@
  * limitations under the License.
  */
 
-import { Component, Element, Event, EventEmitter, Host, h, Listen, Method, Prop, State, Watch } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, h, Method, Prop, State, Watch } from '@stencil/core';
 import ConsentManager_T9n from "../../assets/t9n/consent-manager/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { Telemetry } from "@esri/telemetry";
 import { GoogleAnalytics } from '@esri/telemetry-google-analytics';
+import { Amazon } from '@esri/telemetry-amazon';
 import { IConsentResponse } from "../../utils/interfaces";
 
 @Component({
@@ -40,6 +41,26 @@ export class ConsentManager {
   //  Properties (public)
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * string: The app id for the amazon tracking instance
+   */
+  @Prop() amazonAppId: string;
+
+  /**
+   * string: The app name for the amazon tracking instance
+   */
+  @Prop() amazonAppName: string;
+
+  /**
+   * string: The user pool id for the amazon tracking instance
+   */
+  @Prop() amazonUserPoolID: string;
+
+  /**
+   * string: The version for the amazon tracking instance
+   */
+  @Prop() amazonVersion: string;
 
   /**
    * string: The name to use for the variable stored in the browsers local storge that
@@ -84,12 +105,6 @@ export class ConsentManager {
   //  Properties (protected)
   //
   //--------------------------------------------------------------------------
-
-  /**
-   * boolean: When true the alert was force closed do to another alert being opend
-   * In this case we will not store any local storage variable and the alert will show again when the user re-visits the page
-   */
-  protected _forceClosed = false;
 
   /**
    * boolean: When true the telemetry instance has been loaded
@@ -149,15 +164,6 @@ export class ConsentManager {
    */
   @Event() consentGranted: EventEmitter<IConsentResponse>;
 
-  /**
-   * Listen for event to force the alert to close
-   */
-  @Listen("forceAlertClose", { target: "window", capture: true })
-  async forceAlertClose(): Promise<void> {
-    this._forceClosed = true;
-    this._open = false;
-  }
-
   //--------------------------------------------------------------------------
   //
   //  Functions (lifecycle)
@@ -182,7 +188,7 @@ export class ConsentManager {
       <Host>
         <calcite-alert
           kind="brand"
-          label="Tracking alert" // not sure if this should be translated
+          label={this._translations.trackingAlertLabel}
           onCalciteAlertClose={() => this._alertClosed()}
           open={this._open}
         >
@@ -230,18 +236,30 @@ export class ConsentManager {
    * @protected
    */
   protected async _init(): Promise<void> {
-    if (!this._loaded && this.measurementIds?.length > 0) {
-      const googleAnalyticsTracker = new GoogleAnalytics({
-        measurementIds: this.measurementIds
-      });
-
-      this._telemetryInstance = new Telemetry({
-        plugins: [googleAnalyticsTracker],
+    if (!this._loaded) {
+      const options = {
+        plugins: [],
         portal: this.portal
-      });
-
+      };
+      if (this.measurementIds?.length > 0) {
+        const googleAnalyticsTracker = new GoogleAnalytics({
+          measurementIds: this.measurementIds
+        });
+        options.plugins.push(googleAnalyticsTracker);
+      } else if (this.amazonUserPoolID) {
+        // see packages/telemetry-amazon/README.md for options
+        const amazonTracker = new Amazon({
+          userPoolID: this.amazonUserPoolID,
+          app: {
+            name: this.amazonAppName,
+            id: this.amazonAppId,
+            version: this.amazonVersion
+          }
+        });
+        options.plugins.push(amazonTracker);
+      }
+      this._telemetryInstance = new Telemetry(options);
       await this._telemetryInstance.init();
-
       this._loaded = true;
     }
   }
@@ -251,12 +269,9 @@ export class ConsentManager {
    */
   protected _alertClosed(): void {
     this._open = false;
-    if (!this._forceClosed && localStorage.getItem(this.firstUseVar) !== "true") {
-      // if the alert was explicitly closed set the var accordingly
-      // we want to avoid this if the alert was closed due to another alert being opened
+    if (localStorage.getItem(this.firstUseVar) !== "true") {
       localStorage.setItem(this.firstUseVar, "false");
     }
-    this._forceClosed = false;
   }
 
   /**
