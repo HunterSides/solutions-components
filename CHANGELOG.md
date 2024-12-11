@@ -6,6 +6,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.0] - Dec 12th 2024
+Start R1 work
+Update consent manager to use alert vs modal
+Add Amazon telemetry
+Add consent manager demo
+
 ## [0.10.49] - November 26th 2024
 Fix issue with search result layer checking
 
@@ -919,4 +925,5 @@ Recover from test releases
 [0.10.47]: https://github.com/Esri/solution.js/compare/v0.10.46...v0.10.47 "v0.10.47"
 [0.10.48]: https://github.com/Esri/solution.js/compare/v0.10.47...v0.10.48 "v0.10.48"
 [0.10.49]: https://github.com/Esri/solution.js/compare/v0.10.48...v0.10.49 "v0.10.49"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.10.49...HEAD "Unreleased Changes"
+[0.11.0]: https://github.com/Esri/solution.js/compare/v0.10.49...v0.11.0 "v0.11.0"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.0...HEAD "Unreleased Changes"

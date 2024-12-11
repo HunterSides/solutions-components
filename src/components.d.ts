@@ -116,6 +116,22 @@ export namespace Components {
     }
     interface ConsentManager {
         /**
+          * string: The app id for the amazon tracking instance
+         */
+        "amazonAppId": string;
+        /**
+          * string: The app name for the amazon tracking instance
+         */
+        "amazonAppName": string;
+        /**
+          * string: The user pool id for the amazon tracking instance
+         */
+        "amazonUserPoolID": string;
+        /**
+          * string: The version for the amazon tracking instance
+         */
+        "amazonVersion": string;
+        /**
           * string: The name to use for the variable stored in the browsers local storge that will keep track of the users choice for consent
          */
         "firstUseVar": string;
@@ -2881,6 +2897,22 @@ declare namespace LocalJSX {
         "zoomAndScrollToSelected"?: boolean;
     }
     interface ConsentManager {
+        /**
+          * string: The app id for the amazon tracking instance
+         */
+        "amazonAppId"?: string;
+        /**
+          * string: The app name for the amazon tracking instance
+         */
+        "amazonAppName"?: string;
+        /**
+          * string: The user pool id for the amazon tracking instance
+         */
+        "amazonUserPoolID"?: string;
+        /**
+          * string: The version for the amazon tracking instance
+         */
+        "amazonVersion"?: string;
         /**
           * string: The name to use for the variable stored in the browsers local storge that will keep track of the users choice for consent
          */
