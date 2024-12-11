@@ -19,6 +19,7 @@ import ConsentManager_T9n from "../../assets/t9n/consent-manager/resources.json"
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { Telemetry } from "@esri/telemetry";
 import { GoogleAnalytics } from '@esri/telemetry-google-analytics';
+import { Amazon } from '@esri/telemetry-amazon';
 import { IConsentResponse } from "../../utils/interfaces";
 
 @Component({
@@ -42,6 +43,26 @@ export class ConsentManager {
   //--------------------------------------------------------------------------
 
   /**
+   * string: The app id for the amazon tracking instance
+   */
+  @Prop() amazonAppId: string;
+
+  /**
+   * string: The app name for the amazon tracking instance
+   */
+  @Prop() amazonAppName: string;
+
+  /**
+   * string: The user pool id for the amazon tracking instance
+   */
+  @Prop() amazonUserPoolID: string;
+
+  /**
+   * string: The version for the amazon tracking instance
+   */
+  @Prop() amazonVersion: string;
+
+  /**
    * string: The name to use for the variable stored in the browsers local storge that
    * will keep track of the users choice for consent
    */
@@ -59,9 +80,8 @@ export class ConsentManager {
 
   /**
    * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
-   * Required prop for this component to function
    */
-  @Prop() portal!: __esri.Portal;
+  @Prop() portal: __esri.Portal;
 
   //--------------------------------------------------------------------------
   //
@@ -70,9 +90,9 @@ export class ConsentManager {
   //--------------------------------------------------------------------------
 
   /**
-   * boolean: When true the user has not allowed or denied consent
+   * boolean: When true the alert should be opened
    */
-  @State() _shouldRender: boolean;
+  @State() _open: boolean;
 
   /**
    * Contains the translations for this component.
@@ -85,11 +105,6 @@ export class ConsentManager {
   //  Properties (protected)
   //
   //--------------------------------------------------------------------------
-
-  /**
-   * boolean: When true the user has granted consent and the telemetry instance will be avaliable
-   */
-  protected _consentGranted = false;
 
   /**
    * boolean: When true the telemetry instance has been loaded
@@ -162,79 +177,39 @@ export class ConsentManager {
    */
   async componentWillLoad(): Promise<void> {
     await this._getTranslations();
-    this._shouldRender = localStorage.getItem(this.firstUseVar) === null;
+    this._open = localStorage.getItem(this.firstUseVar) === null;
   }
 
   /**
    * Renders the component.
    */
   render() {
-    return this._shouldRender ? (
+    return (
       <Host>
-        <calcite-panel
-          class="consent-panel calcite-mode-dark"
-          id="cookie-policy"
+        <calcite-alert
+          kind="brand"
+          label={this._translations.trackingAlertLabel}
+          onCalciteAlertClose={() => this._alertClosed()}
+          open={this._open}
         >
-          <div class="cookie-consent-popup-container">
-            <div
-              id="cookie-policy-description-top"
-              tabindex="-1"
-            >
-              <p>{this._translations.dearVisitor}</p>
-              <p>{this._translations.useAnalytics}</p>
-            </div>
-            <div class="button-container">
-              <calcite-button
-                appearance="solid"
-                class="padding-end-1"
-                kind="brand"
-                onClick={() => this._refuse()}
-              >
-                {this._translations.refuseAnalytics}
-              </calcite-button>
-
-              <calcite-button
-                appearance="solid"
-                kind="brand"
-                onClick={() => this._accept()}
-              >
-                {this._translations.acceptAnalytics}
-              </calcite-button>
-            </div>
-            <div>
-              <p>
-                {this._translations.moreInfo}&nbsp;
-                <calcite-link
-                  class="link-text"
-                  href="https://www.arcgis.com/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {this._translations.protectionPolicy}
-                </calcite-link>{this._translations.our}&nbsp;
-                <calcite-link
-                  class="link-text"
-                  href="https://www.arcgis.com/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {this._translations.cookiePolicy}&nbsp;
-                </calcite-link>
-                {this._translations.andOur}&nbsp;
-                <calcite-link
-                  class="link-text"
-                  href="https://www.arcgis.com/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {this._translations.cookiesInventory}
-                </calcite-link>
-              </p>
-            </div>
+          <div slot="message">
+            {this._translations.message}
           </div>
-        </calcite-panel>
+          <calcite-button
+            alignment="center"
+            appearance="solid"
+            kind="brand"
+            onClick={() => this._accept()}
+            scale="m"
+            slot="actions-end"
+            style={{margin: "auto"}}
+            type="button"
+          >
+            {this._translations.accept}
+          </calcite-button>
+        </calcite-alert>
       </Host>
-    ) : undefined;
+    );
   }
 
   /**
@@ -260,20 +235,42 @@ export class ConsentManager {
    * @returns Promise when complete
    * @protected
    */
-  async _init(): Promise<void> {
-    if (!this._loaded && this.measurementIds?.length > 0 && this.portal) {
-      const googleAnalyticsTracker = new GoogleAnalytics({
-        measurementIds: this.measurementIds
-      });
-
-      this._telemetryInstance = new Telemetry({
-        plugins: [googleAnalyticsTracker],
+  protected async _init(): Promise<void> {
+    if (!this._loaded) {
+      const options = {
+        plugins: [],
         portal: this.portal
-      });
-
+      };
+      if (this.measurementIds?.length > 0) {
+        const googleAnalyticsTracker = new GoogleAnalytics({
+          measurementIds: this.measurementIds
+        });
+        options.plugins.push(googleAnalyticsTracker);
+      } else if (this.amazonUserPoolID) {
+        // see packages/telemetry-amazon/README.md for options
+        const amazonTracker = new Amazon({
+          userPoolID: this.amazonUserPoolID,
+          app: {
+            name: this.amazonAppName,
+            id: this.amazonAppId,
+            version: this.amazonVersion
+          }
+        });
+        options.plugins.push(amazonTracker);
+      }
+      this._telemetryInstance = new Telemetry(options);
       await this._telemetryInstance.init();
-
       this._loaded = true;
+    }
+  }
+
+  /**
+   * Set the open prop to false when the alert is closed
+   */
+  protected _alertClosed(): void {
+    this._open = false;
+    if (localStorage.getItem(this.firstUseVar) !== "true") {
+      localStorage.setItem(this.firstUseVar, "false");
     }
   }
 
@@ -282,31 +279,11 @@ export class ConsentManager {
    *
    * @protected
    */
-  _accept(): void {
-    this._consentGranted = true;
-    this._handleConsent();
-  }
-
-  /**
-   * Store the users refusal of consent
-   *
-   * @protected
-   */
-  _refuse(): void {
-    this._consentGranted = false;
-    this._handleConsent();
-  }
-
-  /**
-   * Store and emit the users choice for consent
-   *
-   * @protected
-   */
-  protected _handleConsent(): void {
-    this._shouldRender = false;
-    localStorage.setItem(this.firstUseVar, this._consentGranted.toString())
+  protected _accept(): void {
+    this._open = false;
+    localStorage.setItem(this.firstUseVar, "true");
     this.consentGranted.emit({
-      granted: this._consentGranted
+      granted: true
     });
   }
 
