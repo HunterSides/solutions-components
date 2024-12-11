@@ -132,7 +132,7 @@ export namespace Components {
          */
         "measurementIds": string[];
         /**
-          * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html Required prop for this component to function
+          * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
          */
         "portal": __esri.Portal;
     }
@@ -2898,9 +2898,9 @@ declare namespace LocalJSX {
          */
         "onConsentGranted"?: (event: ConsentManagerCustomEvent<IConsentResponse>) => void;
         /**
-          * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html Required prop for this component to function
+          * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
          */
-        "portal": __esri.Portal;
+        "portal"?: __esri.Portal;
     }
     interface CreateFeature {
         /**

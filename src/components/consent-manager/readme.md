@@ -7,12 +7,12 @@
 
 ## Properties
 
-| Property                      | Attribute       | Description                                                                                                                                            | Type       | Default     |
-| ----------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ----------- |
-| `firstUseVar` _(required)_    | `first-use-var` | string: The name to use for the variable stored in the browsers local storge that will keep track of the users choice for consent                      | `string`   | `undefined` |
-| `locale`                      | `locale`        | string: Locale to use for translation of stings in the UI                                                                                              | `string`   | `undefined` |
-| `measurementIds` _(required)_ | --              | string[]: Any ids for the analytics configured to receive events from the telemety instance                                                            | `string[]` | `undefined` |
-| `portal` _(required)_         | --              | esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html Required prop for this component to function | `Portal`   | `undefined` |
+| Property                      | Attribute       | Description                                                                                                                       | Type       | Default     |
+| ----------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------- |
+| `firstUseVar` _(required)_    | `first-use-var` | string: The name to use for the variable stored in the browsers local storge that will keep track of the users choice for consent | `string`   | `undefined` |
+| `locale`                      | `locale`        | string: Locale to use for translation of stings in the UI                                                                         | `string`   | `undefined` |
+| `measurementIds` _(required)_ | --              | string[]: Any ids for the analytics configured to receive events from the telemety instance                                       | `string[]` | `undefined` |
+| `portal`                      | --              | esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html                         | `Portal`   | `undefined` |
 
 
 ## Events
@@ -39,29 +39,19 @@ Type: `Promise<any>`
 
 ### Depends on
 
-- calcite-panel
+- calcite-alert
 - calcite-button
-- calcite-link
 
 ### Graph
 ```mermaid
 graph TD;
-  consent-manager --> calcite-panel
+  consent-manager --> calcite-alert
   consent-manager --> calcite-button
-  consent-manager --> calcite-link
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  calcite-scrim --> calcite-loader
+  calcite-alert --> calcite-icon
+  calcite-alert --> calcite-chip
+  calcite-chip --> calcite-icon
   calcite-button --> calcite-loader
   calcite-button --> calcite-icon
-  calcite-link --> calcite-icon
   style consent-manager fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

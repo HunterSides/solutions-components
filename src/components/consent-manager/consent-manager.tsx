@@ -59,15 +59,19 @@ export class ConsentManager {
 
   /**
    * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
-   * Required prop for this component to function
    */
-  @Prop() portal!: __esri.Portal;
+  @Prop() portal: __esri.Portal;
 
   //--------------------------------------------------------------------------
   //
   //  State (internal)
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * boolean: When true the alert should be opened
+   */
+  @State() _open: boolean;
 
   /**
    * boolean: When true the user has not allowed or denied consent
@@ -85,11 +89,6 @@ export class ConsentManager {
   //  Properties (protected)
   //
   //--------------------------------------------------------------------------
-
-  /**
-   * boolean: When true the user has granted consent and the telemetry instance will be avaliable
-   */
-  protected _consentGranted = false;
 
   /**
    * boolean: When true the telemetry instance has been loaded
@@ -171,68 +170,28 @@ export class ConsentManager {
   render() {
     return this._shouldRender ? (
       <Host>
-        <calcite-panel
-          class="consent-panel calcite-mode-dark"
-          id="cookie-policy"
+        <calcite-alert
+          kind="brand"
+          label="Tracking alert" // not sure if this should be translated
+          onCalciteAlertClose={() => this._alertClosed()}
+          open={this._open}
         >
-          <div class="cookie-consent-popup-container">
-            <div
-              id="cookie-policy-description-top"
-              tabindex="-1"
-            >
-              <p>{this._translations.dearVisitor}</p>
-              <p>{this._translations.useAnalytics}</p>
-            </div>
-            <div class="button-container">
-              <calcite-button
-                appearance="solid"
-                class="padding-end-1"
-                kind="brand"
-                onClick={() => this._refuse()}
-              >
-                {this._translations.refuseAnalytics}
-              </calcite-button>
-
-              <calcite-button
-                appearance="solid"
-                kind="brand"
-                onClick={() => this._accept()}
-              >
-                {this._translations.acceptAnalytics}
-              </calcite-button>
-            </div>
-            <div>
-              <p>
-                {this._translations.moreInfo}&nbsp;
-                <calcite-link
-                  class="link-text"
-                  href="https://www.arcgis.com/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {this._translations.protectionPolicy}
-                </calcite-link>{this._translations.our}&nbsp;
-                <calcite-link
-                  class="link-text"
-                  href="https://www.arcgis.com/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {this._translations.cookiePolicy}&nbsp;
-                </calcite-link>
-                {this._translations.andOur}&nbsp;
-                <calcite-link
-                  class="link-text"
-                  href="https://www.arcgis.com/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {this._translations.cookiesInventory}
-                </calcite-link>
-              </p>
-            </div>
+          <div slot="message">
+            {this._translations.message}
           </div>
-        </calcite-panel>
+          <calcite-button
+            alignment="center"
+            appearance="solid"
+            kind="brand"
+            onClick={() => this._accept()}
+            scale="m"
+            slot="actions-end"
+            style={{margin: "auto"}}
+            type="button"
+          >
+            {this._translations.accept}
+          </calcite-button>
+        </calcite-alert>
       </Host>
     ) : undefined;
   }
@@ -261,7 +220,7 @@ export class ConsentManager {
    * @protected
    */
   async _init(): Promise<void> {
-    if (!this._loaded && this.measurementIds?.length > 0 && this.portal) {
+    if (!this._loaded && this.measurementIds?.length > 0) {
       const googleAnalyticsTracker = new GoogleAnalytics({
         measurementIds: this.measurementIds
       });
@@ -278,35 +237,23 @@ export class ConsentManager {
   }
 
   /**
+   * Set the open prop to false when the alert is closed
+   */
+  protected _alertClosed(): void {
+    this._open = false;
+  }
+
+  /**
    * Store the users granting of consent
    *
    * @protected
    */
   _accept(): void {
-    this._consentGranted = true;
-    this._handleConsent();
-  }
-
-  /**
-   * Store the users refusal of consent
-   *
-   * @protected
-   */
-  _refuse(): void {
-    this._consentGranted = false;
-    this._handleConsent();
-  }
-
-  /**
-   * Store and emit the users choice for consent
-   *
-   * @protected
-   */
-  protected _handleConsent(): void {
+    this._open = false;
     this._shouldRender = false;
-    localStorage.setItem(this.firstUseVar, this._consentGranted.toString())
+    localStorage.setItem(this.firstUseVar, "true")
     this.consentGranted.emit({
-      granted: this._consentGranted
+      granted: true
     });
   }
 
