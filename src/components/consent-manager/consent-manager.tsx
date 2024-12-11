@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, Event, EventEmitter, Host, h, Method, Prop, State, Watch } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, h, Listen, Method, Prop, State, Watch } from '@stencil/core';
 import ConsentManager_T9n from "../../assets/t9n/consent-manager/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { Telemetry } from "@esri/telemetry";
@@ -74,11 +74,6 @@ export class ConsentManager {
   @State() _open: boolean;
 
   /**
-   * boolean: When true the user has not allowed or denied consent
-   */
-  @State() _shouldRender: boolean;
-
-  /**
    * Contains the translations for this component.
    * All UI strings should be defined here.
    */
@@ -89,6 +84,12 @@ export class ConsentManager {
   //  Properties (protected)
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * boolean: When true the alert was force closed do to another alert being opend
+   * In this case we will not store any local storage variable and the alert will show again when the user re-visits the page
+   */
+  protected _forceClosed = false;
 
   /**
    * boolean: When true the telemetry instance has been loaded
@@ -148,6 +149,15 @@ export class ConsentManager {
    */
   @Event() consentGranted: EventEmitter<IConsentResponse>;
 
+  /**
+   * Listen for event to force the alert to close
+   */
+  @Listen("forceAlertClose", { target: "window", capture: true })
+  async forceAlertClose(): Promise<void> {
+    this._forceClosed = true;
+    this._open = false;
+  }
+
   //--------------------------------------------------------------------------
   //
   //  Functions (lifecycle)
@@ -161,14 +171,14 @@ export class ConsentManager {
    */
   async componentWillLoad(): Promise<void> {
     await this._getTranslations();
-    this._shouldRender = localStorage.getItem(this.firstUseVar) === null;
+    this._open = localStorage.getItem(this.firstUseVar) === null;
   }
 
   /**
    * Renders the component.
    */
   render() {
-    return this._shouldRender ? (
+    return (
       <Host>
         <calcite-alert
           kind="brand"
@@ -193,7 +203,7 @@ export class ConsentManager {
           </calcite-button>
         </calcite-alert>
       </Host>
-    ) : undefined;
+    );
   }
 
   /**
@@ -219,7 +229,7 @@ export class ConsentManager {
    * @returns Promise when complete
    * @protected
    */
-  async _init(): Promise<void> {
+  protected async _init(): Promise<void> {
     if (!this._loaded && this.measurementIds?.length > 0) {
       const googleAnalyticsTracker = new GoogleAnalytics({
         measurementIds: this.measurementIds
@@ -241,6 +251,12 @@ export class ConsentManager {
    */
   protected _alertClosed(): void {
     this._open = false;
+    if (!this._forceClosed && localStorage.getItem(this.firstUseVar) !== "true") {
+      // if the alert was explicitly closed set the var accordingly
+      // we want to avoid this if the alert was closed due to another alert being opened
+      localStorage.setItem(this.firstUseVar, "false");
+    }
+    this._forceClosed = false;
   }
 
   /**
@@ -248,10 +264,9 @@ export class ConsentManager {
    *
    * @protected
    */
-  _accept(): void {
+  protected _accept(): void {
     this._open = false;
-    this._shouldRender = false;
-    localStorage.setItem(this.firstUseVar, "true")
+    localStorage.setItem(this.firstUseVar, "true");
     this.consentGranted.emit({
       granted: true
     });
