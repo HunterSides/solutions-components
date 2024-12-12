@@ -76,12 +76,12 @@ export class ConsentManager {
   /**
    * string[]: Any ids for the analytics configured to receive events from the telemety instance
    */
-  @Prop() measurementIds!: string[];
+  @Prop() measurementIds: string[];
 
   /**
    * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
    */
-  @Prop() portal: __esri.Portal;
+  @Prop() portal: __esri.Portal | undefined;
 
   //--------------------------------------------------------------------------
   //
@@ -145,7 +145,7 @@ export class ConsentManager {
   @Method()
   // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
   async getInstance(): Promise<Telemetry | undefined> {
-    if (localStorage.getItem(this.firstUseVar) === "true") {
+    if (localStorage.getItem(this.firstUseVar) === "true" || this.portal.eueiEnabled) {
       await this._init();
       return this._telemetryInstance;
     } else {
