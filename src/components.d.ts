@@ -150,7 +150,7 @@ export namespace Components {
         /**
           * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
          */
-        "portal": __esri.Portal;
+        "portal": __esri.Portal | undefined;
     }
     interface CreateFeature {
         /**
@@ -2924,7 +2924,7 @@ declare namespace LocalJSX {
         /**
           * string[]: Any ids for the analytics configured to receive events from the telemety instance
          */
-        "measurementIds": string[];
+        "measurementIds"?: string[];
         /**
           * Emitted on demand when the user accepts or denies consent
          */
@@ -2932,7 +2932,7 @@ declare namespace LocalJSX {
         /**
           * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
          */
-        "portal"?: __esri.Portal;
+        "portal"?: __esri.Portal | undefined;
     }
     interface CreateFeature {
         /**
