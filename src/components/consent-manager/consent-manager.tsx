@@ -242,12 +242,14 @@ export class ConsentManager {
         portal: this.portal
       };
       if (this.measurementIds?.length > 0) {
+        // see https://devtopia.esri.com/WebGIS/arcgis-telemetry.js/blob/master/packages/telemetry-google-analytics/README.md for options
         const googleAnalyticsTracker = new GoogleAnalytics({
           measurementIds: this.measurementIds
         });
         options.plugins.push(googleAnalyticsTracker);
-      } else if (this.amazonUserPoolID) {
-        // see packages/telemetry-amazon/README.md for options
+      }
+      if (this.amazonUserPoolID) {
+        // see https://devtopia.esri.com/WebGIS/arcgis-telemetry.js/tree/master/packages/telemetry-amazon/README.md for options
         const amazonTracker = new Amazon({
           userPoolID: this.amazonUserPoolID,
           app: {
