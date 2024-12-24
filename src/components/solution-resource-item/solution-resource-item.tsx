@@ -182,7 +182,7 @@ export class SolutionResourceItem {
    * Render resources while avoiding thumbnail resoures that are managed by solution-item
    *
    */
-  _renderResourceList(): HTMLCalciteValueListElement {
+  _renderResourceList(): HTMLCalciteListElement {
     return (
       <calcite-value-list multiple>
         {
@@ -204,7 +204,7 @@ export class SolutionResourceItem {
    */
   _renderResource(
     resource: IResourcePath
-  ): HTMLCalciteValueListItemElement {
+  ): HTMLCalciteListItemElement {
     const resettable = resource.updateType === EUpdateType.Remove;
     const fullname = resource.folder ? resource.folder + "/" + resource.filename : resource.filename;
     return (

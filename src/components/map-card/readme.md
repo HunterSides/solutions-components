@@ -103,96 +103,23 @@ Type: `Promise<void>`
 
 ### Depends on
 
-- calcite-progress
 - [map-tools](../map-tools)
-- calcite-action-bar
 - [map-picker](../map-picker)
 - [map-layer-picker](../map-layer-picker)
-- calcite-dropdown
-- calcite-action
-- calcite-button
-- calcite-dropdown-group
-- calcite-dropdown-item
-- calcite-loader
 - instant-apps-social-share
-- calcite-tooltip
 
 ### Graph
 ```mermaid
 graph TD;
-  map-card --> calcite-progress
   map-card --> map-tools
-  map-card --> calcite-action-bar
   map-card --> map-picker
   map-card --> map-layer-picker
-  map-card --> calcite-dropdown
-  map-card --> calcite-action
-  map-card --> calcite-button
-  map-card --> calcite-dropdown-group
-  map-card --> calcite-dropdown-item
-  map-card --> calcite-loader
   map-card --> instant-apps-social-share
-  map-card --> calcite-tooltip
   map-tools --> basemap-gallery
   map-tools --> map-search
   map-tools --> map-legend
   map-tools --> map-fullscreen
   map-tools --> floor-filter
-  map-tools --> calcite-action
-  map-tools --> calcite-icon
-  map-tools --> calcite-tooltip
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-action-bar --> calcite-action-group
-  calcite-action-group --> calcite-action-menu
-  calcite-action-group --> calcite-action
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  map-picker --> calcite-button
-  map-picker --> calcite-tooltip
-  map-picker --> calcite-action-bar
-  map-picker --> calcite-list
-  map-picker --> calcite-list-item
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  calcite-list --> calcite-scrim
-  calcite-list --> calcite-stack
-  calcite-list --> calcite-filter
-  calcite-scrim --> calcite-loader
-  calcite-filter --> calcite-input
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-list-item --> calcite-icon
-  calcite-list-item --> calcite-handle
-  calcite-list-item --> calcite-action
-  calcite-handle --> calcite-icon
-  map-layer-picker --> calcite-notice
-  map-layer-picker --> calcite-tooltip
-  map-layer-picker --> calcite-icon
-  map-layer-picker --> calcite-label
-  map-layer-picker --> calcite-select
-  map-layer-picker --> calcite-combobox
-  map-layer-picker --> calcite-dropdown
-  map-layer-picker --> calcite-dropdown-group
-  map-layer-picker --> calcite-action
-  map-layer-picker --> calcite-button
-  map-layer-picker --> calcite-combobox-item
-  map-layer-picker --> calcite-option
-  map-layer-picker --> calcite-dropdown-item
-  calcite-notice --> calcite-icon
-  calcite-select --> calcite-icon
-  calcite-combobox --> calcite-combobox-item
-  calcite-combobox --> calcite-chip
-  calcite-combobox --> calcite-icon
-  calcite-combobox-item --> calcite-icon
-  calcite-chip --> calcite-icon
-  calcite-dropdown-item --> calcite-icon
-  instant-apps-social-share --> calcite-popover
-  instant-apps-social-share --> calcite-button
-  instant-apps-social-share --> calcite-icon
-  instant-apps-social-share --> calcite-action
   crowdsource-manager --> map-card
   style map-card fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -15,7 +15,6 @@
  */
 
 import { Component, Element, h, Host, Prop, State, VNode, Watch } from '@stencil/core';
-import '@esri/calcite-components';
 import state from "../../utils/solution-store";
 import { UserSession } from '@esri/solution-common';
 import SolutionItem_T9n from '../../assets/t9n/solution-item/resources.json';

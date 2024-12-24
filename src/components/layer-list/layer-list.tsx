@@ -205,6 +205,7 @@ export class LayerList {
           </calcite-notice>}
         {!this._isLoading && this.mapView &&
           <calcite-list
+            label=""
             selection-appearance="border"
             selection-mode="none">
             {this.renderLayerList()}

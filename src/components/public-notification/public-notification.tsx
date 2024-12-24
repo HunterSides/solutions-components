@@ -361,7 +361,7 @@ export class PublicNotification {
     v: __esri.MapView
   ): Promise<void> {
     if (v?.popup) {
-      this._popupsEnabled = v?.popup.autoOpenEnabled;
+      this._popupsEnabled = v?.popupEnabled;
     }
     this._initSearchConfiguration(this.searchConfiguration)
   }
@@ -813,7 +813,10 @@ export class PublicNotification {
   protected _getSelectionSetList(): VNode {
     return (
       <div class="padding-top-1-2 padding-bottom-1-2">
-        <calcite-list class="list-border margin-sides-1">
+        <calcite-list
+          class="list-border margin-sides-1"
+          label=""
+        >
           {
             this._selectionSets.reduce((prev, cur, i) => {
               const ids = this._getSelectionSetIds(cur);
@@ -1497,7 +1500,11 @@ export class PublicNotification {
         prev.push((
           <div class="display-flex padding-sides-1 padding-bottom-1">
             <calcite-checkbox checked={cur.download} class="align-center" onClick={() => { void this._toggleDownload(cur.id) }} />
-            <calcite-list class="list-border margin-start-1-2 width-full" id="download-list">
+            <calcite-list
+              class="list-border margin-start-1-2 width-full"
+              id="download-list"
+              label=""
+            >
               <calcite-list-item
                 disabled={!cur.download}
                 label={cur.label}

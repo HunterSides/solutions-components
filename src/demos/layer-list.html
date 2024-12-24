@@ -49,13 +49,15 @@
     }
   </style>
 
-  <link rel="stylesheet" href="https://jsdev.arcgis.com/4.31/esri/themes/light/main.css" />
-  <link rel="stylesheet" href="https://webapps-cdn.esri.com/CDN/fonts/v1.4.1/fonts.css" />
-  <link rel="stylesheet" href="../solutions-components.css" type="text/css">
-  <link rel="stylesheet" type="text/css" href="https://js.arcgis.com/calcite-components/2.13.0/calcite.css" />
+  <link rel="stylesheet" href="https://jsdev.arcgis.com/4.32/esri/themes/light/main.css" />
+  <script src="https://jsdev.arcgis.com/4.32/"></script>
+  <!-- <link rel="stylesheet" href="https://jsdev.arcgis.com/4.32/esri/themes/dark/main.css" /> -->
 
-  <script src="https://jsdev.arcgis.com/4.31/"></script>
-  <script type="module" src="../solutions-components.esm.js"></script>
+  <script type="module" src="../vendor/calcite-components/calcite.esm.js"></script>
+  <link rel="stylesheet" type="text/css" href="../vendor/calcite-components/calcite.css" />
+
+  <script type="module" src="../build/solutions-components.esm.js"></script>
+  <link rel="stylesheet" href="../build/solutions-components.css" type="text/css"/>
 
   <script>
     require(["esri/WebMap", "esri/views/MapView"], (

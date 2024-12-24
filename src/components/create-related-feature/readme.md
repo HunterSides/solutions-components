@@ -46,17 +46,9 @@ Type: `Promise<void>`
 
  - [crowdsource-reporter](../crowdsource-reporter)
 
-### Depends on
-
-- calcite-notice
-- calcite-loader
-
 ### Graph
 ```mermaid
 graph TD;
-  create-related-feature --> calcite-notice
-  create-related-feature --> calcite-loader
-  calcite-notice --> calcite-icon
   crowdsource-reporter --> create-related-feature
   style create-related-feature fill:#f9f,stroke:#333,stroke-width:4px
 ```

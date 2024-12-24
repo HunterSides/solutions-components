@@ -258,7 +258,7 @@ export class SolutionItemAccordion {
   ): VNode {
     const sortedTemplateInfos = this._sortTemplatesByTitle(templateInfos);
     return (
-      <calcite-list>
+      <calcite-list label="">
         {sortedTemplateInfos.map(t => this._getListItem(t))}
       </calcite-list>
     );

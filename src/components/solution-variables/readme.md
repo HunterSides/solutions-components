@@ -28,17 +28,12 @@
 
 ### Depends on
 
-- calcite-tree
-- calcite-tree-item
 - [solution-item-icon](../solution-item-icon)
 
 ### Graph
 ```mermaid
 graph TD;
-  solution-variables --> calcite-tree
-  solution-variables --> calcite-tree-item
   solution-variables --> solution-item-icon
-  calcite-tree-item --> calcite-icon
   solution-template-data --> solution-variables
   style solution-variables fill:#f9f,stroke:#333,stroke-width:4px
 ```

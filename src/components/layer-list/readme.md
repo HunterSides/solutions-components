@@ -44,36 +44,9 @@ Promise that resolves when the operation is complete
 
  - [crowdsource-reporter](../crowdsource-reporter)
 
-### Depends on
-
-- calcite-loader
-- calcite-notice
-- calcite-list
-- calcite-list-item
-- calcite-icon
-
 ### Graph
 ```mermaid
 graph TD;
-  layer-list --> calcite-loader
-  layer-list --> calcite-notice
-  layer-list --> calcite-list
-  layer-list --> calcite-list-item
-  layer-list --> calcite-icon
-  calcite-notice --> calcite-icon
-  calcite-list --> calcite-scrim
-  calcite-list --> calcite-stack
-  calcite-list --> calcite-filter
-  calcite-scrim --> calcite-loader
-  calcite-filter --> calcite-input
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-list-item --> calcite-icon
-  calcite-list-item --> calcite-handle
-  calcite-list-item --> calcite-action
-  calcite-handle --> calcite-icon
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
   crowdsource-reporter --> layer-list
   style layer-list fill:#f9f,stroke:#333,stroke-width:4px
 ```

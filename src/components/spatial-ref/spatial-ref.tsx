@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import '@esri/calcite-components';
 import SpatialRef_T9n from '../../assets/t9n/spatial-ref/resources.json';
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch, VNode } from '@stencil/core';
 import { getLocaleComponentStrings } from '../../utils/locale';

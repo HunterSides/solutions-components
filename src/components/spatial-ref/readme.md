@@ -70,26 +70,6 @@ Type: `Promise<string>`
 Description, or "WKID &lt;wkid&gt;" if a description doesn't exist for the WKID
 
 
-## Dependencies
-
-### Depends on
-
-- calcite-input
-- calcite-tree
-- calcite-tree-item
-
-### Graph
-```mermaid
-graph TD;
-  spatial-ref --> calcite-input
-  spatial-ref --> calcite-tree
-  spatial-ref --> calcite-tree-item
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-tree-item --> calcite-icon
-  style spatial-ref fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

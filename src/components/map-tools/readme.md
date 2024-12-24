@@ -41,9 +41,6 @@
 - [map-legend](../map-legend)
 - [map-fullscreen](../map-fullscreen)
 - [floor-filter](../floor-filter)
-- calcite-action
-- calcite-icon
-- calcite-tooltip
 
 ### Graph
 ```mermaid
@@ -53,11 +50,6 @@ graph TD;
   map-tools --> map-legend
   map-tools --> map-fullscreen
   map-tools --> floor-filter
-  map-tools --> calcite-action
-  map-tools --> calcite-icon
-  map-tools --> calcite-tooltip
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
   map-card --> map-tools
   style map-tools fill:#f9f,stroke:#333,stroke-width:4px
 ```

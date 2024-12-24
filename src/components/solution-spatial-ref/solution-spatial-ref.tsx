@@ -15,7 +15,6 @@
  */
 
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop, State, Watch, VNode } from '@stencil/core';
-import '@esri/calcite-components';
 import SolutionSpatialRef_T9n from '../../assets/t9n/solution-spatial-ref/resources.json';
 import state from "../../utils/solution-store";
 import { getLocaleComponentStrings } from '../../utils/locale';

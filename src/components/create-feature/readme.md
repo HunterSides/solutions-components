@@ -70,17 +70,9 @@ Promise that resolves when the operation is complete
  - [card-manager](../card-manager)
  - [crowdsource-reporter](../crowdsource-reporter)
 
-### Depends on
-
-- calcite-notice
-- calcite-loader
-
 ### Graph
 ```mermaid
 graph TD;
-  create-feature --> calcite-notice
-  create-feature --> calcite-loader
-  calcite-notice --> calcite-icon
   card-manager --> create-feature
   crowdsource-reporter --> create-feature
   style create-feature fill:#f9f,stroke:#333,stroke-width:4px

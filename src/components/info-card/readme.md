@@ -108,54 +108,15 @@ Type: `Promise<void>`
 
 ### Depends on
 
-- calcite-shell
-- calcite-loader
-- calcite-button
 - [delete-button](../delete-button)
-- calcite-tooltip
-- calcite-action
 - [edit-card](../edit-card)
-- calcite-alert
-- calcite-panel
 
 ### Graph
 ```mermaid
 graph TD;
-  info-card --> calcite-shell
-  info-card --> calcite-loader
-  info-card --> calcite-button
   info-card --> delete-button
-  info-card --> calcite-tooltip
-  info-card --> calcite-action
   info-card --> edit-card
-  info-card --> calcite-alert
-  info-card --> calcite-panel
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  delete-button --> calcite-button
-  delete-button --> calcite-action
-  delete-button --> calcite-tooltip
   delete-button --> delete-dialog
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  delete-dialog --> calcite-dialog
-  delete-dialog --> calcite-button
-  calcite-dialog --> calcite-scrim
-  calcite-dialog --> calcite-panel
-  calcite-scrim --> calcite-loader
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
-  calcite-notice --> calcite-icon
-  calcite-alert --> calcite-icon
-  calcite-alert --> calcite-chip
-  calcite-chip --> calcite-icon
   card-manager --> info-card
   crowdsource-reporter --> info-card
   feature-details --> info-card

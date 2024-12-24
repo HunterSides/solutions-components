@@ -1906,7 +1906,7 @@ export class LayerTable {
    * @param number[] the selected ids
    */
   protected _getIds(): number[] {
-    return this._table?.highlightIds?.toArray();
+    return this._table?.highlightIds?.map(id => parseInt(id.toString(), 10)).toArray();
   }
 
   /**
@@ -1980,7 +1980,6 @@ export class LayerTable {
       return;
     }
 
-    const ids = [...this._table.highlightIds.toArray()];
     if (!this._skipOnChange) {
       if ((!this._ctrlIsPressed && !this._shiftIsPressed) || (this._selectionFromMap && this._shiftIsPressed)) {
         if (this.selectedIds.length > 0) {
@@ -2061,7 +2060,7 @@ export class LayerTable {
     } else {
       this._skipOnChange = false;
     }
-    this._currentId = [...this._table.highlightIds.toArray()].reverse()[0];
+    this._currentId = [...this._getIds()].reverse()[0];
     this._selectionFromMap = false;
   }
 
@@ -2605,7 +2604,7 @@ export class LayerTable {
    */
   protected async _exportToCSV(): Promise<void> {
     const exportInfos: IExportInfos = {};
-    const ids = this._table.highlightIds.toArray();
+    const ids = this._getIds();
     exportInfos[this._layer.id] = {
       selectionSetNames: [this._layer.title],
       ids,

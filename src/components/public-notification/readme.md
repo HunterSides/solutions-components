@@ -47,129 +47,21 @@
 
 ### Depends on
 
-- calcite-shell
-- calcite-action-bar
-- calcite-action-group
-- calcite-action
-- calcite-tooltip
-- calcite-panel
-- calcite-button
-- calcite-list
-- calcite-list-item
 - [map-select-tools](../map-select-tools)
-- calcite-label
-- calcite-checkbox
-- calcite-input-message
-- calcite-icon
-- calcite-popover
-- calcite-segmented-control
-- calcite-segmented-control-item
 - [pdf-download](../pdf-download)
-- calcite-input-text
 - [refine-selection](../refine-selection)
-- calcite-notice
 
 ### Graph
 ```mermaid
 graph TD;
-  public-notification --> calcite-shell
-  public-notification --> calcite-action-bar
-  public-notification --> calcite-action-group
-  public-notification --> calcite-action
-  public-notification --> calcite-tooltip
-  public-notification --> calcite-panel
-  public-notification --> calcite-button
-  public-notification --> calcite-list
-  public-notification --> calcite-list-item
   public-notification --> map-select-tools
-  public-notification --> calcite-label
-  public-notification --> calcite-checkbox
-  public-notification --> calcite-input-message
-  public-notification --> calcite-icon
-  public-notification --> calcite-popover
-  public-notification --> calcite-segmented-control
-  public-notification --> calcite-segmented-control-item
   public-notification --> pdf-download
-  public-notification --> calcite-input-text
   public-notification --> refine-selection
-  public-notification --> calcite-notice
-  calcite-action-bar --> calcite-action-group
-  calcite-action-group --> calcite-action-menu
-  calcite-action-group --> calcite-action
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-scrim --> calcite-loader
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  calcite-list --> calcite-scrim
-  calcite-list --> calcite-stack
-  calcite-list --> calcite-filter
-  calcite-filter --> calcite-input
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-list-item --> calcite-icon
-  calcite-list-item --> calcite-handle
-  calcite-list-item --> calcite-action
-  calcite-handle --> calcite-icon
   map-select-tools --> map-draw-tools
-  map-select-tools --> calcite-label
-  map-select-tools --> calcite-icon
-  map-select-tools --> calcite-popover
-  map-select-tools --> calcite-switch
   map-select-tools --> buffer-tools
   map-select-tools --> map-layer-picker
-  map-select-tools --> calcite-loader
-  map-select-tools --> calcite-input-message
-  map-select-tools --> calcite-input
-  map-draw-tools --> calcite-action
-  buffer-tools --> calcite-option
-  buffer-tools --> calcite-input
-  buffer-tools --> calcite-select
-  buffer-tools --> calcite-slider
-  calcite-select --> calcite-icon
-  calcite-slider --> calcite-graph
-  map-layer-picker --> calcite-notice
-  map-layer-picker --> calcite-tooltip
-  map-layer-picker --> calcite-icon
-  map-layer-picker --> calcite-label
-  map-layer-picker --> calcite-select
-  map-layer-picker --> calcite-combobox
-  map-layer-picker --> calcite-dropdown
-  map-layer-picker --> calcite-dropdown-group
-  map-layer-picker --> calcite-action
-  map-layer-picker --> calcite-button
-  map-layer-picker --> calcite-combobox-item
-  map-layer-picker --> calcite-option
-  map-layer-picker --> calcite-dropdown-item
-  calcite-notice --> calcite-icon
-  calcite-combobox --> calcite-combobox-item
-  calcite-combobox --> calcite-chip
-  calcite-combobox --> calcite-icon
-  calcite-combobox-item --> calcite-icon
-  calcite-chip --> calcite-icon
-  calcite-dropdown-item --> calcite-icon
-  calcite-input-message --> calcite-icon
-  calcite-segmented-control-item --> calcite-icon
-  pdf-download --> calcite-select
-  pdf-download --> calcite-option
-  calcite-input-text --> calcite-progress
-  calcite-input-text --> calcite-icon
-  refine-selection --> calcite-label
-  refine-selection --> calcite-icon
   refine-selection --> map-layer-picker
-  refine-selection --> calcite-popover
-  refine-selection --> calcite-segmented-control
-  refine-selection --> calcite-segmented-control-item
   refine-selection --> map-draw-tools
-  refine-selection --> calcite-list
-  refine-selection --> calcite-list-item
   style public-notification fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

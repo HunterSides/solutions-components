@@ -75,158 +75,31 @@ Type: `Promise<void>`
 
 ### Depends on
 
-- calcite-alert
-- calcite-shell
-- calcite-panel
-- calcite-flow
-- calcite-loader
-- calcite-popover
-- calcite-list
-- calcite-list-item
-- calcite-flow-item
-- calcite-button
 - [layer-list](../layer-list)
-- calcite-progress
-- calcite-notice
 - [create-feature](../create-feature)
-- calcite-action
 - [feature-list](../feature-list)
 - instant-apps-filter-list
 - instant-apps-social-share
 - [feature-details](../feature-details)
-- calcite-tooltip
 - [info-card](../info-card)
 - [create-related-feature](../create-related-feature)
 
 ### Graph
 ```mermaid
 graph TD;
-  crowdsource-reporter --> calcite-alert
-  crowdsource-reporter --> calcite-shell
-  crowdsource-reporter --> calcite-panel
-  crowdsource-reporter --> calcite-flow
-  crowdsource-reporter --> calcite-loader
-  crowdsource-reporter --> calcite-popover
-  crowdsource-reporter --> calcite-list
-  crowdsource-reporter --> calcite-list-item
-  crowdsource-reporter --> calcite-flow-item
-  crowdsource-reporter --> calcite-button
   crowdsource-reporter --> layer-list
-  crowdsource-reporter --> calcite-progress
-  crowdsource-reporter --> calcite-notice
   crowdsource-reporter --> create-feature
-  crowdsource-reporter --> calcite-action
   crowdsource-reporter --> feature-list
   crowdsource-reporter --> instant-apps-filter-list
   crowdsource-reporter --> instant-apps-social-share
   crowdsource-reporter --> feature-details
-  crowdsource-reporter --> calcite-tooltip
   crowdsource-reporter --> info-card
   crowdsource-reporter --> create-related-feature
-  calcite-alert --> calcite-icon
-  calcite-alert --> calcite-chip
-  calcite-chip --> calcite-icon
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  calcite-scrim --> calcite-loader
-  calcite-list --> calcite-scrim
-  calcite-list --> calcite-stack
-  calcite-list --> calcite-filter
-  calcite-filter --> calcite-input
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-list-item --> calcite-icon
-  calcite-list-item --> calcite-handle
-  calcite-list-item --> calcite-action
-  calcite-handle --> calcite-icon
-  calcite-flow-item --> calcite-action
-  calcite-flow-item --> calcite-panel
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  layer-list --> calcite-loader
-  layer-list --> calcite-notice
-  layer-list --> calcite-list
-  layer-list --> calcite-list-item
-  layer-list --> calcite-icon
-  calcite-notice --> calcite-icon
-  create-feature --> calcite-notice
-  create-feature --> calcite-loader
-  feature-list --> calcite-panel
-  feature-list --> calcite-loader
-  feature-list --> calcite-notice
-  feature-list --> calcite-list
-  feature-list --> calcite-pagination
-  feature-list --> calcite-list-item
-  feature-list --> calcite-avatar
-  feature-list --> calcite-icon
-  feature-list --> calcite-tooltip
-  calcite-pagination --> calcite-icon
-  calcite-avatar --> calcite-icon
-  instant-apps-filter-list --> calcite-panel
-  instant-apps-filter-list --> calcite-loader
-  instant-apps-filter-list --> calcite-checkbox
-  instant-apps-filter-list --> calcite-block
-  instant-apps-filter-list --> calcite-combobox
-  instant-apps-filter-list --> calcite-combobox-item
-  instant-apps-filter-list --> calcite-slider
-  instant-apps-filter-list --> calcite-input-date-picker
-  instant-apps-filter-list --> calcite-action
-  instant-apps-filter-list --> calcite-button
-  calcite-block --> calcite-scrim
-  calcite-block --> calcite-loader
-  calcite-block --> calcite-icon
-  calcite-block --> calcite-handle
-  calcite-block --> calcite-action-menu
-  calcite-combobox --> calcite-combobox-item
-  calcite-combobox --> calcite-chip
-  calcite-combobox --> calcite-icon
-  calcite-combobox-item --> calcite-icon
-  calcite-slider --> calcite-graph
-  calcite-input-date-picker --> calcite-input-text
-  calcite-input-date-picker --> calcite-date-picker
-  calcite-input-date-picker --> calcite-icon
-  calcite-input-text --> calcite-progress
-  calcite-input-text --> calcite-icon
-  calcite-date-picker --> calcite-date-picker-month-header
-  calcite-date-picker --> calcite-date-picker-month
-  calcite-date-picker-month-header --> calcite-icon
-  calcite-date-picker-month --> calcite-date-picker-day
-  instant-apps-social-share --> calcite-popover
-  instant-apps-social-share --> calcite-button
-  instant-apps-social-share --> calcite-icon
-  instant-apps-social-share --> calcite-action
-  feature-details --> calcite-panel
   feature-details --> info-card
-  feature-details --> calcite-button
   feature-details --> feature-list
-  info-card --> calcite-shell
-  info-card --> calcite-loader
-  info-card --> calcite-button
   info-card --> delete-button
-  info-card --> calcite-tooltip
-  info-card --> calcite-action
   info-card --> edit-card
-  info-card --> calcite-alert
-  info-card --> calcite-panel
-  delete-button --> calcite-button
-  delete-button --> calcite-action
-  delete-button --> calcite-tooltip
   delete-button --> delete-dialog
-  delete-dialog --> calcite-dialog
-  delete-dialog --> calcite-button
-  calcite-dialog --> calcite-scrim
-  calcite-dialog --> calcite-panel
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
-  create-related-feature --> calcite-notice
-  create-related-feature --> calcite-loader
   style crowdsource-reporter fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

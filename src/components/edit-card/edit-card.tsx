@@ -360,7 +360,7 @@ export class EditCard {
         return {
           layer,
           geometryUpdatesEnabled: this.enableEditGeometry
-        } as __esri.LayerInfo
+        } as any
       });
       this._editor = new this.Editor({
         view: this.mapView,

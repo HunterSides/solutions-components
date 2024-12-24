@@ -78,18 +78,9 @@ Promise resolving when function is done
 
  - [solution-template-data](../solution-template-data)
 
-### Depends on
-
-- calcite-icon
-- calcite-button
-
 ### Graph
 ```mermaid
 graph TD;
-  json-editor --> calcite-icon
-  json-editor --> calcite-button
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
   solution-template-data --> json-editor
   style json-editor fill:#f9f,stroke:#333,stroke-width:4px
 ```

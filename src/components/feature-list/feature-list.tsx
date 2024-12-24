@@ -338,6 +338,7 @@ export class FeatureList {
             </div>
           </calcite-notice>}
         <calcite-list
+          label=""
           selection-appearance="border"
           selection-mode="none" >
           {!this._isLoading && this._featureItems.length > 0 && this._featureItems}

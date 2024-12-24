@@ -60,53 +60,9 @@ Promise that resolves when the operation is complete
  - [crowdsource-reporter](../crowdsource-reporter)
  - [feature-details](../feature-details)
 
-### Depends on
-
-- calcite-panel
-- calcite-loader
-- calcite-notice
-- calcite-list
-- calcite-pagination
-- calcite-list-item
-- calcite-avatar
-- calcite-icon
-- calcite-tooltip
-
 ### Graph
 ```mermaid
 graph TD;
-  feature-list --> calcite-panel
-  feature-list --> calcite-loader
-  feature-list --> calcite-notice
-  feature-list --> calcite-list
-  feature-list --> calcite-pagination
-  feature-list --> calcite-list-item
-  feature-list --> calcite-avatar
-  feature-list --> calcite-icon
-  feature-list --> calcite-tooltip
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  calcite-scrim --> calcite-loader
-  calcite-notice --> calcite-icon
-  calcite-list --> calcite-scrim
-  calcite-list --> calcite-stack
-  calcite-list --> calcite-filter
-  calcite-filter --> calcite-input
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-pagination --> calcite-icon
-  calcite-list-item --> calcite-icon
-  calcite-list-item --> calcite-handle
-  calcite-list-item --> calcite-action
-  calcite-handle --> calcite-icon
-  calcite-avatar --> calcite-icon
   crowdsource-reporter --> feature-list
   feature-details --> feature-list
   style feature-list fill:#f9f,stroke:#333,stroke-width:4px

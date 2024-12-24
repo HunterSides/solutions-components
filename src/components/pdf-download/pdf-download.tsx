@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import "@esri/calcite-components";
 import * as pdfLabelFormats from "../../assets/data/labelFormats.json";
 import * as downloadUtils from "../../utils/downloadUtils";
 import PdfDownload_T9n from "../../assets/t9n/pdf-download/resources.json";
@@ -268,7 +267,6 @@ export class PdfDownload {
       if (this.defaultNumLabelsPerPage ? parseInt(l.descriptionPDF.labelsPerPageDisplay, 10) === this.defaultNumLabelsPerPage : i === 0) {
         // Setting selected wasn't enough to trigger it being the 'selectedOption'
         option.selected = true;
-        this._labelInfoElement.selectedOption = option;
       }
     });
   }

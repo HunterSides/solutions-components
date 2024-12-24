@@ -34,34 +34,12 @@
 
 ### Depends on
 
-- calcite-button
-- calcite-action
-- calcite-tooltip
 - [delete-dialog](../delete-dialog)
 
 ### Graph
 ```mermaid
 graph TD;
-  delete-button --> calcite-button
-  delete-button --> calcite-action
-  delete-button --> calcite-tooltip
   delete-button --> delete-dialog
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  delete-dialog --> calcite-dialog
-  delete-dialog --> calcite-button
-  calcite-dialog --> calcite-scrim
-  calcite-dialog --> calcite-panel
-  calcite-scrim --> calcite-loader
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
   crowdsource-manager --> delete-button
   info-card --> delete-button
   style delete-button fill:#f9f,stroke:#333,stroke-width:4px
