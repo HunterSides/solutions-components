@@ -1980,6 +1980,7 @@ export class LayerTable {
       return;
     }
 
+    const ids = [...this._getIds()];
     if (!this._skipOnChange) {
       if ((!this._ctrlIsPressed && !this._shiftIsPressed) || (this._selectionFromMap && this._shiftIsPressed)) {
         if (this.selectedIds.length > 0) {
