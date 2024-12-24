@@ -50,6 +50,7 @@ export const config: Config = {
           src: resolvePkg('@esri/calcite-components/dist/calcite') ?? '',
           dest: 'vendor/calcite-components',
         },
+        { src: 'demos',  dest: 'demos'  },
       ],
       serviceWorker: null, // disable service workers
     },

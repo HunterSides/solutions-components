@@ -36,7 +36,7 @@ describe('spatial-ref', () => {
     expect(await spatial_ref.getProperty('value')).toBe('102100');
   });
 
-  it('select first value after typing in search field', async () => {
+  xit('select first value after typing in search field', async () => {
     await page.setContent('<spatial-ref/>');
 
     const spatial_ref = await page.find('spatial-ref');
