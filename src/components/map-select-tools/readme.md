@@ -76,65 +76,15 @@ Promise with the new selection set
 ### Depends on
 
 - [map-draw-tools](../map-draw-tools)
-- calcite-label
-- calcite-icon
-- calcite-popover
-- calcite-switch
 - [buffer-tools](../buffer-tools)
 - [map-layer-picker](../map-layer-picker)
-- calcite-loader
-- calcite-input-message
-- calcite-input
 
 ### Graph
 ```mermaid
 graph TD;
   map-select-tools --> map-draw-tools
-  map-select-tools --> calcite-label
-  map-select-tools --> calcite-icon
-  map-select-tools --> calcite-popover
-  map-select-tools --> calcite-switch
   map-select-tools --> buffer-tools
   map-select-tools --> map-layer-picker
-  map-select-tools --> calcite-loader
-  map-select-tools --> calcite-input-message
-  map-select-tools --> calcite-input
-  map-draw-tools --> calcite-action
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  buffer-tools --> calcite-option
-  buffer-tools --> calcite-input
-  buffer-tools --> calcite-select
-  buffer-tools --> calcite-slider
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-select --> calcite-icon
-  calcite-slider --> calcite-graph
-  map-layer-picker --> calcite-notice
-  map-layer-picker --> calcite-tooltip
-  map-layer-picker --> calcite-icon
-  map-layer-picker --> calcite-label
-  map-layer-picker --> calcite-select
-  map-layer-picker --> calcite-combobox
-  map-layer-picker --> calcite-dropdown
-  map-layer-picker --> calcite-dropdown-group
-  map-layer-picker --> calcite-action
-  map-layer-picker --> calcite-button
-  map-layer-picker --> calcite-combobox-item
-  map-layer-picker --> calcite-option
-  map-layer-picker --> calcite-dropdown-item
-  calcite-notice --> calcite-icon
-  calcite-combobox --> calcite-combobox-item
-  calcite-combobox --> calcite-chip
-  calcite-combobox --> calcite-icon
-  calcite-combobox-item --> calcite-icon
-  calcite-chip --> calcite-icon
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  calcite-dropdown-item --> calcite-icon
-  calcite-input-message --> calcite-icon
   public-notification --> map-select-tools
   style map-select-tools fill:#f9f,stroke:#333,stroke-width:4px
 ```

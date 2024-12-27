@@ -38,65 +38,17 @@
 
 ### Depends on
 
-- calcite-shell
 - [info-card](../info-card)
-- calcite-flow-item
-- calcite-panel
-- calcite-notice
-- calcite-button
-- calcite-action
 - [create-feature](../create-feature)
 
 ### Graph
 ```mermaid
 graph TD;
-  card-manager --> calcite-shell
   card-manager --> info-card
-  card-manager --> calcite-flow-item
-  card-manager --> calcite-panel
-  card-manager --> calcite-notice
-  card-manager --> calcite-button
-  card-manager --> calcite-action
   card-manager --> create-feature
-  info-card --> calcite-shell
-  info-card --> calcite-loader
-  info-card --> calcite-button
   info-card --> delete-button
-  info-card --> calcite-tooltip
-  info-card --> calcite-action
   info-card --> edit-card
-  info-card --> calcite-alert
-  info-card --> calcite-panel
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  delete-button --> calcite-button
-  delete-button --> calcite-action
-  delete-button --> calcite-tooltip
   delete-button --> delete-dialog
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  delete-dialog --> calcite-dialog
-  delete-dialog --> calcite-button
-  calcite-dialog --> calcite-scrim
-  calcite-dialog --> calcite-panel
-  calcite-scrim --> calcite-loader
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
-  calcite-notice --> calcite-icon
-  calcite-alert --> calcite-icon
-  calcite-alert --> calcite-chip
-  calcite-chip --> calcite-icon
-  calcite-flow-item --> calcite-action
-  calcite-flow-item --> calcite-panel
-  create-feature --> calcite-notice
-  create-feature --> calcite-loader
   crowdsource-manager --> card-manager
   style card-manager fill:#f9f,stroke:#333,stroke-width:4px
 ```

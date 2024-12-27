@@ -39,26 +39,6 @@ Type: `Promise<any>`
 
 
 
-## Dependencies
-
-### Depends on
-
-- calcite-alert
-- calcite-button
-
-### Graph
-```mermaid
-graph TD;
-  consent-manager --> calcite-alert
-  consent-manager --> calcite-button
-  calcite-alert --> calcite-icon
-  calcite-alert --> calcite-chip
-  calcite-chip --> calcite-icon
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  style consent-manager fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

@@ -62,16 +62,9 @@ Promise that resolves when the operation is complete
  - [map-select-tools](../map-select-tools)
  - [refine-selection](../refine-selection)
 
-### Depends on
-
-- calcite-action
-
 ### Graph
 ```mermaid
 graph TD;
-  map-draw-tools --> calcite-action
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
   map-select-tools --> map-draw-tools
   refine-selection --> map-draw-tools
   style map-draw-tools fill:#f9f,stroke:#333,stroke-width:4px

@@ -94,50 +94,9 @@ Type: `Promise<void>`
  - [map-select-tools](../map-select-tools)
  - [refine-selection](../refine-selection)
 
-### Depends on
-
-- calcite-notice
-- calcite-tooltip
-- calcite-icon
-- calcite-label
-- calcite-select
-- calcite-combobox
-- calcite-dropdown
-- calcite-dropdown-group
-- calcite-action
-- calcite-button
-- calcite-combobox-item
-- calcite-option
-- calcite-dropdown-item
-
 ### Graph
 ```mermaid
 graph TD;
-  map-layer-picker --> calcite-notice
-  map-layer-picker --> calcite-tooltip
-  map-layer-picker --> calcite-icon
-  map-layer-picker --> calcite-label
-  map-layer-picker --> calcite-select
-  map-layer-picker --> calcite-combobox
-  map-layer-picker --> calcite-dropdown
-  map-layer-picker --> calcite-dropdown-group
-  map-layer-picker --> calcite-action
-  map-layer-picker --> calcite-button
-  map-layer-picker --> calcite-combobox-item
-  map-layer-picker --> calcite-option
-  map-layer-picker --> calcite-dropdown-item
-  calcite-notice --> calcite-icon
-  calcite-select --> calcite-icon
-  calcite-combobox --> calcite-combobox-item
-  calcite-combobox --> calcite-chip
-  calcite-combobox --> calcite-icon
-  calcite-combobox-item --> calcite-icon
-  calcite-chip --> calcite-icon
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  calcite-dropdown-item --> calcite-icon
   layer-table --> map-layer-picker
   map-card --> map-layer-picker
   map-select-tools --> map-layer-picker

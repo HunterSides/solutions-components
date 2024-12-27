@@ -181,7 +181,7 @@ export class MapLayerPicker {
   /**
    * HTMLCalciteSelectElement: The html element for selecting layers
    */
-  protected _layerElement: HTMLCalciteSelectElement | HTMLCalciteComboboxElement;
+  protected _layerElement: any;
 
   /**
    * IMapItemHash: id/name lookup

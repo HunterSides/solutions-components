@@ -19,7 +19,6 @@ import { IInventoryItem, IItemTemplateEdit, ISolutionSpatialReferenceInfo } from
 import * as utils from "../../utils/templates";
 import state from "../../utils/solution-store";
 import { UserSession } from "@esri/solution-common";
-import "@esri/calcite-components";
 import SolutionConfiguration_T9n from "../../assets/t9n/solution-configuration/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
 

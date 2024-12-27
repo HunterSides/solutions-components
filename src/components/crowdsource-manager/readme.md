@@ -61,188 +61,39 @@
 
 ### Depends on
 
-- calcite-shell
-- calcite-panel
-- calcite-button
 - [delete-button](../delete-button)
 - [map-card](../map-card)
-- calcite-icon
 - [card-manager](../card-manager)
-- calcite-action-bar
 - [layer-table](../layer-table)
-- calcite-action
-- calcite-tooltip
 - [delete-dialog](../delete-dialog)
-- calcite-dialog
 - instant-apps-filter-list
 
 ### Graph
 ```mermaid
 graph TD;
-  crowdsource-manager --> calcite-shell
-  crowdsource-manager --> calcite-panel
-  crowdsource-manager --> calcite-button
   crowdsource-manager --> delete-button
   crowdsource-manager --> map-card
-  crowdsource-manager --> calcite-icon
   crowdsource-manager --> card-manager
-  crowdsource-manager --> calcite-action-bar
   crowdsource-manager --> layer-table
-  crowdsource-manager --> calcite-action
-  crowdsource-manager --> calcite-tooltip
   crowdsource-manager --> delete-dialog
-  crowdsource-manager --> calcite-dialog
   crowdsource-manager --> instant-apps-filter-list
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  calcite-scrim --> calcite-loader
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  delete-button --> calcite-button
-  delete-button --> calcite-action
-  delete-button --> calcite-tooltip
   delete-button --> delete-dialog
-  delete-dialog --> calcite-dialog
-  delete-dialog --> calcite-button
-  calcite-dialog --> calcite-scrim
-  calcite-dialog --> calcite-panel
-  map-card --> calcite-progress
   map-card --> map-tools
-  map-card --> calcite-action-bar
   map-card --> map-picker
   map-card --> map-layer-picker
-  map-card --> calcite-dropdown
-  map-card --> calcite-action
-  map-card --> calcite-button
-  map-card --> calcite-dropdown-group
-  map-card --> calcite-dropdown-item
-  map-card --> calcite-loader
   map-card --> instant-apps-social-share
-  map-card --> calcite-tooltip
   map-tools --> basemap-gallery
   map-tools --> map-search
   map-tools --> map-legend
   map-tools --> map-fullscreen
   map-tools --> floor-filter
-  map-tools --> calcite-action
-  map-tools --> calcite-icon
-  map-tools --> calcite-tooltip
-  calcite-action-bar --> calcite-action-group
-  calcite-action-group --> calcite-action-menu
-  calcite-action-group --> calcite-action
-  map-picker --> calcite-button
-  map-picker --> calcite-tooltip
-  map-picker --> calcite-action-bar
-  map-picker --> calcite-list
-  map-picker --> calcite-list-item
-  calcite-list --> calcite-scrim
-  calcite-list --> calcite-stack
-  calcite-list --> calcite-filter
-  calcite-filter --> calcite-input
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-list-item --> calcite-icon
-  calcite-list-item --> calcite-handle
-  calcite-list-item --> calcite-action
-  calcite-handle --> calcite-icon
-  map-layer-picker --> calcite-notice
-  map-layer-picker --> calcite-tooltip
-  map-layer-picker --> calcite-icon
-  map-layer-picker --> calcite-label
-  map-layer-picker --> calcite-select
-  map-layer-picker --> calcite-combobox
-  map-layer-picker --> calcite-dropdown
-  map-layer-picker --> calcite-dropdown-group
-  map-layer-picker --> calcite-action
-  map-layer-picker --> calcite-button
-  map-layer-picker --> calcite-combobox-item
-  map-layer-picker --> calcite-option
-  map-layer-picker --> calcite-dropdown-item
-  calcite-notice --> calcite-icon
-  calcite-select --> calcite-icon
-  calcite-combobox --> calcite-combobox-item
-  calcite-combobox --> calcite-chip
-  calcite-combobox --> calcite-icon
-  calcite-combobox-item --> calcite-icon
-  calcite-chip --> calcite-icon
-  calcite-dropdown-item --> calcite-icon
-  instant-apps-social-share --> calcite-popover
-  instant-apps-social-share --> calcite-button
-  instant-apps-social-share --> calcite-icon
-  instant-apps-social-share --> calcite-action
-  card-manager --> calcite-shell
   card-manager --> info-card
-  card-manager --> calcite-flow-item
-  card-manager --> calcite-panel
-  card-manager --> calcite-notice
-  card-manager --> calcite-button
-  card-manager --> calcite-action
   card-manager --> create-feature
-  info-card --> calcite-shell
-  info-card --> calcite-loader
-  info-card --> calcite-button
   info-card --> delete-button
-  info-card --> calcite-tooltip
-  info-card --> calcite-action
   info-card --> edit-card
-  info-card --> calcite-alert
-  info-card --> calcite-panel
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
-  calcite-alert --> calcite-icon
-  calcite-alert --> calcite-chip
-  calcite-flow-item --> calcite-action
-  calcite-flow-item --> calcite-panel
-  create-feature --> calcite-notice
-  create-feature --> calcite-loader
-  layer-table --> calcite-scrim
-  layer-table --> calcite-shell
-  layer-table --> calcite-panel
-  layer-table --> calcite-input
-  layer-table --> calcite-loader
-  layer-table --> calcite-action-bar
   layer-table --> map-layer-picker
-  layer-table --> calcite-dropdown
-  layer-table --> calcite-dropdown-group
-  layer-table --> calcite-dropdown-item
-  layer-table --> calcite-action
-  layer-table --> calcite-button
   layer-table --> instant-apps-social-share
-  layer-table --> calcite-tooltip
-  layer-table --> calcite-dialog
   layer-table --> instant-apps-filter-list
-  instant-apps-filter-list --> calcite-panel
-  instant-apps-filter-list --> calcite-loader
-  instant-apps-filter-list --> calcite-checkbox
-  instant-apps-filter-list --> calcite-block
-  instant-apps-filter-list --> calcite-combobox
-  instant-apps-filter-list --> calcite-combobox-item
-  instant-apps-filter-list --> calcite-slider
-  instant-apps-filter-list --> calcite-input-date-picker
-  instant-apps-filter-list --> calcite-action
-  instant-apps-filter-list --> calcite-button
-  calcite-block --> calcite-scrim
-  calcite-block --> calcite-loader
-  calcite-block --> calcite-icon
-  calcite-block --> calcite-handle
-  calcite-block --> calcite-action-menu
-  calcite-slider --> calcite-graph
-  calcite-input-date-picker --> calcite-input-text
-  calcite-input-date-picker --> calcite-date-picker
-  calcite-input-date-picker --> calcite-icon
-  calcite-input-text --> calcite-progress
-  calcite-input-text --> calcite-icon
-  calcite-date-picker --> calcite-date-picker-month-header
-  calcite-date-picker --> calcite-date-picker-month
-  calcite-date-picker-month-header --> calcite-icon
-  calcite-date-picker-month --> calcite-date-picker-day
   style crowdsource-manager fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

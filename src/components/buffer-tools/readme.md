@@ -55,24 +55,9 @@ Promise resolving with the translated unit
 
  - [map-select-tools](../map-select-tools)
 
-### Depends on
-
-- calcite-option
-- calcite-input
-- calcite-select
-- calcite-slider
-
 ### Graph
 ```mermaid
 graph TD;
-  buffer-tools --> calcite-option
-  buffer-tools --> calcite-input
-  buffer-tools --> calcite-select
-  buffer-tools --> calcite-slider
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-select --> calcite-icon
-  calcite-slider --> calcite-graph
   map-select-tools --> buffer-tools
   style buffer-tools fill:#f9f,stroke:#333,stroke-width:4px
 ```

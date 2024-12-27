@@ -290,7 +290,10 @@ export class RefineSelection {
           <br />
           {
             (
-              <calcite-list class="list-border">
+              <calcite-list
+                class="list-border"
+                label=""
+              >
                 {this._getRefineSelectionSetList()}
               </calcite-list>
             )

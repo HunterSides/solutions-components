@@ -312,6 +312,7 @@ export class MapPicker {
       <div class={listClass}>
         <calcite-list
           id="mapList"
+          label=""
           ref={(el) => this._list = el}
           selectionAppearance="border"
           selectionMode="single"

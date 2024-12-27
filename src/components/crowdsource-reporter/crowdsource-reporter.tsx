@@ -580,7 +580,7 @@ export class CrowdsourceReporter {
   async showFeatureSymbolWatchHandler(): Promise<void> {
     await this._featureList?.refresh();
   }
-  
+
   //--------------------------------------------------------------------------
   //
   //  Methods (public)
@@ -843,7 +843,7 @@ export class CrowdsourceReporter {
         placement={this.isMobile ? "leading-start" : "bottom-start"}
         pointerDisabled
         referenceElement="sort-popover">
-        <calcite-list selection-mode="single">
+        <calcite-list label="" selection-mode="single">
           <calcite-list-item
             label={this._translations.sortNewest}
             onCalciteListItemSelect={() => { void this.sortOptionClick(this._selectedLayer.objectIdField, "desc", "sortNewest") }}
@@ -2087,7 +2087,7 @@ export class CrowdsourceReporter {
    * @protected
    */
   protected resetFilterList(): void {
-    void this._filterList?.forceReset();    
+    void this._filterList?.forceReset();
     if (this._selectedLayer != null) {
       this._selectedLayer.definitionExpression = this._initDefExpressions[this._selectedLayerId];
       this._filterActive = false;
@@ -2144,7 +2144,7 @@ export class CrowdsourceReporter {
     const map = this.mapView.map as __esri.WebMap | __esri.WebScene;
 
     map.allLayers.concat(map.allTables).forEach(layer => {
-      if (layer.type !== "feature") { 
+      if (layer.type !== "feature") {
         return;
       }
 

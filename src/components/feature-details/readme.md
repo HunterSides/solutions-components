@@ -85,74 +85,17 @@ Type: `Promise<void>`
 
 ### Depends on
 
-- calcite-panel
 - [info-card](../info-card)
-- calcite-button
 - [feature-list](../feature-list)
 
 ### Graph
 ```mermaid
 graph TD;
-  feature-details --> calcite-panel
   feature-details --> info-card
-  feature-details --> calcite-button
   feature-details --> feature-list
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  calcite-scrim --> calcite-loader
-  info-card --> calcite-shell
-  info-card --> calcite-loader
-  info-card --> calcite-button
   info-card --> delete-button
-  info-card --> calcite-tooltip
-  info-card --> calcite-action
   info-card --> edit-card
-  info-card --> calcite-alert
-  info-card --> calcite-panel
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  delete-button --> calcite-button
-  delete-button --> calcite-action
-  delete-button --> calcite-tooltip
   delete-button --> delete-dialog
-  delete-dialog --> calcite-dialog
-  delete-dialog --> calcite-button
-  calcite-dialog --> calcite-scrim
-  calcite-dialog --> calcite-panel
-  edit-card --> calcite-notice
-  edit-card --> calcite-loader
-  calcite-notice --> calcite-icon
-  calcite-alert --> calcite-icon
-  calcite-alert --> calcite-chip
-  calcite-chip --> calcite-icon
-  feature-list --> calcite-panel
-  feature-list --> calcite-loader
-  feature-list --> calcite-notice
-  feature-list --> calcite-list
-  feature-list --> calcite-pagination
-  feature-list --> calcite-list-item
-  feature-list --> calcite-avatar
-  feature-list --> calcite-icon
-  feature-list --> calcite-tooltip
-  calcite-list --> calcite-scrim
-  calcite-list --> calcite-stack
-  calcite-list --> calcite-filter
-  calcite-filter --> calcite-input
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-pagination --> calcite-icon
-  calcite-list-item --> calcite-icon
-  calcite-list-item --> calcite-handle
-  calcite-list-item --> calcite-action
-  calcite-handle --> calcite-icon
-  calcite-avatar --> calcite-icon
   crowdsource-reporter --> feature-details
   style feature-details fill:#f9f,stroke:#333,stroke-width:4px
 ```

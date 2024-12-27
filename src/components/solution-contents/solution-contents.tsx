@@ -16,7 +16,6 @@
 
 import { Component, Element, Event, EventEmitter, Host, h, Prop, VNode, Watch } from '@stencil/core';
 import { IInventoryItem/*, ISolutionTemplateEdit */ } from '../../utils/interfaces';
-import '@esri/calcite-components';
 
 @Component({
   tag: 'solution-contents',

@@ -109,112 +109,16 @@ Type: `Promise<boolean>`
 
 ### Depends on
 
-- calcite-scrim
-- calcite-shell
-- calcite-panel
-- calcite-input
-- calcite-loader
-- calcite-action-bar
 - [map-layer-picker](../map-layer-picker)
-- calcite-dropdown
-- calcite-dropdown-group
-- calcite-dropdown-item
-- calcite-action
-- calcite-button
 - instant-apps-social-share
-- calcite-tooltip
-- calcite-dialog
 - instant-apps-filter-list
 
 ### Graph
 ```mermaid
 graph TD;
-  layer-table --> calcite-scrim
-  layer-table --> calcite-shell
-  layer-table --> calcite-panel
-  layer-table --> calcite-input
-  layer-table --> calcite-loader
-  layer-table --> calcite-action-bar
   layer-table --> map-layer-picker
-  layer-table --> calcite-dropdown
-  layer-table --> calcite-dropdown-group
-  layer-table --> calcite-dropdown-item
-  layer-table --> calcite-action
-  layer-table --> calcite-button
   layer-table --> instant-apps-social-share
-  layer-table --> calcite-tooltip
-  layer-table --> calcite-dialog
   layer-table --> instant-apps-filter-list
-  calcite-scrim --> calcite-loader
-  calcite-panel --> calcite-action
-  calcite-panel --> calcite-action-menu
-  calcite-panel --> calcite-scrim
-  calcite-action --> calcite-loader
-  calcite-action --> calcite-icon
-  calcite-action-menu --> calcite-action
-  calcite-action-menu --> calcite-popover
-  calcite-popover --> calcite-action
-  calcite-popover --> calcite-icon
-  calcite-input --> calcite-progress
-  calcite-input --> calcite-icon
-  calcite-action-bar --> calcite-action-group
-  calcite-action-group --> calcite-action-menu
-  calcite-action-group --> calcite-action
-  map-layer-picker --> calcite-notice
-  map-layer-picker --> calcite-tooltip
-  map-layer-picker --> calcite-icon
-  map-layer-picker --> calcite-label
-  map-layer-picker --> calcite-select
-  map-layer-picker --> calcite-combobox
-  map-layer-picker --> calcite-dropdown
-  map-layer-picker --> calcite-dropdown-group
-  map-layer-picker --> calcite-action
-  map-layer-picker --> calcite-button
-  map-layer-picker --> calcite-combobox-item
-  map-layer-picker --> calcite-option
-  map-layer-picker --> calcite-dropdown-item
-  calcite-notice --> calcite-icon
-  calcite-select --> calcite-icon
-  calcite-combobox --> calcite-combobox-item
-  calcite-combobox --> calcite-chip
-  calcite-combobox --> calcite-icon
-  calcite-combobox-item --> calcite-icon
-  calcite-chip --> calcite-icon
-  calcite-button --> calcite-loader
-  calcite-button --> calcite-icon
-  calcite-dropdown-item --> calcite-icon
-  instant-apps-social-share --> calcite-popover
-  instant-apps-social-share --> calcite-button
-  instant-apps-social-share --> calcite-icon
-  instant-apps-social-share --> calcite-action
-  calcite-dialog --> calcite-scrim
-  calcite-dialog --> calcite-panel
-  instant-apps-filter-list --> calcite-panel
-  instant-apps-filter-list --> calcite-loader
-  instant-apps-filter-list --> calcite-checkbox
-  instant-apps-filter-list --> calcite-block
-  instant-apps-filter-list --> calcite-combobox
-  instant-apps-filter-list --> calcite-combobox-item
-  instant-apps-filter-list --> calcite-slider
-  instant-apps-filter-list --> calcite-input-date-picker
-  instant-apps-filter-list --> calcite-action
-  instant-apps-filter-list --> calcite-button
-  calcite-block --> calcite-scrim
-  calcite-block --> calcite-loader
-  calcite-block --> calcite-icon
-  calcite-block --> calcite-handle
-  calcite-block --> calcite-action-menu
-  calcite-handle --> calcite-icon
-  calcite-slider --> calcite-graph
-  calcite-input-date-picker --> calcite-input-text
-  calcite-input-date-picker --> calcite-date-picker
-  calcite-input-date-picker --> calcite-icon
-  calcite-input-text --> calcite-progress
-  calcite-input-text --> calcite-icon
-  calcite-date-picker --> calcite-date-picker-month-header
-  calcite-date-picker --> calcite-date-picker-month
-  calcite-date-picker-month-header --> calcite-icon
-  calcite-date-picker-month --> calcite-date-picker-day
   crowdsource-manager --> layer-table
   style layer-table fill:#f9f,stroke:#333,stroke-width:4px
 ```

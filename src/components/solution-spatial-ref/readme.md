@@ -52,14 +52,9 @@ Type: `Promise<any>`
 
  - [solution-configuration](../solution-configuration)
 
-### Depends on
-
-- calcite-switch
-
 ### Graph
 ```mermaid
 graph TD;
-  solution-spatial-ref --> calcite-switch
   solution-configuration --> solution-spatial-ref
   style solution-spatial-ref fill:#f9f,stroke:#333,stroke-width:4px
 ```
