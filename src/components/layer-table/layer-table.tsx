@@ -1903,7 +1903,7 @@ export class LayerTable {
   /**
    * Return all currently selected IDs from the table
    *
-   * @param number[] the selected ids
+   * @returns number[] the selected ids
    */
   protected _getIds(): number[] {
     return this._table?.highlightIds?.map(id => parseInt(id.toString(), 10)).toArray();
