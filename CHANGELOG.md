@@ -6,7 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-## [0.11.1] - Dec 12th 2024
+## [0.11.3] - Dec 27th 2024
+Move to Calcite 3
+
+## [0.11.2] - Dec 12th 2024
 Allow for both Amazon and Google trackers
 
 ## [0.11.1] - Dec 12th 2024
