@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.4] - Dec 27th 2024
+Move to Calcite from devDependencies to dependencies
+
 ## [0.11.3] - Dec 27th 2024
 Move to Calcite 3
 
@@ -937,4 +940,6 @@ Recover from test releases
 [0.11.0]: https://github.com/Esri/solution.js/compare/v0.10.49...v0.11.0 "v0.11.0"
 [0.11.1]: https://github.com/Esri/solution.js/compare/v0.11.0...v0.11.1 "v0.11.1"
 [0.11.2]: https://github.com/Esri/solution.js/compare/v0.11.1...v0.11.2 "v0.11.2"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.2...HEAD "Unreleased Changes"
+[0.11.3]: https://github.com/Esri/solution.js/compare/v0.11.2...v0.11.3 "v0.11.3"
+[0.11.4]: https://github.com/Esri/solution.js/compare/v0.11.3...v0.11.4 "v0.11.4"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.4...HEAD "Unreleased Changes"
