@@ -8,11 +8,6 @@ import { generatePreactTypes } from './support/preact';
 import resolvePkg from 'resolve-pkg';
 import { makeArcgisExternal, makeCalciteExternal } from './src/utils/makeExternal';
 
-const t9nAssetsObj = {
-  src: './assets/t9n',
-  dest: '../assets/t9n',
-};
-
 export const config: Config = {
   namespace: 'solutions-components',
   globalStyle: 'src/assets/styles/styles.scss',
@@ -24,9 +19,13 @@ export const config: Config = {
       type: 'dist',
       copy: [
         { src: 'assets', dest: 'assets' },
+        { src: 'demos',  dest: 'demos'  },
         { src: 'utils',  dest: 'utils'  },
-        t9nAssetsObj
-      ]
+        {
+          src: resolvePkg('@esri/calcite-components/dist/calcite') ?? '',
+          dest: 'vendor/calcite-components',
+        },
+      ],
     },
     {
       type: 'docs-readme'
@@ -39,20 +38,6 @@ export const config: Config = {
     {
       type: 'dist-custom-elements',
       customElementsExportBehavior: 'auto-define-custom-elements'
-    },
-    {
-      type: 'www',
-      copy: [
-        { src: '**/*.html' },
-        { ...t9nAssetsObj, dest: 'assets/t9n' },
-        { src: 'assets', dest: 'build/assets' },
-        {
-          src: resolvePkg('@esri/calcite-components/dist/calcite') ?? '',
-          dest: 'vendor/calcite-components',
-        },
-        { src: 'demos',  dest: 'demos'  },
-      ],
-      serviceWorker: null, // disable service workers
     },
   ],
   testing: {
