@@ -26,6 +26,7 @@ export const config: Config = {
           dest: 'vendor/calcite-components',
         },
       ],
+      esmLoaderPath: '../loader',
     },
     {
       type: 'docs-readme'
