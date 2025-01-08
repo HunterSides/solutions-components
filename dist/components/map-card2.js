@@ -67,6 +67,26 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
         this.beforeMapChanged = createEvent(this, "beforeMapChanged", 7);
         this.toggleFilter = createEvent(this, "toggleFilter", 7);
         this.clearSelection = createEvent(this, "clearSelection", 7);
+        /**
+         * boolean: When true the default map provided via url params has been loaded and should no longer override other maps
+         */
+        this._defaultWebmapHonored = false;
+        /**
+         * string: the id of map currently displayed
+         */
+        this._loadedId = "";
+        /**
+         * boolean: When true the show/hide fields list is forced open
+         */
+        this._mapListExpanded = false;
+        /**
+         * boolean: When true an indicator will be shown on the action
+         */
+        this._filterActive = false;
+        /**
+         * boolean: When true the observer has been set and we don't need to set it again
+         */
+        this._observerSet = false;
         this.appLayout = undefined;
         this.appProxies = undefined;
         this.defaultWebmapId = "";
@@ -109,104 +129,6 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
         this._toolInfos = undefined;
         this._controlsThatFit = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/config: https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html
-     */
-    esriConfig;
-    /**
-     * esri/widgets/Home: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Home.html
-     */
-    Home;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    MapView;
-    /**
-     * esri/WebMap: https://developers.arcgis.com/javascript/latest/api-reference/esri-WebMap.html
-     */
-    WebMap;
-    /**
-     * boolean: When true the default map provided via url params has been loaded and should no longer override other maps
-     */
-    _defaultWebmapHonored = false;
-    /**
-     * esri/widgets/Home: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Home.html
-     */
-    _homeWidget;
-    /**
-     * string: the id of map currently displayed
-     */
-    _loadedId = "";
-    /**
-     * HTMLDivElement: the container div for the map
-     */
-    _mapDiv;
-    /**
-     * HTMLMapPickerElement: map layer picker element
-     */
-    _mapPicker;
-    /**
-     * HTMLMapToolsElement: the container div for the map tools
-     */
-    _mapTools;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support overflow tools that won't fit in the current display
-     */
-    _moreDropdown;
-    /**
-     * boolean: When true the show/hide fields list is forced open
-     */
-    _mapListExpanded = false;
-    /**
-     * boolean: When true an indicator will be shown on the action
-     */
-    _filterActive = false;
-    /**
-     * string: The current layers definition expression
-     */
-    _definitionExpression;
-    /**
-     * HTMLMapLayerPickerElement: The Map layer picker refrence element
-     */
-    _mapLayerPicker;
-    /**
-     * ResizeObserver: The observer that watches for toolbar size changes
-     */
-    _resizeObserver;
-    /**
-     * HTMLInstantAppsSocialShareElement: Element to support app sharing to social media
-     */
-    _shareNode;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support show/hide of table columns
-     */
-    _showHideDropdown;
-    /**
-     * HTMLDivElement: The toolbars containing node
-     */
-    _toolbar;
-    /**
-     * any: Timeout used to limit redundancy for toolbar resizing
-     */
-    _timeout;
-    /**
-     * IToolSizeInfo[]: Id and Width for the current tools
-     */
-    _toolbarSizeInfos;
-    /**
-     * IToolSizeInfo[]: The default list of tool size info for tools that should display outside of the dropdown
-     */
-    _defaultVisibleToolSizeInfos;
-    /**
-     * boolean: When true the observer has been set and we don't need to set it again
-     */
-    _observerSet = false;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -254,9 +176,10 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * watch for changes in layer view and verify if it has editing enabled
      */
     async selectedLayerWatchHandler() {
-        await this.selectedLayer?.when(async () => {
+        var _a;
+        await ((_a = this.selectedLayer) === null || _a === void 0 ? void 0 : _a.when(async () => {
             this._definitionExpression = this.selectedLayer.definitionExpression;
-        });
+        }));
     }
     /**
      * watch for features ids changes
@@ -269,11 +192,12 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * watch for changes to the list of controls that will currently fit in the display
      */
     _controlsThatFitWatchHandler() {
+        var _a;
         const ids = this._controlsThatFit ? this._controlsThatFit.reduce((prev, cur) => {
             prev.push(cur.id);
             return prev;
         }, []) : [];
-        this._toolInfos = this._toolInfos?.map(ti => {
+        this._toolInfos = (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.map(ti => {
             if (ti && this._controlsThatFit) {
                 const id = this._getId(ti.icon);
                 ti.isOverflow = ids.indexOf(id) < 0;
@@ -306,27 +230,6 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
     async updateLayer() {
         void this._mapLayerPicker.updateLayer();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted when a new map is loaded
-     */
-    mapChanged;
-    /**
-     * Emitted before a new map is loaded
-     */
-    beforeMapChanged;
-    /**
-     * Emitted on demand when filter action is clicked
-     */
-    toggleFilter;
-    /**
-     * Emitted on demand when clear selection button is clicked
-     */
-    clearSelection;
     /**
      * Listen for changes to map info and load the appropriate map
      */
@@ -368,10 +271,11 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * Renders the component.
      */
     render() {
+        var _a;
         const mapContainerClass = this.isMapLayout ? "display-flex height-49-px" : "";
         const mapClass = this.hidden ? "visibility-hidden-1" : "";
         const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
-        const mapHeightClass = this.mapInfos?.length > 1 || this.isMapLayout ? "map-height" : "height-full";
+        const mapHeightClass = ((_a = this.mapInfos) === null || _a === void 0 ? void 0 : _a.length) > 1 || this.isMapLayout ? "map-height" : "height-full";
         const progressClass = this.isMapLayout ? "" : "display-none";
         this._validateActiveActions();
         return (h(Host, { key: 'a47f4ac21db985fb91ff3f5378594f60405f312c' }, h("div", { key: 'fdf76fd829a8e88725b43f8174a0d95fbf7a3dd1', class: `${mapContainerClass} width-full`, ref: (el) => this._toolbar = el }, this._getActionBar(), !this.isMobile && this.isMapLayout && this._getDropdown("more-table-options"), this.enableShare && !this.isMobile && this.isMapLayout ? this._getShare("share") : undefined), h("calcite-progress", { key: 'b5b672726b4a4c812c386faad2077135a1e1231c', class: progressClass, value: 0 }), h("div", { key: 'f815ef4dba45b53c0ec4a49fe12e741b3331ce51', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) }), h("map-tools", { key: '8e2ed31f49d349786caa4827a473a8e70e6ae611', basemapConfig: this.basemapConfig, class: `box-shadow ${themeClass}`, enableBasemap: this.enableBasemap, enableFloorFilter: this.enableFloorFilter, enableFullscreen: this.enableFullscreen, enableHome: this.enableHome, enableLegend: this.enableLegend, enableSearch: this.enableSearch, enableSingleExpand: this.enableSingleExpand, homeZoomToolsSize: this.homeZoomToolsSize, locale: this.locale, mapView: this.mapView, mapWidgetsSize: this.mapWidgetsSize, position: this.mapWidgetsPosition, ref: (el) => this._mapTools = el, searchConfiguration: this._searchConfiguration, stackTools: this.stackTools, toolOrder: this.toolOrder })));
@@ -425,14 +329,15 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * @param webMapInfo the webmap id and name to load
      */
     async _loadMap(webMapInfo) {
+        var _a;
         // on the first render use the default webmap id if provided otherwise use the first child of the provided mapInfos
         const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
-        const defaultMap = this.mapInfos?.filter(i => i.id === this.defaultWebmapId);
+        const defaultMap = (_a = this.mapInfos) === null || _a === void 0 ? void 0 : _a.filter(i => i.id === this.defaultWebmapId);
         const mapConfigChanged = JSON.stringify(webMapInfo) !== JSON.stringify(this._webMapInfo);
         this._webMapInfo = loadDefaultMap && defaultMap ? defaultMap[0] :
-            !webMapInfo?.id && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
+            !(webMapInfo === null || webMapInfo === void 0 ? void 0 : webMapInfo.id) && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
         const id = this._webMapInfo.id;
-        const isDefaultMap = loadDefaultMap && webMapInfo?.id === this.defaultWebmapId;
+        const isDefaultMap = loadDefaultMap && (webMapInfo === null || webMapInfo === void 0 ? void 0 : webMapInfo.id) === this.defaultWebmapId;
         if ((this._loadedId !== id && !loadDefaultMap) || isDefaultMap) {
             const webMap = new this.WebMap({
                 portalItem: { id }
@@ -544,9 +449,10 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * @protected
      */
     _setControlsThatFit(controlsThatFit, skipControls) {
+        var _a;
         let update = JSON.stringify(controlsThatFit) !== JSON.stringify(this._controlsThatFit);
         const actionbar = document.getElementById("solutions-action-bar");
-        actionbar?.childNodes?.forEach((n) => {
+        (_a = actionbar === null || actionbar === void 0 ? void 0 : actionbar.childNodes) === null || _a === void 0 ? void 0 : _a.forEach((n) => {
             if (skipControls.indexOf(n.id) < 0 && !update) {
                 update = this._controlsThatFit.map(c => c.id).indexOf(n.id) < 0;
             }
@@ -597,7 +503,8 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * @protected
      */
     _getActionBar() {
-        const mapPickerClass = this.mapInfos?.length > 1 ? "" : "display-none";
+        var _a;
+        const mapPickerClass = ((_a = this.mapInfos) === null || _a === void 0 ? void 0 : _a.length) > 1 ? "" : "display-none";
         const containerClass = this.isMapLayout ? "display-flex" : "display-block";
         const mobileClass = this.isMobile ? "border-top" : "";
         const headerElements = this.isMapLayout ? "" : "display-none";
@@ -634,7 +541,8 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * Called each time the values that are used for custom url params change
      */
     _updateShareUrl() {
-        const url = this._shareNode?.shareUrl;
+        var _a, _b, _c;
+        const url = (_a = this._shareNode) === null || _a === void 0 ? void 0 : _a.shareUrl;
         if (!url) {
             return;
         }
@@ -646,13 +554,13 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
         else {
             urlObj.searchParams.delete("webmap");
         }
-        if (this.selectedLayer?.id) {
+        if ((_b = this.selectedLayer) === null || _b === void 0 ? void 0 : _b.id) {
             urlObj.searchParams.set("layer", this.selectedLayer.id);
         }
         else {
             urlObj.searchParams.delete("layer");
         }
-        if (this.selectedFeaturesIds?.length > 0) {
+        if (((_c = this.selectedFeaturesIds) === null || _c === void 0 ? void 0 : _c.length) > 0) {
             urlObj.searchParams.set("oid", this.selectedFeaturesIds.join(","));
         }
         else {
@@ -675,7 +583,8 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * @protected
      */
     _getDropdownItems() {
-        return this._toolInfos?.filter(toolInfo => toolInfo && toolInfo.isOverflow);
+        var _a;
+        return (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.filter(toolInfo => toolInfo && toolInfo.isOverflow);
     }
     /**
      * Get the full list of toolInfos.
@@ -684,10 +593,11 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * @protected
      */
     _initToolInfos() {
-        const featuresSelected = this.selectedFeaturesIds?.length > 0;
+        var _a, _b;
+        const featuresSelected = ((_a = this.selectedFeaturesIds) === null || _a === void 0 ? void 0 : _a.length) > 0;
         const hasFilterExpressions = this._hasFilterExpressions();
         // hide multiple edits for R03
-        const showMultipleEdits = this.selectedFeaturesIds?.length > 1 && false;
+        const showMultipleEdits = ((_b = this.selectedFeaturesIds) === null || _b === void 0 ? void 0 : _b.length) > 1 && false;
         if (this._translations) {
             this._toolInfos = [
                 {
@@ -744,10 +654,11 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * @protected
      */
     _validateActiveActions() {
+        var _a;
         const activeDependant = [
             "filter"
         ];
-        this._toolInfos?.forEach(ti => {
+        (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.forEach(ti => {
             if (ti && activeDependant.indexOf(ti.icon) > -1) {
                 if (ti.icon === "filter") {
                     ti.indicator = this._filterActive;
@@ -760,14 +671,15 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * @protected
      */
     _validateEnabledActions() {
-        const featuresSelected = this.selectedFeaturesIds?.length > 0;
-        const showMultipleEdits = this.selectedFeaturesIds?.length > 1 && this.selectedLayer?.capabilities?.operations?.supportsUpdate;
+        var _a, _b, _c, _d, _e, _f;
+        const featuresSelected = ((_a = this.selectedFeaturesIds) === null || _a === void 0 ? void 0 : _a.length) > 0;
+        const showMultipleEdits = ((_b = this.selectedFeaturesIds) === null || _b === void 0 ? void 0 : _b.length) > 1 && ((_e = (_d = (_c = this.selectedLayer) === null || _c === void 0 ? void 0 : _c.capabilities) === null || _d === void 0 ? void 0 : _d.operations) === null || _e === void 0 ? void 0 : _e.supportsUpdate);
         const selectionDependant = [
             "zoom-to-object",
             "pencil",
             "erase"
         ];
-        this._toolInfos?.forEach(ti => {
+        (_f = this._toolInfos) === null || _f === void 0 ? void 0 : _f.forEach(ti => {
             if (ti && selectionDependant.indexOf(ti.icon) > -1) {
                 // disable the pencil icon if multiple features are not selected
                 // For other icons disable them if any feature is not selected
@@ -812,7 +724,8 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * Close show/hide dropdown when the user clicks outside of it
      */
     _handleDocumentClick(e) {
-        const id = e.target?.id;
+        var _a;
+        const id = (_a = e.target) === null || _a === void 0 ? void 0 : _a.id;
         if (id === "solutions-subset-list") {
             this._moreDropdown.open = true;
         }
@@ -857,11 +770,12 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * @returns boolean
      */
     _hasFilterExpressions() {
+        var _a, _b, _c;
         let layerExpressions;
-        if (this.mapInfo?.filterConfig?.layerExpressions && this.selectedLayer?.id) {
+        if (((_b = (_a = this.mapInfo) === null || _a === void 0 ? void 0 : _a.filterConfig) === null || _b === void 0 ? void 0 : _b.layerExpressions) && ((_c = this.selectedLayer) === null || _c === void 0 ? void 0 : _c.id)) {
             layerExpressions = this.mapInfo.filterConfig.layerExpressions.filter((exp) => exp.id === this.selectedLayer.id);
         }
-        return layerExpressions?.length > 0;
+        return (layerExpressions === null || layerExpressions === void 0 ? void 0 : layerExpressions.length) > 0;
     }
     /**
      * Get the actions that are used for various interactions with the table
@@ -870,7 +784,7 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      */
     _getActions() {
         const actions = this._getActionItems();
-        return actions?.reduce((prev, cur) => {
+        return actions === null || actions === void 0 ? void 0 : actions.reduce((prev, cur) => {
             if (cur && !cur.isOverflow) {
                 prev.push(this._getAction(cur.active, cur.icon, cur.indicator, cur.label, cur.func, cur.disabled, cur.loading));
             }
@@ -895,7 +809,8 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
      * @returns IToolInfo[] the list of toolInfos that should not display in the overflow dropdown
      */
     _getActionItems() {
-        return this._toolInfos?.filter(toolInfo => toolInfo && !toolInfo.isOverflow);
+        var _a;
+        return (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.filter(toolInfo => toolInfo && !toolInfo.isOverflow);
     }
     /**
      * Get an action and tooltip
@@ -935,6 +850,7 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "appLayout": ["appLayoutWatchHandler"],
         "enableHome": ["enableHomeWatchHandler"],

@@ -9,9 +9,9 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-af14245a.js');
 const templates = require('./templates-1e84847a.js');
-const solutionStore = require('./solution-store-3cf25b71.js');
+const solutionStore = require('./solution-store-afe70b28.js');
 require('./solution-resource-d0a2f7fe.js');
-const locale = require('./locale-1c60be9c.js');
+const locale = require('./locale-8bc5d79a.js');
 const update = require('./update-243ea407.js');
 require('./interfaces-09c4c40e.js');
 require('./restHelpersGet-e4639890.js');
@@ -1107,7 +1107,6 @@ const solutionConfigurationCss = ".configuration-container{position:relative;hei
 const SolutionConfigurationStyle0 = solutionConfigurationCss;
 
 const SolutionConfiguration = class {
-    get el() { return index.getElement(this); }
     async serializedAuthenticationWatchHandler() {
         this.authentication = this.serializedAuthentication ? UserSession.deserialize(this.serializedAuthentication) : new UserSession({});
     }
@@ -1134,6 +1133,10 @@ const SolutionConfiguration = class {
     //--------------------------------------------------------------------------
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
+        this._solutionStoreHasChanges = false;
+        this._solutionEditorHasChanges = false;
+        this._solutionEditorHasErrors = false;
+        this._canSave = false;
         this.authentication = new UserSession({});
         this.locale = undefined;
         this.serializedAuthentication = "";
@@ -1183,13 +1186,9 @@ const SolutionConfiguration = class {
             : null, index.h("div", { key: 'b36eee569f4ca90453f0c3eca215576f8e98b95a', class: "configuration-container" }, index.h("div", { key: '653f75751fc960cce09cbb653504600dbe6f01c7', class: "configuration" }, index.h("calcite-tabs", { key: 'de3dd520000f03cada90e7bb7964583e62adf229', class: "config-tabs" }, index.h("calcite-tab-nav", { key: '846d714f94a2476314f7843682483e4cda407a7c', slot: "tab-nav" }, index.h("calcite-tab-title", { key: '7146aced1bd7dd4928e2bd6c49d52ef3003aabc1' }, this._translations.definitionTab), hasServices ?
             index.h("calcite-tab-title", null, this._translations.spatialReferenceTab) :
             null), index.h("calcite-tab", { key: '5b8672dd8089a21a49139c2bedc4a9ab91d2b2e2', class: "config-tab", selected: true }, index.h("div", { key: '1bf9bf03f6418212807afc5657e807faa45557d6', class: "config-solution" }, index.h("div", { key: '718a6a90a39844562d547e4e08abc4b133945a68', class: this._treeOpen ? "config-inventory" : "config-inventory-hide" }, index.h("solution-contents", { id: "configInventory", key: `${this.solutionItemId}-contents`, ref: (el) => (this._solutionContentsComponent = el) })), index.h("calcite-button", { key: '25039c4b3c3e97d587fd3d3aec4791f53875d9bf', appearance: "transparent", class: "collapse-btn", "icon-start": this._treeOpen ? "chevrons-left" : "chevrons-right", id: "collapse-vars", onClick: () => this._toggleTree(), scale: "s", title: this._treeOpen ? this._translations.collapse : this._translations.expand }), index.h("div", { key: '5970c8ed59c6cb9fa02c574c3c1a3949940dfec6', class: "config-item" }, index.h("solution-item", { authentication: this.authentication, "item-id": this._currentEditItemId, key: `${this.solutionItemId}-item`, locale: this.locale, "organization-variables": this._organizationVariables, "solution-item-id": this.solutionItemId, "solution-variables": this._solutionVariables })))), hasServices
-            ? index.h("calcite-tab", { class: "config-tab" }, index.h("div", { class: "config-solution" }, index.h("solution-spatial-ref", { enableDefault: !!spatialReferenceInfo.default, enabled: spatialReferenceInfo?.enabled, featureServices: solutionStore.state.getStoreInfo("featureServices").map(fs => fs.name), id: "configure-solution-spatial-ref", key: `${this.solutionItemId}-spatial-ref`, locale: this.locale })))
+            ? index.h("calcite-tab", { class: "config-tab" }, index.h("div", { class: "config-solution" }, index.h("solution-spatial-ref", { enableDefault: !!spatialReferenceInfo.default, enabled: spatialReferenceInfo === null || spatialReferenceInfo === void 0 ? void 0 : spatialReferenceInfo.enabled, featureServices: solutionStore.state.getStoreInfo("featureServices").map(fs => fs.name), id: "configure-solution-spatial-ref", key: `${this.solutionItemId}-spatial-ref`, locale: this.locale })))
             : null)))));
     }
-    _solutionStoreHasChanges = false;
-    _solutionEditorHasChanges = false;
-    _solutionEditorHasErrors = false;
-    _canSave = false;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners
@@ -1658,6 +1657,7 @@ const SolutionConfiguration = class {
         const translations = await locale.getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "serializedAuthentication": ["serializedAuthenticationWatchHandler"],
         "solutionItemId": ["valueWatchHandler"],

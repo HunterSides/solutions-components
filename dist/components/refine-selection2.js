@@ -21,6 +21,27 @@ const RefineSelection = /*@__PURE__*/ proxyCustomElement(class RefineSelection e
         this.__registerHost();
         this.selectionLoadingChange = createEvent(this, "selectionLoadingChange", 7);
         this.selectionSetsChanged = createEvent(this, "selectionSetsChanged", 7);
+        //--------------------------------------------------------------------------
+        //
+        //  Properties (protected)
+        //
+        //--------------------------------------------------------------------------
+        /**
+         * boolean: Indicates if any new graphics should be added or removed
+         */
+        this._addEnabled = true;
+        /**
+         * ISelectionSet[]: The current list of selection sets
+         */
+        this._refineSets = [];
+        /**
+         * string[]: The list of all layers that have current selections
+         */
+        this._enabledLayerIds = [];
+        /**
+         * {<layer id>: Graphic[]}: Collection of graphics returned from queries to the layer
+         */
+        this._featuresCollection = {};
         this.addresseeLayer = undefined;
         this.enabledLayerIds = [];
         this.locale = undefined;
@@ -33,40 +54,6 @@ const RefineSelection = /*@__PURE__*/ proxyCustomElement(class RefineSelection e
         this._selectionMode = ESelectionMode.ADD;
         this._refineLayer = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: Indicates if any new graphics should be added or removed
-     */
-    _addEnabled = true;
-    /**
-     * HTMLMapDrawToolsElement: The tools used to create graphics
-     */
-    _drawTools;
-    /**
-     * ISelectionSet[]: The current list of selection sets
-     */
-    _refineSets = [];
-    /**
-     * string[]: The list of all layers that have current selections
-     */
-    _enabledLayerIds = [];
-    /**
-     * HTMLMapLayerPickerElement: The layer picker used to define what layer you are refining
-     */
-    _layerPicker;
-    /**
-     * {<layer id>: Graphic[]}: Collection of graphics returned from queries to the layer
-     */
-    _featuresCollection = {};
-    /**
-     * ISelectionSet: The current selection set to refine
-     */
-    _refineSelectionSet;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -80,25 +67,6 @@ const RefineSelection = /*@__PURE__*/ proxyCustomElement(class RefineSelection e
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when selection starts or ends.
-     */
-    selectionLoadingChange;
-    /**
-     * Emitted on demand when selection sets change.
-     *
-     */
-    selectionSetsChanged;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -116,8 +84,9 @@ const RefineSelection = /*@__PURE__*/ proxyCustomElement(class RefineSelection e
      * Renders the component.
      */
     render() {
+        var _a, _b, _c;
         const layerPickerClass = this._enabledLayerIds.length > 1 ? "display-block" : "display-none";
-        return (h(Host, { key: '8220100e14abd8339947a74df2d8072d06fb2a25' }, h("div", { key: '1d7426778d638f347b563bfd29478fae7598e2dd', class: layerPickerClass + " padding-top-sides-1" }, h("div", { key: 'cfb649989c24c403bde7d358794933f8f7959bb8', class: "display-flex" }, h("calcite-label", { key: 'dce85bbfa526941a0fb46c1aeba57f4b028948ef', class: "font-bold width-full label-margin-0" }, h("div", { key: '86c19198643381fd99681c53bf0b2b5e66ecf7dc', class: "display-flex" }, this._translations.inputLayer, h("calcite-icon", { key: '392022947cd9f53b4b83895992c5b0b32e56fb06', class: "padding-start-1-2 icon", flipRtl: !(this.locale?.toLowerCase() === "he"), icon: "question", id: "refine-input-layer", scale: "s" })), h("map-layer-picker", { key: 'd0946a46e7a79fc613b9eb9aa3e6f896c12bef92', enabledLayerIds: this._enabledLayerIds, locale: this.locale, mapView: this.mapView, onLayerSelectionChange: (evt) => { void this._layerSelectionChange(evt); }, ref: (el) => { this._layerPicker = el; }, selectedIds: [this._refineLayer.layer.id], showTables: false })), h("calcite-popover", { key: '3b733fd5e7ceb011446112e65aa1ee1b0c5899c7', closable: true, label: "", referenceElement: "refine-input-layer" }, h("span", { key: '2076104710f4fbdd1de1f31b552b17749ebf9239', class: "tooltip-message" }, this._translations.inputLayerTip)))), h("div", { key: '040efdfd6a269244790101cc0712a1cb0bac40d8', class: "padding-1" }, h("div", { key: 'be963f2cb157fda55980166359e53139a5713405', class: "padding-bottom-1" }, h("calcite-segmented-control", { key: '459fa98e8852ea96afd0c9ab5864787f80ff6559', class: "w-100", width: "full" }, h("calcite-segmented-control-item", { key: '965fa774838ecd3292c19a430cdbdfc7b44c82b2', checked: this._addEnabled, class: "w-50 word-wrap-anywhere", onClick: () => this._setSelectionMode(ESelectionMode.ADD), value: ESelectionMode.ADD }, h("span", { key: 'e0b6fddbded9c78fa98674709ff03f050fd47300', class: "font-weight-500" }, this._translations.add)), h("calcite-segmented-control-item", { key: '56e453183fc559ddbce5b041095fad5a8d6262ab', checked: !this._addEnabled, class: "w-50 word-wrap-anywhere", onClick: () => this._setSelectionMode(ESelectionMode.REMOVE), value: ESelectionMode.REMOVE }, h("span", { key: '13593da569557fa57822c98e12a5654cade219a1', class: "font-weight-500" }, this._translations.remove)))), h("div", { key: '029fec164d9475274294a1d740a434cab2535cdc' }, h("map-draw-tools", { key: 'a212c5d21b2b1cdf7ba284a95dacaf83cf0180c9', active: true, drawMode: EDrawMode.REFINE, locale: this.locale, mapView: this.mapView, onDrawRedo: () => this._redo(), onDrawUndo: () => this._undo(), onSketchGraphicsChange: (evt) => this._sketchGraphicsChanged(evt), pointSymbol: this.sketchPointSymbol, polygonSymbol: this.sketchPolygonSymbol, polylineSymbol: this.sketchLineSymbol, redoEnabled: this._refineSelectionSet?.redoStack.length > 0, ref: (el) => { this._drawTools = el; }, undoEnabled: this._refineSelectionSet?.undoStack.length > 0 })), h("br", { key: '352a0523461cfeeae3bae09ae1cc6f8fa759616b' }), (h("calcite-list", { key: '948c7f0aa24d827d29cbc1c2c702deb52134e771', class: "list-border", label: "" }, this._getRefineSelectionSetList())))));
+        return (h(Host, { key: '8220100e14abd8339947a74df2d8072d06fb2a25' }, h("div", { key: '1d7426778d638f347b563bfd29478fae7598e2dd', class: layerPickerClass + " padding-top-sides-1" }, h("div", { key: 'cfb649989c24c403bde7d358794933f8f7959bb8', class: "display-flex" }, h("calcite-label", { key: 'dce85bbfa526941a0fb46c1aeba57f4b028948ef', class: "font-bold width-full label-margin-0" }, h("div", { key: '86c19198643381fd99681c53bf0b2b5e66ecf7dc', class: "display-flex" }, this._translations.inputLayer, h("calcite-icon", { key: '392022947cd9f53b4b83895992c5b0b32e56fb06', class: "padding-start-1-2 icon", flipRtl: !(((_a = this.locale) === null || _a === void 0 ? void 0 : _a.toLowerCase()) === "he"), icon: "question", id: "refine-input-layer", scale: "s" })), h("map-layer-picker", { key: 'd0946a46e7a79fc613b9eb9aa3e6f896c12bef92', enabledLayerIds: this._enabledLayerIds, locale: this.locale, mapView: this.mapView, onLayerSelectionChange: (evt) => { void this._layerSelectionChange(evt); }, ref: (el) => { this._layerPicker = el; }, selectedIds: [this._refineLayer.layer.id], showTables: false })), h("calcite-popover", { key: '3b733fd5e7ceb011446112e65aa1ee1b0c5899c7', closable: true, label: "", referenceElement: "refine-input-layer" }, h("span", { key: '2076104710f4fbdd1de1f31b552b17749ebf9239', class: "tooltip-message" }, this._translations.inputLayerTip)))), h("div", { key: '040efdfd6a269244790101cc0712a1cb0bac40d8', class: "padding-1" }, h("div", { key: 'be963f2cb157fda55980166359e53139a5713405', class: "padding-bottom-1" }, h("calcite-segmented-control", { key: '459fa98e8852ea96afd0c9ab5864787f80ff6559', class: "w-100", width: "full" }, h("calcite-segmented-control-item", { key: '965fa774838ecd3292c19a430cdbdfc7b44c82b2', checked: this._addEnabled, class: "w-50 word-wrap-anywhere", onClick: () => this._setSelectionMode(ESelectionMode.ADD), value: ESelectionMode.ADD }, h("span", { key: 'e0b6fddbded9c78fa98674709ff03f050fd47300', class: "font-weight-500" }, this._translations.add)), h("calcite-segmented-control-item", { key: '56e453183fc559ddbce5b041095fad5a8d6262ab', checked: !this._addEnabled, class: "w-50 word-wrap-anywhere", onClick: () => this._setSelectionMode(ESelectionMode.REMOVE), value: ESelectionMode.REMOVE }, h("span", { key: '13593da569557fa57822c98e12a5654cade219a1', class: "font-weight-500" }, this._translations.remove)))), h("div", { key: '029fec164d9475274294a1d740a434cab2535cdc' }, h("map-draw-tools", { key: 'a212c5d21b2b1cdf7ba284a95dacaf83cf0180c9', active: true, drawMode: EDrawMode.REFINE, locale: this.locale, mapView: this.mapView, onDrawRedo: () => this._redo(), onDrawUndo: () => this._undo(), onSketchGraphicsChange: (evt) => this._sketchGraphicsChanged(evt), pointSymbol: this.sketchPointSymbol, polygonSymbol: this.sketchPolygonSymbol, polylineSymbol: this.sketchLineSymbol, redoEnabled: ((_b = this._refineSelectionSet) === null || _b === void 0 ? void 0 : _b.redoStack.length) > 0, ref: (el) => { this._drawTools = el; }, undoEnabled: ((_c = this._refineSelectionSet) === null || _c === void 0 ? void 0 : _c.undoStack.length) > 0 })), h("br", { key: '352a0523461cfeeae3bae09ae1cc6f8fa759616b' }), (h("calcite-list", { key: '948c7f0aa24d827d29cbc1c2c702deb52134e771', class: "list-border", label: "" }, this._getRefineSelectionSetList())))));
     }
     //--------------------------------------------------------------------------
     //
@@ -154,7 +123,8 @@ const RefineSelection = /*@__PURE__*/ proxyCustomElement(class RefineSelection e
      * @protected
      */
     _sketchGraphicsChanged(evt) {
-        const geom = evt.detail?.graphics[0].geometry;
+        var _a;
+        const geom = (_a = evt.detail) === null || _a === void 0 ? void 0 : _a.graphics[0].geometry;
         void this._selectFeatures(geom);
     }
     /**
@@ -164,7 +134,8 @@ const RefineSelection = /*@__PURE__*/ proxyCustomElement(class RefineSelection e
      */
     _getEnabledLayerIds() {
         return this.selectionSets.reduce((prev, cur) => {
-            const id = cur?.layerView?.layer.id;
+            var _a;
+            const id = (_a = cur === null || cur === void 0 ? void 0 : cur.layerView) === null || _a === void 0 ? void 0 : _a.layer.id;
             if (id && prev.indexOf(id) < 0) {
                 prev.push(id);
             }
@@ -212,7 +183,7 @@ const RefineSelection = /*@__PURE__*/ proxyCustomElement(class RefineSelection e
             layerView: await getFeatureLayerView(this.mapView, id)
         };
         if (selectionSet) {
-            selectionSet.refineInfos = { ...selectionSet.refineInfos, ...refineInfo };
+            selectionSet.refineInfos = Object.assign(Object.assign({}, selectionSet.refineInfos), refineInfo);
         }
         else {
             this._refineSelectionSet = {
@@ -317,17 +288,19 @@ const RefineSelection = /*@__PURE__*/ proxyCustomElement(class RefineSelection e
      * @protected
      */
     async _selectFeatures(geom) {
+        var _a, _b;
         this.selectionLoadingChange.emit(true);
-        this._featuresCollection[this._refineLayer?.layer.id] = [];
-        const response = await queryFeaturesByGeometry(0, this._refineLayer?.layer, geom, this._featuresCollection);
+        this._featuresCollection[(_a = this._refineLayer) === null || _a === void 0 ? void 0 : _a.layer.id] = [];
+        const response = await queryFeaturesByGeometry(0, (_b = this._refineLayer) === null || _b === void 0 ? void 0 : _b.layer, geom, this._featuresCollection);
         this.selectionLoadingChange.emit(false);
         let graphics = [];
         Object.keys(response).forEach(k => {
-            if (k === this._refineLayer?.layer.id) {
+            var _a;
+            if (k === ((_a = this._refineLayer) === null || _a === void 0 ? void 0 : _a.layer.id)) {
                 graphics = graphics.concat(response[k]);
             }
         });
-        const oids = Array.isArray(graphics) ? graphics.map(g => g.attributes[g?.layer?.objectIdField]) : [];
+        const oids = Array.isArray(graphics) ? graphics.map(g => { var _a; return g.attributes[(_a = g === null || g === void 0 ? void 0 : g.layer) === null || _a === void 0 ? void 0 : _a.objectIdField]; }) : [];
         await this._updateIds(oids, this._selectionMode, this._refineSelectionSet.undoStack, this._refineLayer);
         void this._drawTools.clear();
     }
@@ -441,6 +414,7 @@ const RefineSelection = /*@__PURE__*/ proxyCustomElement(class RefineSelection e
         }
         await this._highlightFeatures();
     }
+    get el() { return this; }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }

@@ -28,6 +28,10 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
         super();
         this.__registerHost();
         this.togglePanel = createEvent(this, "togglePanel", 7);
+        /**
+         * _esri.Element: form elements of the selected layer
+         */
+        this._formElements = [];
         this.center = undefined;
         this.commentButtonText = undefined;
         this.commentSubmittedMessage = undefined;
@@ -79,153 +83,6 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
         this._commentSubmitted = false;
         this._addingCommentFailed = false;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCreateFeatureElement: Create Feature component instance
-     */
-    _createFeature;
-    /**
-     * ObjectId of the feature currently shown in the details
-     */
-    _currentFeatureId;
-    /**
-     * number[]: X,Y pair used to center the map
-     */
-    _defaultCenter;
-    /**
-     * number: zoom level the map should go to
-     */
-    _defaultLevel;
-    /**
-     * string[]: Configured/all layers id from current map which can be used for reporting
-     */
-    _editableLayerIds;
-    /**
-     * HTMLCreateFeatureElement: features details component instance
-     */
-    _featureDetails;
-    /**
-     * HTMLFeatureListElement: Create feature list component instance
-     */
-    _featureList;
-    /**
-     * __esri.Graphic: The current selected feature
-     */
-    _currentFeature;
-    /**
-     * __esri.Graphic: The selected related feature from layer table
-     */
-    _selectedRelatedFeature;
-    /**
-     * __esri.FeatureLayer: The related table from map
-     */
-    _relatedTable;
-    /**
-     * HTMLInstantAppsFilterListElement: Component from Instant Apps that supports interacting with the current filter config
-     */
-    _filterList;
-    /**
-     * __esri.Handle: Highlight handles of the selections
-     */
-    _highlightHandle;
-    /**
-     * HTMLLayerListElement: Create Layer list component instance
-     */
-    _layerList;
-    /**
-     * HTMLCreateFeatureElement: Create Feature component instance
-     */
-    _createRelatedFeature;
-    /**
-     * string[]: list of configured reporting layer ids
-     */
-    _layers;
-    /**
-     * IMapChange: The current map change details
-     */
-    _mapChange;
-    /**
-     * IHandle: The map click handle
-     */
-    _mapClickHandle;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    /**
-     * "esri/layers/support/FeatureFilter": https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-FeatureFilter.html
-     * Esri FeatureFilter
-     */
-    FeatureFilter;
-    /**
-     * __esri.Graphic: The selected feature
-     */
-    _selectedFeature;
-    /**
-     * number: selected feature index
-     */
-    _selectedFeatureIndex;
-    /**
-     * string: The selected feature layer's id from the layer's list
-     */
-    _selectedLayerId;
-    /**
-     * HTMLInstantAppsSocialShareElement: Share element
-     */
-    _shareNode;
-    /**
-     * boolean: Maintains a flag to know if urls params are loaded or not
-     */
-    _urlParamsLoaded;
-    /**
-     * __esri.FeatureLayer[]: Valid layers from the current map
-     */
-    _validLayers;
-    /**
-     * __esri.FeatureLayer[]: layer from map whom visibility is disabled
-     */
-    _nonVisibleValidLayers;
-    /**
-     * __esri.FeatureLayer: Selected feature layer from the layer list
-     */
-    _selectedLayer;
-    /**
-     * ILayerItemsHash: LayerDetailsHash for each layer in the map
-     */
-    _layerItemsHash;
-    /**
-     * boolean: when true allow panel to show in full height
-     */
-    _showFullPanel;
-    /**
-     * string: The current floor expression
-     */
-    _floorExpression;
-    /**
-     * _esri.Element: form elements of the selected layer
-     */
-    _formElements = [];
-    /**
-     * string: Previous selected layer id
-     */
-    _prevSelectedLayerId;
-    /**
-     * ILayerExpression[]: current LayerExpressions based on the selected layer
-     */
-    _currentLayerExpressions;
-    /**
-     * { [key: string]: string }: definitionExpressions for each layer
-     */
-    _initDefExpressions;
-    /**
-     * ILayerExpression[]: translated values for layerExpressions
-     */
-    _t9nLayerExpressions;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -258,12 +115,13 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * Called each time the floorLevel prop is changed.
      */
     async floorLevelWatchHandler() {
+        var _a;
         if (this._editableLayerIds) {
             // updates all layer's defination expression when floorLevel is changed
             // then refresh the components to update features
             for (const layerId of this._editableLayerIds) {
                 const layer = await getLayerOrTable(this.mapView, layerId);
-                if (layer.floorInfo?.floorField) {
+                if ((_a = layer.floorInfo) === null || _a === void 0 ? void 0 : _a.floorField) {
                     this._updateFloorDefinitionExpression(layer);
                 }
             }
@@ -300,15 +158,17 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * Called each time the layerExpressions prop is changed
     */
     async layerExpressionsWatchHandler() {
+        var _a;
         this.resetFilterList();
         await this.handleSelectedLayersFilter();
-        await this._featureList?.refresh();
+        await ((_a = this._featureList) === null || _a === void 0 ? void 0 : _a.refresh());
     }
     /**
     * Called each time the showFeatureSymbol prop is changed
     */
     async showFeatureSymbolWatchHandler() {
-        await this._featureList?.refresh();
+        var _a;
+        await ((_a = this._featureList) === null || _a === void 0 ? void 0 : _a.refresh());
     }
     //--------------------------------------------------------------------------
     //
@@ -332,15 +192,6 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
     }
     //--------------------------------------------------------------------------
     //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-    * Emitted when toggle panel button is clicked in reporter
-    */
-    togglePanel;
-    //--------------------------------------------------------------------------
-    //
     //  Functions (lifecycle)
     //
     //--------------------------------------------------------------------------
@@ -350,25 +201,27 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @returns Promise when complete
      */
     async componentWillLoad() {
+        var _a;
         this._urlParamsLoaded = false;
         await this._initModules();
         await this._getTranslations();
-        await this.mapView?.when(async () => {
+        await ((_a = this.mapView) === null || _a === void 0 ? void 0 : _a.when(async () => {
             //set configured layers array which are enabled for data collection
             this._layers = this.reportingOptions ? Object.keys(this.reportingOptions).filter((layerId) => {
                 return this.reportingOptions[layerId].visible;
             }) : [];
             this.setInitExpressions();
             await this.setMapView();
-        });
+        }));
     }
     /**
     * StencilJS: Called before every render().
     * Update the filter list's initial definition expressions when the filter list component is available
     */
     componentWillRender() {
+        var _a;
         if (this._flowItems.includes('filter-panel')) {
-            void this._filterList?.updateInitDefExpressions({ initDefExpressions: this._initDefExpressions });
+            void ((_a = this._filterList) === null || _a === void 0 ? void 0 : _a.updateInitDefExpressions({ initDefExpressions: this._initDefExpressions }));
         }
     }
     /**
@@ -460,7 +313,7 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
         });
         const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
         return (h("calcite-panel", { class: "width-full " + themeClass }, this.mapView
-            ? h("calcite-flow", null, renderLists?.length > 0 && renderLists)
+            ? h("calcite-flow", null, (renderLists === null || renderLists === void 0 ? void 0 : renderLists.length) > 0 && renderLists)
             : h("calcite-loader", { label: "", scale: "m" })));
     }
     /**
@@ -510,8 +363,9 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     getLayerListFlowItem() {
+        var _a;
         return (h("calcite-flow-item", { collapsed: this.isMobile && this._sidePanelCollapsed, heading: this.reportsHeader }, this.isMobile && this.getActionToExpandCollapsePanel(), this._hasValidLayers && this.enableNewReports &&
-            h("calcite-button", { appearance: "solid", onClick: this.navigateToChooseCategory.bind(this), slot: "footer", width: "full" }, this.reportButtonText ? this.reportButtonText : this._translations.createReportButtonText), h("calcite-panel", { "full-height": true, "full-width": true }, h("layer-list", { applyLayerViewFilter: this.showMyReportsOnly, class: "height-full", layers: this._editableLayerIds?.length > 0 ? this._editableLayerIds : this._layers, locale: this.locale, mapView: this.mapView, onLayerSelect: this.displayFeaturesList.bind(this), onLayersListLoaded: this.layerListLoaded.bind(this), ref: el => this._layerList = el, showFeatureCount: true, showNextIcon: true }))));
+            h("calcite-button", { appearance: "solid", onClick: this.navigateToChooseCategory.bind(this), slot: "footer", width: "full" }, this.reportButtonText ? this.reportButtonText : this._translations.createReportButtonText), h("calcite-panel", { "full-height": true, "full-width": true }, h("layer-list", { applyLayerViewFilter: this.showMyReportsOnly, class: "height-full", layers: ((_a = this._editableLayerIds) === null || _a === void 0 ? void 0 : _a.length) > 0 ? this._editableLayerIds : this._layers, locale: this.locale, mapView: this.mapView, onLayerSelect: this.displayFeaturesList.bind(this), onLayersListLoaded: this.layerListLoaded.bind(this), ref: el => this._layerList = el, showFeatureCount: true, showNextIcon: true }))));
     }
     /**
      * Get the layer list for creating a report
@@ -705,13 +559,14 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
         this._validLayers = [];
         this._nonVisibleValidLayers = [];
         allMapLayers.forEach((eachLayer) => {
+            var _a;
             if (layersListed.includes(eachLayer.id)) {
                 this._validLayers.push(eachLayer);
                 if (!eachLayer.visible) {
                     this._nonVisibleValidLayers.push(eachLayer);
                 }
                 //create list of reporting enabled layers
-                if (this._getLayersConfig(eachLayer.id)?.reporting && this._layerItemsHash[eachLayer.id] && this._layerItemsHash[eachLayer.id].supportsAdd) {
+                if (((_a = this._getLayersConfig(eachLayer.id)) === null || _a === void 0 ? void 0 : _a.reporting) && this._layerItemsHash[eachLayer.id] && this._layerItemsHash[eachLayer.id].supportsAdd) {
                     reportingEnabledLayerIds.push(eachLayer.id);
                 }
             }
@@ -864,8 +719,9 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     getFeatureListFlowItem(layerId, layerName) {
-        const canCreateReports = this._getLayersConfig(this._selectedLayerId)?.reporting && this._layerItemsHash[this._selectedLayerId].supportsAdd;
-        const showFilterIcon = this._currentLayerExpressions?.length > 0;
+        var _a, _b;
+        const canCreateReports = ((_a = this._getLayersConfig(this._selectedLayerId)) === null || _a === void 0 ? void 0 : _a.reporting) && this._layerItemsHash[this._selectedLayerId].supportsAdd;
+        const showFilterIcon = ((_b = this._currentLayerExpressions) === null || _b === void 0 ? void 0 : _b.length) > 0;
         return (h("calcite-flow-item", { collapsed: this.isMobile && this._sidePanelCollapsed, heading: layerName, loading: this._showLoadingIndicator, onCalciteFlowItemBack: this.backFromSelectedPanel.bind(this) }, this._toggleSort(), h("calcite-action", { icon: "sort-ascending-arrow", id: "sort-popover", slot: "header-actions-end", text: this._translations.sort, title: this._translations.sort }), showFilterIcon && h("calcite-action", { icon: "filter", indicator: this._filterActive, onClick: () => { this._flowItems = [...this._flowItems, "filter-panel"]; }, slot: "header-actions-end", text: this._translations.filter, title: this._translations.filter }), this.isMobile && this.getActionToExpandCollapsePanel(), this.enableNewReports && canCreateReports &&
             h("calcite-button", { appearance: "solid", onClick: this.navigateToCreateFeature.bind(this), slot: "footer", width: "full" }, this.reportButtonText ? this.reportButtonText : this._translations.createReportButtonText), h("calcite-panel", { "full-height": true }, h("feature-list", { applyLayerViewFilter: this.showMyReportsOnly, class: "height-full", highlightOnHover: true, locale: this.locale, mapView: this.mapView, noFeaturesFoundMsg: this._translations.featureErrorMsg, onFeatureSelect: this.onFeatureSelectFromList.bind(this), pageSize: 30, ref: el => this._featureList = el, reportingOptions: this.reportingOptions, selectedLayerId: layerId, showFeatureSymbol: this.showFeatureSymbol, sortingInfo: this._updatedSorting }))));
     }
@@ -875,14 +731,16 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     getFilterPanel() {
-        return (h("calcite-flow-item", { collapsed: this.isMobile && this._sidePanelCollapsed, heading: this._translations?.filterLayerTitle?.replace("{{title}}", this._selectedLayerName), loading: this._showLoadingIndicator, onCalciteFlowItemBack: this.backFromFilterPanel.bind(this) }, this.isMobile && this.getActionToExpandCollapsePanel(), h("div", { class: "width-full", slot: "footer" }, h("div", { class: "width-full", slot: "footer" }, h("calcite-button", { appearance: "solid", class: "footer-top-button footer-button", disabled: !this._filterActive, onClick: this.resetFilterList.bind(this), width: "full" }, this._translations.resetFilter), h("calcite-button", { appearance: "outline", class: "footer-button", onClick: this.backFromFilterPanel.bind(this), width: "full" }, this._translations.close))), h("calcite-panel", { "full-height": true }, h("instant-apps-filter-list", { autoUpdateUrl: false, closeBtnOnClick: () => undefined, comboboxOverlayPositioning: "fixed", layerExpressions: this._currentLayerExpressions, onFilterListReset: () => this._handleFilterListReset(), onFilterUpdate: () => this._handleFilterUpdate(this._filterList.filterCount > 0), ref: (el) => this._filterList = el, resetBtn: false, resetFiltersOnDisconnect: false, view: this.mapView, zoomBtn: false }))));
+        var _a, _b;
+        return (h("calcite-flow-item", { collapsed: this.isMobile && this._sidePanelCollapsed, heading: (_b = (_a = this._translations) === null || _a === void 0 ? void 0 : _a.filterLayerTitle) === null || _b === void 0 ? void 0 : _b.replace("{{title}}", this._selectedLayerName), loading: this._showLoadingIndicator, onCalciteFlowItemBack: this.backFromFilterPanel.bind(this) }, this.isMobile && this.getActionToExpandCollapsePanel(), h("div", { class: "width-full", slot: "footer" }, h("div", { class: "width-full", slot: "footer" }, h("calcite-button", { appearance: "solid", class: "footer-top-button footer-button", disabled: !this._filterActive, onClick: this.resetFilterList.bind(this), width: "full" }, this._translations.resetFilter), h("calcite-button", { appearance: "outline", class: "footer-button", onClick: this.backFromFilterPanel.bind(this), width: "full" }, this._translations.close))), h("calcite-panel", { "full-height": true }, h("instant-apps-filter-list", { autoUpdateUrl: false, closeBtnOnClick: () => undefined, comboboxOverlayPositioning: "fixed", layerExpressions: this._currentLayerExpressions, onFilterListReset: () => this._handleFilterListReset(), onFilterUpdate: () => this._handleFilterUpdate(this._filterList.filterCount > 0), ref: (el) => this._filterList = el, resetBtn: false, resetFiltersOnDisconnect: false, view: this.mapView, zoomBtn: false }))));
     }
     /**
      * Returns the calcite-flow item for feature details
      * @returns Node
      */
     getFeatureDetailsFlowItem() {
-        const showCommentBtn = this._getLayersConfig(this._selectedLayerId)?.comment && this._selectedLayer.relationships.length > 0 && this._relatedTable;
+        var _a;
+        const showCommentBtn = ((_a = this._getLayersConfig(this._selectedLayerId)) === null || _a === void 0 ? void 0 : _a.comment) && this._selectedLayer.relationships.length > 0 && this._relatedTable;
         return (h("calcite-flow-item", { collapsed: this.isMobile && this._sidePanelCollapsed, heading: this._selectedLayerName, loading: this._showLoadingIndicator, onCalciteFlowItemBack: this.backFromSelectedPanel.bind(this) }, this.isMobile && this.getActionToExpandCollapsePanel(), h("instant-apps-social-share", { autoUpdateShareUrl: false, class: "share-node", embed: false, popoverButtonIconScale: "s", ref: el => this._shareNode = el, removePopoverOffset: true, scale: "m", shareButtonColor: "neutral", shareButtonType: "action", slot: "header-actions-end", socialMedia: true, view: this.mapView }), this._selectedFeature.length > 1 && this.getFeaturesPagination(), h("calcite-panel", null, h("feature-details", { class: 'full-height', graphics: this._selectedFeature, layerItemsHash: this._layerItemsHash, locale: this.locale, mapView: this.mapView, onAddComment: this.showAddCommentsPanel.bind(this), onCommentSelect: this.onCommentSelectFromList.bind(this), onFeatureSelectionChange: this.selectionChanged.bind(this), onLikeOrDislikeClicked: () => { void this._featureList.refresh(true); }, onLoadingStatus: (evt) => void this.updatingFeatureDetails(evt.detail), ref: el => this._featureDetails = el, reportingOptions: this.reportingOptions, showUserImageInCommentsList: this.showUserImageInCommentsList }), showCommentBtn &&
             h("calcite-button", { appearance: "solid", onClick: this.showAddCommentsPanel.bind(this), slot: "footer", width: "full" }, this.commentButtonText || this._translations.comment))));
     }
@@ -921,13 +779,14 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @param selectedFeature Graphic currently shown in feature details
      */
     async setCurrentFeature(selectedFeature) {
+        var _a;
         this._currentFeature = selectedFeature;
         if (selectedFeature && selectedFeature.layer) {
             const layer = selectedFeature.layer;
             void this.setSelectedLayer(layer.id, layer.title);
             this._currentFeatureId = selectedFeature.attributes[layer.objectIdField];
             // check if comments are configured and relationship is present then only get the related table
-            const isCommentTablePresent = this._getLayersConfig(layer.id)?.comment && layer.relationships.length > 0;
+            const isCommentTablePresent = ((_a = this._getLayersConfig(layer.id)) === null || _a === void 0 ? void 0 : _a.comment) && layer.relationships.length > 0;
             if (isCommentTablePresent) {
                 await this.getRelatedTable();
             }
@@ -979,11 +838,12 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     async setMapView() {
+        var _a;
         await this.getLayersToShowInList();
         // filter/update the feature(s) if any filter/condition is already applied
         await this._updateFeatures();
         // if only one valid layer is present then directly render features list
-        if (this._editableLayerIds?.length === 1) {
+        if (((_a = this._editableLayerIds) === null || _a === void 0 ? void 0 : _a.length) === 1) {
             await this.renderFeaturesList();
         }
         else {
@@ -1034,7 +894,8 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
                 return this._validLayers.includes(graphic.layer);
             });
             const nonReportingLayerGraphics = clickedGraphics.filter((graphic) => {
-                return !this._validLayers.includes(graphic.layer) && graphic?.layer?.popupEnabled && graphic?.layer?.id;
+                var _a, _b;
+                return !this._validLayers.includes(graphic.layer) && ((_a = graphic === null || graphic === void 0 ? void 0 : graphic.layer) === null || _a === void 0 ? void 0 : _a.popupEnabled) && ((_b = graphic === null || graphic === void 0 ? void 0 : graphic.layer) === null || _b === void 0 ? void 0 : _b.id);
             });
             // if clicked graphic's layer is one of the reporting layers then show details in layer panel
             if (reportingLayerGraphics.length > 0) {
@@ -1093,7 +954,7 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
         // update the layer definition expression
         const floorExp = `${floorField} = '${this.floorLevel}'`;
         const defExp = layer.definitionExpression;
-        layer.definitionExpression = defExp?.indexOf(this._floorExpression) > -1 ?
+        layer.definitionExpression = (defExp === null || defExp === void 0 ? void 0 : defExp.indexOf(this._floorExpression)) > -1 ?
             defExp.replace(this._floorExpression, floorExp) : floorExp;
         this._floorExpression = floorExp;
     }
@@ -1102,9 +963,10 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     _getFormElements() {
+        var _a;
         const layer = this._selectedLayer;
-        const floorField = layer?.floorInfo?.floorField;
-        if (floorField && this.floorLevel && layer?.formTemplate) {
+        const floorField = (_a = layer === null || layer === void 0 ? void 0 : layer.floorInfo) === null || _a === void 0 ? void 0 : _a.floorField;
+        if (floorField && this.floorLevel && (layer === null || layer === void 0 ? void 0 : layer.formTemplate)) {
             const formElement = this._formElements.find((elm) => elm.id === layer.id);
             if (this._formElements.length === 0 || !formElement) {
                 this._formElements.push({
@@ -1123,8 +985,9 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      */
     reduceToConfiguredLayers(hash, layersEditingDisabled) {
         return Object.keys(hash).reduce((prev, cur) => {
+            var _a;
             // check if reporting options exists consider the visible prop if else just check the supports Add
-            const showLayer = this.reportingOptions ? this._getLayersConfig(cur)?.visible
+            const showLayer = this.reportingOptions ? (_a = this._getLayersConfig(cur)) === null || _a === void 0 ? void 0 : _a.visible
                 : hash[cur].supportsAdd;
             //show layer only when editing is enabled
             if (!layersEditingDisabled.includes(cur) && showLayer) {
@@ -1138,11 +1001,12 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     async _updateFeatures() {
+        var _a, _b;
         for (const eachLayerId of this._editableLayerIds) {
             const featureLayerView = await getFeatureLayerView(this.mapView, eachLayerId);
             // In case of show my features add filter for Featurelayerview
             await this._showMyFeaturesOnly(featureLayerView);
-            const floorField = featureLayerView.layer?.floorInfo?.floorField;
+            const floorField = (_b = (_a = featureLayerView.layer) === null || _a === void 0 ? void 0 : _a.floorInfo) === null || _b === void 0 ? void 0 : _b.floorField;
             if (floorField && this.floorLevel) {
                 // Update the layer's definition as per selected floor level from map for all editable layers
                 this._updateFloorDefinitionExpression(featureLayerView.layer);
@@ -1155,9 +1019,10 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     async _showMyFeaturesOnly(featureLayerView) {
-        const loggedInUserName = this.mapView.map.portalItem.portal?.credential?.userId;
+        var _a, _b, _c;
+        const loggedInUserName = (_b = (_a = this.mapView.map.portalItem.portal) === null || _a === void 0 ? void 0 : _a.credential) === null || _b === void 0 ? void 0 : _b.userId;
         if (loggedInUserName) {
-            const creatorField = featureLayerView.layer.editFieldsInfo?.creatorField.toLowerCase();
+            const creatorField = (_c = featureLayerView.layer.editFieldsInfo) === null || _c === void 0 ? void 0 : _c.creatorField.toLowerCase();
             featureLayerView.filter = this.showMyReportsOnly && creatorField ? new this.FeatureFilter({
                 where: creatorField + "='" + loggedInUserName + "'"
             }) : null;
@@ -1172,10 +1037,11 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
         const allMapLayers = await getAllLayers(this.mapView);
         const layersEditingDisabled = [];
         allMapLayers.forEach((eachLayer) => {
-            if (eachLayer?.type === "feature" && eachLayer?.editingEnabled && eachLayer?.capabilities?.operations?.supportsAdd) {
+            var _a, _b;
+            if ((eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.type) === "feature" && (eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.editingEnabled) && ((_b = (_a = eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.capabilities) === null || _a === void 0 ? void 0 : _a.operations) === null || _b === void 0 ? void 0 : _b.supportsAdd)) {
                 layerItemsHash[eachLayer.id].supportsAdd = true;
             }
-            if (!eachLayer?.editingEnabled) {
+            if (!(eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.editingEnabled)) {
                 layersEditingDisabled.push(eachLayer.id);
             }
         });
@@ -1200,7 +1066,8 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     _updateShareURL() {
-        const url = this._shareNode?.shareUrl;
+        var _a, _b;
+        const url = (_a = this._shareNode) === null || _a === void 0 ? void 0 : _a.shareUrl;
         if (!url) {
             return;
         }
@@ -1213,7 +1080,7 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
             urlObj.searchParams.delete("layerid");
         }
         //Set the selected features objectid
-        if (this._selectedFeature?.length) {
+        if ((_b = this._selectedFeature) === null || _b === void 0 ? void 0 : _b.length) {
             urlObj.searchParams.set("oid", this._currentFeatureId);
         }
         else {
@@ -1284,7 +1151,8 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     resetFilterList() {
-        void this._filterList?.forceReset();
+        var _a;
+        void ((_a = this._filterList) === null || _a === void 0 ? void 0 : _a.forceReset());
         if (this._selectedLayer != null) {
             this._selectedLayer.definitionExpression = this._initDefExpressions[this._selectedLayerId];
             this._filterActive = false;
@@ -1295,11 +1163,12 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     setActiveDefinitionExpressions() {
+        var _a;
         if (this._selectedLayer == null) {
             return;
         }
         const defExpressions = [];
-        if (this._currentLayerExpressions?.length > 0) {
+        if (((_a = this._currentLayerExpressions) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             const layerExpression = this._currentLayerExpressions[0];
             for (const expression of layerExpression.expressions) {
                 const { active, definitionExpression } = expression;
@@ -1317,7 +1186,7 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      */
     updateFilterLayerDefExpression(defExpressions, operator) {
         const initDefExpression = this._initDefExpressions[this._selectedLayerId];
-        const combinedExpressions = defExpressions?.length > 0 && initDefExpression != null
+        const combinedExpressions = (defExpressions === null || defExpressions === void 0 ? void 0 : defExpressions.length) > 0 && initDefExpression != null
             ? `(${defExpressions.join(operator)}) AND (${initDefExpression})`
             : defExpressions.length > 0
                 ? defExpressions.join(operator)
@@ -1347,12 +1216,14 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
      * @protected
      */
     handleLayerExpressionsT9n(layerExpressions, layerExpressionsT9n) {
-        layerExpressions?.forEach(layerExpression => {
-            const t9nLayerExpression = layerExpressionsT9n?.find(t9nLayerExpression => t9nLayerExpression.id === layerExpression.id);
+        layerExpressions === null || layerExpressions === void 0 ? void 0 : layerExpressions.forEach(layerExpression => {
+            var _a;
+            const t9nLayerExpression = layerExpressionsT9n === null || layerExpressionsT9n === void 0 ? void 0 : layerExpressionsT9n.find(t9nLayerExpression => t9nLayerExpression.id === layerExpression.id);
             if (t9nLayerExpression != null) {
                 layerExpression.title = t9nLayerExpression.title;
-                layerExpression.expressions?.forEach(expression => {
-                    const t9nExpression = t9nLayerExpression.expressions?.find(t9nExpression => t9nExpression.id === expression.id);
+                (_a = layerExpression.expressions) === null || _a === void 0 ? void 0 : _a.forEach(expression => {
+                    var _a;
+                    const t9nExpression = (_a = t9nLayerExpression.expressions) === null || _a === void 0 ? void 0 : _a.find(t9nExpression => t9nExpression.id === expression.id);
                     if (t9nExpression != null) {
                         expression.name = t9nExpression.name;
                     }
@@ -1360,6 +1231,7 @@ const CrowdsourceReporter$1 = /*@__PURE__*/ proxyCustomElement(class Crowdsource
             }
         });
     }
+    get el() { return this; }
     static get watchers() { return {
         "isMobile": ["isMobileWatchHandler"],
         "locale": ["localeWatchHandler"],

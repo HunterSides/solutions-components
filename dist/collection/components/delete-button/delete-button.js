@@ -36,12 +36,6 @@ export class DeleteButton {
     }
     //--------------------------------------------------------------------------
     //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
-    //--------------------------------------------------------------------------
-    //
     //  Properties (protected)
     //
     //--------------------------------------------------------------------------
@@ -70,20 +64,6 @@ export class DeleteButton {
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when features have been deleted
-     */
-    editsComplete;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -118,7 +98,8 @@ export class DeleteButton {
      * Verify if the layer supports delete and that we have 1 or more ids
      */
     _setDeleteEnabled() {
-        this._supportsDelete = this.layer?.editingEnabled && this.layer?.capabilities?.operations?.supportsDelete;
+        var _a, _b, _c, _d;
+        this._supportsDelete = ((_a = this.layer) === null || _a === void 0 ? void 0 : _a.editingEnabled) && ((_d = (_c = (_b = this.layer) === null || _b === void 0 ? void 0 : _b.capabilities) === null || _c === void 0 ? void 0 : _c.operations) === null || _d === void 0 ? void 0 : _d.supportsDelete);
         this._deleteEndabled = !this.disabled || this._supportsDelete && this.ids.length > 0;
     }
     /**

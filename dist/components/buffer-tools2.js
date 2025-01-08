@@ -30,28 +30,6 @@ const BufferTools = /*@__PURE__*/ proxyCustomElement(class BufferTools extends H
         this.disabled = false;
         this._translations = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * geometryEngine: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-geometryEngine.html
-     */
-    _geometryEngine;
-    /**
-     * Timeout: https://nodejs.org/en/docs/guides/timers-in-node/
-     */
-    _bufferTimeout;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting buffer unit
-     */
-    _unitElement;
-    /**
-     * Key Value pair: Lookup hash for translated units
-     */
-    _units;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -92,23 +70,6 @@ const BufferTools = /*@__PURE__*/ proxyCustomElement(class BufferTools extends H
         }
         return this._units[unit];
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when a buffer is generated.
-     */
-    bufferComplete;
-    /**
-     * Emitted on demand when the distance value changes
-     */
-    distanceChanged;
-    /**
-     * Emitted on demand when the unit changes
-     */
-    unitChanged;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -230,7 +191,8 @@ const BufferTools = /*@__PURE__*/ proxyCustomElement(class BufferTools extends H
                 clearTimeout(this._bufferTimeout);
             }
             this._bufferTimeout = setTimeout(() => {
-                if (this.geometries?.length > 0 && this.unit && this.distance > 0) {
+                var _a;
+                if (((_a = this.geometries) === null || _a === void 0 ? void 0 : _a.length) > 0 && this.unit && this.distance > 0) {
                     const geom = this.geometries[0];
                     const sr = geom.spatialReference;
                     const buffer = (sr.isWGS84 || sr.isWebMercator) ?
@@ -290,6 +252,7 @@ const BufferTools = /*@__PURE__*/ proxyCustomElement(class BufferTools extends H
         }
         return null;
     }
+    get el() { return this; }
     static get watchers() { return {
         "geometries": ["geometriesWatchHandler"],
         "disabled": ["disabledWatchHandler"],

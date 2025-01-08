@@ -13,13 +13,14 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
     constructor() {
         super();
         this.__registerHost();
+        this._loaded = false;
+        this._useDiffEditor = false;
         this.hasChanges = false;
         this.hasErrors = false;
         this.instanceid = "";
         this.locale = undefined;
         this.value = "";
     }
-    get el() { return this; }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -60,6 +61,7 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
             const setModelMarkers = monaco.editor.setModelMarkers;
             const self = this;
             monaco.editor.setModelMarkers = function (model, owner, markers) {
+                var _a, _b;
                 // If this call was for our model, it acts like an onEditorChange event
                 // but gives us access to the error state as well
                 if (model.id === self._currentModel.id) {
@@ -67,8 +69,8 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
                     self._flagEditorHasErrors(markers.length > 0);
                     // Set the changed state & dispatch event if state has changed, but only if there are no errors
                     if (!self.hasErrors) {
-                        self._flagEditorHasChanges(self._currentModel?.canUndo());
-                        if (self._currentModel?.canUndo()) {
+                        self._flagEditorHasChanges((_a = self._currentModel) === null || _a === void 0 ? void 0 : _a.canUndo());
+                        if ((_b = self._currentModel) === null || _b === void 0 ? void 0 : _b.canUndo()) {
                             self._flagEditorContentChanged();
                         }
                     }
@@ -103,21 +105,6 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
     render() {
         return (h(Host, { key: 'e9c806dbfc886daac9be93350e461246339787dd' }, h("div", { key: '5f31103bc0392042581d1421530f2ddcdebcc507', id: `${this.instanceid}-editor-container`, class: "editor-container padding-right" }, h("div", { key: '560c74b9864cd94f4e689bf65cb8e1fac42b94af', class: "editor-controls" }, h("div", { key: '73ca9ac97f3d40fb408e98477641a9d94e1cd32e', class: "editor-buttons" }, h("calcite-icon", { key: '2d83934e4493595f66e047c608a87e316279ec1b', id: `${this.instanceid}-errorFlag`, icon: "exclamation-mark-triangle", title: this._translations.errorFlag, scale: "s", class: "edit-error-flag" }), h("calcite-button", { key: 'fe95dd90ec0db23c6d6d6766d6d405c32468cec1', id: `${this.instanceid}-undo`, color: "blue", appearance: "solid", title: this._translations.undo, onClick: () => this._undo(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: 'd802118d2ac7b8cbf2750f3af11252fd52173dd0', icon: "undo", scale: "s" })), h("calcite-button", { key: '9e9af33be6b712ff83ec70e024776c2429086761', id: `${this.instanceid}-redo`, color: "blue", appearance: "solid", title: this._translations.redo, onClick: () => this._redo(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: 'bb5bfd3a99902b03c4ffb704b8fdc963c006e664', icon: "redo", scale: "s" })), h("calcite-button", { key: 'a88fcffeb9c82394470717ebc6659b42ad9a1c20', id: `${this.instanceid}-diff`, color: "blue", appearance: "solid", title: this._translations.diff, onClick: () => this._toggleEditor(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: 'f902baf72fee24ef3b56da2c4d9337db96ab63b1', icon: "compare", scale: "s" })), h("calcite-button", { key: '841abd705338fb1e43c892c4858bff00591958c3', id: `${this.instanceid}-search`, appearance: "outline", color: "blue", title: this._translations.search, onClick: () => this._search(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: '01c24bdbf30cd22a06064bf26a47b38516508879', icon: "search", scale: "s" })), h("calcite-button", { key: '2d6b9dc60e26e347272c76ff9f8ada529975265b', id: `${this.instanceid}-reset`, color: "blue", appearance: "solid", disabled: true, title: this._translations.cancelEdits, onClick: () => this._reset(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: 'a373dc694d97992dfbd60f49f38536ba34684381', icon: "reset", scale: "s" })))), h("div", { key: '6cdebae478b9d1b61e317155000bf62ad4c5b8a3', class: "edit-parent" }, h("div", { key: 'e3914618f86335e9538969b5cb7f7797212985c2', id: `${this.instanceid}-container`, class: "json-edit-container" }), h("div", { key: '4a17fd062060ddf2e5dca5c2fb6c9883ed9aadd4', id: `${this.instanceid}-diff-container`, class: "json-edit-container display-none" })))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    _cancelEditsBtnHandler;
-    _contentChanged;
-    _currentModel;
-    _diffEditor;
-    _editor;
-    _loaded = false;
-    _searchBtnHandler;
-    _translations;
-    _useDiffEditor = false;
-    _valueObserver;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners
@@ -160,11 +147,12 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
      * this cleanup call needs to be called manually.
      */
     async prepareForDeletion() {
-        this._searchBtnHandler?.removeEventListener("click", this._search);
-        this._cancelEditsBtnHandler?.removeEventListener("click", this._reset);
-        this._valueObserver?.disconnect();
-        this._contentChanged?.dispose();
-        this._editor?.dispose();
+        var _a, _b, _c, _d, _e;
+        (_a = this._searchBtnHandler) === null || _a === void 0 ? void 0 : _a.removeEventListener("click", this._search);
+        (_b = this._cancelEditsBtnHandler) === null || _b === void 0 ? void 0 : _b.removeEventListener("click", this._reset);
+        (_c = this._valueObserver) === null || _c === void 0 ? void 0 : _c.disconnect();
+        (_d = this._contentChanged) === null || _d === void 0 ? void 0 : _d.dispose();
+        (_e = this._editor) === null || _e === void 0 ? void 0 : _e.dispose();
     }
     /**
      * Replaces the current selection with the supplied text, inserting if nothing is selected.
@@ -207,7 +195,8 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
       * @protected
      */
     _disableButton(buttonId) {
-        document.getElementById(buttonId)?.setAttribute("disabled", "");
+        var _a;
+        (_a = document.getElementById(buttonId)) === null || _a === void 0 ? void 0 : _a.setAttribute("disabled", "");
     }
     /**
      * Enables a button.
@@ -217,7 +206,8 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
      * @protected
      */
     _enableButton(buttonId) {
-        document.getElementById(buttonId)?.removeAttribute("disabled");
+        var _a;
+        (_a = document.getElementById(buttonId)) === null || _a === void 0 ? void 0 : _a.removeAttribute("disabled");
     }
     /**
      * Dispatches an event that the editor's content has changed.
@@ -322,7 +312,8 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
      * @protected
      */
     _redo() {
-        if (this._currentModel?.canRedo()) {
+        var _a;
+        if ((_a = this._currentModel) === null || _a === void 0 ? void 0 : _a.canRedo()) {
             this._currentModel.redo();
             this._toggleUndoRedo();
         }
@@ -384,19 +375,20 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
      * @protected
      */
     _toggleUndoRedo() {
-        if (this._currentModel?.canUndo()) {
+        var _a, _b, _c, _d;
+        if ((_a = this._currentModel) === null || _a === void 0 ? void 0 : _a.canUndo()) {
             this._enableButton(`${this.instanceid}-undo`);
         }
         else {
             this._disableButton(`${this.instanceid}-undo`);
         }
-        if (this._currentModel?.canRedo()) {
+        if ((_b = this._currentModel) === null || _b === void 0 ? void 0 : _b.canRedo()) {
             this._enableButton(`${this.instanceid}-redo`);
         }
         else {
             this._disableButton(`${this.instanceid}-redo`);
         }
-        if (this._currentModel?.canUndo() || this._currentModel?.canRedo()) {
+        if (((_c = this._currentModel) === null || _c === void 0 ? void 0 : _c.canUndo()) || ((_d = this._currentModel) === null || _d === void 0 ? void 0 : _d.canRedo())) {
             this._enableButton(`${this.instanceid}-reset`);
         }
         else {
@@ -409,12 +401,14 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
      * @protected
      */
     _undo() {
-        if (this._currentModel?.canUndo()) {
+        var _a;
+        if ((_a = this._currentModel) === null || _a === void 0 ? void 0 : _a.canUndo()) {
             this._currentModel.undo();
             this._toggleUndoRedo();
         }
     }
     static get assetsDirs() { return ["assets"]; }
+    get el() { return this; }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }

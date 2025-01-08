@@ -26,64 +26,12 @@
 import { Host, h } from "@stencil/core";
 import { calculateDeductValue, EDistressType, ESeverity } from "../../utils/pciUtils";
 export class DeductCalculator {
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteInputElement: The html element for setting the density value
-     */
-    _densityElement;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting the distress type
-     * 1-19 based on values defined by ASTM standard
-     */
-    _typeElement;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting the distress severity
-     * "H" | "M" | "L"
-     */
-    _severityElement;
-    /**
-     * string[]: Array of the distress types
-     */
-    _types = Object.keys(EDistressType).filter(k => !isNaN(Number(EDistressType[k])));
-    //--------------------------------------------------------------------------
-    //
-    //  Watch handlers
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the user clicks to calculate the deduct value
-     */
-    deductValueComplete;
+    constructor() {
+        /**
+         * string[]: Array of the distress types
+         */
+        this._types = Object.keys(EDistressType).filter(k => !isNaN(Number(EDistressType[k])));
+    }
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)

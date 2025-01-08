@@ -8,7 +8,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index$1 = require('./index-af14245a.js');
-const locale$1 = require('./locale-1c60be9c.js');
+const locale$1 = require('./locale-8bc5d79a.js');
 const _commonjsHelpers = require('./_commonjsHelpers-baf43783.js');
 const asyncToGenerator = require('./asyncToGenerator-c7fc3ee4.js');
 const _typeof$1 = require('./typeof-2a7e2dec.js');
@@ -8491,6 +8491,15 @@ const ConsentManager = class {
     constructor(hostRef) {
         index$1.registerInstance(this, hostRef);
         this.consentGranted = index$1.createEvent(this, "consentGranted", 7);
+        //--------------------------------------------------------------------------
+        //
+        //  Properties (protected)
+        //
+        //--------------------------------------------------------------------------
+        /**
+         * boolean: When true the telemetry instance has been loaded
+         */
+        this._loaded = false;
         this.amazonAppId = undefined;
         this.amazonAppName = undefined;
         this.amazonUserPoolID = undefined;
@@ -8502,21 +8511,6 @@ const ConsentManager = class {
         this._open = undefined;
         this._translations = undefined;
     }
-    get el() { return index$1.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the telemetry instance has been loaded
-     */
-    _loaded = false;
-    /**
-     * Telemetry: The telemetry instance that can be used to log events by the consuming application
-     * https://www.npmjs.com/package/@esri/telemetry
-     */
-    _telemetryInstance;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -8548,15 +8542,6 @@ const ConsentManager = class {
             return undefined;
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the user accepts or denies consent
-     */
-    consentGranted;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -8599,12 +8584,13 @@ const ConsentManager = class {
      * @protected
      */
     async _init() {
+        var _a;
         if (!this._loaded) {
             const options = {
                 plugins: [],
                 portal: this.portal
             };
-            if (this.measurementIds?.length > 0) {
+            if (((_a = this.measurementIds) === null || _a === void 0 ? void 0 : _a.length) > 0) {
                 // see https://devtopia.esri.com/WebGIS/arcgis-telemetry.js/blob/master/packages/telemetry-google-analytics/README.md for options
                 const googleAnalyticsTracker = new GoogleAnalytics({
                     measurementIds: this.measurementIds
@@ -8659,6 +8645,7 @@ const ConsentManager = class {
         const messages = await locale$1.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index$1.getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }

@@ -18,16 +18,6 @@ const PciCalculator = class {
         index.registerInstance(this, hostRef);
         this.showAddDeduct = false;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteInputElement: The html element for setting deduct values
-     */
-    _deductValuesElement;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -121,6 +111,7 @@ const PciCalculator = class {
         console.log(`Rating: ${rating}`);
         alert("See debug console for results");
     }
+    get el() { return index.getElement(this); }
 };
 PciCalculator.style = PciCalculatorStyle0;
 

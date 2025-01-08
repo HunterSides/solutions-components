@@ -20,6 +20,11 @@ const MapTools = /*@__PURE__*/ proxyCustomElement(class MapTools extends HTMLEle
         super();
         this.__registerHost();
         this.__attachShadow();
+        /**
+         * string[]: List of widget names that have been added to the UI
+         * This prop is only used when enableSingleExpand is false
+         */
+        this._widgets = [];
         this.basemapConfig = undefined;
         this.enableLegend = undefined;
         this.enableFloorFilter = undefined;
@@ -46,41 +51,6 @@ const MapTools = /*@__PURE__*/ proxyCustomElement(class MapTools extends HTMLEle
         this._showLegendWidget = false;
         this._showSearchWidget = false;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Expand: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Expand.html
-     */
-    Expand;
-    /**
-     * HTMLMapSearchElement: The search element node
-     */
-    _basemapElement;
-    /**
-     * HTMLFloorFilterElement: The floor filter element node
-     */
-    _floorFilterElement;
-    /**
-     * HTMLMapFullscreenElement: The fullscreen element node
-     */
-    _fullscreenElement;
-    /**
-     * HTMLLegendElement: The legend element node
-     */
-    _legendElement;
-    /**
-     * HTMLMapSearchElement: The search element node
-     */
-    _searchElement;
-    /**
-     * string[]: List of widget names that have been added to the UI
-     * This prop is only used when enableSingleExpand is false
-     */
-    _widgets = [];
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -99,7 +69,8 @@ const MapTools = /*@__PURE__*/ proxyCustomElement(class MapTools extends HTMLEle
      */
     async mapViewWatchHandler() {
         await this.mapView.when(() => {
-            this._hasFloorInfo = this.mapView?.map?.floorInfo;
+            var _a, _b;
+            this._hasFloorInfo = (_b = (_a = this.mapView) === null || _a === void 0 ? void 0 : _a.map) === null || _b === void 0 ? void 0 : _b.floorInfo;
         });
     }
     /**
@@ -240,8 +211,9 @@ const MapTools = /*@__PURE__*/ proxyCustomElement(class MapTools extends HTMLEle
      * @protected
      */
     _setZoomToolsSize() {
-        const zoomIn = document.getElementsByClassName("esri-zoom")[0]?.children[0];
-        const zoomOut = document.getElementsByClassName("esri-zoom")[0]?.children[1];
+        var _a, _b;
+        const zoomIn = (_a = document.getElementsByClassName("esri-zoom")[0]) === null || _a === void 0 ? void 0 : _a.children[0];
+        const zoomOut = (_b = document.getElementsByClassName("esri-zoom")[0]) === null || _b === void 0 ? void 0 : _b.children[1];
         if (zoomIn && zoomOut) {
             const size = this.homeZoomToolsSize === "s" ? "32px" : this.homeZoomToolsSize === "m" ? "40px" : "48px";
             zoomIn.style.width = size;
@@ -259,27 +231,28 @@ const MapTools = /*@__PURE__*/ proxyCustomElement(class MapTools extends HTMLEle
         const fullscreenIcon = this._showFullscreen ? "full-screen-exit" : "full-screen";
         const fullscreenTip = this._showFullscreen ? this._translations.exitFullscreen : this._translations.enterFullscreen;
         return toolOrder.map(t => {
+            var _a, _b, _c, _d, _e;
             switch (t) {
                 case "legend":
                     return this.enableLegend && this.enableSingleExpand ?
                         this._getActionGroup("legend", false, this._translations.legend, () => this._showLegend()) :
-                        this.enableLegend ? this._getWidget(t, this._legendElement?.legendWidget, true) : undefined;
+                        this.enableLegend ? this._getWidget(t, (_a = this._legendElement) === null || _a === void 0 ? void 0 : _a.legendWidget, true) : undefined;
                 case "search":
                     return this.enableSearch && this.enableSingleExpand ?
                         this._getActionGroup("magnifying-glass", false, this._translations.search, () => this._search()) :
-                        this.enableSearch ? this._getWidget(t, this._searchElement?.searchWidget, true) : undefined;
+                        this.enableSearch ? this._getWidget(t, (_b = this._searchElement) === null || _b === void 0 ? void 0 : _b.searchWidget, true) : undefined;
                 case "fullscreen":
                     return this.enableFullscreen && this.enableSingleExpand ?
                         this._getActionGroup(fullscreenIcon, false, fullscreenTip, () => this._expand()) :
-                        this.enableFullscreen ? this._getWidget(t, this._fullscreenElement?.fullscreenWidget, false) : undefined;
+                        this.enableFullscreen ? this._getWidget(t, (_c = this._fullscreenElement) === null || _c === void 0 ? void 0 : _c.fullscreenWidget, false) : undefined;
                 case "basemap":
                     return this.enableBasemap && this.enableSingleExpand ?
                         this._getActionGroup("basemap", false, this._translations.basemap, () => this._toggleBasemapPicker()) :
-                        this.enableBasemap ? this._getWidget(t, this._basemapElement?.basemapWidget, true) : undefined;
+                        this.enableBasemap ? this._getWidget(t, (_d = this._basemapElement) === null || _d === void 0 ? void 0 : _d.basemapWidget, true) : undefined;
                 case "floorfilter":
                     return this.enableFloorFilter && this._hasFloorInfo && this.enableSingleExpand ?
                         this._getActionGroup("urban-model", false, this._translations.floorFilter, () => this._toggleFloorFilter()) :
-                        this.enableFloorFilter && this._hasFloorInfo ? this._getWidget(t, this._floorFilterElement?.floorFilterWidget, true) : undefined;
+                        this.enableFloorFilter && this._hasFloorInfo ? this._getWidget(t, (_e = this._floorFilterElement) === null || _e === void 0 ? void 0 : _e.floorFilterWidget, true) : undefined;
             }
         });
     }
@@ -396,6 +369,7 @@ const MapTools = /*@__PURE__*/ proxyCustomElement(class MapTools extends HTMLEle
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"],

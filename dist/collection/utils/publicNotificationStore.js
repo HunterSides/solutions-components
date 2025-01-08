@@ -28,7 +28,7 @@ const { state, onChange } = createStore({
     highlightHandles: [],
     // remove all handles
     removeHandles: () => {
-        state.highlightHandles.forEach(h => h?.remove());
+        state.highlightHandles.forEach(h => h === null || h === void 0 ? void 0 : h.remove());
         state.highlightHandles = [];
     }
 });

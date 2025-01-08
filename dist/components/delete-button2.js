@@ -28,7 +28,6 @@ const DeleteButton = /*@__PURE__*/ proxyCustomElement(class DeleteButton extends
         this._supportsDelete = undefined;
         this._translations = undefined;
     }
-    get el() { return this; }
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -59,20 +58,6 @@ const DeleteButton = /*@__PURE__*/ proxyCustomElement(class DeleteButton extends
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when features have been deleted
-     */
-    editsComplete;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -107,7 +92,8 @@ const DeleteButton = /*@__PURE__*/ proxyCustomElement(class DeleteButton extends
      * Verify if the layer supports delete and that we have 1 or more ids
      */
     _setDeleteEnabled() {
-        this._supportsDelete = this.layer?.editingEnabled && this.layer?.capabilities?.operations?.supportsDelete;
+        var _a, _b, _c, _d;
+        this._supportsDelete = ((_a = this.layer) === null || _a === void 0 ? void 0 : _a.editingEnabled) && ((_d = (_c = (_b = this.layer) === null || _b === void 0 ? void 0 : _b.capabilities) === null || _c === void 0 ? void 0 : _c.operations) === null || _d === void 0 ? void 0 : _d.supportsDelete);
         this._deleteEndabled = !this.disabled || this._supportsDelete && this.ids.length > 0;
     }
     /**
@@ -136,6 +122,7 @@ const DeleteButton = /*@__PURE__*/ proxyCustomElement(class DeleteButton extends
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "ids": ["idsWatchHandler"],
         "layer": ["layerWatchHandler"],

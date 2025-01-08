@@ -8,13 +8,13 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-af14245a.js');
-const locale = require('./locale-1c60be9c.js');
-const mapViewUtils = require('./mapViewUtils-18c46b84.js');
-const popupUtils = require('./popupUtils-93b14f86.js');
+const locale = require('./locale-8bc5d79a.js');
+const mapViewUtils = require('./mapViewUtils-2128e593.js');
+const popupUtils = require('./popupUtils-9edad582.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./interfaces-09c4c40e.js');
-require('./downloadUtils-9ce90176.js');
+require('./downloadUtils-1f4ac47e.js');
 require('./typeof-2a7e2dec.js');
 require('./index-5d8d6ae2.js');
 require('./solution-resource-d0a2f7fe.js');
@@ -33,6 +33,10 @@ const CreateFeature = class {
         this.editingAttachment = index.createEvent(this, "editingAttachment", 7);
         this.progressStatus = index.createEvent(this, "progressStatus", 7);
         this.modeChanged = index.createEvent(this, "modeChanged", 7);
+        /**
+         * boolean: Flag to maintain form submission using submit button
+         */
+        this._isSubmitBtnClicked = false;
         this.mapView = undefined;
         this.selectedLayerId = undefined;
         this.customizeSubmit = false;
@@ -48,93 +52,6 @@ const CreateFeature = class {
         this._currentPage = "templatePicker";
         this._translations = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor constructor
-     */
-    Editor;
-    /**
-     * esri/form/ExpressionInfo: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html
-     * The ExpressionInfo constructor
-     */
-    ExpressionInfo;
-    /**
-     * esri/form/elements/FieldElement: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html
-     * The FieldElement constructor
-     */
-    FieldElement;
-    /**
-     * esri/form/FormTemplate: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html
-     */
-    FormTemplate;
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor instance
-     */
-    _editor;
-    /**
-     * https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     * The Feature layer instance
-     */
-    FeatureLayer;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     * The MapView instance
-     */
-    MapView;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     * Updated map view instance
-     */
-    _updatedMapView;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     * The Search instance
-     */
-    Search;
-    /**
-     * "esri/widgets/Search": https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     * The Search instance
-     */
-    _search;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    /**
-     * boolean: Flag to maintain the add attachment
-     */
-    _addingAttachment;
-    /**
-     * HTMLDivElement: The node the editor will be added to
-     */
-    _container;
-    /**
-     * HTMLDivElement: The node for the map view
-     */
-    _mapViewContainer;
-    /**
-     * boolean: Flag to maintain form submission using submit button
-     */
-    _isSubmitBtnClicked = false;
-    /**
-     * __esri.FeatureLayer: selected feature layer;
-     */
-    _selectedLayer;
-    /**
-     * HTMLDivElement: refrence for search div element
-     */
-    _searchDiv;
-    /**
-     * HTMLCalciteNoticeElement: calcite notice refrence element
-     */
-    _calciteNotice;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -167,9 +84,10 @@ const CreateFeature = class {
      * When _editorLoading is true the container node will be hidden while starting the create workflow
      */
     async _editorLoadingWatchHandler(v) {
+        var _a, _b, _c;
         if (v) {
-            this._container?.classList.add("display-none");
-            if (this._selectedLayer?.isTable) {
+            (_a = this._container) === null || _a === void 0 ? void 0 : _a.classList.add("display-none");
+            if ((_b = this._selectedLayer) === null || _b === void 0 ? void 0 : _b.isTable) {
                 const template = this._selectedLayer.templates[0];
                 const creationInfo = {
                     layer: this._selectedLayer,
@@ -181,7 +99,7 @@ const CreateFeature = class {
             else {
                 await this.startCreate();
             }
-            this._container?.classList.remove("display-none");
+            (_c = this._container) === null || _c === void 0 ? void 0 : _c.classList.remove("display-none");
             this._editorLoading = false;
         }
     }
@@ -209,35 +127,6 @@ const CreateFeature = class {
             void this._setFloorLevel(floorLevel);
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the feature is created successfully
-     */
-    success;
-    /**
-     * Emitted on demand when the feature creation is failed
-     */
-    fail;
-    /**
-     * Emitted on demand when drawing is completed
-     */
-    drawComplete;
-    /**
-    * Emitted on demand when editing attachments
-    */
-    editingAttachment;
-    /**
-     * Emitted on demand when editor panel changes
-     */
-    progressStatus;
-    /**
-     * Emitted on switched form mobile to desktop or vice versa
-     */
-    modeChanged;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -368,21 +257,22 @@ const CreateFeature = class {
      * @protected
      */
     async createEditorWidget() {
+        var _a, _b;
         if (this._editor) {
             this._editor.destroy();
         }
         const layerInfos = [];
         this._container = document.createElement("div");
-        this._container?.classList.add("display-none");
+        (_a = this._container) === null || _a === void 0 ? void 0 : _a.classList.add("display-none");
         const allMapLayers = await mapViewUtils.getAllLayers(this._updatedMapView);
         this._selectedLayer = await mapViewUtils.getLayerOrTable(this.mapView, this.selectedLayerId);
         // if layer is selected then only use the layerInfos while initializing the editor widget
-        if (!this._selectedLayer?.isTable) {
+        if (!((_b = this._selectedLayer) === null || _b === void 0 ? void 0 : _b.isTable)) {
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             allMapLayers.forEach(async (eachLayer) => {
                 layerInfos.push({
                     layer: eachLayer,
-                    enabled: eachLayer?.type === "feature" && eachLayer?.id === this.selectedLayerId,
+                    enabled: (eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.type) === "feature" && (eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.id) === this.selectedLayerId,
                     addEnabled: true, // default is true, set to false to disable the ability to add a new feature
                     updateEnabled: false, // if true, enable ability to edit an existing feature
                     deleteEnabled: false // default is true, set to false to disable the ability to delete features
@@ -421,16 +311,18 @@ const CreateFeature = class {
         this._editor.viewModel.addHandles(attachmentHandle);
         //Add handle to watch featureTemplatesViewModel ready state and then start the creation
         const handle = this.reactiveUtils.watch(() => this._editor.viewModel.featureTemplatesViewModel.state, (state) => {
-            if (state === 'ready' && this._editor.viewModel?.activeWorkflow?.type !== "create-features") {
+            var _a, _b;
+            if (state === 'ready' && ((_b = (_a = this._editor.viewModel) === null || _a === void 0 ? void 0 : _a.activeWorkflow) === null || _b === void 0 ? void 0 : _b.type) !== "create-features") {
                 this.progressStatus.emit(0.5);
                 this._editorLoading = true;
             }
         });
         this._editor.viewModel.addHandles(handle);
         //Add handle to watch featureFormViewModel ready state
-        const formHandle = this.reactiveUtils.watch(() => this._editor.viewModel.featureFormViewModel?.state, (state) => {
+        const formHandle = this.reactiveUtils.watch(() => { var _a; return (_a = this._editor.viewModel.featureFormViewModel) === null || _a === void 0 ? void 0 : _a.state; }, (state) => {
+            var _a, _b;
             if (state === 'ready') {
-                this._mapViewContainer?.classList?.replace("show-map", "hide-map");
+                (_b = (_a = this._mapViewContainer) === null || _a === void 0 ? void 0 : _a.classList) === null || _b === void 0 ? void 0 : _b.replace("show-map", "hide-map");
                 this._editor.viewModel.featureFormViewModel.on('submit', this.submitted.bind(this));
                 setTimeout(() => {
                     void this._setFloorLevel(this.floorLevel);
@@ -443,9 +335,10 @@ const CreateFeature = class {
         this._editor.viewModel.addHandles(formHandle);
         //Add handle to watch editor viewmodel state and then show the search widget
         const createFeatureHandle = this.reactiveUtils.watch(() => this._editor.viewModel.state, (state) => {
+            var _a, _b;
             if (state === 'creating-features') {
                 if (this._editor.viewModel.featureFormViewModel.state === 'disabled') {
-                    this._mapViewContainer?.classList?.replace("hide-map", "show-map");
+                    (_b = (_a = this._mapViewContainer) === null || _a === void 0 ? void 0 : _a.classList) === null || _b === void 0 ? void 0 : _b.replace("hide-map", "show-map");
                     if (this._selectedLayer && !this._selectedLayer.isTable) {
                         this._currentPage = 'drawing';
                     }
@@ -462,7 +355,8 @@ const CreateFeature = class {
         // hides the header elements on template picker page
         await this.hideEditorsElements();
         return new Promise((resolve, reject) => {
-            if (this._editor.viewModel.featureTemplatesViewModel.items?.length) {
+            var _a;
+            if ((_a = this._editor.viewModel.featureTemplatesViewModel.items) === null || _a === void 0 ? void 0 : _a.length) {
                 const items = this._editor.viewModel.featureTemplatesViewModel.items[0].get("items");
                 //once the feature template is selected handle the event for formSubmit and sketch complete
                 //also, hide the headers and footer in the editor as we will be showing our own submit and cancel button
@@ -498,9 +392,7 @@ const CreateFeature = class {
         };
         if (this.searchConfiguration) {
             const searchConfiguration = this._getSearchConfig(this.searchConfiguration, this._updatedMapView);
-            searchOptions = {
-                ...searchConfiguration
-            };
+            searchOptions = Object.assign({}, searchConfiguration);
         }
         this._search = new this.Search(searchOptions);
         this._search.container = 'search-widget-ref';
@@ -509,9 +401,10 @@ const CreateFeature = class {
         let pointGeometry = null;
         // on search get the geometry of the searched location and pass it in sketchViewModel and go to featureForm page
         this._search.on('search-complete', (e) => {
+            var _a;
             void this._updatedMapView.goTo(e.results[0].results[0].extent);
             if (this._selectedLayer.geometryType === 'point') {
-                pointGeometry = e.results[0].results[0]?.feature.geometry;
+                pointGeometry = (_a = e.results[0].results[0]) === null || _a === void 0 ? void 0 : _a.feature.geometry;
             }
         });
         //Add handle to watch if search viewModel state is ready
@@ -539,15 +432,16 @@ const CreateFeature = class {
     _getSearchConfig(searchConfiguration, view) {
         const INCLUDE_DEFAULT_SOURCES = "includeDefaultSources";
         const sources = searchConfiguration.sources;
-        if (sources?.length > 0) {
+        if ((sources === null || sources === void 0 ? void 0 : sources.length) > 0) {
             searchConfiguration[INCLUDE_DEFAULT_SOURCES] = false;
             sources.forEach((source) => {
+                var _a, _b;
                 const isLayerSource = source.hasOwnProperty("layer");
                 if (isLayerSource) {
                     const layerSource = source;
-                    const layerId = layerSource.layer?.id;
+                    const layerId = (_a = layerSource.layer) === null || _a === void 0 ? void 0 : _a.id;
                     const layerFromMap = layerId ? view.map.findLayerById(layerId) : null;
-                    const layerUrl = layerSource?.layer?.url;
+                    const layerUrl = (_b = layerSource === null || layerSource === void 0 ? void 0 : layerSource.layer) === null || _b === void 0 ? void 0 : _b.url;
                     if (layerFromMap) {
                         layerSource.layer = layerFromMap;
                     }
@@ -556,11 +450,11 @@ const CreateFeature = class {
                     }
                 }
             });
-            sources?.forEach((source) => {
+            sources === null || sources === void 0 ? void 0 : sources.forEach((source) => {
                 const isLocatorSource = source.hasOwnProperty("locator");
                 if (isLocatorSource) {
                     const locatorSource = source;
-                    if (locatorSource?.name === "ArcGIS World Geocoding Service") {
+                    if ((locatorSource === null || locatorSource === void 0 ? void 0 : locatorSource.name) === "ArcGIS World Geocoding Service") {
                         const outFields = locatorSource.outFields || ["Addr_type", "Match_addr", "StAddr", "City"];
                         locatorSource.outFields = outFields;
                         locatorSource.singleLineFieldName = "SingleLine";
@@ -571,10 +465,7 @@ const CreateFeature = class {
             });
         }
         else {
-            searchConfiguration = {
-                ...searchConfiguration,
-                includeDefaultSources: true
-            };
+            searchConfiguration = Object.assign(Object.assign({}, searchConfiguration), { includeDefaultSources: true });
         }
         return searchConfiguration;
     }
@@ -585,14 +476,15 @@ const CreateFeature = class {
      * @protected
      */
     async _setFloorLevel(level) {
+        var _a;
         if (!level) {
             return;
         }
         const layer = this._selectedLayer;
-        if (layer?.floorInfo?.floorField) {
+        if ((_a = layer === null || layer === void 0 ? void 0 : layer.floorInfo) === null || _a === void 0 ? void 0 : _a.floorField) {
             const layerField = layer.fields.find((field) => field.name === layer.floorInfo.floorField);
             // if layer field is present and form template is not present only then we can set value of floorfield into feature form otherwise create a mannual formtemplate to add the floorfeild element
-            if (layerField && !layer?.formTemplate) {
+            if (layerField && !(layer === null || layer === void 0 ? void 0 : layer.formTemplate)) {
                 this._editor.viewModel.featureFormViewModel.setValue(layerField.name, level);
                 layerField.editable = false;
             }
@@ -636,17 +528,19 @@ const CreateFeature = class {
      * @protected
      */
     async hideEditorsElements() {
+        var _a, _b;
         if (!this.customizeSubmit) {
             return;
         }
         await this.timeout(700);
         //hides the header and footer on the featureForm
-        this.el.querySelector('.esri-editor')?.querySelectorAll('calcite-flow-item')?.forEach((flowItem) => {
-            const article = flowItem.shadowRoot?.querySelector('calcite-panel')?.shadowRoot?.querySelector('article');
+        (_b = (_a = this.el.querySelector('.esri-editor')) === null || _a === void 0 ? void 0 : _a.querySelectorAll('calcite-flow-item')) === null || _b === void 0 ? void 0 : _b.forEach((flowItem) => {
+            var _a, _b, _c, _d, _e;
+            const article = (_c = (_b = (_a = flowItem.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('calcite-panel')) === null || _b === void 0 ? void 0 : _b.shadowRoot) === null || _c === void 0 ? void 0 : _c.querySelector('article');
             //hide the header
-            article?.querySelector('header')?.setAttribute('style', 'display: none');
+            (_d = article === null || article === void 0 ? void 0 : article.querySelector('header')) === null || _d === void 0 ? void 0 : _d.setAttribute('style', 'display: none');
             //hide the footer
-            article?.querySelector('footer')?.setAttribute('style', 'display: none');
+            (_e = article === null || article === void 0 ? void 0 : article.querySelector('footer')) === null || _e === void 0 ? void 0 : _e.setAttribute('style', 'display: none');
         });
     }
     /**
@@ -655,6 +549,7 @@ const CreateFeature = class {
      * @protected
      */
     async submitted(evt) {
+        var _a;
         //return if any attribute is invalid , focus will be shifted to the invalid attribute in feature form
         if (evt.invalid.length) {
             this._isSubmitBtnClicked = false;
@@ -667,7 +562,7 @@ const CreateFeature = class {
             try {
                 await this._editor.activeWorkflow.commit();
                 //throw errors if any failures
-                if (this._editor.viewModel.failures?.length) {
+                if ((_a = this._editor.viewModel.failures) === null || _a === void 0 ? void 0 : _a.length) {
                     this._editor.viewModel.failures.some((failure) => {
                         if (failure.error) {
                             throw (failure.error);
@@ -699,6 +594,7 @@ const CreateFeature = class {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"],
@@ -727,7 +623,6 @@ const DeleteButton = class {
         this._supportsDelete = undefined;
         this._translations = undefined;
     }
-    get el() { return index.getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -758,20 +653,6 @@ const DeleteButton = class {
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when features have been deleted
-     */
-    editsComplete;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -806,7 +687,8 @@ const DeleteButton = class {
      * Verify if the layer supports delete and that we have 1 or more ids
      */
     _setDeleteEnabled() {
-        this._supportsDelete = this.layer?.editingEnabled && this.layer?.capabilities?.operations?.supportsDelete;
+        var _a, _b, _c, _d;
+        this._supportsDelete = ((_a = this.layer) === null || _a === void 0 ? void 0 : _a.editingEnabled) && ((_d = (_c = (_b = this.layer) === null || _b === void 0 ? void 0 : _b.capabilities) === null || _c === void 0 ? void 0 : _c.operations) === null || _d === void 0 ? void 0 : _d.supportsDelete);
         this._deleteEndabled = !this.disabled || this._supportsDelete && this.ids.length > 0;
     }
     /**
@@ -835,6 +717,7 @@ const DeleteButton = class {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "ids": ["idsWatchHandler"],
         "layer": ["layerWatchHandler"],
@@ -853,6 +736,11 @@ const EditCard = class {
         this.editorInitialized = index.createEvent(this, "editorInitialized", 7);
         this.editsComplete = index.createEvent(this, "editsComplete", 7);
         this.refreshGraphics = index.createEvent(this, "refreshGraphics", 7);
+        /**
+         * boolean: When true the Editor widget should be closed
+         * Without this logic we are taken to the Editors "Select" workflow step
+         */
+        this._shouldClose = false;
         this.enableEditGeometry = false;
         this.graphics = undefined;
         this.locale = undefined;
@@ -862,70 +750,6 @@ const EditCard = class {
         this._editorLoading = false;
         this._translations = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-      * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-      */
-    _activeWorkflowHandle;
-    /**
-      * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-      */
-    _addRelatedRecordHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _attachmentHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _editHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _layerEditHandle;
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor constructor
-     */
-    Editor;
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor instance
-     */
-    _editor;
-    /**
-     * esri/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     * OR
-     * esri/layers/support/SubtypeSublayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-SubtypeSublayer.html
-     */
-    _layer;
-    /**
-     * HTMLDivElement: https://developer.mozilla.org/en-US/docs/Web/API/HTMLDivElement
-     */
-    _editContainer;
-    /**
-     * any[]: Collection of edit controls created in "MULTI" edit mode
-     * These can be calcite-input-text, calcite-input-number, calcite-input-date-picker, calcite-input-time-picker, or calcite-combobox
-     */
-    _editControlElements;
-    /**
-     * boolean: When true edit controls will be disabled
-     */
-    _editingDisabled;
-    /**
-     * boolean: When true the Editor widget should be closed
-     * Without this logic we are taken to the Editors "Select" workflow step
-     */
-    _shouldClose = false;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -948,7 +772,8 @@ const EditCard = class {
         await this._getTranslations();
     }
     async openWatchHandler(v) {
-        if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
+        var _a;
+        if (v && ((_a = this.graphics) === null || _a === void 0 ? void 0 : _a.length) > 0 && this.graphicIndex > -1) {
             this._editorLoading = true;
             await this._initEditorWidget();
             if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open && !this._shouldClose) {
@@ -960,33 +785,6 @@ const EditCard = class {
             await this._closeEdit(true);
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the Editor widget should be closed
-     */
-    closeEdit;
-    /**
-     * Emit the Editor when it is initialized
-     */
-    editorInitialized;
-    /**
-     * Emitted on demand when edits are completed on current edit layer
-     */
-    editsComplete;
-    /**
-     * Emitted on demand when the editor is closed to handle
-     * things like attachment updates that don't fire the standard edit update event when complete
-     */
-    refreshGraphics;
     async featureSelectionChange() {
         if (this.open) {
             await this._closeEdit(false);
@@ -1013,7 +811,8 @@ const EditCard = class {
      * @returns Promise when complete
      */
     async componentWillRender() {
-        if (this.graphics?.length > 0 && this.graphics[0]?.layer) {
+        var _a, _b;
+        if (((_a = this.graphics) === null || _a === void 0 ? void 0 : _a.length) > 0 && ((_b = this.graphics[0]) === null || _b === void 0 ? void 0 : _b.layer)) {
             this._layer = this.graphics[0].layer;
             if (this._layerEditHandle) {
                 this._layerEditHandle.remove();
@@ -1029,9 +828,10 @@ const EditCard = class {
      * Renders the component.
      */
     render() {
+        var _a;
         // This is a temp workaround hopefully...this._editingDisabled should reflect the current state but does not
         // when you use MULTI edit mode...is fine in SINGLE
-        const editDisabled = this.graphics?.length > 0 && this.graphics[0] ?
+        const editDisabled = ((_a = this.graphics) === null || _a === void 0 ? void 0 : _a.length) > 0 && this.graphics[0] ?
             !this.graphics[0].layer.editingEnabled : true;
         const tableNodeClass = this._editorLoading ? "display-none" : "position-absolute";
         const loadingClass = this._editorLoading ? "" : "display-none";
@@ -1088,13 +888,14 @@ const EditCard = class {
                 this._editor.viewModel.state === "creating-features", () => {
                 this._shouldClose = false;
             });
-            this._activeWorkflowHandle = this.reactiveUtils.watch(() => this._editor.viewModel.activeWorkflow?.activeWorkflow, (activeWorkflow) => {
-                if (activeWorkflow?.type === "update-table-record" || activeWorkflow?.type === "create-features") {
+            this._activeWorkflowHandle = this.reactiveUtils.watch(() => { var _a; return (_a = this._editor.viewModel.activeWorkflow) === null || _a === void 0 ? void 0 : _a.activeWorkflow; }, (activeWorkflow) => {
+                var _a, _b;
+                if ((activeWorkflow === null || activeWorkflow === void 0 ? void 0 : activeWorkflow.type) === "update-table-record" || (activeWorkflow === null || activeWorkflow === void 0 ? void 0 : activeWorkflow.type) === "create-features") {
                     this._shouldClose = false;
                 }
                 // Handle back click and when feature is de-selected from the table
                 // this ensures that we are not shown the Editors "Select" workflow step
-                if ((!activeWorkflow?.type && !activeWorkflow?.hasPendingEdits && !this._editor.activeWorkflow) || !this._editor?.activeWorkflow?.started) {
+                if ((!(activeWorkflow === null || activeWorkflow === void 0 ? void 0 : activeWorkflow.type) && !(activeWorkflow === null || activeWorkflow === void 0 ? void 0 : activeWorkflow.hasPendingEdits) && !this._editor.activeWorkflow) || !((_b = (_a = this._editor) === null || _a === void 0 ? void 0 : _a.activeWorkflow) === null || _b === void 0 ? void 0 : _b.started)) {
                     this.open = false;
                 }
             });
@@ -1107,16 +908,17 @@ const EditCard = class {
      * Close the edit widget
      */
     async _closeEdit(destroyOnClose) {
+        var _a, _b, _c, _d;
         this._shouldClose = true;
-        if (destroyOnClose && this._editor?.activeWorkflow) {
-            if (this._editor.activeWorkflow?.activeWorkflow?.hasPendingEdits) {
+        if (destroyOnClose && ((_a = this._editor) === null || _a === void 0 ? void 0 : _a.activeWorkflow)) {
+            if ((_c = (_b = this._editor.activeWorkflow) === null || _b === void 0 ? void 0 : _b.activeWorkflow) === null || _c === void 0 ? void 0 : _c.hasPendingEdits) {
                 await this._editor.activeWorkflow.reset();
                 await this._editor.cancelWorkflow();
             }
             this._editor.destroy();
         }
         else {
-            if (this.graphicIndex > -1 && this.graphics?.length > 0) {
+            if (this.graphicIndex > -1 && ((_d = this.graphics) === null || _d === void 0 ? void 0 : _d.length) > 0) {
                 this.refreshGraphics.emit(this.graphics);
             }
         }
@@ -1139,6 +941,7 @@ const EditCard = class {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "graphics": ["graphicsWatchHandler"],
         "locale": ["localeWatchHandler"],
@@ -1155,6 +958,10 @@ const InfoCard = class {
         index.registerInstance(this, hostRef);
         this.popupClosed = index.createEvent(this, "popupClosed", 7);
         this.selectionChanged = index.createEvent(this, "selectionChanged", 7);
+        /**
+         * string: unique id for the features node
+         */
+        this._featuresNodeId = 'features-node' + new Date().getMilliseconds().toString();
         this.enableEditGeometry = false;
         this.graphics = undefined;
         this.isLoading = false;
@@ -1172,42 +979,6 @@ const InfoCard = class {
         this._showListView = false;
         this._translations = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Feature: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature.html
-     * used for module import
-     */
-    Features;
-    /**
-     * boolean: When false alerts will be shown to indicate that the layer must have editing enabled for edit actions
-     */
-    _editEnabled;
-    /**
-     * esri/widgets/Feature: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature.html
-     * used for widget instance
-     */
-    _features;
-    /**
-     * esri/widgets/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    _layer;
-    /**
-     * IPopupUtils: When false alerts will be shown to indicate that the layer must have editing enabled for edit actions
-     */
-    _popupUtils;
-    /**
-     * string: unique id for the features node
-     */
-    _featuresNodeId = 'features-node' + new Date().getMilliseconds().toString();
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -1298,19 +1069,6 @@ const InfoCard = class {
     async updateCurrentGraphic(selectedGraphic) {
         this._features.selectedFeatureWidget.graphic = selectedGraphic;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the popup is closed
-     */
-    popupClosed;
-    /**
-     * Emitted on demand when the selected index changes
-     */
-    selectionChanged;
     /**
      * Respond to and close the edit record display
      *
@@ -1323,8 +1081,9 @@ const InfoCard = class {
      * Reset key properties when the layer selection changes
      */
     async layerSelectionChange() {
+        var _a;
         this._showListView = false;
-        if (this._features?.viewModel) {
+        if ((_a = this._features) === null || _a === void 0 ? void 0 : _a.viewModel) {
             this._features.viewModel.featureMenuOpen = false;
             this._features.close();
         }
@@ -1355,7 +1114,8 @@ const InfoCard = class {
      * @returns Promise when complete
      */
     async componentDidLoad() {
-        if (this.graphics?.length > 0) {
+        var _a;
+        if (((_a = this.graphics) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             await this.setGraphics();
         }
     }
@@ -1363,17 +1123,18 @@ const InfoCard = class {
      * Renders the component.
      */
     render() {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
         const loadingClass = this.isLoading ? "" : "display-none";
         const featureNodeClass = this.isLoading || this._editRecordOpen ? "visibility-hidden" : "position-absolute";
         const editClass = !this.isLoading && this._editRecordOpen ? "position-absolute" : "display-none";
         const editButtonClass = (!this.isLoading && this._editRecordOpen) || this._showListView ? "display-none" : "";
-        const nextBackDisabled = this._features?.features?.length < 2;
+        const nextBackDisabled = ((_b = (_a = this._features) === null || _a === void 0 ? void 0 : _a.features) === null || _b === void 0 ? void 0 : _b.length) < 2;
         const nextBackClass = this.isMobile ? "display-none" : "";
-        const id = this._features?.selectedFeature?.getObjectId();
-        const ids = parseInt(id?.toString(), 10) > -1 ? [id] : [];
-        const deleteEnabled = this._layer?.editingEnabled && this._layer?.capabilities?.operations?.supportsDelete;
+        const id = (_d = (_c = this._features) === null || _c === void 0 ? void 0 : _c.selectedFeature) === null || _d === void 0 ? void 0 : _d.getObjectId();
+        const ids = parseInt(id === null || id === void 0 ? void 0 : id.toString(), 10) > -1 ? [id] : [];
+        const deleteEnabled = ((_e = this._layer) === null || _e === void 0 ? void 0 : _e.editingEnabled) && ((_h = (_g = (_f = this._layer) === null || _f === void 0 ? void 0 : _f.capabilities) === null || _g === void 0 ? void 0 : _g.operations) === null || _h === void 0 ? void 0 : _h.supportsDelete);
         return (index.h(index.Host, { key: '66070d48134f89d9cf132572fe1adf790b6d3ec6' }, index.h("calcite-shell", { key: 'b77248dce176df940d8b0c347154b73738a5576d', style: { position: this.position } }, this._getHeader(), index.h("calcite-loader", { key: 'c1638ca8320a0ae12a9ccd1fd8841efde4236ba5', class: loadingClass, label: this._translations.fetchingData }), index.h("div", { key: 'cf5ee3be5c0ea3be36205dcf7c0747461802a5f1', class: "esri-widget feature-node " + featureNodeClass, id: this._featuresNodeId }), index.h("div", { key: '6fbfa6947fa0fdb1b14a03217da60f07ecff2e1b', class: `${editButtonClass} width-100`, slot: "footer" }, this.allowEditing &&
-            index.h("div", { key: 'fdcb078c3b3f183b06dc3a48d27fee46e3a4fffa', class: "display-flex top-border padding-1-2" }, index.h("calcite-button", { key: '7193bec80a40f353d24e5d327d99d94a2c5ff356', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, this._translations.edit), this.isMobile && deleteEnabled ? (index.h("delete-button", { class: "padding-inline-start-1 width-100", id: "solutions-delete", ids: ids, layer: this._layer, locale: this.locale, onEditsComplete: () => this._closePopup() })) : undefined, index.h("calcite-tooltip", { key: '228a9691edd916a5d644cb19db24898cdf7cab3b', placement: "bottom", "reference-element": "solutions-edit" }, index.h("span", { key: '5c696df370bcf230d3fc06523ec3cb9d96f2fe2b' }, this._translations.edit)), this.isMobile && deleteEnabled ? (index.h("calcite-tooltip", { placement: "bottom", "reference-element": "solutions-delete" }, index.h("span", null, this._translations.delete))) : undefined), this.paginationEnabled && !nextBackDisabled && index.h("div", { key: 'e1b829a888913af6a9d777a2df0d65571ac3bec1', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` }, index.h("div", { key: '8746737a103266efe64a8f80c2359f9e170586d5' }, index.h("calcite-button", { key: 'ac6fc23dc2831608cc9c86fe384c0a927cd7d7ac', appearance: 'transparent', disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-left", id: "solutions-back", onClick: () => this._back(), width: "full" }), index.h("calcite-tooltip", { key: 'd4a1e2753c35e97064ca66d5c30deccd532fb158', placement: "top", "reference-element": "solutions-back" }, index.h("span", { key: 'caae32b5e32a0d89265293beccef157d227a7600' }, this._translations.back))), index.h("calcite-action", { key: 'a87f344a06896ad86886815254979793b057e4cd', class: 'pagination-action', iconFlipRtl: true, onClick: () => this._toggleListView(), scale: "s", text: "", textEnabled: true }, index.h("span", { key: '6e6f84ebedb2540edb485fa0789fe8ea67e7188f', class: "pagination-count" }, this._count)), index.h("div", { key: '6acf22348a508c921865bb4c7e531f9a826a8eed' }, index.h("calcite-button", { key: 'f1d763e1747cff7e0b6bec08ec4fade3d1582379', appearance: "transparent", disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-right", id: "solutions-next", onClick: () => this._next(), width: "full" }), index.h("calcite-tooltip", { key: 'def93e3d1f19b4e6eb3e54c5fbd918fed118cc0c', placement: "top", "reference-element": "solutions-next" }, index.h("span", { key: 'cb9b90a5b3129861b7f58fd0271c6120893dfd53' }, this._translations.next))))), index.h("edit-card", { key: '524819a6dc64775b88b22aaf24445fd5ebdeae24', class: editClass, enableEditGeometry: this.enableEditGeometry, graphicIndex: this._features?.selectedFeatureIndex, graphics: this.graphics, locale: this.locale, mapView: this.mapView, open: this._editRecordOpen }), index.h("calcite-alert", { key: '394c3b416a5dc94381c8b93afd3308121fbebd81', icon: "layer-broken", kind: "warning", label: "", onCalciteAlertClose: () => this._alertClosed(), open: this._alertOpen, placement: "top" }, index.h("div", { key: 'f4868bf3b710d91ed7e3f1e34b846bd408febac0', slot: "title" }, this._translations.editDisabled), index.h("div", { key: '457b7d0c76bfac52340bec73f5d1d2abbd10f25a', slot: "message" }, this._translations.enableEditing)))));
+            index.h("div", { key: 'fdcb078c3b3f183b06dc3a48d27fee46e3a4fffa', class: "display-flex top-border padding-1-2" }, index.h("calcite-button", { key: '7193bec80a40f353d24e5d327d99d94a2c5ff356', appearance: "solid", id: "solutions-edit", onClick: () => this._openEditRecord(), width: "full" }, this._translations.edit), this.isMobile && deleteEnabled ? (index.h("delete-button", { class: "padding-inline-start-1 width-100", id: "solutions-delete", ids: ids, layer: this._layer, locale: this.locale, onEditsComplete: () => this._closePopup() })) : undefined, index.h("calcite-tooltip", { key: '228a9691edd916a5d644cb19db24898cdf7cab3b', placement: "bottom", "reference-element": "solutions-edit" }, index.h("span", { key: '5c696df370bcf230d3fc06523ec3cb9d96f2fe2b' }, this._translations.edit)), this.isMobile && deleteEnabled ? (index.h("calcite-tooltip", { placement: "bottom", "reference-element": "solutions-delete" }, index.h("span", null, this._translations.delete))) : undefined), this.paginationEnabled && !nextBackDisabled && index.h("div", { key: 'e1b829a888913af6a9d777a2df0d65571ac3bec1', class: `display-flex padding-1-2 button-container top-border ${nextBackClass}` }, index.h("div", { key: '8746737a103266efe64a8f80c2359f9e170586d5' }, index.h("calcite-button", { key: 'ac6fc23dc2831608cc9c86fe384c0a927cd7d7ac', appearance: 'transparent', disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-left", id: "solutions-back", onClick: () => this._back(), width: "full" }), index.h("calcite-tooltip", { key: 'd4a1e2753c35e97064ca66d5c30deccd532fb158', placement: "top", "reference-element": "solutions-back" }, index.h("span", { key: 'caae32b5e32a0d89265293beccef157d227a7600' }, this._translations.back))), index.h("calcite-action", { key: 'a87f344a06896ad86886815254979793b057e4cd', class: 'pagination-action', iconFlipRtl: true, onClick: () => this._toggleListView(), scale: "s", text: "", textEnabled: true }, index.h("span", { key: '6e6f84ebedb2540edb485fa0789fe8ea67e7188f', class: "pagination-count" }, this._count)), index.h("div", { key: '6acf22348a508c921865bb4c7e531f9a826a8eed' }, index.h("calcite-button", { key: 'f1d763e1747cff7e0b6bec08ec4fade3d1582379', appearance: "transparent", disabled: nextBackDisabled, iconFlipRtl: "both", iconStart: "chevron-right", id: "solutions-next", onClick: () => this._next(), width: "full" }), index.h("calcite-tooltip", { key: 'def93e3d1f19b4e6eb3e54c5fbd918fed118cc0c', placement: "top", "reference-element": "solutions-next" }, index.h("span", { key: 'cb9b90a5b3129861b7f58fd0271c6120893dfd53' }, this._translations.next))))), index.h("edit-card", { key: '524819a6dc64775b88b22aaf24445fd5ebdeae24', class: editClass, enableEditGeometry: this.enableEditGeometry, graphicIndex: (_j = this._features) === null || _j === void 0 ? void 0 : _j.selectedFeatureIndex, graphics: this.graphics, locale: this.locale, mapView: this.mapView, open: this._editRecordOpen }), index.h("calcite-alert", { key: '394c3b416a5dc94381c8b93afd3308121fbebd81', icon: "layer-broken", kind: "warning", label: "", onCalciteAlertClose: () => this._alertClosed(), open: this._alertOpen, placement: "top" }, index.h("div", { key: 'f4868bf3b710d91ed7e3f1e34b846bd408febac0', slot: "title" }, this._translations.editDisabled), index.h("div", { key: '457b7d0c76bfac52340bec73f5d1d2abbd10f25a', slot: "message" }, this._translations.enableEditing)))));
     }
     //--------------------------------------------------------------------------
     //
@@ -1401,11 +1162,12 @@ const InfoCard = class {
      * @protected
      */
     async setGraphics() {
+        var _a;
         if (!this._features) {
             await this._initFeaturesWidget();
         }
         if (this.graphics.length > 0) {
-            this._layer = this.graphics[0]?.layer;
+            this._layer = (_a = this.graphics[0]) === null || _a === void 0 ? void 0 : _a.layer;
             this._editEnabled = this._layer.editingEnabled && this._layer.capabilities.operations.supportsUpdate;
             this._mobileTitle = await this._popupUtils.getPopupTitle(this.graphics[0], this.mapView.map);
             this._features.open({
@@ -1426,7 +1188,8 @@ const InfoCard = class {
      * @protected
      */
     async _initFeaturesWidget() {
-        return this.isMobile !== undefined ? await this.mapView?.when(() => {
+        var _a;
+        return this.isMobile !== undefined ? await ((_a = this.mapView) === null || _a === void 0 ? void 0 : _a.when(() => {
             if (!this._features) {
                 this._features = new this.Features({
                     view: this.mapView,
@@ -1456,7 +1219,7 @@ const InfoCard = class {
                 this._features.visibleElements.closeButton = false;
                 this._features.visibleElements.heading = !this.isMobile;
             }
-        }) : Promise.resolve();
+        })) : Promise.resolve();
     }
     /**
      * Get the mobile header
@@ -1511,8 +1274,9 @@ const InfoCard = class {
      * @returns the index of total string
      */
     _getCount() {
-        const index = (this._features?.viewModel.selectedFeatureIndex + 1).toString();
-        const total = this._features?.features?.length.toString();
+        var _a, _b, _c;
+        const index = (((_a = this._features) === null || _a === void 0 ? void 0 : _a.viewModel.selectedFeatureIndex) + 1).toString();
+        const total = (_c = (_b = this._features) === null || _b === void 0 ? void 0 : _b.features) === null || _c === void 0 ? void 0 : _c.length.toString();
         return this._translations.indexOfTotal
             .replace("{{index}}", index)
             .replace("{{total}}", total);
@@ -1539,6 +1303,7 @@ const InfoCard = class {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "graphics": ["graphicsWatchHandler"],
         "isMobile": ["isMobileWatchHandler"],

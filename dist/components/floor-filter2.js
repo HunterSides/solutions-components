@@ -21,43 +21,6 @@ const FloorFilter = /*@__PURE__*/ proxyCustomElement(class FloorFilter extends H
         this.floorFilterWidget = undefined;
         this.mapView = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/FloorFilter: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FloorFilter.html
-     *
-     * FloorFilter constructor
-     */
-    FloorFilter;
-    /**
-     * HTMLElement: The container div for the floor filter widget
-     */
-    _floorFilterElement;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _facilityHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _levelHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _siteHandle;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -80,28 +43,6 @@ const FloorFilter = /*@__PURE__*/ proxyCustomElement(class FloorFilter extends H
             this._destroyWidget();
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the Facility is changed
-     */
-    facilityChanged;
-    /**
-     * Emitted on demand when the Level is changed
-     */
-    levelChanged;
-    /**
-     * Emitted on demand when the Site is changed
-     */
-    siteChanged;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -174,29 +115,31 @@ const FloorFilter = /*@__PURE__*/ proxyCustomElement(class FloorFilter extends H
      * Initialize the floor filter or reset the current view if it already exists
      */
     async _initFloorFilter(view) {
-        const webMap = view?.map;
+        const webMap = view === null || view === void 0 ? void 0 : view.map;
         await webMap.when(() => {
-            if (view && this.enabled && this.FloorFilter && webMap?.floorInfo) {
+            var _a, _b, _c;
+            if (view && this.enabled && this.FloorFilter && (webMap === null || webMap === void 0 ? void 0 : webMap.floorInfo)) {
                 this._initContainer();
                 this.floorFilterWidget = new this.FloorFilter({
                     container: this._floorFilterElement,
                     view
                 });
-                this._facilityHandle?.remove();
+                (_a = this._facilityHandle) === null || _a === void 0 ? void 0 : _a.remove();
                 this._facilityHandle = this.reactiveUtils.watch(() => this.floorFilterWidget.facility, (facility) => {
                     this.facilityChanged.emit(facility);
                 });
-                this._levelHandle?.remove();
+                (_b = this._levelHandle) === null || _b === void 0 ? void 0 : _b.remove();
                 this._levelHandle = this.reactiveUtils.watch(() => this.floorFilterWidget.level, (level) => {
                     this.levelChanged.emit(level);
                 });
-                this._siteHandle?.remove();
+                (_c = this._siteHandle) === null || _c === void 0 ? void 0 : _c.remove();
                 this._siteHandle = this.reactiveUtils.watch(() => this.floorFilterWidget.site, (site) => {
                     this.siteChanged.emit(site);
                 });
             }
         });
     }
+    get el() { return this; }
     static get watchers() { return {
         "mapView": ["mapViewWatchHandler"],
         "enabled": ["enabledWatchHandler"]

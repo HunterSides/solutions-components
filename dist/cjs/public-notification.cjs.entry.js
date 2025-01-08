@@ -9,10 +9,10 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-af14245a.js');
 const interfaces = require('./interfaces-09c4c40e.js');
-const locale = require('./locale-1c60be9c.js');
-const mapViewUtils = require('./mapViewUtils-18c46b84.js');
-const publicNotificationStore = require('./publicNotificationStore-beb782de.js');
-const downloadUtils = require('./downloadUtils-9ce90176.js');
+const locale = require('./locale-8bc5d79a.js');
+const mapViewUtils = require('./mapViewUtils-2128e593.js');
+const publicNotificationStore = require('./publicNotificationStore-87f867ae.js');
+const downloadUtils = require('./downloadUtils-1f4ac47e.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./index-ffd12cb0.js');
@@ -29,6 +29,18 @@ const PublicNotification = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
         this.searchConfigurationChange = index.createEvent(this, "searchConfigurationChange", 7);
+        /**
+         * string: The url to the onboarding image
+         */
+        this._onboardingImageUrl = "";
+        /**
+         * Text to be used as title on PDF pages
+         */
+        this._titleValue = undefined;
+        /**
+         * number: The number of selected features
+         */
+        this._numSelected = 0;
         this.addresseeLayerIds = [];
         this.bufferColor = [227, 139, 79, 0.8];
         this.bufferOutlineColor = [255, 255, 255];
@@ -68,68 +80,6 @@ const PublicNotification = class {
         this._selectionSets = [];
         this._translations = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * ISelectionSet: The current active selection set
-     */
-    _activeSelection;
-    /**
-     * HTMLPdfDownloadElement: The pdf tools element
-     */
-    _downloadTools;
-    /**
-     * esri/geometry/geometryEngine: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-geometryEngine.html
-     */
-    _geometryEngine;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    Graphic;
-    /**
-     * esri/symbols/support/jsonUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-jsonUtils.html
-     */
-    _jsonUtils;
-    /**
-     * string: The url to the onboarding image
-     */
-    _onboardingImageUrl = "";
-    /**
-     * HTMLCalciteCheckboxElement: When enabled popups will be shown on map click
-     */
-    _popupsEnabled;
-    /**
-     * HTMLCalciteCheckboxElement: The remove duplicates checkbox element for PDF downloads
-     */
-    _removeDuplicates;
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    _searchConfiguration;
-    /**
-     * HTMLMapSelectToolsElement: The select tools element
-     */
-    _selectTools;
-    /**
-     * MediaQueryList: Information about the media query to know when we have went into mobile mode
-     */
-    _mediaQuery;
-    /**
-     * Component that contains the text to be used as the title for PDF pages
-     */
-    _titleElement;
-    /**
-     * Text to be used as title on PDF pages
-     */
-    _titleValue = undefined;
-    /**
-     * number: The number of selected features
-     */
-    _numSelected = 0;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -147,8 +97,8 @@ const PublicNotification = class {
      * Called each time the mapView prop is changed.
      */
     async mapViewWatchHandler(v) {
-        if (v?.popup) {
-            this._popupsEnabled = v?.popupEnabled;
+        if (v === null || v === void 0 ? void 0 : v.popup) {
+            this._popupsEnabled = v === null || v === void 0 ? void 0 : v.popupEnabled;
         }
         this._initSearchConfiguration(this.searchConfiguration);
     }
@@ -201,8 +151,9 @@ const PublicNotification = class {
      * Called each time the pageType prop is changed.
      */
     async pageTypeWatchHandler(pageType, oldPageType) {
+        var _a;
         this._checkPopups();
-        if (this.mapView?.popup) {
+        if ((_a = this.mapView) === null || _a === void 0 ? void 0 : _a.popup) {
             this.mapView.popupEnabled = pageType !== interfaces.EPageType.LIST ? false : this._popupsEnabled;
         }
         if (pageType === interfaces.EPageType.EXPORT) {
@@ -223,20 +174,6 @@ const PublicNotification = class {
             return this._highlightFeatures();
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when searchConfiguration gets a new value
-     */
-    searchConfigurationChange;
     /**
      * Handle changes to the selection sets
      */
@@ -272,7 +209,7 @@ const PublicNotification = class {
     render() {
         console.log("PN: render");
         const headerSlot = this._isMobile ? "footer" : "header";
-        return (index.h(index.Host, { key: '442b94312d53dee2e8e720fa2c07d82984c642c8' }, index.h("calcite-shell", { key: 'a1f733ee0c04bc71b0cac3d1081e74b6be04ecea' }, index.h("calcite-action-bar", { key: '9327882c2e9cfb92de4d5817f08dce6cf9cd8b69', class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: headerSlot }, this._getActionGroup("list-check", interfaces.EPageType.LIST, this._translations.myLists), this.showRefineSelection ? this._getActionGroup("test-data", interfaces.EPageType.REFINE, this._translations.refineSelection) : null, this._getActionGroup("export", interfaces.EPageType.EXPORT, this._translations.export)), this._getPage(this._pageType))));
+        return (index.h(index.Host, { key: '9f89715270083cef0f1ff2a16499327e9959d348' }, index.h("calcite-shell", { key: '8bab79f498db74e4d80ba8abd912bafba7566c72' }, index.h("calcite-action-bar", { key: '433c568c7cb72553d98c3d5a91710b5861a52e15', class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: headerSlot }, this._getActionGroup("list-check", interfaces.EPageType.LIST, this._translations.myLists), this.showRefineSelection ? this._getActionGroup("test-data", interfaces.EPageType.REFINE, this._translations.refineSelection) : null, this._getActionGroup("export", interfaces.EPageType.EXPORT, this._translations.export)), this._getPage(this._pageType))));
     }
     /**
      * StencilJS: Called once just after the component is first loaded.
@@ -346,7 +283,7 @@ const PublicNotification = class {
     _setLineSymbol(
     // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
     v) {
-        const isSymbol = v?.type === 'simple-line';
+        const isSymbol = (v === null || v === void 0 ? void 0 : v.type) === 'simple-line';
         this.sketchLineSymbol = isSymbol ? v : this._jsonUtils.fromJSON(v ? v : {
             "type": "esriSLS",
             "color": [130, 130, 130, 255],
@@ -364,7 +301,7 @@ const PublicNotification = class {
     _setPointSymbol(
     // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
     v) {
-        const isSymbol = v?.type === 'simple-marker';
+        const isSymbol = (v === null || v === void 0 ? void 0 : v.type) === 'simple-marker';
         this.sketchPointSymbol = isSymbol ? v : this._jsonUtils.fromJSON(v ? v : {
             "type": "esriSMS",
             "color": [255, 255, 255, 255],
@@ -391,7 +328,7 @@ const PublicNotification = class {
     _setPolygonSymbol(
     // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
     v) {
-        const isSymbol = v?.type === 'simple-fill';
+        const isSymbol = (v === null || v === void 0 ? void 0 : v.type) === 'simple-fill';
         this.sketchPolygonSymbol = isSymbol ? v : this._jsonUtils.fromJSON(v ? v : {
             "type": "esriSFS",
             "color": [150, 150, 150, 51],
@@ -492,6 +429,7 @@ const PublicNotification = class {
      */
     _getSelectionSetList() {
         return (index.h("div", { class: "padding-top-1-2 padding-bottom-1-2" }, index.h("calcite-list", { class: "list-border margin-sides-1", label: "" }, this._selectionSets.reduce((prev, cur, i) => {
+            var _a;
             const ids = this._getSelectionSetIds(cur);
             let validSet = true;
             if (cur.workflowType === interfaces.EWorkflowType.REFINE) {
@@ -503,7 +441,7 @@ const PublicNotification = class {
                 validSet = numIds > 0;
             }
             if (validSet) {
-                prev.push((index.h("calcite-list-item", { label: cur.label, onClick: () => this._gotoSelection(cur, this.mapView) }, index.h("div", { slot: "content" }, index.h("div", { class: "list-label" }, cur.label), index.h("div", { class: "list-description" }, cur?.layerView?.layer.title), index.h("div", { class: "list-description" }, this._translations.selectedFeatures.replace("{{n}}", ids.length.toString()))), this._getAction(true, "pencil", "", (evt) => this._openSelection(cur, evt), false, "actions-end"), this._getAction(true, "x", "", (evt) => this._deleteSelection(i, evt), false, "actions-end"))));
+                prev.push((index.h("calcite-list-item", { label: cur.label, onClick: () => this._gotoSelection(cur, this.mapView) }, index.h("div", { slot: "content" }, index.h("div", { class: "list-label" }, cur.label), index.h("div", { class: "list-description" }, (_a = cur === null || cur === void 0 ? void 0 : cur.layerView) === null || _a === void 0 ? void 0 : _a.layer.title), index.h("div", { class: "list-description" }, this._translations.selectedFeatures.replace("{{n}}", ids.length.toString()))), this._getAction(true, "pencil", "", (evt) => this._openSelection(cur, evt), false, "actions-end"), this._getAction(true, "x", "", (evt) => this._deleteSelection(i, evt), false, "actions-end"))));
             }
             return prev;
         }, []))));
@@ -621,9 +559,10 @@ const PublicNotification = class {
      * @protected
      */
     _getExportPage() {
+        var _a;
         const hasSelections = this._hasSelections(this.showRefineSelection);
         const displayDuplicatesClass = this._numDuplicates > 0 ? "display-block" : "display-none";
-        return (index.h("calcite-panel", null, index.h("div", null, this._getLabel(this._translations.export, false), hasSelections ? (index.h("div", null, this._getNotice(this._translations.exportTip, "padding-sides-1"), this._getLabel(this._translations.exportListsLabel), this._getExportSelectionLists(), index.h("div", { class: "padding-sides-1 " + displayDuplicatesClass }, index.h("div", { class: "display-flex" }, index.h("calcite-label", { layout: "inline" }, index.h("calcite-checkbox", { ref: (el) => { this._removeDuplicates = el; } }), index.h("div", { class: "display-flex" }, this._translations.removeDuplicate, index.h("div", { class: "info-message padding-start-1-2" }, index.h("calcite-input-message", { class: "info-blue margin-top-0", scale: "m" }, ` ${this._translations.numDuplicates.replace("{{n}}", this._numDuplicates.toString())}`)))), index.h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(this.locale?.toLowerCase() === "he"), icon: "question", id: "remove-duplicates-icon", scale: "s" })), index.h("calcite-popover", { closable: true, label: "", referenceElement: "remove-duplicates-icon" }, index.h("span", { class: "tooltip-message" }, this._translations.duplicatesTip))), index.h("div", { class: "border-bottom" }), index.h("div", { class: "padding-top-sides-1" }, index.h("calcite-segmented-control", { class: "w-100", onCalciteSegmentedControlChange: (evt) => this._exportTypeChange(evt), width: "full" }, index.h("calcite-segmented-control-item", { checked: this._exportType === interfaces.EExportType.PDF, class: "w-50 end-border", value: interfaces.EExportType.PDF }, index.h("span", { class: "font-weight-500" }, this._translations.pdf)), index.h("calcite-segmented-control-item", { checked: this._exportType === interfaces.EExportType.CSV, class: "w-50", value: interfaces.EExportType.CSV }, index.h("span", { class: "font-weight-500" }, this._translations.csv)))), index.h("div", { class: "padding-bottom-1" }, this._getExportOptions()), index.h("div", { class: "padding-1 display-flex" }, index.h("calcite-button", { disabled: (!this._downloadActive || this._fetchingData) || (!this._addMap && !this._addResults), loading: this._fetchingData, onClick: () => void this._export(), width: "full" }, index.h("span", { class: "font-weight-500" }, this._translations.export))))) : (this._getNotice(this._translations.downloadNoLists, "padding-sides-1 padding-bottom-1")))));
+        return (index.h("calcite-panel", null, index.h("div", null, this._getLabel(this._translations.export, false), hasSelections ? (index.h("div", null, this._getNotice(this._translations.exportTip, "padding-sides-1"), this._getLabel(this._translations.exportListsLabel), this._getExportSelectionLists(), index.h("div", { class: "padding-sides-1 " + displayDuplicatesClass }, index.h("div", { class: "display-flex" }, index.h("calcite-label", { layout: "inline" }, index.h("calcite-checkbox", { ref: (el) => { this._removeDuplicates = el; } }), index.h("div", { class: "display-flex" }, this._translations.removeDuplicate, index.h("div", { class: "info-message padding-start-1-2" }, index.h("calcite-input-message", { class: "info-blue margin-top-0", scale: "m" }, ` ${this._translations.numDuplicates.replace("{{n}}", this._numDuplicates.toString())}`)))), index.h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(((_a = this.locale) === null || _a === void 0 ? void 0 : _a.toLowerCase()) === "he"), icon: "question", id: "remove-duplicates-icon", scale: "s" })), index.h("calcite-popover", { closable: true, label: "", referenceElement: "remove-duplicates-icon" }, index.h("span", { class: "tooltip-message" }, this._translations.duplicatesTip))), index.h("div", { class: "border-bottom" }), index.h("div", { class: "padding-top-sides-1" }, index.h("calcite-segmented-control", { class: "w-100", onCalciteSegmentedControlChange: (evt) => this._exportTypeChange(evt), width: "full" }, index.h("calcite-segmented-control-item", { checked: this._exportType === interfaces.EExportType.PDF, class: "w-50 end-border", value: interfaces.EExportType.PDF }, index.h("span", { class: "font-weight-500" }, this._translations.pdf)), index.h("calcite-segmented-control-item", { checked: this._exportType === interfaces.EExportType.CSV, class: "w-50", value: interfaces.EExportType.CSV }, index.h("span", { class: "font-weight-500" }, this._translations.csv)))), index.h("div", { class: "padding-bottom-1" }, this._getExportOptions()), index.h("div", { class: "padding-1 display-flex" }, index.h("calcite-button", { disabled: (!this._downloadActive || this._fetchingData) || (!this._addMap && !this._addResults), loading: this._fetchingData, onClick: () => void this._export(), width: "full" }, index.h("span", { class: "font-weight-500" }, this._translations.export))))) : (this._getNotice(this._translations.downloadNoLists, "padding-sides-1 padding-bottom-1")))));
     }
     /**
      * Store the user selected export type CSV || PDF
@@ -639,12 +578,13 @@ const PublicNotification = class {
      * @protected
      */
     _getExportOptions() {
+        var _a;
         const displayClass = this._exportType === interfaces.EExportType.PDF ? "display-block" : "display-none";
         const titleOptionsClass = this._addTitle ? "display-block" : "display-none";
         const graphicsOptionsClass = this._addMap ? "display-flex" : "display-none";
         const title = this._titleValue ? this._titleValue : this.defaultExportTitle ? this.defaultExportTitle : "";
         const formatOptionsClass = this._addResults ? "" : "display-none";
-        return (index.h("div", { class: displayClass }, this._getLabel(this._translations.pdfOptions, true), index.h("div", { class: "padding-top-sides-1" }, index.h("calcite-label", { class: "label-margin-0", layout: "inline" }, index.h("calcite-checkbox", { checked: this._addResults, onCalciteCheckboxChange: () => this._addResults = !this._addResults }), this._translations.addResults)), index.h("div", { class: `padding-top-sides-1 ${formatOptionsClass}` }, index.h("calcite-label", { class: "label-margin-0" }, this._translations.selectPDFLabelOption)), index.h("div", { class: `padding-sides-1 ${formatOptionsClass}` }, index.h("pdf-download", { defaultNumLabelsPerPage: parseInt(this.defaultNumLabelsPerPage.toString(), 10), disabled: !this._downloadActive, locale: this.locale, ref: (el) => { this._downloadTools = el; } })), index.h("div", { class: "padding-top-sides-1" }, index.h("calcite-label", { class: "label-margin-0", layout: "inline" }, index.h("calcite-checkbox", { checked: this._addTitle, onCalciteCheckboxChange: () => this._addTitle = !this._addTitle }), this._translations.title)), index.h("div", { class: titleOptionsClass }, this._getLabel(this._translations.title, true, ""), index.h("calcite-input-text", { class: "padding-sides-1", onCalciteInputTextInput: () => this._changeTitle(), placeholder: this._translations.titlePlaceholder, ref: (el) => { this._titleElement = el; }, value: title })), index.h("div", { class: "padding-top-sides-1" }, index.h("calcite-label", { class: "label-margin-0", layout: "inline" }, index.h("calcite-checkbox", { checked: this._addMap, onCalciteCheckboxChange: () => this._handleAddMapChange() }), this._translations.includeMap)), index.h("div", { class: `padding-top-sides-1 ${graphicsOptionsClass}` }, index.h("calcite-label", { class: "label-margin-0", layout: "inline" }, index.h("calcite-checkbox", { checked: this._exportGraphics, onCalciteCheckboxChange: () => this._handleExportGraphicsChange() }), this._translations.listGraphics), index.h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(this.locale?.toLowerCase() === "he"), icon: "question", id: "list-graphics-icon", scale: "s" }), index.h("calcite-popover", { closable: true, label: "", referenceElement: "list-graphics-icon" }, index.h("span", { class: "tooltip-message" }, this._translations.listGraphicsTip)))));
+        return (index.h("div", { class: displayClass }, this._getLabel(this._translations.pdfOptions, true), index.h("div", { class: "padding-top-sides-1" }, index.h("calcite-label", { class: "label-margin-0", layout: "inline" }, index.h("calcite-checkbox", { checked: this._addResults, onCalciteCheckboxChange: () => this._addResults = !this._addResults }), this._translations.addResults)), index.h("div", { class: `padding-top-sides-1 ${formatOptionsClass}` }, index.h("calcite-label", { class: "label-margin-0" }, this._translations.selectPDFLabelOption)), index.h("div", { class: `padding-sides-1 ${formatOptionsClass}` }, index.h("pdf-download", { defaultNumLabelsPerPage: parseInt(this.defaultNumLabelsPerPage.toString(), 10), disabled: !this._downloadActive, locale: this.locale, ref: (el) => { this._downloadTools = el; } })), index.h("div", { class: "padding-top-sides-1" }, index.h("calcite-label", { class: "label-margin-0", layout: "inline" }, index.h("calcite-checkbox", { checked: this._addTitle, onCalciteCheckboxChange: () => this._addTitle = !this._addTitle }), this._translations.title)), index.h("div", { class: titleOptionsClass }, this._getLabel(this._translations.title, true, ""), index.h("calcite-input-text", { class: "padding-sides-1", onCalciteInputTextInput: () => this._changeTitle(), placeholder: this._translations.titlePlaceholder, ref: (el) => { this._titleElement = el; }, value: title })), index.h("div", { class: "padding-top-sides-1" }, index.h("calcite-label", { class: "label-margin-0", layout: "inline" }, index.h("calcite-checkbox", { checked: this._addMap, onCalciteCheckboxChange: () => this._handleAddMapChange() }), this._translations.includeMap)), index.h("div", { class: `padding-top-sides-1 ${graphicsOptionsClass}` }, index.h("calcite-label", { class: "label-margin-0", layout: "inline" }, index.h("calcite-checkbox", { checked: this._exportGraphics, onCalciteCheckboxChange: () => this._handleExportGraphicsChange() }), this._translations.listGraphics), index.h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(((_a = this.locale) === null || _a === void 0 ? void 0 : _a.toLowerCase()) === "he"), icon: "question", id: "list-graphics-icon", scale: "s" }), index.h("calcite-popover", { closable: true, label: "", referenceElement: "list-graphics-icon" }, index.h("span", { class: "tooltip-message" }, this._translations.listGraphicsTip)))));
     }
     /**
      * Toggle the _addMap state variable and update the graphics on the map
@@ -809,13 +749,14 @@ const PublicNotification = class {
      */
     _getExportSelectionLists() {
         return this._selectionSets.reduce((prev, cur) => {
+            var _a;
             const ids = this._getSelectionSetIds(cur);
             const validSet = cur.workflowType !== interfaces.EWorkflowType.REFINE || ids.length > 0;
             if (!this._downloadActive && cur.download && validSet) {
                 this._downloadActive = true;
             }
             if (validSet) {
-                prev.push((index.h("div", { class: "display-flex padding-sides-1 padding-bottom-1" }, index.h("calcite-checkbox", { checked: cur.download, class: "align-center", onClick: () => { void this._toggleDownload(cur.id); } }), index.h("calcite-list", { class: "list-border margin-start-1-2 width-full", id: "download-list", label: "" }, index.h("calcite-list-item", { disabled: !cur.download, label: cur.label, onClick: () => { void this._toggleDownload(cur.id); } }, index.h("div", { slot: "content" }, index.h("div", { class: "list-label" }, cur.label), index.h("div", { class: "list-description" }, cur?.layerView?.layer.title), index.h("div", { class: "list-description" }, this._translations.selectedFeatures.replace("{{n}}", ids.length.toString()))))))));
+                prev.push((index.h("div", { class: "display-flex padding-sides-1 padding-bottom-1" }, index.h("calcite-checkbox", { checked: cur.download, class: "align-center", onClick: () => { void this._toggleDownload(cur.id); } }), index.h("calcite-list", { class: "list-border margin-start-1-2 width-full", id: "download-list", label: "" }, index.h("calcite-list-item", { disabled: !cur.download, label: cur.label, onClick: () => { void this._toggleDownload(cur.id); } }, index.h("div", { slot: "content" }, index.h("div", { class: "list-label" }, cur.label), index.h("div", { class: "list-description" }, (_a = cur === null || cur === void 0 ? void 0 : cur.layerView) === null || _a === void 0 ? void 0 : _a.layer.title), index.h("div", { class: "list-description" }, this._translations.selectedFeatures.replace("{{n}}", ids.length.toString()))))))));
             }
             return prev;
         }, []) || (index.h("div", null));
@@ -854,7 +795,7 @@ const PublicNotification = class {
             let initialImageDataUrl = "";
             if (this._addMap && this.mapView) {
                 const screenshot = await this.mapView.takeScreenshot({ width: 1500, height: 2000 });
-                initialImageDataUrl = screenshot?.dataUrl;
+                initialImageDataUrl = screenshot === null || screenshot === void 0 ? void 0 : screenshot.dataUrl;
             }
             this._fetchingData = true;
             // Create the labels for each selection set
@@ -879,6 +820,7 @@ const PublicNotification = class {
         const exportSelectionSets = downloadSetsOnly ?
             selectionSets.filter(ss => ss.download) : selectionSets;
         return exportSelectionSets.reduce((prev, cur) => {
+            var _a;
             if (cur.workflowType === interfaces.EWorkflowType.REFINE) {
                 Object.keys(cur.refineInfos).forEach(k => {
                     const refineInfo = cur.refineInfos[k];
@@ -889,7 +831,7 @@ const PublicNotification = class {
                 });
             }
             else {
-                const id = cur?.layerView?.layer.id;
+                const id = (_a = cur === null || cur === void 0 ? void 0 : cur.layerView) === null || _a === void 0 ? void 0 : _a.layer.id;
                 prev = this._updateExportInfos(prev, id, cur.label, cur.selectedIds, cur.layerView);
             }
             return prev;
@@ -967,8 +909,9 @@ const PublicNotification = class {
      * @protected
      */
     async _saveSelection() {
-        const results = await this._selectTools?.getSelection();
-        const isUpdate = this._selectTools?.isUpdate;
+        var _a, _b;
+        const results = await ((_a = this._selectTools) === null || _a === void 0 ? void 0 : _a.getSelection());
+        const isUpdate = (_b = this._selectTools) === null || _b === void 0 ? void 0 : _b.isUpdate;
         this._selectionSets = isUpdate ? this._selectionSets.map(ss => {
             return ss.id === results.id ? results : ss;
         }) : [
@@ -984,7 +927,8 @@ const PublicNotification = class {
      * @protected
      */
     async _clearSelection() {
-        await this._selectTools?.clearSelection();
+        var _a;
+        await ((_a = this._selectTools) === null || _a === void 0 ? void 0 : _a.clearSelection());
         this._numSelected = 0;
         this._activeSelection = undefined;
     }
@@ -1048,8 +992,9 @@ const PublicNotification = class {
      * @protected
      */
     _checkPopups() {
+        var _a;
         if (typeof this._popupsEnabled !== 'boolean') {
-            this._popupsEnabled = this.mapView?.popupEnabled;
+            this._popupsEnabled = (_a = this.mapView) === null || _a === void 0 ? void 0 : _a.popupEnabled;
         }
     }
     /**
@@ -1071,6 +1016,7 @@ const PublicNotification = class {
         const translations = await locale.getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"],

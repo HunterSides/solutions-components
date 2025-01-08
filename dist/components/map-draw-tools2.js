@@ -34,42 +34,6 @@ const MapDrawTools = /*@__PURE__*/ proxyCustomElement(class MapDrawTools extends
         this._translations = undefined;
         this._selectionMode = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/layers/GraphicsLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html?#constructors-summary
-     */
-    GraphicsLayer;
-    /**
-     * esri/widgets/Sketch/SketchViewModel: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html
-     * The sketch view model constructor
-     */
-    SketchViewModel;
-    /**
-     * esri/widgets/Sketch: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#constructors-summary
-     */
-    Sketch;
-    /**
-     * esri/layers/GraphicsLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html
-     * The graphics layer used to show selections.
-     */
-    _sketchGraphicsLayer;
-    /**
-     * esri/widgets/Sketch/SketchViewModel: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html
-     */
-    _sketchViewModel;
-    /**
-     * esri/widgets/Sketch: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#constructors-summary
-     */
-    _sketchWidget;
-    /**
-     * The container element for the sketch widget
-     */
-    _sketchElement;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -122,27 +86,6 @@ const MapDrawTools = /*@__PURE__*/ proxyCustomElement(class MapDrawTools extends
     async updateGraphics() {
         this._updateGraphics();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when selection starts or ends.
-     */
-    selectionLoadingChange;
-    /**
-     * Emitted on demand when the sketch graphics change.
-     */
-    sketchGraphicsChange;
-    /**
-     * Emitted on demand when the undo action is clicked.
-     */
-    drawUndo;
-    /**
-     * Emitted on demand when the redo action is clicked.
-     */
-    drawRedo;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -258,11 +201,7 @@ const MapDrawTools = /*@__PURE__*/ proxyCustomElement(class MapDrawTools extends
                 toggleToolOnClick: false
             }
         };
-        this._sketchWidget = new this.Sketch({
-            ...sketchOptions,
-            container: this._sketchElement,
-            creationMode: "single",
-            visibleElements: {
+        this._sketchWidget = new this.Sketch(Object.assign(Object.assign({}, sketchOptions), { container: this._sketchElement, creationMode: "single", visibleElements: {
                 duplicateButton: false,
                 selectionTools: {
                     "lasso-selection": false,
@@ -272,11 +211,8 @@ const MapDrawTools = /*@__PURE__*/ proxyCustomElement(class MapDrawTools extends
                 },
                 undoRedoMenu: false,
                 settingsMenu: this.drawMode === EDrawMode.SKETCH
-            }
-        });
-        this._sketchViewModel = new this.SketchViewModel({
-            ...sketchOptions
-        });
+            } }));
+        this._sketchViewModel = new this.SketchViewModel(Object.assign({}, sketchOptions));
         this._sketchWidget.viewModel.polylineSymbol = this.polylineSymbol;
         this._sketchWidget.viewModel.pointSymbol = this.pointSymbol;
         this._sketchWidget.viewModel.polygonSymbol = this.polygonSymbol;
@@ -301,12 +237,13 @@ const MapDrawTools = /*@__PURE__*/ proxyCustomElement(class MapDrawTools extends
             }
         });
         this._sketchWidget.on("update", (evt) => {
+            var _a;
             if (!this.editGraphicsEnabled) {
                 this._sketchWidget.viewModel.cancel();
                 this._sketchViewModel.cancel();
             }
             else {
-                const eventType = evt?.toolEventInfo?.type;
+                const eventType = (_a = evt === null || evt === void 0 ? void 0 : evt.toolEventInfo) === null || _a === void 0 ? void 0 : _a.type;
                 if (eventType === "reshape-stop" || eventType === "move-stop") {
                     this.graphics = evt.graphics;
                     this.sketchGraphicsChange.emit({
@@ -344,9 +281,10 @@ const MapDrawTools = /*@__PURE__*/ proxyCustomElement(class MapDrawTools extends
      * @protected
      */
     _clearSketch() {
-        this._sketchWidget?.viewModel.cancel();
+        var _a, _b;
+        (_a = this._sketchWidget) === null || _a === void 0 ? void 0 : _a.viewModel.cancel();
         this.graphics = [];
-        this._sketchGraphicsLayer?.removeAll();
+        (_b = this._sketchGraphicsLayer) === null || _b === void 0 ? void 0 : _b.removeAll();
     }
     /**
      * Emit the undo event
@@ -413,6 +351,7 @@ const MapDrawTools = /*@__PURE__*/ proxyCustomElement(class MapDrawTools extends
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "graphics": ["graphicsWatchHandler"],
         "locale": ["localeWatchHandler"],

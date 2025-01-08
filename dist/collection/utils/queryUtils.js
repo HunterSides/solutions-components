@@ -137,7 +137,8 @@ export async function queryObjectIds(geometries, layer) {
  * @returns Promise with the featureSet from the layer that match the provided ids
  */
 export async function queryFeaturesByID(ids, layer, graphics, returnGeometry, outSpatialReference, fields) {
-    const num = layer.capabilities?.query.maxRecordCount;
+    var _a;
+    const num = (_a = layer.capabilities) === null || _a === void 0 ? void 0 : _a.query.maxRecordCount;
     const start = 0;
     if (ids.length === 0) {
         ids = await layer.queryObjectIds();
@@ -255,7 +256,7 @@ export function getQueryGeoms(geometries, geometryEngine) {
  * @returns Array of single unioned geometry for the provided geometry type
  */
 function _unionGeoms(geometries, type, geometryEngine) {
-    const geoms = geometries?.filter(g => g.type === type) || [];
+    const geoms = (geometries === null || geometries === void 0 ? void 0 : geometries.filter(g => g.type === type)) || [];
     return geoms.length <= 1 ? geoms : [geometryEngine.union(geoms)];
 }
 /**

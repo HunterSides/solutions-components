@@ -2426,8 +2426,9 @@ const lineSeparatorChar = "|";
 async function consolidateLabels(webmap, exportInfos, formatUsingLayerPopup = true, includeHeaderNames = false, isCSVExport = false, fields = undefined, useFieldAliasNames = false, filterFields = false) {
     const labelRequests = [];
     Object.keys(exportInfos).forEach(k => {
+        var _a;
         const labelInfo = exportInfos[k];
-        labelRequests.push(_prepareLabels(webmap, labelInfo.layerView?.layer || labelInfo.layer, labelInfo.ids, formatUsingLayerPopup, includeHeaderNames, fields, useFieldAliasNames, filterFields));
+        labelRequests.push(_prepareLabels(webmap, ((_a = labelInfo.layerView) === null || _a === void 0 ? void 0 : _a.layer) || labelInfo.layer, labelInfo.ids, formatUsingLayerPopup, includeHeaderNames, fields, useFieldAliasNames, filterFields));
         if (isCSVExport) {
             // add the layer id as a temp value separator that we can use to split values for CSV export
             labelRequests.push(Promise.resolve([[k]]));
@@ -2718,8 +2719,9 @@ function _extractHeaderNames(labelFormat) {
  * @return Array of Arcade expression references, e.g., ["{expression/expr1}", "{expression/expr2}"]
  */
 function _getExpressionsFromLabel(labelFormat) {
+    var _a;
     const arcadeExpressionRegExp = /\{expression\/\w+\}/g;
-    return labelFormat.match(arcadeExpressionRegExp) ?? [];
+    return (_a = labelFormat.match(arcadeExpressionRegExp)) !== null && _a !== void 0 ? _a : [];
 }
 /**
  * Gets the related records for a feature service.
@@ -2755,12 +2757,9 @@ function _getFeatureServiceRelatedRecords(url, layerId, relationshipId, objectId
  * @returns Promise resolving to an array of objects and their related records
  */
 function _getFeatureServiceRelatedRecordsTranche(options, relationships = [], resultOffset = 0) {
-    return queryRelated({
-        ...options,
-        params: {
+    return queryRelated(Object.assign(Object.assign({}, options), { params: {
             resultOffset
-        }
-    })
+        } }))
         .then((response) => {
         relationships.push(...response.relatedRecordGroups);
         // If exceededTransferLimit is true, then there are more records to retrieve and the feature service
@@ -2816,6 +2815,7 @@ function _getFieldNamesFromFieldExpressions(fieldExpressions) {
  * for ILabelFormatProps type "pattern": "{name}|{street}|{city}, {state} {zip}"
  */
 async function _getLabelFormat(webmap, layer, formatUsingLayerPopup) {
+    var _a, _b;
     let labelFormatProps = {
         layer,
         attributeFormats: {},
@@ -2836,7 +2836,7 @@ async function _getLabelFormat(webmap, layer, formatUsingLayerPopup) {
         // What is the nature of the label content?
         // Fields list
         if (formatUsingLayerPopup) {
-            const labelFormatType = layer.popupTemplate?.content[0]?.type;
+            const labelFormatType = (_b = (_a = layer.popupTemplate) === null || _a === void 0 ? void 0 : _a.content[0]) === null || _b === void 0 ? void 0 : _b.type;
             if (labelFormatType === "relationship") {
                 const relationshipId = layer.popupTemplate.content[0].relationshipId;
                 // Get related layer
@@ -2948,14 +2948,14 @@ function _prepareAttributeValue(attributeValue, attributeType, attributeDomain, 
     if (attributeDomain && attributeDomain.type === "coded-value") {
         // "coded-value" domain field
         const value = attributeDomain.getName(attributeValue);
-        return value?.toString();
+        return value === null || value === void 0 ? void 0 : value.toString();
     }
     else {
         // Non-domain field or unsupported domain type
         let value = attributeValue;
         switch (attributeType) {
             case "date":
-                if (attributeFormat?.dateFormat) {
+                if (attributeFormat === null || attributeFormat === void 0 ? void 0 : attributeFormat.dateFormat) {
                     const dateFormatIntlOptions = intl.convertDateFormatToIntlOptions(attributeFormat.dateFormat);
                     value = intl.formatDate(value, dateFormatIntlOptions);
                 }
@@ -2968,7 +2968,7 @@ function _prepareAttributeValue(attributeValue, attributeType, attributeDomain, 
                 break;
             case "date-only":
                 // Value is a string, e.g., "2020-12-08"
-                if (attributeFormat?.dateFormat) {
+                if (attributeFormat === null || attributeFormat === void 0 ? void 0 : attributeFormat.dateFormat) {
                     const dateFormatIntlOptions = intl.convertDateFormatToIntlOptions(attributeFormat.dateFormat);
                     value = intl.formatDateOnly(value, dateFormatIntlOptions);
                 }
@@ -2978,7 +2978,7 @@ function _prepareAttributeValue(attributeValue, attributeType, attributeDomain, 
                 break;
             case "time-only":
                 // Value is a string, e.g., "14:51:44.2533333"
-                if (attributeFormat?.dateFormat) {
+                if (attributeFormat === null || attributeFormat === void 0 ? void 0 : attributeFormat.dateFormat) {
                     const dateFormatIntlOptions = intl.convertDateFormatToIntlOptions(attributeFormat.dateFormat);
                     value = intl.formatTimeOnly(value, dateFormatIntlOptions);
                 }
@@ -2995,7 +2995,7 @@ function _prepareAttributeValue(attributeValue, attributeType, attributeDomain, 
                     value = intl.formatNumber(value, numberFormatIntlOptions);
                 }
                 else {
-                    value = intl.formatNumber(value?.toString(), {
+                    value = intl.formatNumber(value === null || value === void 0 ? void 0 : value.toString(), {
                         maximumFractionDigits: 100
                     });
                 }
@@ -3121,6 +3121,7 @@ async function _prepareLabels(webmap, layer, ids, formatUsingLayerPopup = true, 
  * @returns Promise resolving with list of labels, each of which is a list of label lines
  */
 async function _prepareLabelsFromAll(featureSet, attributeTypes, attributeDomains, includeHeaderNames = false, useFieldAliasNames = false) {
+    var _a, _b;
     const [intl] = await loadModules(["esri/intl"]);
     // Export all attributes
     const labels = featureSet.map(feature => {
@@ -3133,7 +3134,7 @@ async function _prepareLabelsFromAll(featureSet, attributeTypes, attributeDomain
     if (includeHeaderNames) {
         const headerNames = [];
         const featuresAttrs = featureSet[0].attributes;
-        const fieldHash = featureSet[0]?.layer?.fields.reduce((prev, cur) => {
+        const fieldHash = (_b = (_a = featureSet[0]) === null || _a === void 0 ? void 0 : _a.layer) === null || _b === void 0 ? void 0 : _b.fields.reduce((prev, cur) => {
             prev[cur.name] = cur.alias;
             return prev;
         }, {});
@@ -3157,6 +3158,7 @@ async function _prepareLabelsFromAll(featureSet, attributeTypes, attributeDomain
  * @returns Promise resolving with list of labels, each of which is a list of label lines
  */
 async function _prepareLabelsFromPattern(layer, featureSet, attributeOrigNames, attributeTypes, attributeDomains, attributeFormats, labelFormat, includeHeaderNames = false) {
+    var _a;
     const [intl] = await loadModules(["esri/intl"]);
     // Find the label fields that we need to replace with values
     const attributeExpressionMatches = _getFieldExpressionsFromLabel(labelFormat);
@@ -3165,9 +3167,10 @@ async function _prepareLabelsFromPattern(layer, featureSet, attributeOrigNames, 
     const arcadeExecutors = await _createArcadeExecutors(labelFormat, layer);
     const arcadeExpressionRegExp = /\{expression\/\w+\}/g;
     // Find the label fields that we need to replace with values
-    const arcadeExpressionMatches = labelFormat.match(arcadeExpressionRegExp) ?? [];
+    const arcadeExpressionMatches = (_a = labelFormat.match(arcadeExpressionRegExp)) !== null && _a !== void 0 ? _a : [];
     // Convert feature attributes into an array of labels
     const labels = await Promise.all(featureSet.map(async (feature) => {
+        var _a;
         let labelPrep = labelFormat;
         //Replace Arcade expressions in this feature
         for (let i = 0; i < arcadeExpressionMatches.length; i++) {
@@ -3177,7 +3180,7 @@ async function _prepareLabelsFromPattern(layer, featureSet, attributeOrigNames, 
             labelPrep = labelPrep.replace(match, value).replace(/\n/gi, "|");
         }
         // Replace non-Arcade fields in this feature
-        const attributeValues = feature.attributes ?? feature;
+        const attributeValues = (_a = feature.attributes) !== null && _a !== void 0 ? _a : feature;
         attributeNames.forEach((attributeName, i) => {
             const lowercaseFieldname = attributeName.toLowerCase();
             const value = _prepareAttributeValue(attributeValues[attributeOrigNames[lowercaseFieldname]], attributeTypes[lowercaseFieldname], attributeDomains[lowercaseFieldname], attributeFormats[lowercaseFieldname], intl);

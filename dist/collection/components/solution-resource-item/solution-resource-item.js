@@ -25,6 +25,7 @@ import state from "../../utils/solution-store";
 import { getLocaleComponentStrings } from "../../utils/locale";
 export class SolutionResourceItem {
     constructor() {
+        this._removedResources = {};
         this.authentication = undefined;
         this.itemId = "";
         this.locale = undefined;
@@ -32,12 +33,6 @@ export class SolutionResourceItem {
         this.resources = [];
         this._translations = undefined;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -77,7 +72,6 @@ export class SolutionResourceItem {
         const hasValidResources = this._hasValidResources();
         return (h(Host, { key: '13f2759a882d2eca48bf9dda58e74caade76142b' }, h("div", { key: '498ced2e29b8af9138a8aa9d77ec78e07e3c64de', class: "resource-item" }, h("div", { key: 'd76a967373a990906a67d88ea6466030c41401ff', class: "margin-bottom-1" }, h("calcite-button", { key: '96cd2ee08adadef9e1b29db12c38d4748b0689c0', appearance: "solid", class: "resource-button", color: "blue", onClick: () => this._addNewResource() }, this._translations.addResource), h("calcite-button", { key: '49326139cad065995512d3e3568c7d8e7f5cef4f', appearance: "solid", color: "blue", disabled: !hasValidResources, onClick: () => this._downloadAll() }, this._translations.downloadAll)), h("div", { key: '9c056d9ab7242ea10cbcf57eaabce4bd9777541e', class: "resources-container", style: { display: hasValidResources ? "inherit" : "none" } }, this._renderResourceList()))));
     }
-    _removedResources = {};
     //--------------------------------------------------------------------------
     //
     //  Event Listeners

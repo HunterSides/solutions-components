@@ -20,32 +20,6 @@ const MapFullscreen = /*@__PURE__*/ proxyCustomElement(class MapFullscreen exten
     }
     //--------------------------------------------------------------------------
     //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Fullscreen: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Fullscreen.html
-     */
-    Fullscreen;
-    /**
-     * HTMLElement: The container div for the Fullscreen widget
-     */
-    _fullscreenElement;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _fullscreenStateChangeHandle;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    //--------------------------------------------------------------------------
-    //
     //  Watch handlers
     //
     //--------------------------------------------------------------------------
@@ -59,20 +33,6 @@ const MapFullscreen = /*@__PURE__*/ proxyCustomElement(class MapFullscreen exten
             await this._initFullscreenWidget();
         });
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the fullscreen widget state has changed
-     */
-    fullscreenStateChange;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)

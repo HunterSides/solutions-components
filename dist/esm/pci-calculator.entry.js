@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, g as getElement, h, H as Host } from './index-df5db8e9.js';
+import { r as registerInstance, h, H as Host, g as getElement } from './index-df5db8e9.js';
 import { c as calculatePCI } from './pciUtils-986ddad9.js';
 
 const pciCalculatorCss = ":host{display:block;--calcite-label-margin-bottom:0}.label-display{display:block;padding-bottom:1rem}.display-flex{display:flex}.display-grid{display:grid}.display-table{display:table}.display-inline-table{display:inline-table}.display-none{display:none}.display-inherit{display:inherit}.padding-top-1{padding-top:1rem}.main-input{width:300px;padding-inline-end:1rem}.float-end{float:inline-end}.position-relative{position:relative}.position-right{position:absolute;right:0px}";
@@ -14,16 +14,6 @@ const PciCalculator = class {
         registerInstance(this, hostRef);
         this.showAddDeduct = false;
     }
-    get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteInputElement: The html element for setting deduct values
-     */
-    _deductValuesElement;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -117,6 +107,7 @@ const PciCalculator = class {
         console.log(`Rating: ${rating}`);
         alert("See debug console for results");
     }
+    get el() { return getElement(this); }
 };
 PciCalculator.style = PciCalculatorStyle0;
 

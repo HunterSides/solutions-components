@@ -23,14 +23,6 @@ import { l as loadModules } from './loadModules.js';
 */
 class PopupUtils {
     /**
-     * esri/arcade: https://developers.arcgis.com/javascript/latest/api-reference/esri-arcade.html
-     */
-    arcade;
-    /**
-     * esri/intl: https://developers.arcgis.com/javascript/latest/api-reference/esri-intl.html
-     */
-    intl;
-    /**
      * Get the popup title that honors arcade expressions
      * @param graphic selected graphic
      * @param map __esri.Map
@@ -39,21 +31,19 @@ class PopupUtils {
      * @protected
      */
     async getPopupTitle(graphic, map) {
+        var _a, _b, _c, _d;
         if (!this.arcade) {
             await this._initModules();
         }
         let attributes = {};
         for (const [key, value] of Object.entries(graphic.attributes)) {
-            attributes = {
-                ...attributes,
-                [`{${key.toUpperCase()}}`]: value
-            };
+            attributes = Object.assign(Object.assign({}, attributes), { [`{${key.toUpperCase()}}`]: value });
         }
         const layer = graphic.layer;
-        const popupTitle = this._removeTags(layer?.popupTemplate?.title);
+        const popupTitle = this._removeTags((_a = layer === null || layer === void 0 ? void 0 : layer.popupTemplate) === null || _a === void 0 ? void 0 : _a.title);
         //resolve arcade expression from the popup title
-        if (popupTitle.includes("{expression/expr") && layer?.popupTemplate?.expressionInfos != null) {
-            for (let i = 0; i < layer.popupTemplate?.expressionInfos.length; i++) {
+        if (popupTitle.includes("{expression/expr") && ((_b = layer === null || layer === void 0 ? void 0 : layer.popupTemplate) === null || _b === void 0 ? void 0 : _b.expressionInfos) != null) {
+            for (let i = 0; i < ((_c = layer.popupTemplate) === null || _c === void 0 ? void 0 : _c.expressionInfos.length); i++) {
                 const info = layer.popupTemplate.expressionInfos[i];
                 //create arcade profile for popup
                 const profile = this.arcade.createArcadeProfile('popup');
@@ -72,17 +62,17 @@ class PopupUtils {
             }
         }
         //Format field values
-        if (layer.popupTemplate?.fieldInfos) {
+        if ((_d = layer.popupTemplate) === null || _d === void 0 ? void 0 : _d.fieldInfos) {
             layer.fields.forEach((field) => {
                 const attributeValue = graphic.attributes[field.name];
                 //get the field info from popupTemplate
                 const fieldInfo = layer.popupTemplate.fieldInfos.find((fInfo) => fInfo.fieldName.toLowerCase() === field.name.toLowerCase());
                 //format the attribute value
-                const formattedAttributeValue = _prepareAttributeValue(attributeValue, field.type, field.domain, fieldInfo?.format, this.intl);
-                attributes[`{${field.name.toUpperCase()}}`] = formattedAttributeValue ?? attributeValue;
+                const formattedAttributeValue = _prepareAttributeValue(attributeValue, field.type, field.domain, fieldInfo === null || fieldInfo === void 0 ? void 0 : fieldInfo.format, this.intl);
+                attributes[`{${field.name.toUpperCase()}}`] = formattedAttributeValue !== null && formattedAttributeValue !== void 0 ? formattedAttributeValue : attributeValue;
             });
         }
-        return popupTitle?.replace(/{.*?}/g, (placeholder) => {
+        return popupTitle === null || popupTitle === void 0 ? void 0 : popupTitle.replace(/{.*?}/g, (placeholder) => {
             return attributes[placeholder.toUpperCase()] != null ? attributes[placeholder.toUpperCase()] : "";
         });
     }

@@ -16,7 +16,6 @@ const StoreManager$1 = /*@__PURE__*/ proxyCustomElement(class StoreManager exten
         this.templates = [];
         this.authentication = undefined;
     }
-    get el() { return this; }
     //--------------------------------------------------------------------------
     //
     //  Lifecycle
@@ -36,12 +35,6 @@ const StoreManager$1 = /*@__PURE__*/ proxyCustomElement(class StoreManager exten
     }
     //--------------------------------------------------------------------------
     //
-    //  Events
-    //
-    //--------------------------------------------------------------------------
-    stateLoaded;
-    //--------------------------------------------------------------------------
-    //
     //  Public Methods (async)
     //
     //--------------------------------------------------------------------------
@@ -53,12 +46,6 @@ const StoreManager$1 = /*@__PURE__*/ proxyCustomElement(class StoreManager exten
     async getStoreInfo(propName) {
         return Promise.resolve(state.getStoreInfo(propName));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Private Methods
-    //
-    //--------------------------------------------------------------------------
-    _valueObserver;
     /**
      * Loads a store when supplied with a non-empty value.
      *
@@ -91,6 +78,7 @@ const StoreManager$1 = /*@__PURE__*/ proxyCustomElement(class StoreManager exten
         });
         this._valueObserver.observe(this.el, { attributes: true, attributeOldValue: true });
     }
+    get el() { return this; }
 }, [0, "store-manager", {
         "value": [1537],
         "templates": [1040],

@@ -8,11 +8,11 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-af14245a.js');
-const locale = require('./locale-1c60be9c.js');
-const mapViewUtils = require('./mapViewUtils-18c46b84.js');
+const locale = require('./locale-8bc5d79a.js');
+const mapViewUtils = require('./mapViewUtils-2128e593.js');
 const interfaces = require('./interfaces-09c4c40e.js');
-const publicNotificationStore = require('./publicNotificationStore-beb782de.js');
-const downloadUtils = require('./downloadUtils-9ce90176.js');
+const publicNotificationStore = require('./publicNotificationStore-87f867ae.js');
+const downloadUtils = require('./downloadUtils-1f4ac47e.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./index-ffd12cb0.js');
@@ -29,6 +29,22 @@ const MapSelectTools = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
         this.selectionSetChange = index.createEvent(this, "selectionSetChange", 7);
+        /**
+         * number[]: the oids of the selected features
+         */
+        this._selectedIds = [];
+        /**
+         * string: A label to help uniquely identify the selection set
+         */
+        this._selectionLabel = "";
+        /**
+         * esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
+         */
+        this._graphics = [];
+        /**
+         * {<layer id>: Graphic[]}: Collection of graphics returned from queries to the layer
+         */
+        this._featuresCollection = {};
         this.bufferColor = [227, 139, 79, 0.8];
         this.bufferOutlineColor = [255, 255, 255];
         this.customLabelEnabled = undefined;
@@ -60,111 +76,6 @@ const MapSelectTools = class {
         this._selectionLoading = false;
         this._translations = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/request: https://developers.arcgis.com/javascript/latest/api-reference/esri-request.html
-     */
-    _esriRequest;
-    /**
-     * esri/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    FeatureLayer;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    Graphic;
-    /**
-     * esri/layers/GraphicsLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html
-     */
-    GraphicsLayer;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     */
-    Search;
-    /**
-     * esri/geometry/geometryEngine: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-geometryEngine.html
-     */
-    _geometryEngine;
-    /**
-     * esri/geometry: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry.html
-     */
-    _bufferGeometry;
-    /**
-     * esri/layers/GraphicsLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html
-     */
-    _bufferGraphicsLayer;
-    /**
-     * HTMLBufferToolsElement: The container div for the buffer tools
-     */
-    _bufferTools;
-    /**
-     * number: The current buffer distance
-     */
-    _distance;
-    /**
-     * HTMLMapDrawToolsElement: The container div for the sketch widget
-     */
-    _drawTools;
-    /**
-     * CustomEvent: Used to prevent default behavior of layer selection change
-     */
-    _labelName;
-    /**
-     * esri/views/layers/FeatureLayerView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-FeatureLayerView.html
-     */
-    _selectLayers;
-    /**
-     * HTMLElement: The container div for the search widget
-     */
-    _searchElement;
-    /**
-     * An array of objects representing the results of search
-     */
-    _searchResult;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     */
-    _searchWidget;
-    /**
-     * number[]: the oids of the selected features
-     */
-    _selectedIds = [];
-    /**
-     * string: A label to help uniquely identify the selection set
-     */
-    _selectionLabel = "";
-    /**
-     * number[]: When empty or undefined the geometries will be used for selection
-     *          When it has values they will be used directly when no buffer is provided
-     *          see https://github.com/Esri/solutions-components/issues/148
-     */
-    _skipGeomOIDs;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     * Added to support https://github.com/Esri/solutions-components/issues/208
-     */
-    _sketchGraphic;
-    /**
-     * esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    _graphics = [];
-    /**
-     * string: The current buffer unit
-     */
-    _unit;
-    /**
-     * EWorkflowType: The current workflow type "SEARCH" | "SELECT" | "SKETCH"
-     */
-    _workflowType;
-    /**
-     * {<layer id>: Graphic[]}: Collection of graphics returned from queries to the layer
-     */
-    _featuresCollection = {};
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -229,6 +140,7 @@ const MapSelectTools = class {
      * @returns Promise with the new selection set
      */
     async getSelection() {
+        var _a, _b;
         // Allow any non whitespace
         if (!/\S+/gm.test(this._selectionLabel)) {
             await this._updateLabel();
@@ -237,9 +149,9 @@ const MapSelectTools = class {
             id: this.isUpdate ? this.selectionSet.id : Date.now(),
             searchResult: this._searchResult,
             buffer: this._bufferGeometry,
-            distance: this._bufferTools?.distance,
+            distance: (_a = this._bufferTools) === null || _a === void 0 ? void 0 : _a.distance,
             download: true,
-            unit: this._bufferTools?.unit,
+            unit: (_b = this._bufferTools) === null || _b === void 0 ? void 0 : _b.unit,
             label: this._selectionLabel,
             selectedIds: this._selectedIds,
             layerView: this.selectLayerView,
@@ -253,15 +165,6 @@ const MapSelectTools = class {
             sketchGraphic: this._sketchGraphic
         };
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the selection set changes.
-     */
-    selectionSetChange;
     /**
      * Handle changes to the search configuration
      */
@@ -313,24 +216,26 @@ const MapSelectTools = class {
      * Renders the buffer tools component.
      */
     _getBufferOptions() {
+        var _a, _b, _c;
         if (this.enableSearchDistanceOnLoad) {
             this.searchDistanceEnabled = true;
             this.enableSearchDistanceOnLoad = false;
         }
         const showBufferToolsClass = this.searchDistanceEnabled ? "search-distance" : "div-not-visible";
-        const bufferDistance = typeof this.selectionSet?.distance === "number" ? this.selectionSet.distance : this.defaultBufferDistance;
-        return (index.h("div", null, index.h("div", { class: "padding-top-1 display-flex" }, index.h("calcite-label", { class: "label-margin-0 w-100", layout: "inline-space-between" }, index.h("div", { class: "tooltip-container" }, this._translations.searchDistance, index.h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(this.locale?.toLowerCase() === "he"), icon: "question", id: "search-distance-icon", scale: "s" }))), index.h("calcite-popover", { closable: true, label: "", referenceElement: "search-distance-icon" }, index.h("span", { class: "tooltip-message" }, this._translations.useSearchDistanceTootip)), index.h("calcite-switch", { checked: this.searchDistanceEnabled, onCalciteSwitchChange: () => this.searchDistanceEnabled = !this.searchDistanceEnabled })), index.h("div", { class: showBufferToolsClass }, index.h("buffer-tools", { disabled: !this.searchDistanceEnabled, distance: bufferDistance, geometries: this.geometries, locale: this.locale, onBufferComplete: (evt) => void this._bufferComplete(evt), ref: (el) => this._bufferTools = el, unit: this.selectionSet?.unit || this.defaultBufferUnit }))));
+        const bufferDistance = typeof ((_a = this.selectionSet) === null || _a === void 0 ? void 0 : _a.distance) === "number" ? this.selectionSet.distance : this.defaultBufferDistance;
+        return (index.h("div", null, index.h("div", { class: "padding-top-1 display-flex" }, index.h("calcite-label", { class: "label-margin-0 w-100", layout: "inline-space-between" }, index.h("div", { class: "tooltip-container" }, this._translations.searchDistance, index.h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(((_b = this.locale) === null || _b === void 0 ? void 0 : _b.toLowerCase()) === "he"), icon: "question", id: "search-distance-icon", scale: "s" }))), index.h("calcite-popover", { closable: true, label: "", referenceElement: "search-distance-icon" }, index.h("span", { class: "tooltip-message" }, this._translations.useSearchDistanceTootip)), index.h("calcite-switch", { checked: this.searchDistanceEnabled, onCalciteSwitchChange: () => this.searchDistanceEnabled = !this.searchDistanceEnabled })), index.h("div", { class: showBufferToolsClass }, index.h("buffer-tools", { disabled: !this.searchDistanceEnabled, distance: bufferDistance, geometries: this.geometries, locale: this.locale, onBufferComplete: (evt) => void this._bufferComplete(evt), ref: (el) => this._bufferTools = el, unit: ((_c = this.selectionSet) === null || _c === void 0 ? void 0 : _c.unit) || this.defaultBufferUnit }))));
     }
     /**
      * Renders the map layer picker component.
      */
     _getUseLayerFeaturesOptions() {
+        var _a;
         if (this.enableLayerFeaturesOnLoad) {
             this.useLayerFeaturesEnabled = true;
             this.enableLayerFeaturesOnLoad = false;
         }
         const useLayerFeaturesClass = this.useLayerFeaturesEnabled ? "div-visible" : "div-not-visible";
-        return (index.h("div", null, index.h("div", { class: "padding-top-1 display-flex" }, index.h("calcite-label", { class: "label-margin-0 w-100", layout: "inline-space-between" }, index.h("div", { class: "tooltip-container" }, this._translations.useLayerFeatures, index.h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(this.locale?.toLowerCase() === "he"), icon: "question", id: "use-layer-features-icon", scale: "s" }))), index.h("calcite-popover", { closable: true, label: "", referenceElement: "use-layer-features-icon" }, index.h("span", { class: "tooltip-message" }, this._translations.useLayerFeaturesTooltip)), index.h("calcite-switch", { checked: this.useLayerFeaturesEnabled, onCalciteSwitchChange: () => { this._useLayerFeaturesEnabledChanged(); } })), index.h("div", { class: useLayerFeaturesClass + " padding-top-1" }, index.h("map-layer-picker", { enabledLayerIds: this.selectionLayerIds, locale: this.locale, mapView: this.mapView, onLayerSelectionChange: (evt) => { void this._layerSelectionChange(evt); }, selectedIds: this.layerViews.map(l => l.layer.id), showTables: false }))));
+        return (index.h("div", null, index.h("div", { class: "padding-top-1 display-flex" }, index.h("calcite-label", { class: "label-margin-0 w-100", layout: "inline-space-between" }, index.h("div", { class: "tooltip-container" }, this._translations.useLayerFeatures, index.h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(((_a = this.locale) === null || _a === void 0 ? void 0 : _a.toLowerCase()) === "he"), icon: "question", id: "use-layer-features-icon", scale: "s" }))), index.h("calcite-popover", { closable: true, label: "", referenceElement: "use-layer-features-icon" }, index.h("span", { class: "tooltip-message" }, this._translations.useLayerFeaturesTooltip)), index.h("calcite-switch", { checked: this.useLayerFeaturesEnabled, onCalciteSwitchChange: () => { this._useLayerFeaturesEnabledChanged(); } })), index.h("div", { class: useLayerFeaturesClass + " padding-top-1" }, index.h("map-layer-picker", { enabledLayerIds: this.selectionLayerIds, locale: this.locale, mapView: this.mapView, onLayerSelectionChange: (evt) => { void this._layerSelectionChange(evt); }, selectedIds: this.layerViews.map(l => l.layer.id), showTables: false }))));
     }
     /**
      * Renders the number of selected features
@@ -405,8 +310,9 @@ const MapSelectTools = class {
      * @protected
      */
     async _initSelectionSet() {
+        var _a, _b, _c, _d;
         if (this.selectionSet) {
-            this._searchTerm = this.selectionSet.searchResult?.name;
+            this._searchTerm = (_a = this.selectionSet.searchResult) === null || _a === void 0 ? void 0 : _a.name;
             this._searchResult = this.selectionSet.searchResult;
             this._selectLayers = this.selectionSet.selectLayers;
             this._selectedIds = this.selectionSet.selectedIds;
@@ -419,7 +325,7 @@ const MapSelectTools = class {
             this.selectLayerView = this.selectionSet.layerView;
             this._sketchGraphic = this.selectionSet.sketchGraphic;
             this.geometries = [
-                ...this.selectionSet?.geometries || []
+                ...((_b = this.selectionSet) === null || _b === void 0 ? void 0 : _b.geometries) || []
             ];
             // restore graphics from geometries to avoid issues with temp modifications to graphics that were aborted
             this._graphics = this.geometries.map(geometry => {
@@ -430,9 +336,9 @@ const MapSelectTools = class {
                     symbol
                 });
             });
-            this._selectionLabel = this.selectionSet?.label;
+            this._selectionLabel = (_c = this.selectionSet) === null || _c === void 0 ? void 0 : _c.label;
             if (!this.useLayerFeaturesEnabled) {
-                await this._drawTools?.updateGraphics();
+                await ((_d = this._drawTools) === null || _d === void 0 ? void 0 : _d.updateGraphics());
             }
             await mapViewUtils.goToSelection(this.selectionSet.selectedIds, this.selectionSet.layerView, this.mapView, false);
         }
@@ -445,12 +351,7 @@ const MapSelectTools = class {
     async _initSearchWidget() {
         if (this.mapView && this._searchElement) {
             const searchConfiguration = this._getSearchConfig(this.searchConfiguration, this.mapView);
-            const searchOptions = {
-                view: this.mapView,
-                container: this._searchElement,
-                searchTerm: this._searchTerm,
-                ...searchConfiguration
-            };
+            const searchOptions = Object.assign({ view: this.mapView, container: this._searchElement, searchTerm: this._searchTerm }, searchConfiguration);
             this._searchWidget = new this.Search(searchOptions);
             this._searchWidget.popupEnabled = false;
             this._searchWidget.resultGraphicEnabled = false;
@@ -462,7 +363,8 @@ const MapSelectTools = class {
                 void this._selectResult(searchResults.result);
             });
             await this._searchWidget.when(() => {
-                this._searchWidget.allPlaceholder = this.searchConfiguration?.allPlaceholder &&
+                var _a;
+                this._searchWidget.allPlaceholder = ((_a = this.searchConfiguration) === null || _a === void 0 ? void 0 : _a.allPlaceholder) &&
                     this.searchConfiguration.allPlaceholder.toLowerCase() !== "find address or place" ?
                     this.searchConfiguration.allPlaceholder : this._translations.placeholder;
             });
@@ -477,24 +379,25 @@ const MapSelectTools = class {
      * @protected
      */
     async _selectResult(result) {
+        var _a, _b, _c, _d;
         if (result) {
             this._searchResult = result;
             const resultFeature = result.feature;
-            const resultLayer = resultFeature?.layer;
+            const resultLayer = resultFeature === null || resultFeature === void 0 ? void 0 : resultFeature.layer;
             const selectLayer = this.selectLayerView.layer;
-            const oid = resultFeature?.getObjectId();
+            const oid = resultFeature === null || resultFeature === void 0 ? void 0 : resultFeature.getObjectId();
             let resultLayerSourceUrl;
-            if (resultLayer?.sourceJSON?.isView) {
+            if ((_a = resultLayer === null || resultLayer === void 0 ? void 0 : resultLayer.sourceJSON) === null || _a === void 0 ? void 0 : _a.isView) {
                 resultLayerSourceUrl = await this._getViewSourceUrl(resultLayer.url);
             }
             let selectLayerSourceUrl;
-            if (selectLayer?.sourceJSON?.isView) {
+            if ((_b = selectLayer === null || selectLayer === void 0 ? void 0 : selectLayer.sourceJSON) === null || _b === void 0 ? void 0 : _b.isView) {
                 selectLayerSourceUrl = await this._getViewSourceUrl(selectLayer.url);
             }
-            const rUrl = resultLayer?.url?.toLowerCase();
-            const rSourceUrl = resultLayerSourceUrl?.toLowerCase();
-            const sUrl = selectLayer?.url?.toLowerCase();
-            const sSourceUrl = selectLayerSourceUrl?.toLowerCase();
+            const rUrl = (_c = resultLayer === null || resultLayer === void 0 ? void 0 : resultLayer.url) === null || _c === void 0 ? void 0 : _c.toLowerCase();
+            const rSourceUrl = resultLayerSourceUrl === null || resultLayerSourceUrl === void 0 ? void 0 : resultLayerSourceUrl.toLowerCase();
+            const sUrl = (_d = selectLayer === null || selectLayer === void 0 ? void 0 : selectLayer.url) === null || _d === void 0 ? void 0 : _d.toLowerCase();
+            const sSourceUrl = selectLayerSourceUrl === null || selectLayerSourceUrl === void 0 ? void 0 : selectLayerSourceUrl.toLowerCase();
             const useOIDs = rUrl && sUrl &&
                 (rUrl === sUrl || rUrl === sSourceUrl || rSourceUrl === sUrl || rSourceUrl === sSourceUrl) &&
                 !isNaN(oid);
@@ -520,6 +423,7 @@ const MapSelectTools = class {
      * @protected
      */
     async _getViewSourceUrl(url) {
+        var _a, _b;
         let sourceUrl = "";
         const resultLayerSourcesUrl = `${url}/sources?f=json`;
         try {
@@ -528,7 +432,7 @@ const MapSelectTools = class {
                     f: "json"
                 }
             });
-            if (request?.data?.services?.length === 1) {
+            if (((_b = (_a = request === null || request === void 0 ? void 0 : request.data) === null || _a === void 0 ? void 0 : _a.services) === null || _b === void 0 ? void 0 : _b.length) === 1) {
                 sourceUrl = request.data.services[0].url;
             }
         }
@@ -544,7 +448,8 @@ const MapSelectTools = class {
      * @protected
      */
     _searchClearLabel() {
-        return this._searchResult?.name && this._labelName.value.indexOf(this._searchResult.name) > -1;
+        var _a;
+        return ((_a = this._searchResult) === null || _a === void 0 ? void 0 : _a.name) && this._labelName.value.indexOf(this._searchResult.name) > -1;
     }
     /**
      * Initialize the search widget based on user defined configuration
@@ -555,19 +460,17 @@ const MapSelectTools = class {
      * @protected
      */
     _getSearchConfig(searchConfiguration, view) {
-        const sources = searchConfiguration?.sources;
-        if (sources?.length > 0) {
-            searchConfiguration = {
-                ...searchConfiguration,
-                includeDefaultSources: false
-            };
+        const sources = searchConfiguration === null || searchConfiguration === void 0 ? void 0 : searchConfiguration.sources;
+        if ((sources === null || sources === void 0 ? void 0 : sources.length) > 0) {
+            searchConfiguration = Object.assign(Object.assign({}, searchConfiguration), { includeDefaultSources: false });
             sources.forEach((source) => {
+                var _a, _b;
                 const isLayerSource = source.hasOwnProperty("layer");
                 if (isLayerSource) {
                     const layerSource = source;
-                    const layerId = layerSource.layer?.id;
+                    const layerId = (_a = layerSource.layer) === null || _a === void 0 ? void 0 : _a.id;
                     const layerFromMap = layerId ? view.map.findLayerById(layerId) : null;
-                    const layerUrl = layerSource?.layer?.url;
+                    const layerUrl = (_b = layerSource === null || layerSource === void 0 ? void 0 : layerSource.layer) === null || _b === void 0 ? void 0 : _b.url;
                     if (layerFromMap) {
                         layerSource.layer = layerFromMap;
                     }
@@ -576,11 +479,11 @@ const MapSelectTools = class {
                     }
                 }
             });
-            sources?.forEach((source) => {
+            sources === null || sources === void 0 ? void 0 : sources.forEach((source) => {
                 const isLocatorSource = source.hasOwnProperty("locator");
                 if (isLocatorSource) {
                     const locatorSource = source;
-                    if (locatorSource?.name === "ArcGIS World Geocoding Service") {
+                    if ((locatorSource === null || locatorSource === void 0 ? void 0 : locatorSource.name) === "ArcGIS World Geocoding Service") {
                         const outFields = locatorSource.outFields || ["Addr_type", "Match_addr", "StAddr", "City"];
                         locatorSource.outFields = outFields;
                         locatorSource.singleLineFieldName = "SingleLine";
@@ -591,10 +494,7 @@ const MapSelectTools = class {
             });
         }
         else {
-            searchConfiguration = {
-                ...searchConfiguration,
-                includeDefaultSources: true
-            };
+            searchConfiguration = Object.assign(Object.assign({}, searchConfiguration), { includeDefaultSources: true });
         }
         return searchConfiguration;
     }
@@ -650,7 +550,8 @@ const MapSelectTools = class {
             }
             else {
                 const oids = graphics.reduce((prev, cur) => {
-                    if (cur?.layer?.objectIdField) {
+                    var _a;
+                    if ((_a = cur === null || cur === void 0 ? void 0 : cur.layer) === null || _a === void 0 ? void 0 : _a.objectIdField) {
                         prev.push(cur.attributes[cur.layer.objectIdField]);
                     }
                     else if (cur.getObjectId) {
@@ -675,7 +576,8 @@ const MapSelectTools = class {
      * @protected
      */
     async _highlightWithOIDsOrGeoms() {
-        if (this._skipGeomOIDs?.length > 0) {
+        var _a;
+        if (((_a = this._skipGeomOIDs) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             this._selectedIds = this._skipGeomOIDs;
             return this._highlightFeatures(this._selectedIds);
         }
@@ -782,6 +684,7 @@ const MapSelectTools = class {
      * @protected
      */
     async _clearResults(clearSearchWidget = true, clearLabel = false) {
+        var _a;
         this._selectedIds = [];
         this._distance = undefined;
         this._unit = undefined;
@@ -799,7 +702,7 @@ const MapSelectTools = class {
         }
         publicNotificationStore.state.removeHandles();
         // checking for clear as it would throw off tests
-        if (this._drawTools?.clear) {
+        if ((_a = this._drawTools) === null || _a === void 0 ? void 0 : _a.clear) {
             this._graphics = [];
             await this._drawTools.clear();
         }
@@ -839,11 +742,12 @@ const MapSelectTools = class {
      * @protected
      */
     async _updateLabel() {
+        var _a, _b;
         if (this.enableSearchDistance) {
             const hasSketch = this._selectionLabel.indexOf(this._translations.sketch) > -1;
             const hasSelect = this._selectionLabel.indexOf(this._translations.select) > -1;
-            const hasSearch = this._selectionLabel.indexOf(this._searchResult?.name) > -1;
-            const label = this._workflowType === interfaces.EWorkflowType.SEARCH ? this._searchResult?.name :
+            const hasSearch = this._selectionLabel.indexOf((_a = this._searchResult) === null || _a === void 0 ? void 0 : _a.name) > -1;
+            const label = this._workflowType === interfaces.EWorkflowType.SEARCH ? (_b = this._searchResult) === null || _b === void 0 ? void 0 : _b.name :
                 this._workflowType === interfaces.EWorkflowType.SELECT ?
                     this._translations.select : this._translations.sketch;
             const _unit = !this._unit ? this._bufferTools.unit : this._unit;
@@ -889,7 +793,8 @@ const MapSelectTools = class {
      * @protected
      */
     async _inputLayerSelectionChange(evt) {
-        const id = evt?.detail?.length > 0 ? evt.detail[0] : "";
+        var _a;
+        const id = ((_a = evt === null || evt === void 0 ? void 0 : evt.detail) === null || _a === void 0 ? void 0 : _a.length) > 0 ? evt.detail[0] : "";
         if (!this.selectLayerView || id !== this.selectLayerView.layer.id) {
             this.selectLayerView = await mapViewUtils.getFeatureLayerView(this.mapView, id);
             await this._updateLabel();
@@ -931,12 +836,13 @@ const MapSelectTools = class {
             });
             let hasOID = false;
             graphics.forEach((g) => {
+                var _a;
                 const geom = g.geometry;
                 g.symbol = geom.type === "point" ?
                     this.sketchPointSymbol : geom.type === "polyline" ?
                     this.sketchLineSymbol : geom.type === "polygon" ?
                     this.sketchPolygonSymbol : undefined;
-                hasOID = g?.layer?.hasOwnProperty("objectIdField") || g.hasOwnProperty("getObjectId");
+                hasOID = ((_a = g === null || g === void 0 ? void 0 : g.layer) === null || _a === void 0 ? void 0 : _a.hasOwnProperty("objectIdField")) || g.hasOwnProperty("getObjectId");
             });
             // OIDs are used when the addressee layer and the current "use layer features" layer are the same
             const layerViewLayer = this.layerViews[0].layer;
@@ -976,6 +882,7 @@ const MapSelectTools = class {
         const translations = await locale.getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "geometries": ["watchGeometriesHandler"],
         "locale": ["localeWatchHandler"],
@@ -1193,20 +1100,6 @@ const PdfDownload = class {
         this.locale = undefined;
         this._translations = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting buffer unit
-     */
-    _labelInfoElement;
-    /**
-     * intl: https://developers.arcgis.com/javascript/latest/api-reference/esri-intl.html
-     */
-    _intl;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -1249,7 +1142,8 @@ const PdfDownload = class {
      * @returns Promise resolving when function is done
      */
     async downloadPDF(webmap, exportInfos, removeDuplicates = false, title = "", initialImageDataUrl = "") {
-        return downloadUtils.downloadPDF(webmap, exportInfos, this._labelInfoElement.selectedOption?.value, removeDuplicates, title, initialImageDataUrl);
+        var _c;
+        return downloadUtils.downloadPDF(webmap, exportInfos, (_c = this._labelInfoElement.selectedOption) === null || _c === void 0 ? void 0 : _c.value, removeDuplicates, title, initialImageDataUrl);
     }
     //--------------------------------------------------------------------------
     //
@@ -1342,6 +1236,7 @@ const PdfDownload = class {
             }
         });
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }
@@ -1356,6 +1251,27 @@ const RefineSelection = class {
         index.registerInstance(this, hostRef);
         this.selectionLoadingChange = index.createEvent(this, "selectionLoadingChange", 7);
         this.selectionSetsChanged = index.createEvent(this, "selectionSetsChanged", 7);
+        //--------------------------------------------------------------------------
+        //
+        //  Properties (protected)
+        //
+        //--------------------------------------------------------------------------
+        /**
+         * boolean: Indicates if any new graphics should be added or removed
+         */
+        this._addEnabled = true;
+        /**
+         * ISelectionSet[]: The current list of selection sets
+         */
+        this._refineSets = [];
+        /**
+         * string[]: The list of all layers that have current selections
+         */
+        this._enabledLayerIds = [];
+        /**
+         * {<layer id>: Graphic[]}: Collection of graphics returned from queries to the layer
+         */
+        this._featuresCollection = {};
         this.addresseeLayer = undefined;
         this.enabledLayerIds = [];
         this.locale = undefined;
@@ -1368,40 +1284,6 @@ const RefineSelection = class {
         this._selectionMode = interfaces.ESelectionMode.ADD;
         this._refineLayer = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: Indicates if any new graphics should be added or removed
-     */
-    _addEnabled = true;
-    /**
-     * HTMLMapDrawToolsElement: The tools used to create graphics
-     */
-    _drawTools;
-    /**
-     * ISelectionSet[]: The current list of selection sets
-     */
-    _refineSets = [];
-    /**
-     * string[]: The list of all layers that have current selections
-     */
-    _enabledLayerIds = [];
-    /**
-     * HTMLMapLayerPickerElement: The layer picker used to define what layer you are refining
-     */
-    _layerPicker;
-    /**
-     * {<layer id>: Graphic[]}: Collection of graphics returned from queries to the layer
-     */
-    _featuresCollection = {};
-    /**
-     * ISelectionSet: The current selection set to refine
-     */
-    _refineSelectionSet;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -1415,25 +1297,6 @@ const RefineSelection = class {
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when selection starts or ends.
-     */
-    selectionLoadingChange;
-    /**
-     * Emitted on demand when selection sets change.
-     *
-     */
-    selectionSetsChanged;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -1451,8 +1314,9 @@ const RefineSelection = class {
      * Renders the component.
      */
     render() {
+        var _a, _b, _c;
         const layerPickerClass = this._enabledLayerIds.length > 1 ? "display-block" : "display-none";
-        return (index.h(index.Host, { key: '8220100e14abd8339947a74df2d8072d06fb2a25' }, index.h("div", { key: '1d7426778d638f347b563bfd29478fae7598e2dd', class: layerPickerClass + " padding-top-sides-1" }, index.h("div", { key: 'cfb649989c24c403bde7d358794933f8f7959bb8', class: "display-flex" }, index.h("calcite-label", { key: 'dce85bbfa526941a0fb46c1aeba57f4b028948ef', class: "font-bold width-full label-margin-0" }, index.h("div", { key: '86c19198643381fd99681c53bf0b2b5e66ecf7dc', class: "display-flex" }, this._translations.inputLayer, index.h("calcite-icon", { key: '392022947cd9f53b4b83895992c5b0b32e56fb06', class: "padding-start-1-2 icon", flipRtl: !(this.locale?.toLowerCase() === "he"), icon: "question", id: "refine-input-layer", scale: "s" })), index.h("map-layer-picker", { key: 'd0946a46e7a79fc613b9eb9aa3e6f896c12bef92', enabledLayerIds: this._enabledLayerIds, locale: this.locale, mapView: this.mapView, onLayerSelectionChange: (evt) => { void this._layerSelectionChange(evt); }, ref: (el) => { this._layerPicker = el; }, selectedIds: [this._refineLayer.layer.id], showTables: false })), index.h("calcite-popover", { key: '3b733fd5e7ceb011446112e65aa1ee1b0c5899c7', closable: true, label: "", referenceElement: "refine-input-layer" }, index.h("span", { key: '2076104710f4fbdd1de1f31b552b17749ebf9239', class: "tooltip-message" }, this._translations.inputLayerTip)))), index.h("div", { key: '040efdfd6a269244790101cc0712a1cb0bac40d8', class: "padding-1" }, index.h("div", { key: 'be963f2cb157fda55980166359e53139a5713405', class: "padding-bottom-1" }, index.h("calcite-segmented-control", { key: '459fa98e8852ea96afd0c9ab5864787f80ff6559', class: "w-100", width: "full" }, index.h("calcite-segmented-control-item", { key: '965fa774838ecd3292c19a430cdbdfc7b44c82b2', checked: this._addEnabled, class: "w-50 word-wrap-anywhere", onClick: () => this._setSelectionMode(interfaces.ESelectionMode.ADD), value: interfaces.ESelectionMode.ADD }, index.h("span", { key: 'e0b6fddbded9c78fa98674709ff03f050fd47300', class: "font-weight-500" }, this._translations.add)), index.h("calcite-segmented-control-item", { key: '56e453183fc559ddbce5b041095fad5a8d6262ab', checked: !this._addEnabled, class: "w-50 word-wrap-anywhere", onClick: () => this._setSelectionMode(interfaces.ESelectionMode.REMOVE), value: interfaces.ESelectionMode.REMOVE }, index.h("span", { key: '13593da569557fa57822c98e12a5654cade219a1', class: "font-weight-500" }, this._translations.remove)))), index.h("div", { key: '029fec164d9475274294a1d740a434cab2535cdc' }, index.h("map-draw-tools", { key: 'a212c5d21b2b1cdf7ba284a95dacaf83cf0180c9', active: true, drawMode: interfaces.EDrawMode.REFINE, locale: this.locale, mapView: this.mapView, onDrawRedo: () => this._redo(), onDrawUndo: () => this._undo(), onSketchGraphicsChange: (evt) => this._sketchGraphicsChanged(evt), pointSymbol: this.sketchPointSymbol, polygonSymbol: this.sketchPolygonSymbol, polylineSymbol: this.sketchLineSymbol, redoEnabled: this._refineSelectionSet?.redoStack.length > 0, ref: (el) => { this._drawTools = el; }, undoEnabled: this._refineSelectionSet?.undoStack.length > 0 })), index.h("br", { key: '352a0523461cfeeae3bae09ae1cc6f8fa759616b' }), (index.h("calcite-list", { key: '948c7f0aa24d827d29cbc1c2c702deb52134e771', class: "list-border", label: "" }, this._getRefineSelectionSetList())))));
+        return (index.h(index.Host, { key: '8220100e14abd8339947a74df2d8072d06fb2a25' }, index.h("div", { key: '1d7426778d638f347b563bfd29478fae7598e2dd', class: layerPickerClass + " padding-top-sides-1" }, index.h("div", { key: 'cfb649989c24c403bde7d358794933f8f7959bb8', class: "display-flex" }, index.h("calcite-label", { key: 'dce85bbfa526941a0fb46c1aeba57f4b028948ef', class: "font-bold width-full label-margin-0" }, index.h("div", { key: '86c19198643381fd99681c53bf0b2b5e66ecf7dc', class: "display-flex" }, this._translations.inputLayer, index.h("calcite-icon", { key: '392022947cd9f53b4b83895992c5b0b32e56fb06', class: "padding-start-1-2 icon", flipRtl: !(((_a = this.locale) === null || _a === void 0 ? void 0 : _a.toLowerCase()) === "he"), icon: "question", id: "refine-input-layer", scale: "s" })), index.h("map-layer-picker", { key: 'd0946a46e7a79fc613b9eb9aa3e6f896c12bef92', enabledLayerIds: this._enabledLayerIds, locale: this.locale, mapView: this.mapView, onLayerSelectionChange: (evt) => { void this._layerSelectionChange(evt); }, ref: (el) => { this._layerPicker = el; }, selectedIds: [this._refineLayer.layer.id], showTables: false })), index.h("calcite-popover", { key: '3b733fd5e7ceb011446112e65aa1ee1b0c5899c7', closable: true, label: "", referenceElement: "refine-input-layer" }, index.h("span", { key: '2076104710f4fbdd1de1f31b552b17749ebf9239', class: "tooltip-message" }, this._translations.inputLayerTip)))), index.h("div", { key: '040efdfd6a269244790101cc0712a1cb0bac40d8', class: "padding-1" }, index.h("div", { key: 'be963f2cb157fda55980166359e53139a5713405', class: "padding-bottom-1" }, index.h("calcite-segmented-control", { key: '459fa98e8852ea96afd0c9ab5864787f80ff6559', class: "w-100", width: "full" }, index.h("calcite-segmented-control-item", { key: '965fa774838ecd3292c19a430cdbdfc7b44c82b2', checked: this._addEnabled, class: "w-50 word-wrap-anywhere", onClick: () => this._setSelectionMode(interfaces.ESelectionMode.ADD), value: interfaces.ESelectionMode.ADD }, index.h("span", { key: 'e0b6fddbded9c78fa98674709ff03f050fd47300', class: "font-weight-500" }, this._translations.add)), index.h("calcite-segmented-control-item", { key: '56e453183fc559ddbce5b041095fad5a8d6262ab', checked: !this._addEnabled, class: "w-50 word-wrap-anywhere", onClick: () => this._setSelectionMode(interfaces.ESelectionMode.REMOVE), value: interfaces.ESelectionMode.REMOVE }, index.h("span", { key: '13593da569557fa57822c98e12a5654cade219a1', class: "font-weight-500" }, this._translations.remove)))), index.h("div", { key: '029fec164d9475274294a1d740a434cab2535cdc' }, index.h("map-draw-tools", { key: 'a212c5d21b2b1cdf7ba284a95dacaf83cf0180c9', active: true, drawMode: interfaces.EDrawMode.REFINE, locale: this.locale, mapView: this.mapView, onDrawRedo: () => this._redo(), onDrawUndo: () => this._undo(), onSketchGraphicsChange: (evt) => this._sketchGraphicsChanged(evt), pointSymbol: this.sketchPointSymbol, polygonSymbol: this.sketchPolygonSymbol, polylineSymbol: this.sketchLineSymbol, redoEnabled: ((_b = this._refineSelectionSet) === null || _b === void 0 ? void 0 : _b.redoStack.length) > 0, ref: (el) => { this._drawTools = el; }, undoEnabled: ((_c = this._refineSelectionSet) === null || _c === void 0 ? void 0 : _c.undoStack.length) > 0 })), index.h("br", { key: '352a0523461cfeeae3bae09ae1cc6f8fa759616b' }), (index.h("calcite-list", { key: '948c7f0aa24d827d29cbc1c2c702deb52134e771', class: "list-border", label: "" }, this._getRefineSelectionSetList())))));
     }
     //--------------------------------------------------------------------------
     //
@@ -1489,7 +1353,8 @@ const RefineSelection = class {
      * @protected
      */
     _sketchGraphicsChanged(evt) {
-        const geom = evt.detail?.graphics[0].geometry;
+        var _a;
+        const geom = (_a = evt.detail) === null || _a === void 0 ? void 0 : _a.graphics[0].geometry;
         void this._selectFeatures(geom);
     }
     /**
@@ -1499,7 +1364,8 @@ const RefineSelection = class {
      */
     _getEnabledLayerIds() {
         return this.selectionSets.reduce((prev, cur) => {
-            const id = cur?.layerView?.layer.id;
+            var _a;
+            const id = (_a = cur === null || cur === void 0 ? void 0 : cur.layerView) === null || _a === void 0 ? void 0 : _a.layer.id;
             if (id && prev.indexOf(id) < 0) {
                 prev.push(id);
             }
@@ -1547,7 +1413,7 @@ const RefineSelection = class {
             layerView: await mapViewUtils.getFeatureLayerView(this.mapView, id)
         };
         if (selectionSet) {
-            selectionSet.refineInfos = { ...selectionSet.refineInfos, ...refineInfo };
+            selectionSet.refineInfos = Object.assign(Object.assign({}, selectionSet.refineInfos), refineInfo);
         }
         else {
             this._refineSelectionSet = {
@@ -1652,17 +1518,19 @@ const RefineSelection = class {
      * @protected
      */
     async _selectFeatures(geom) {
+        var _a, _b;
         this.selectionLoadingChange.emit(true);
-        this._featuresCollection[this._refineLayer?.layer.id] = [];
-        const response = await mapViewUtils.queryFeaturesByGeometry(0, this._refineLayer?.layer, geom, this._featuresCollection);
+        this._featuresCollection[(_a = this._refineLayer) === null || _a === void 0 ? void 0 : _a.layer.id] = [];
+        const response = await mapViewUtils.queryFeaturesByGeometry(0, (_b = this._refineLayer) === null || _b === void 0 ? void 0 : _b.layer, geom, this._featuresCollection);
         this.selectionLoadingChange.emit(false);
         let graphics = [];
         Object.keys(response).forEach(k => {
-            if (k === this._refineLayer?.layer.id) {
+            var _a;
+            if (k === ((_a = this._refineLayer) === null || _a === void 0 ? void 0 : _a.layer.id)) {
                 graphics = graphics.concat(response[k]);
             }
         });
-        const oids = Array.isArray(graphics) ? graphics.map(g => g.attributes[g?.layer?.objectIdField]) : [];
+        const oids = Array.isArray(graphics) ? graphics.map(g => { var _a; return g.attributes[(_a = g === null || g === void 0 ? void 0 : g.layer) === null || _a === void 0 ? void 0 : _a.objectIdField]; }) : [];
         await this._updateIds(oids, this._selectionMode, this._refineSelectionSet.undoStack, this._refineLayer);
         void this._drawTools.clear();
     }
@@ -1776,6 +1644,7 @@ const RefineSelection = class {
         }
         await this._highlightFeatures();
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }

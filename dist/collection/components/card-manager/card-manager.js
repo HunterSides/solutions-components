@@ -24,6 +24,10 @@ import { queryFeaturesByID } from "../../utils/queryUtils";
 import { getLayerOrTable } from "../../utils/mapViewUtils";
 export class CardManager {
     constructor() {
+        /**
+         * boolean: Flag to maintain if recently any feature has been created
+         */
+        this._isFeatureCreated = false;
         this.customInfoText = undefined;
         this.enableEditGeometry = false;
         this.isMobile = undefined;
@@ -42,25 +46,6 @@ export class CardManager {
     }
     //--------------------------------------------------------------------------
     //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
-    /**
-     * boolean: Flag to maintain if recently any feature has been created
-     */
-    _isFeatureCreated = false;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCreateFeatureElement: Create Feature component instance
-     */
-    _createFeature;
-    //--------------------------------------------------------------------------
-    //
     //  Watch handlers
     //
     //--------------------------------------------------------------------------
@@ -72,28 +57,6 @@ export class CardManager {
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emits when create work flow started
-     */
-    createWorkFlowStarted;
-    /**
-     * Emits when back from create work flow
-     */
-    backFromCreateWorkFlow;
-    /**
-     * Emits when feature/record is submitted
-     */
-    featureOrRecordSubmitted;
     /**
      * Query the layer for the provided ids and store the result graphics
      */
@@ -125,8 +88,9 @@ export class CardManager {
      * @returns Promise when complete
      */
     async componentWillLoad() {
+        var _a;
         await this._getTranslations();
-        if (this.selectedFeaturesIds?.length > 0) {
+        if (((_a = this.selectedFeaturesIds) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             this._graphics = await this._getFeaturesByIds(this.selectedFeaturesIds);
         }
     }
@@ -134,13 +98,14 @@ export class CardManager {
      * Renders the component.
      */
     render() {
-        const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
-        const createFeatureClass = this._graphics?.length === 0 && this._showCreateFeatureComponent ? "" : "display-none";
-        const messageClass = this._graphics?.length > 0 || this._showCreateFeatureComponent ? "display-none" : "";
-        const isTable = this.layer?.isTable;
+        var _a, _b, _c, _d, _e, _f, _g;
+        const featuresClass = ((_a = this._graphics) === null || _a === void 0 ? void 0 : _a.length) > 0 ? "" : "display-none";
+        const createFeatureClass = ((_b = this._graphics) === null || _b === void 0 ? void 0 : _b.length) === 0 && this._showCreateFeatureComponent ? "" : "display-none";
+        const messageClass = ((_c = this._graphics) === null || _c === void 0 ? void 0 : _c.length) > 0 || this._showCreateFeatureComponent ? "display-none" : "";
+        const isTable = (_d = this.layer) === null || _d === void 0 ? void 0 : _d.isTable;
         const heading = isTable ? this._translations.createRecord : this._translations.createFeature;
         const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? this._translations.selectFeaturesFromMapToStart : this._translations.selectFeaturesToStart;
-        const showCreateFeatureOrRecordBtn = this.enableCreateFeatures && this.layer?.capabilities?.operations?.supportsAdd;
+        const showCreateFeatureOrRecordBtn = this.enableCreateFeatures && ((_g = (_f = (_e = this.layer) === null || _e === void 0 ? void 0 : _e.capabilities) === null || _f === void 0 ? void 0 : _f.operations) === null || _g === void 0 ? void 0 : _g.supportsAdd);
         return (h(Host, { key: '5557aa4d80b859335e38db3f4255f4a61d00560f' }, h("div", { key: '6756e3314fc3444a982010a3cfa702d77f05f316', class: "overflow-auto height-full" }, h("calcite-shell", { key: '715eb7ed692a1d00347d44f20df370cf9a91ded5', class: "position-relative " + featuresClass }, h("div", { key: 'baf4e97c1884f477e4077a6dc8e59d98c77593a4', class: "position-static z-index-500" }, h("info-card", { key: 'e2ed262e2ebdf9b79ddd725f073f13d6a17909d2', enableEditGeometry: this.enableEditGeometry, graphics: this._graphics, isLoading: this._cardLoading, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView }))), h("calcite-shell", { key: '536b1dec2a539191f30b648f70a6bdcd447a6d6c', class: "position-relative " + messageClass }, h("calcite-flow-item", { key: 'fe3ea9d0c94b51b3c67fdd784d624479d61663d9' }, h("calcite-panel", { key: 'e01b6ebb54d5cf265f3b12cabf56754174c6e53e' }, h("div", { key: '90c3fa4e158218d6a057bb3741bfaad1d33f84d1', class: "padding-1" }, h("calcite-notice", { key: 'c9dfc38e3dacf0606e7688bc60008ddf3211733d', icon: this.selectingFeatureFromMap ? "map" : "table", iconFlipRtl: true, open: true }, h("div", { key: '09230437c58274365885d31457a758c634de6118', slot: "message" }, guideMsg))), !this.isMobile && showCreateFeatureOrRecordBtn && h("calcite-button", { key: '25e36e909b1b2cd9c470c7130e3b058feb6a9701', disabled: !this.layer, onClick: () => this._createFeatureBtnClicked(), slot: "footer", width: "full" }, isTable ? this._translations.createRecord : this._translations.createFeature)))), h("calcite-shell", { key: 'ee86348e78c6ab5bf355ada65157f7145289e7d0', class: "position-relative " + createFeatureClass }, h("calcite-flow-item", { key: 'a76afb730f23f07a65ff87280812084aa0b656ab' }, h("calcite-panel", { key: '0e8b44fecacbd09836c5cda2c75db076073de051', heading: heading }, h("calcite-action", { key: '8031226773c3aae1308104050cd347b1be25bf2a', class: "back-button hydrated", icon: "chevron-left", onClick: this._backFromCreateFeature.bind(this), scale: "s", slot: "header-actions-start", text: "" }), this.getEditorComponent(), this._showSubmitBtn && h("calcite-button", { key: '80ae2e97c96a696fd8d964231549d37a101ee34b', appearance: "solid", class: "footer-top-button footer-button", onClick: () => void this._createFeature.submit(), slot: "footer", width: "full" }, this._translations.create)))))));
     }
     /**
@@ -148,11 +113,12 @@ export class CardManager {
    * @returns Node
    */
     getEditorComponent() {
+        var _a;
         return (h("div", null, this._showCreateFeatureComponent && h("create-feature", { customizeSubmit: true, locale: this.locale, mapView: this.mapView, onDrawComplete: () => { this._showSubmitBtn = true; }, onEditingAttachment: (evt) => { this._showSubmitBtn = !evt.detail; }, onProgressStatus: () => {
                 setTimeout(() => {
                     this._isFeatureCreated = false;
                 }, 2000);
-            }, onSuccess: this._featureCreated.bind(this), ref: el => this._createFeature = el, selectedLayerId: this.layer?.id, showGuidingMsgWhileDrawing: false })));
+            }, onSuccess: this._featureCreated.bind(this), ref: el => this._createFeature = el, selectedLayerId: (_a = this.layer) === null || _a === void 0 ? void 0 : _a.id, showGuidingMsgWhileDrawing: false })));
     }
     //--------------------------------------------------------------------------
     //

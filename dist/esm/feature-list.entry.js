@@ -3,13 +3,13 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h } from './index-df5db8e9.js';
-import { l as loadModules, g as getLocaleComponentStrings } from './locale-7874c756.js';
-import { P as PopupUtils } from './popupUtils-cfe51dfd.js';
-import { g as getLayerOrTable, c as getFeatureLayerView, h as highlightFeatures } from './mapViewUtils-f54edae3.js';
+import { r as registerInstance, c as createEvent, h, g as getElement } from './index-df5db8e9.js';
+import { l as loadModules, g as getLocaleComponentStrings } from './locale-a89fe208.js';
+import { P as PopupUtils } from './popupUtils-8ec8165c.js';
+import { g as getLayerOrTable, c as getFeatureLayerView, h as highlightFeatures } from './mapViewUtils-df4fb108.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
-import './downloadUtils-1179f077.js';
+import './downloadUtils-ae4acfcc.js';
 import './typeof-ef2a007d.js';
 import './index-d88c3eb6.js';
 import './solution-resource-30a29505.js';
@@ -24,6 +24,14 @@ const FeatureList = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.featureSelect = createEvent(this, "featureSelect", 7);
+        /**
+         * string[]: Valid field types for like
+         */
+        this._validFieldTypes = ["small-integer", "integer", "big-integer", "single", "long"];
+        /**
+         * boolean: When true configured like field is available in selected layer
+         */
+        this._likeFieldAvailable = false;
         this.selectedLayerId = undefined;
         this.mapView = undefined;
         this.noFeaturesFoundMsg = undefined;
@@ -45,59 +53,6 @@ const FeatureList = class {
         this._isLoading = false;
         this._translations = undefined;
     }
-    get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * "esri/Color": https://developers.arcgis.com/javascript/latest/api-reference/esri-Color.html
-     * The Color instance
-     */
-    Color;
-    /**
-     * "esri/config": https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html
-     * Esri config
-     */
-    esriConfig;
-    /**
-     * "esri/symbols/support/symbolUtils": https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-symbolUtils.html
-     * Symbol utils
-     */
-    symbolUtils;
-    /**
-     * IPopupUtils: To fetch the list label using popup titles
-     */
-    _popupUtils;
-    /**
-     * __esri.FeatureLayer: Selected feature layer from the layer list
-     */
-    _selectedLayer;
-    /**
-     * __esri.Handle: Highlight handle of the selections
-     */
-    _highlightHandle;
-    /**
-     * __esri.Collection: Highlight options for the selected layer
-     */
-    _highlights;
-    /**
-     * HTMLCalcitePaginationElement: Calcite pagination element instance
-     */
-    _pagination;
-    /**
-     * string[]: Valid field types for like
-     */
-    _validFieldTypes = ["small-integer", "integer", "big-integer", "single", "long"];
-    /**
-     * string: Abbrivated like count of the feature
-     */
-    _abbreviatedLikeCount;
-    /**
-     * boolean: When true configured like field is available in selected layer
-     */
-    _likeFieldAvailable = false;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -151,17 +106,6 @@ const FeatureList = class {
             await this.initializeFeatureItems();
         }
     }
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when feature is selected using the list
-     */
-    featureSelect;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -219,6 +163,7 @@ const FeatureList = class {
      * @protected
      */
     async getWhereCondition() {
+        var _a, _b;
         //By Default load all the features
         let whereClause = '1=1';
         //if where clause is defined use it
@@ -226,13 +171,13 @@ const FeatureList = class {
             whereClause = this.whereClause;
         }
         //if layer has definitionExpression append it to the where clause
-        if (this._selectedLayer?.definitionExpression) {
+        if ((_a = this._selectedLayer) === null || _a === void 0 ? void 0 : _a.definitionExpression) {
             whereClause = whereClause + ' AND ' + this._selectedLayer.definitionExpression;
         }
         // if layerView has any applied filter, use it
         if (this.applyLayerViewFilter) {
             const selectedLayerView = await getFeatureLayerView(this.mapView, this.selectedLayerId);
-            if (selectedLayerView?.filter?.where) {
+            if ((_b = selectedLayerView === null || selectedLayerView === void 0 ? void 0 : selectedLayerView.filter) === null || _b === void 0 ? void 0 : _b.where) {
                 whereClause = whereClause + ' AND ' + selectedLayerView.filter.where;
             }
         }
@@ -243,8 +188,9 @@ const FeatureList = class {
      * @protected
      */
     async initializeFeatureItems() {
+        var _a;
         if (this._selectedLayer) {
-            void this._pagination?.goTo("start");
+            void ((_a = this._pagination) === null || _a === void 0 ? void 0 : _a.goTo("start"));
             this._isLoading = this.showInitialLoading;
             this._featureItems = await this.queryPage(0);
             const whereCondition = await this.getWhereCondition();
@@ -337,9 +283,10 @@ const FeatureList = class {
      * @protected
      */
     async queryPage(page) {
+        var _a, _b;
         const featureLayer = this._selectedLayer;
-        const sortField = this.sortingInfo?.field ? this.sortingInfo.field : featureLayer.objectIdField;
-        const sortOrder = this.sortingInfo?.order ? this.sortingInfo.order : 'desc';
+        const sortField = ((_a = this.sortingInfo) === null || _a === void 0 ? void 0 : _a.field) ? this.sortingInfo.field : featureLayer.objectIdField;
+        const sortOrder = ((_b = this.sortingInfo) === null || _b === void 0 ? void 0 : _b.order) ? this.sortingInfo.order : 'desc';
         const whereCondition = await this.getWhereCondition();
         const query = {
             start: page,
@@ -363,15 +310,16 @@ const FeatureList = class {
      * @protected
      */
     async createFeatureItem(featureSet) {
-        const currentFeatures = featureSet?.features;
+        const currentFeatures = featureSet === null || featureSet === void 0 ? void 0 : featureSet.features;
         const showLikeCount = this.reportingOptions && this.reportingOptions[this.selectedLayerId].like;
         const items = currentFeatures.map(async (feature) => {
+            var _a;
             const popupTitle = await this._popupUtils.getPopupTitle(feature, this.mapView.map);
             //fetch the feature creator user info to show the creator user image
             let userInfo;
             let featureSymbol;
             if (this.showUserImageInList) {
-                const creatorField = this._selectedLayer.editFieldsInfo?.creatorField;
+                const creatorField = (_a = this._selectedLayer.editFieldsInfo) === null || _a === void 0 ? void 0 : _a.creatorField;
                 // if feature's creator field is present then only we can fetch the information of user
                 if (creatorField) {
                     userInfo = await this.getUserInformation(feature);
@@ -417,16 +365,17 @@ const FeatureList = class {
      * @protected
      */
     getFeatureItem(selectedFeature, popupTitle, featureSymbol, userInfo) {
+        var _a;
         //get the object id value of the feature
         const oId = selectedFeature.attributes[this._selectedLayer.objectIdField].toString();
         //use object id if popupTitle is null or undefined
-        popupTitle = popupTitle ?? oId;
+        popupTitle = popupTitle !== null && popupTitle !== void 0 ? popupTitle : oId;
         // get the formatted like count
-        const formattedLikeCount = Number(selectedFeature.attributes[this.reportingOptions?.[this._selectedLayer.id].likeField]).toLocaleString();
+        const formattedLikeCount = Number(selectedFeature.attributes[(_a = this.reportingOptions) === null || _a === void 0 ? void 0 : _a[this._selectedLayer.id].likeField]).toLocaleString();
         const popupTitleClass = this.textSize === 'small' ? 'feature-list-popup-title-small' : 'feature-list-popup-title';
         const popupTitlePaddingClass = this.showUserImageInList || this.showFeatureSymbol ? 'feature-list-popup-title-padding-reduced' : 'feature-list-popup-title-padding';
         return (h("calcite-list-item", { onCalciteListItemSelect: (e) => { void this.featureClicked(e, selectedFeature); }, onMouseLeave: () => { void this.clearHighlights(); }, onMouseOver: () => { void this.onFeatureHover(selectedFeature); }, value: oId }, this.showUserImageInList &&
-            h("calcite-avatar", { class: 'profile-img', "full-name": userInfo?.fullName, scale: "m", slot: "content-start", thumbnail: userInfo?.userProfileUrl, userId: userInfo?.id, username: userInfo?.fullName ? userInfo.username : undefined }), this.showFeatureSymbol &&
+            h("calcite-avatar", { class: 'profile-img', "full-name": userInfo === null || userInfo === void 0 ? void 0 : userInfo.fullName, scale: "m", slot: "content-start", thumbnail: userInfo === null || userInfo === void 0 ? void 0 : userInfo.userProfileUrl, userId: userInfo === null || userInfo === void 0 ? void 0 : userInfo.id, username: (userInfo === null || userInfo === void 0 ? void 0 : userInfo.fullName) ? userInfo.username : undefined }), this.showFeatureSymbol &&
             h("div", { class: 'feature-symbol', ref: (el) => el && el.replaceChildren(featureSymbol), slot: "content-start" }), h("div", { class: `${popupTitleClass} ${popupTitlePaddingClass}`, slot: "content-start" }, popupTitle), this._likeFieldAvailable &&
             h("div", { class: "like-container", id: oId.concat("like"), slot: "content-end" }, h("span", null, this._abbreviatedLikeCount), h("calcite-icon", { icon: "thumbs-up", scale: 's' }), h("calcite-tooltip", { overlayPositioning: "fixed", placement: "top", "reference-element": oId.concat("like") }, formattedLikeCount)), h("calcite-icon", { flipRtl: true, icon: "chevron-right", scale: "s", slot: "content-end" })));
     }
@@ -437,7 +386,8 @@ const FeatureList = class {
      * @protected
      */
     async getUserInformation(feature) {
-        let creatorField = this._selectedLayer.editFieldsInfo?.creatorField;
+        var _a, _b, _c, _d;
+        let creatorField = (_a = this._selectedLayer.editFieldsInfo) === null || _a === void 0 ? void 0 : _a.creatorField;
         if (feature.attributes.hasOwnProperty(creatorField.toLowerCase())) {
             creatorField = creatorField.toLowerCase();
         }
@@ -446,16 +396,16 @@ const FeatureList = class {
         }
         //get the user information
         let url = `${this.esriConfig.portalUrl}/sharing/rest/community/users/${feature.attributes[creatorField]}?f=json&returnUserLicensedItems=true`;
-        const userToken = this.mapView.map.portalItem.portal?.credential?.token;
+        const userToken = (_c = (_b = this.mapView.map.portalItem.portal) === null || _b === void 0 ? void 0 : _b.credential) === null || _c === void 0 ? void 0 : _c.token;
         if (userToken) {
             url += `&token=${userToken}`;
         }
         const data = await fetch(url);
         const userInfo = await data.json();
         //construct the url to get the user profile image
-        const userName = userInfo?.username ?? feature.attributes[creatorField];
+        const userName = (_d = userInfo === null || userInfo === void 0 ? void 0 : userInfo.username) !== null && _d !== void 0 ? _d : feature.attributes[creatorField];
         let userProfileUrl = `${this.esriConfig.portalUrl}/sharing/rest/community/users/${userName}/info/blob.png`;
-        if (userInfo?.access && userToken) {
+        if ((userInfo === null || userInfo === void 0 ? void 0 : userInfo.access) && userToken) {
             userProfileUrl += `?token=${userToken}`;
         }
         userInfo.userProfileUrl = userProfileUrl;
@@ -470,10 +420,11 @@ const FeatureList = class {
     async getFeatureSymbol(feature) {
         const nodeHtml = document.createElement('div');
         await this.symbolUtils.getDisplayedSymbol(feature).then(async (symbol) => {
-            symbol && await this.symbolUtils?.renderPreviewHTML(symbol, {
+            var _a, _b;
+            symbol && await ((_a = this.symbolUtils) === null || _a === void 0 ? void 0 : _a.renderPreviewHTML(symbol, {
                 node: nodeHtml
-            });
-            if (nodeHtml.children?.length) {
+            }));
+            if ((_b = nodeHtml.children) === null || _b === void 0 ? void 0 : _b.length) {
                 const imgOrSvgElm = nodeHtml.children[0];
                 if (imgOrSvgElm) {
                     const height = Number(imgOrSvgElm.getAttribute('height'));
@@ -499,6 +450,7 @@ const FeatureList = class {
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "selectedLayerId": ["selectedLayerWatchHandler"],

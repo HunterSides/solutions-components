@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h, H as Host } from './index-df5db8e9.js';
+import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-df5db8e9.js';
 import { E as EDistressType, a as ESeverity, b as calculateDeductValue } from './pciUtils-986ddad9.js';
 
 const deductCalculatorCss = ":host{display:block;--calcite-label-margin-bottom:0}.label-display{display:block;padding-bottom:1rem}";
@@ -13,60 +13,11 @@ const DeductCalculator = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.deductValueComplete = createEvent(this, "deductValueComplete", 7);
+        /**
+         * string[]: Array of the distress types
+         */
+        this._types = Object.keys(EDistressType).filter(k => !isNaN(Number(EDistressType[k])));
     }
-    get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteInputElement: The html element for setting the density value
-     */
-    _densityElement;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting the distress type
-     * 1-19 based on values defined by ASTM standard
-     */
-    _typeElement;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting the distress severity
-     * "H" | "M" | "L"
-     */
-    _severityElement;
-    /**
-     * string[]: Array of the distress types
-     */
-    _types = Object.keys(EDistressType).filter(k => !isNaN(Number(EDistressType[k])));
-    //--------------------------------------------------------------------------
-    //
-    //  Watch handlers
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the user clicks to calculate the deduct value
-     */
-    deductValueComplete;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -144,6 +95,7 @@ const DeductCalculator = class {
             alert("Type, severity, and a density number are required");
         }
     }
+    get el() { return getElement(this); }
 };
 DeductCalculator.style = DeductCalculatorStyle0;
 

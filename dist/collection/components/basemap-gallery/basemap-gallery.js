@@ -28,45 +28,14 @@ export class BasemapGallery {
     }
     //--------------------------------------------------------------------------
     //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/BasemapGallery: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery.html
-     *
-     * BasemapGallery constructor
-     */
-    BasemapGallery;
-    /**
-     * esri/widgets/BasemapGallery/support/PortalBasemapsSource: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery-support-PortalBasemapsSource.html
-     *
-     * PortalBasemapsSource constructor
-     */
-    PortalBasemapsSource;
-    /**
-     * HTMLElement: The container div for the basemap gallery widget
-     */
-    _basemapElement;
-    //--------------------------------------------------------------------------
-    //
     //  Watch handlers
     //
     //--------------------------------------------------------------------------
     async basemapConfigWatchHandler() {
-        if (this.basemapWidget?.source) {
-            const portalBasemapsSource = this.basemapWidget?.source;
-            portalBasemapsSource.query = this.basemapConfig?.basemapGroupId ? `id:${this.basemapConfig.basemapGroupId}` : null;
+        var _a, _b, _c;
+        if ((_a = this.basemapWidget) === null || _a === void 0 ? void 0 : _a.source) {
+            const portalBasemapsSource = (_b = this.basemapWidget) === null || _b === void 0 ? void 0 : _b.source;
+            portalBasemapsSource.query = ((_c = this.basemapConfig) === null || _c === void 0 ? void 0 : _c.basemapGroupId) ? `id:${this.basemapConfig.basemapGroupId}` : null;
             await portalBasemapsSource.refresh();
         }
     }
@@ -136,12 +105,13 @@ export class BasemapGallery {
      * @protected
      */
     async _initBaseMapGallery(view) {
+        var _a;
         if (this.BasemapGallery) {
             if (this.basemapWidget) {
                 this.basemapWidget.destroy();
             }
             const source = new this.PortalBasemapsSource({
-                query: this.basemapConfig?.basemapGroupId ? `id:${this.basemapConfig.basemapGroupId}` : null,
+                query: ((_a = this.basemapConfig) === null || _a === void 0 ? void 0 : _a.basemapGroupId) ? `id:${this.basemapConfig.basemapGroupId}` : null,
                 filterFunction: this.basemapConfig ? (basemap) => {
                     return !this.basemapConfig.basemapIdsToFilter.includes(basemap.portalItem.id);
                 } : () => true

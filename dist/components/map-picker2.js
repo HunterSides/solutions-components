@@ -16,6 +16,14 @@ const MapPicker = /*@__PURE__*/ proxyCustomElement(class MapPicker extends HTMLE
         this.__attachShadow();
         this.beforeMapInfoChange = createEvent(this, "beforeMapInfoChange", 7);
         this.mapInfoChange = createEvent(this, "mapInfoChange", 7);
+        /**
+         * string: the id of map currently displayed
+         */
+        this._loadedId = "";
+        /**
+         * boolean: when true we will not test for any active edits onBeforeMapChange
+         */
+        this._skipEditCheck = false;
         this.locale = undefined;
         this.mapInfos = [];
         this.isMapLayout = undefined;
@@ -23,24 +31,6 @@ const MapPicker = /*@__PURE__*/ proxyCustomElement(class MapPicker extends HTMLE
         this._translations = undefined;
         this._webMapInfo = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteListElement: this list of map names
-     */
-    _list;
-    /**
-     * string: the id of map currently displayed
-     */
-    _loadedId = "";
-    /**
-     * boolean: when true we will not test for any active edits onBeforeMapChange
-     */
-    _skipEditCheck = false;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -51,7 +41,7 @@ const MapPicker = /*@__PURE__*/ proxyCustomElement(class MapPicker extends HTMLE
      */
     _webMapInfoWatchHandler(v, oldV) {
         if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
-            this._loadedId = v?.id;
+            this._loadedId = v === null || v === void 0 ? void 0 : v.id;
             this.mapInfoChange.emit(v);
         }
     }
@@ -77,9 +67,10 @@ const MapPicker = /*@__PURE__*/ proxyCustomElement(class MapPicker extends HTMLE
     //
     //--------------------------------------------------------------------------
     async setMapByID(id, skipEditCheck = false) {
+        var _a;
         this._skipEditCheck = skipEditCheck;
-        const mapInfos = this.mapInfos?.filter(i => i.id === id);
-        if (id && mapInfos?.length > 0) {
+        const mapInfos = (_a = this.mapInfos) === null || _a === void 0 ? void 0 : _a.filter(i => i.id === id);
+        if (id && (mapInfos === null || mapInfos === void 0 ? void 0 : mapInfos.length) > 0) {
             this._webMapSelected(mapInfos[0]);
         }
         this._skipEditCheck = false;
@@ -98,19 +89,6 @@ const MapPicker = /*@__PURE__*/ proxyCustomElement(class MapPicker extends HTMLE
     async toggle(mapListExpanded) {
         this._mapListExpanded = mapListExpanded;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted before a new map is loaded
-     */
-    beforeMapInfoChange;
-    /**
-     * Emitted when a new map is loaded
-     */
-    mapInfoChange;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -153,9 +131,10 @@ const MapPicker = /*@__PURE__*/ proxyCustomElement(class MapPicker extends HTMLE
      * @protected
      */
     _getMapPicker() {
+        var _a;
         const id = "map-picker-expand-toggle";
         const mapListIcon = this._mapListExpanded ? "chevron-up" : "chevron-down";
-        return (h("div", { class: "width-full" }, h("calcite-button", { alignment: "icon-end-space-between", appearance: "transparent", class: "width-full height-full", iconEnd: mapListIcon, iconStart: "map", id: id, kind: "neutral", onClick: () => this._chooseMap(), width: "full" }, this._webMapInfo?.name), h("calcite-tooltip", { placement: "bottom", "reference-element": id }, h("span", null, this._translations.switchMap))));
+        return (h("div", { class: "width-full" }, h("calcite-button", { alignment: "icon-end-space-between", appearance: "transparent", class: "width-full height-full", iconEnd: mapListIcon, iconStart: "map", id: id, kind: "neutral", onClick: () => this._chooseMap(), width: "full" }, (_a = this._webMapInfo) === null || _a === void 0 ? void 0 : _a.name), h("calcite-tooltip", { placement: "bottom", "reference-element": id }, h("span", null, this._translations.switchMap))));
     }
     /**
      * Create the toolbar (controls used for map and app interactions)
@@ -226,6 +205,7 @@ const MapPicker = /*@__PURE__*/ proxyCustomElement(class MapPicker extends HTMLE
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "_webMapInfo": ["_webMapInfoWatchHandler"],
         "locale": ["localeWatchHandler"],

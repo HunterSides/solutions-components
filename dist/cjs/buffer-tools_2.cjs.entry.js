@@ -8,9 +8,9 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-af14245a.js');
-const locale = require('./locale-1c60be9c.js');
+const locale = require('./locale-8bc5d79a.js');
 const interfaces = require('./interfaces-09c4c40e.js');
-const publicNotificationStore = require('./publicNotificationStore-beb782de.js');
+const publicNotificationStore = require('./publicNotificationStore-87f867ae.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./index-ffd12cb0.js');
@@ -36,28 +36,6 @@ const BufferTools = class {
         this.disabled = false;
         this._translations = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * geometryEngine: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-geometryEngine.html
-     */
-    _geometryEngine;
-    /**
-     * Timeout: https://nodejs.org/en/docs/guides/timers-in-node/
-     */
-    _bufferTimeout;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting buffer unit
-     */
-    _unitElement;
-    /**
-     * Key Value pair: Lookup hash for translated units
-     */
-    _units;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -98,23 +76,6 @@ const BufferTools = class {
         }
         return this._units[unit];
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when a buffer is generated.
-     */
-    bufferComplete;
-    /**
-     * Emitted on demand when the distance value changes
-     */
-    distanceChanged;
-    /**
-     * Emitted on demand when the unit changes
-     */
-    unitChanged;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -236,7 +197,8 @@ const BufferTools = class {
                 clearTimeout(this._bufferTimeout);
             }
             this._bufferTimeout = setTimeout(() => {
-                if (this.geometries?.length > 0 && this.unit && this.distance > 0) {
+                var _a;
+                if (((_a = this.geometries) === null || _a === void 0 ? void 0 : _a.length) > 0 && this.unit && this.distance > 0) {
                     const geom = this.geometries[0];
                     const sr = geom.spatialReference;
                     const buffer = (sr.isWGS84 || sr.isWebMercator) ?
@@ -296,6 +258,7 @@ const BufferTools = class {
         }
         return null;
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "geometries": ["geometriesWatchHandler"],
         "disabled": ["disabledWatchHandler"],
@@ -328,42 +291,6 @@ const MapDrawTools = class {
         this._translations = undefined;
         this._selectionMode = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/layers/GraphicsLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html?#constructors-summary
-     */
-    GraphicsLayer;
-    /**
-     * esri/widgets/Sketch/SketchViewModel: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html
-     * The sketch view model constructor
-     */
-    SketchViewModel;
-    /**
-     * esri/widgets/Sketch: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#constructors-summary
-     */
-    Sketch;
-    /**
-     * esri/layers/GraphicsLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html
-     * The graphics layer used to show selections.
-     */
-    _sketchGraphicsLayer;
-    /**
-     * esri/widgets/Sketch/SketchViewModel: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html
-     */
-    _sketchViewModel;
-    /**
-     * esri/widgets/Sketch: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#constructors-summary
-     */
-    _sketchWidget;
-    /**
-     * The container element for the sketch widget
-     */
-    _sketchElement;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -416,27 +343,6 @@ const MapDrawTools = class {
     async updateGraphics() {
         this._updateGraphics();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when selection starts or ends.
-     */
-    selectionLoadingChange;
-    /**
-     * Emitted on demand when the sketch graphics change.
-     */
-    sketchGraphicsChange;
-    /**
-     * Emitted on demand when the undo action is clicked.
-     */
-    drawUndo;
-    /**
-     * Emitted on demand when the redo action is clicked.
-     */
-    drawRedo;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -552,11 +458,7 @@ const MapDrawTools = class {
                 toggleToolOnClick: false
             }
         };
-        this._sketchWidget = new this.Sketch({
-            ...sketchOptions,
-            container: this._sketchElement,
-            creationMode: "single",
-            visibleElements: {
+        this._sketchWidget = new this.Sketch(Object.assign(Object.assign({}, sketchOptions), { container: this._sketchElement, creationMode: "single", visibleElements: {
                 duplicateButton: false,
                 selectionTools: {
                     "lasso-selection": false,
@@ -566,11 +468,8 @@ const MapDrawTools = class {
                 },
                 undoRedoMenu: false,
                 settingsMenu: this.drawMode === interfaces.EDrawMode.SKETCH
-            }
-        });
-        this._sketchViewModel = new this.SketchViewModel({
-            ...sketchOptions
-        });
+            } }));
+        this._sketchViewModel = new this.SketchViewModel(Object.assign({}, sketchOptions));
         this._sketchWidget.viewModel.polylineSymbol = this.polylineSymbol;
         this._sketchWidget.viewModel.pointSymbol = this.pointSymbol;
         this._sketchWidget.viewModel.polygonSymbol = this.polygonSymbol;
@@ -595,12 +494,13 @@ const MapDrawTools = class {
             }
         });
         this._sketchWidget.on("update", (evt) => {
+            var _a;
             if (!this.editGraphicsEnabled) {
                 this._sketchWidget.viewModel.cancel();
                 this._sketchViewModel.cancel();
             }
             else {
-                const eventType = evt?.toolEventInfo?.type;
+                const eventType = (_a = evt === null || evt === void 0 ? void 0 : evt.toolEventInfo) === null || _a === void 0 ? void 0 : _a.type;
                 if (eventType === "reshape-stop" || eventType === "move-stop") {
                     this.graphics = evt.graphics;
                     this.sketchGraphicsChange.emit({
@@ -638,9 +538,10 @@ const MapDrawTools = class {
      * @protected
      */
     _clearSketch() {
-        this._sketchWidget?.viewModel.cancel();
+        var _a, _b;
+        (_a = this._sketchWidget) === null || _a === void 0 ? void 0 : _a.viewModel.cancel();
         this.graphics = [];
-        this._sketchGraphicsLayer?.removeAll();
+        (_b = this._sketchGraphicsLayer) === null || _b === void 0 ? void 0 : _b.removeAll();
     }
     /**
      * Emit the undo event
@@ -707,6 +608,7 @@ const MapDrawTools = class {
         const translations = await locale.getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "graphics": ["graphicsWatchHandler"],
         "locale": ["localeWatchHandler"],

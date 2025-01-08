@@ -29,7 +29,6 @@ const SolutionItemDetails = /*@__PURE__*/ proxyCustomElement(class SolutionItemD
         this.thumbnail = undefined;
         this.thumbnailContainer = undefined;
     }
-    get el() { return this; }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -71,20 +70,6 @@ const SolutionItemDetails = /*@__PURE__*/ proxyCustomElement(class SolutionItemD
     componentDidRender() {
         this._loadThumb();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Handle to the element for browsing for a file.
-     */
-    browseForThumbnail;
-    itemType;
-    /**
-     * Handle to the snippet character-count feedback.
-     */
-    itemSnippetCount;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners
@@ -152,7 +137,8 @@ const SolutionItemDetails = /*@__PURE__*/ proxyCustomElement(class SolutionItemD
      *
      */
     _loadThumb() {
-        if (this.thumbnail && this.itemEdit?.thumbnail) {
+        var _a;
+        if (this.thumbnail && ((_a = this.itemEdit) === null || _a === void 0 ? void 0 : _a.thumbnail)) {
             // Show the thumbnail
             this.thumbnail.src = URL.createObjectURL(this.itemEdit.thumbnail);
             this.thumbnailContainer.classList.remove("empty-box");
@@ -211,6 +197,7 @@ const SolutionItemDetails = /*@__PURE__*/ proxyCustomElement(class SolutionItemD
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }

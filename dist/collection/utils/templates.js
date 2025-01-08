@@ -141,6 +141,7 @@ export function getModels(templates) {
     const models = {};
     const monacoDefined = typeof (monaco) !== "undefined";
     templates.forEach(t => {
+        var _a, _b, _c, _d;
         if (ids.indexOf(t.itemId) < 0) {
             ids.push(t.itemId);
             models[t.itemId] = {
@@ -155,10 +156,10 @@ export function getModels(templates) {
                 itemId: t.itemId,
                 updateItemValues: {},
                 originalItemValues: {},
-                name: t.item?.name,
-                title: t.item?.title,
+                name: (_a = t.item) === null || _a === void 0 ? void 0 : _a.name,
+                title: (_b = t.item) === null || _b === void 0 ? void 0 : _b.title,
                 itemOriginValue: JSON.stringify(t.item),
-                spatialReference: t.properties?.service?.spatialReference,
+                spatialReference: (_d = (_c = t.properties) === null || _c === void 0 ? void 0 : _c.service) === null || _d === void 0 ? void 0 : _d.spatialReference,
                 resources: [],
                 resourceFilePaths: [],
                 sourceResourceFilePaths: [],

@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, g as getElement, h, a as getAssetPath } from './index-df5db8e9.js';
+import { r as registerInstance, h, a as getAssetPath, g as getElement } from './index-df5db8e9.js';
 
 const solutionItemIconCss = ".item-type-icon{pointer-events:none;display:block;height:1rem;margin-top:0.15em !important;min-width:16px;fill:currentColor;transform:rotate(360deg)}.item-type-icon-margin{margin-inline-end:0.375rem}";
 const SolutionItemIconStyle0 = solutionItemIconCss;
@@ -15,7 +15,6 @@ const SolutionItemIcon = class {
         this.type = "";
         this.typeKeywords = [];
     }
-    get el() { return getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Lifecycle
@@ -454,6 +453,7 @@ const SolutionItemIcon = class {
         }
     }
     static get assetsDirs() { return ["item-icons"]; }
+    get el() { return getElement(this); }
 };
 SolutionItemIcon.style = SolutionItemIconStyle0;
 

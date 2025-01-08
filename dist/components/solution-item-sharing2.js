@@ -21,7 +21,6 @@ const SolutionItemSharing = /*@__PURE__*/ proxyCustomElement(class SolutionItemS
         this._translations = undefined;
         this.sharing = [];
     }
-    get el() { return this; }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -137,6 +136,7 @@ const SolutionItemSharing = /*@__PURE__*/ proxyCustomElement(class SolutionItemS
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "groupId": ["itemIdWatchHandler"],
         "locale": ["localeWatchHandler"]

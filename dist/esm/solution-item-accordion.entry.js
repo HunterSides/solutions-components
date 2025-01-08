@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, g as getElement, h, H as Host } from './index-df5db8e9.js';
-import { g as getLocaleComponentStrings } from './locale-7874c756.js';
+import { r as registerInstance, h, H as Host, g as getElement } from './index-df5db8e9.js';
+import { g as getLocaleComponentStrings } from './locale-a89fe208.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 
@@ -14,59 +14,58 @@ const SolutionItemAccordionStyle0 = solutionItemAccordionCss;
 const SolutionItemAccordion = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        //--------------------------------------------------------------------------
+        //
+        //  Properties (protected)
+        //
+        //--------------------------------------------------------------------------
+        /**
+         * string[]: The order we should sort templates based on
+         */
+        this._sortOrder = [
+            "Hub Site Application",
+            "Hub Page",
+            "Web Experience",
+            "Instant App",
+            "Web Mapping Application",
+            "Dashboard",
+            "StoryMap",
+            "Form",
+            "QuickCapture Project",
+            "Workflow",
+            "Big Data Analytic (hosted)",
+            "Real Time Analytic (hosted)",
+            "Feed (hosted)",
+            "Tool",
+            "Notebook",
+            "Data Pipeline",
+            "Project Package",
+            "Desktop Application Template",
+            "TypeNotFound",
+            "Web Map",
+            "Web Scene",
+            "Feature Layer (hosted, view)",
+            "Feature Layer (hosted)",
+            "Table (hosted, view)",
+            "Table (hosted)",
+            "Tile Layer",
+            "CSV",
+            "Microsoft Excel",
+            "Microsoft Word",
+            "Report Template",
+            "Rule Package",
+            "Group"
+        ];
+        /**
+         * string[]: Array of template types.
+         * This array is used during render to ensure only one Accordion item is added for each type.
+         */
+        this._types = [];
         this.locale = undefined;
         this.templateInfos = [];
         this._sortedTemplateInfos = [];
         this._translations = undefined;
     }
-    get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string[]: The order we should sort templates based on
-     */
-    _sortOrder = [
-        "Hub Site Application",
-        "Hub Page",
-        "Web Experience",
-        "Instant App",
-        "Web Mapping Application",
-        "Dashboard",
-        "StoryMap",
-        "Form",
-        "QuickCapture Project",
-        "Workflow",
-        "Big Data Analytic (hosted)",
-        "Real Time Analytic (hosted)",
-        "Feed (hosted)",
-        "Tool",
-        "Notebook",
-        "Data Pipeline",
-        "Project Package",
-        "Desktop Application Template",
-        "TypeNotFound",
-        "Web Map",
-        "Web Scene",
-        "Feature Layer (hosted, view)",
-        "Feature Layer (hosted)",
-        "Table (hosted, view)",
-        "Table (hosted)",
-        "Tile Layer",
-        "CSV",
-        "Microsoft Excel",
-        "Microsoft Word",
-        "Report Template",
-        "Rule Package",
-        "Group"
-    ];
-    /**
-     * string[]: Array of template types.
-     * This array is used during render to ensure only one Accordion item is added for each type.
-     */
-    _types = [];
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -109,7 +108,8 @@ const SolutionItemAccordion = class {
      * StencilJS: Called before each render
      */
     async componentWillRender() {
-        if (this._sortedTemplateInfos.length === 0 && this.templateInfos?.length > 0) {
+        var _a;
+        if (this._sortedTemplateInfos.length === 0 && ((_a = this.templateInfos) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             this._sortedTemplateInfos = this._sortTemplates();
         }
     }
@@ -275,6 +275,7 @@ const SolutionItemAccordion = class {
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "templateInfos": ["templateInfosWatchHandler"]

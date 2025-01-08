@@ -22,9 +22,10 @@
 import { languageMap } from "./languageUtil";
 import { getAssetPath } from "@stencil/core";
 export function getComponentClosestLanguage(element) {
-    const closestElement = (element.closest("[lang]")) ?? element.shadowRoot?.ownerDocument?.documentElement;
+    var _a, _b, _c;
+    const closestElement = (_a = (element.closest("[lang]"))) !== null && _a !== void 0 ? _a : (_c = (_b = element.shadowRoot) === null || _b === void 0 ? void 0 : _b.ownerDocument) === null || _c === void 0 ? void 0 : _c.documentElement;
     // language set by the calling application or browser. defaults to english.
-    const lang = (closestElement?.lang || navigator?.language || "en").toLowerCase();
+    const lang = ((closestElement === null || closestElement === void 0 ? void 0 : closestElement.lang) || (navigator === null || navigator === void 0 ? void 0 : navigator.language) || "en").toLowerCase();
     if (languageMap.has(lang)) {
         return languageMap.get(lang);
     }

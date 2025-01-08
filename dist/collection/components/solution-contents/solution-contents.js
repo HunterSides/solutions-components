@@ -24,12 +24,6 @@ export class SolutionContents {
         this.selectedItemId = undefined;
         this.templateHierarchy = [];
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
     valueWatchHandler(v, oldV) {
         if (v && v !== oldV && Array.isArray(v) && v.length > 0) {
             this._treeItemSelected(v[0].id);
@@ -60,26 +54,6 @@ export class SolutionContents {
     }
     //--------------------------------------------------------------------------
     //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Event Listeners
-    //
-    //--------------------------------------------------------------------------
-    /*@Listen("solutionLoaded", { target: "window" })
-    _solutionLoaded(): void {
-      this._treeItemSelected(this.templateHierarchy[0].solutionItem);
-    }*/
-    //--------------------------------------------------------------------------
-    //
-    //  Events
-    //
-    //--------------------------------------------------------------------------
-    solutionItemSelected;
-    //--------------------------------------------------------------------------
-    //
     //  Public Methods (async)
     //
     //--------------------------------------------------------------------------
@@ -97,9 +71,10 @@ export class SolutionContents {
      * @param evt MouseEvent or undefined
      */
     _treeItemSelected(itemId, evt = undefined) {
-        const treeItem = evt?.target?.closest("calcite-tree-item");
+        var _a;
+        const treeItem = (_a = evt === null || evt === void 0 ? void 0 : evt.target) === null || _a === void 0 ? void 0 : _a.closest("calcite-tree-item");
         if (treeItem) {
-            treeItem.expanded = !treeItem?.expanded;
+            treeItem.expanded = !(treeItem === null || treeItem === void 0 ? void 0 : treeItem.expanded);
         }
         this.selectedItemId = itemId;
         this.solutionItemSelected.emit(itemId);

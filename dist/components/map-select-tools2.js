@@ -22,6 +22,22 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
         super();
         this.__registerHost();
         this.selectionSetChange = createEvent(this, "selectionSetChange", 7);
+        /**
+         * number[]: the oids of the selected features
+         */
+        this._selectedIds = [];
+        /**
+         * string: A label to help uniquely identify the selection set
+         */
+        this._selectionLabel = "";
+        /**
+         * esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
+         */
+        this._graphics = [];
+        /**
+         * {<layer id>: Graphic[]}: Collection of graphics returned from queries to the layer
+         */
+        this._featuresCollection = {};
         this.bufferColor = [227, 139, 79, 0.8];
         this.bufferOutlineColor = [255, 255, 255];
         this.customLabelEnabled = undefined;
@@ -53,111 +69,6 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
         this._selectionLoading = false;
         this._translations = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/request: https://developers.arcgis.com/javascript/latest/api-reference/esri-request.html
-     */
-    _esriRequest;
-    /**
-     * esri/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    FeatureLayer;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    Graphic;
-    /**
-     * esri/layers/GraphicsLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html
-     */
-    GraphicsLayer;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     */
-    Search;
-    /**
-     * esri/geometry/geometryEngine: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-geometryEngine.html
-     */
-    _geometryEngine;
-    /**
-     * esri/geometry: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry.html
-     */
-    _bufferGeometry;
-    /**
-     * esri/layers/GraphicsLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html
-     */
-    _bufferGraphicsLayer;
-    /**
-     * HTMLBufferToolsElement: The container div for the buffer tools
-     */
-    _bufferTools;
-    /**
-     * number: The current buffer distance
-     */
-    _distance;
-    /**
-     * HTMLMapDrawToolsElement: The container div for the sketch widget
-     */
-    _drawTools;
-    /**
-     * CustomEvent: Used to prevent default behavior of layer selection change
-     */
-    _labelName;
-    /**
-     * esri/views/layers/FeatureLayerView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-FeatureLayerView.html
-     */
-    _selectLayers;
-    /**
-     * HTMLElement: The container div for the search widget
-     */
-    _searchElement;
-    /**
-     * An array of objects representing the results of search
-     */
-    _searchResult;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     */
-    _searchWidget;
-    /**
-     * number[]: the oids of the selected features
-     */
-    _selectedIds = [];
-    /**
-     * string: A label to help uniquely identify the selection set
-     */
-    _selectionLabel = "";
-    /**
-     * number[]: When empty or undefined the geometries will be used for selection
-     *          When it has values they will be used directly when no buffer is provided
-     *          see https://github.com/Esri/solutions-components/issues/148
-     */
-    _skipGeomOIDs;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     * Added to support https://github.com/Esri/solutions-components/issues/208
-     */
-    _sketchGraphic;
-    /**
-     * esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    _graphics = [];
-    /**
-     * string: The current buffer unit
-     */
-    _unit;
-    /**
-     * EWorkflowType: The current workflow type "SEARCH" | "SELECT" | "SKETCH"
-     */
-    _workflowType;
-    /**
-     * {<layer id>: Graphic[]}: Collection of graphics returned from queries to the layer
-     */
-    _featuresCollection = {};
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -222,6 +133,7 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @returns Promise with the new selection set
      */
     async getSelection() {
+        var _a, _b;
         // Allow any non whitespace
         if (!/\S+/gm.test(this._selectionLabel)) {
             await this._updateLabel();
@@ -230,9 +142,9 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
             id: this.isUpdate ? this.selectionSet.id : Date.now(),
             searchResult: this._searchResult,
             buffer: this._bufferGeometry,
-            distance: this._bufferTools?.distance,
+            distance: (_a = this._bufferTools) === null || _a === void 0 ? void 0 : _a.distance,
             download: true,
-            unit: this._bufferTools?.unit,
+            unit: (_b = this._bufferTools) === null || _b === void 0 ? void 0 : _b.unit,
             label: this._selectionLabel,
             selectedIds: this._selectedIds,
             layerView: this.selectLayerView,
@@ -246,15 +158,6 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
             sketchGraphic: this._sketchGraphic
         };
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the selection set changes.
-     */
-    selectionSetChange;
     /**
      * Handle changes to the search configuration
      */
@@ -306,24 +209,26 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * Renders the buffer tools component.
      */
     _getBufferOptions() {
+        var _a, _b, _c;
         if (this.enableSearchDistanceOnLoad) {
             this.searchDistanceEnabled = true;
             this.enableSearchDistanceOnLoad = false;
         }
         const showBufferToolsClass = this.searchDistanceEnabled ? "search-distance" : "div-not-visible";
-        const bufferDistance = typeof this.selectionSet?.distance === "number" ? this.selectionSet.distance : this.defaultBufferDistance;
-        return (h("div", null, h("div", { class: "padding-top-1 display-flex" }, h("calcite-label", { class: "label-margin-0 w-100", layout: "inline-space-between" }, h("div", { class: "tooltip-container" }, this._translations.searchDistance, h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(this.locale?.toLowerCase() === "he"), icon: "question", id: "search-distance-icon", scale: "s" }))), h("calcite-popover", { closable: true, label: "", referenceElement: "search-distance-icon" }, h("span", { class: "tooltip-message" }, this._translations.useSearchDistanceTootip)), h("calcite-switch", { checked: this.searchDistanceEnabled, onCalciteSwitchChange: () => this.searchDistanceEnabled = !this.searchDistanceEnabled })), h("div", { class: showBufferToolsClass }, h("buffer-tools", { disabled: !this.searchDistanceEnabled, distance: bufferDistance, geometries: this.geometries, locale: this.locale, onBufferComplete: (evt) => void this._bufferComplete(evt), ref: (el) => this._bufferTools = el, unit: this.selectionSet?.unit || this.defaultBufferUnit }))));
+        const bufferDistance = typeof ((_a = this.selectionSet) === null || _a === void 0 ? void 0 : _a.distance) === "number" ? this.selectionSet.distance : this.defaultBufferDistance;
+        return (h("div", null, h("div", { class: "padding-top-1 display-flex" }, h("calcite-label", { class: "label-margin-0 w-100", layout: "inline-space-between" }, h("div", { class: "tooltip-container" }, this._translations.searchDistance, h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(((_b = this.locale) === null || _b === void 0 ? void 0 : _b.toLowerCase()) === "he"), icon: "question", id: "search-distance-icon", scale: "s" }))), h("calcite-popover", { closable: true, label: "", referenceElement: "search-distance-icon" }, h("span", { class: "tooltip-message" }, this._translations.useSearchDistanceTootip)), h("calcite-switch", { checked: this.searchDistanceEnabled, onCalciteSwitchChange: () => this.searchDistanceEnabled = !this.searchDistanceEnabled })), h("div", { class: showBufferToolsClass }, h("buffer-tools", { disabled: !this.searchDistanceEnabled, distance: bufferDistance, geometries: this.geometries, locale: this.locale, onBufferComplete: (evt) => void this._bufferComplete(evt), ref: (el) => this._bufferTools = el, unit: ((_c = this.selectionSet) === null || _c === void 0 ? void 0 : _c.unit) || this.defaultBufferUnit }))));
     }
     /**
      * Renders the map layer picker component.
      */
     _getUseLayerFeaturesOptions() {
+        var _a;
         if (this.enableLayerFeaturesOnLoad) {
             this.useLayerFeaturesEnabled = true;
             this.enableLayerFeaturesOnLoad = false;
         }
         const useLayerFeaturesClass = this.useLayerFeaturesEnabled ? "div-visible" : "div-not-visible";
-        return (h("div", null, h("div", { class: "padding-top-1 display-flex" }, h("calcite-label", { class: "label-margin-0 w-100", layout: "inline-space-between" }, h("div", { class: "tooltip-container" }, this._translations.useLayerFeatures, h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(this.locale?.toLowerCase() === "he"), icon: "question", id: "use-layer-features-icon", scale: "s" }))), h("calcite-popover", { closable: true, label: "", referenceElement: "use-layer-features-icon" }, h("span", { class: "tooltip-message" }, this._translations.useLayerFeaturesTooltip)), h("calcite-switch", { checked: this.useLayerFeaturesEnabled, onCalciteSwitchChange: () => { this._useLayerFeaturesEnabledChanged(); } })), h("div", { class: useLayerFeaturesClass + " padding-top-1" }, h("map-layer-picker", { enabledLayerIds: this.selectionLayerIds, locale: this.locale, mapView: this.mapView, onLayerSelectionChange: (evt) => { void this._layerSelectionChange(evt); }, selectedIds: this.layerViews.map(l => l.layer.id), showTables: false }))));
+        return (h("div", null, h("div", { class: "padding-top-1 display-flex" }, h("calcite-label", { class: "label-margin-0 w-100", layout: "inline-space-between" }, h("div", { class: "tooltip-container" }, this._translations.useLayerFeatures, h("calcite-icon", { class: "padding-start-1-2 icon", flipRtl: !(((_a = this.locale) === null || _a === void 0 ? void 0 : _a.toLowerCase()) === "he"), icon: "question", id: "use-layer-features-icon", scale: "s" }))), h("calcite-popover", { closable: true, label: "", referenceElement: "use-layer-features-icon" }, h("span", { class: "tooltip-message" }, this._translations.useLayerFeaturesTooltip)), h("calcite-switch", { checked: this.useLayerFeaturesEnabled, onCalciteSwitchChange: () => { this._useLayerFeaturesEnabledChanged(); } })), h("div", { class: useLayerFeaturesClass + " padding-top-1" }, h("map-layer-picker", { enabledLayerIds: this.selectionLayerIds, locale: this.locale, mapView: this.mapView, onLayerSelectionChange: (evt) => { void this._layerSelectionChange(evt); }, selectedIds: this.layerViews.map(l => l.layer.id), showTables: false }))));
     }
     /**
      * Renders the number of selected features
@@ -398,8 +303,9 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @protected
      */
     async _initSelectionSet() {
+        var _a, _b, _c, _d;
         if (this.selectionSet) {
-            this._searchTerm = this.selectionSet.searchResult?.name;
+            this._searchTerm = (_a = this.selectionSet.searchResult) === null || _a === void 0 ? void 0 : _a.name;
             this._searchResult = this.selectionSet.searchResult;
             this._selectLayers = this.selectionSet.selectLayers;
             this._selectedIds = this.selectionSet.selectedIds;
@@ -412,7 +318,7 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
             this.selectLayerView = this.selectionSet.layerView;
             this._sketchGraphic = this.selectionSet.sketchGraphic;
             this.geometries = [
-                ...this.selectionSet?.geometries || []
+                ...((_b = this.selectionSet) === null || _b === void 0 ? void 0 : _b.geometries) || []
             ];
             // restore graphics from geometries to avoid issues with temp modifications to graphics that were aborted
             this._graphics = this.geometries.map(geometry => {
@@ -423,9 +329,9 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
                     symbol
                 });
             });
-            this._selectionLabel = this.selectionSet?.label;
+            this._selectionLabel = (_c = this.selectionSet) === null || _c === void 0 ? void 0 : _c.label;
             if (!this.useLayerFeaturesEnabled) {
-                await this._drawTools?.updateGraphics();
+                await ((_d = this._drawTools) === null || _d === void 0 ? void 0 : _d.updateGraphics());
             }
             await goToSelection(this.selectionSet.selectedIds, this.selectionSet.layerView, this.mapView, false);
         }
@@ -438,12 +344,7 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
     async _initSearchWidget() {
         if (this.mapView && this._searchElement) {
             const searchConfiguration = this._getSearchConfig(this.searchConfiguration, this.mapView);
-            const searchOptions = {
-                view: this.mapView,
-                container: this._searchElement,
-                searchTerm: this._searchTerm,
-                ...searchConfiguration
-            };
+            const searchOptions = Object.assign({ view: this.mapView, container: this._searchElement, searchTerm: this._searchTerm }, searchConfiguration);
             this._searchWidget = new this.Search(searchOptions);
             this._searchWidget.popupEnabled = false;
             this._searchWidget.resultGraphicEnabled = false;
@@ -455,7 +356,8 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
                 void this._selectResult(searchResults.result);
             });
             await this._searchWidget.when(() => {
-                this._searchWidget.allPlaceholder = this.searchConfiguration?.allPlaceholder &&
+                var _a;
+                this._searchWidget.allPlaceholder = ((_a = this.searchConfiguration) === null || _a === void 0 ? void 0 : _a.allPlaceholder) &&
                     this.searchConfiguration.allPlaceholder.toLowerCase() !== "find address or place" ?
                     this.searchConfiguration.allPlaceholder : this._translations.placeholder;
             });
@@ -470,24 +372,25 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @protected
      */
     async _selectResult(result) {
+        var _a, _b, _c, _d;
         if (result) {
             this._searchResult = result;
             const resultFeature = result.feature;
-            const resultLayer = resultFeature?.layer;
+            const resultLayer = resultFeature === null || resultFeature === void 0 ? void 0 : resultFeature.layer;
             const selectLayer = this.selectLayerView.layer;
-            const oid = resultFeature?.getObjectId();
+            const oid = resultFeature === null || resultFeature === void 0 ? void 0 : resultFeature.getObjectId();
             let resultLayerSourceUrl;
-            if (resultLayer?.sourceJSON?.isView) {
+            if ((_a = resultLayer === null || resultLayer === void 0 ? void 0 : resultLayer.sourceJSON) === null || _a === void 0 ? void 0 : _a.isView) {
                 resultLayerSourceUrl = await this._getViewSourceUrl(resultLayer.url);
             }
             let selectLayerSourceUrl;
-            if (selectLayer?.sourceJSON?.isView) {
+            if ((_b = selectLayer === null || selectLayer === void 0 ? void 0 : selectLayer.sourceJSON) === null || _b === void 0 ? void 0 : _b.isView) {
                 selectLayerSourceUrl = await this._getViewSourceUrl(selectLayer.url);
             }
-            const rUrl = resultLayer?.url?.toLowerCase();
-            const rSourceUrl = resultLayerSourceUrl?.toLowerCase();
-            const sUrl = selectLayer?.url?.toLowerCase();
-            const sSourceUrl = selectLayerSourceUrl?.toLowerCase();
+            const rUrl = (_c = resultLayer === null || resultLayer === void 0 ? void 0 : resultLayer.url) === null || _c === void 0 ? void 0 : _c.toLowerCase();
+            const rSourceUrl = resultLayerSourceUrl === null || resultLayerSourceUrl === void 0 ? void 0 : resultLayerSourceUrl.toLowerCase();
+            const sUrl = (_d = selectLayer === null || selectLayer === void 0 ? void 0 : selectLayer.url) === null || _d === void 0 ? void 0 : _d.toLowerCase();
+            const sSourceUrl = selectLayerSourceUrl === null || selectLayerSourceUrl === void 0 ? void 0 : selectLayerSourceUrl.toLowerCase();
             const useOIDs = rUrl && sUrl &&
                 (rUrl === sUrl || rUrl === sSourceUrl || rSourceUrl === sUrl || rSourceUrl === sSourceUrl) &&
                 !isNaN(oid);
@@ -513,6 +416,7 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @protected
      */
     async _getViewSourceUrl(url) {
+        var _a, _b;
         let sourceUrl = "";
         const resultLayerSourcesUrl = `${url}/sources?f=json`;
         try {
@@ -521,7 +425,7 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
                     f: "json"
                 }
             });
-            if (request?.data?.services?.length === 1) {
+            if (((_b = (_a = request === null || request === void 0 ? void 0 : request.data) === null || _a === void 0 ? void 0 : _a.services) === null || _b === void 0 ? void 0 : _b.length) === 1) {
                 sourceUrl = request.data.services[0].url;
             }
         }
@@ -537,7 +441,8 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @protected
      */
     _searchClearLabel() {
-        return this._searchResult?.name && this._labelName.value.indexOf(this._searchResult.name) > -1;
+        var _a;
+        return ((_a = this._searchResult) === null || _a === void 0 ? void 0 : _a.name) && this._labelName.value.indexOf(this._searchResult.name) > -1;
     }
     /**
      * Initialize the search widget based on user defined configuration
@@ -548,19 +453,17 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @protected
      */
     _getSearchConfig(searchConfiguration, view) {
-        const sources = searchConfiguration?.sources;
-        if (sources?.length > 0) {
-            searchConfiguration = {
-                ...searchConfiguration,
-                includeDefaultSources: false
-            };
+        const sources = searchConfiguration === null || searchConfiguration === void 0 ? void 0 : searchConfiguration.sources;
+        if ((sources === null || sources === void 0 ? void 0 : sources.length) > 0) {
+            searchConfiguration = Object.assign(Object.assign({}, searchConfiguration), { includeDefaultSources: false });
             sources.forEach((source) => {
+                var _a, _b;
                 const isLayerSource = source.hasOwnProperty("layer");
                 if (isLayerSource) {
                     const layerSource = source;
-                    const layerId = layerSource.layer?.id;
+                    const layerId = (_a = layerSource.layer) === null || _a === void 0 ? void 0 : _a.id;
                     const layerFromMap = layerId ? view.map.findLayerById(layerId) : null;
-                    const layerUrl = layerSource?.layer?.url;
+                    const layerUrl = (_b = layerSource === null || layerSource === void 0 ? void 0 : layerSource.layer) === null || _b === void 0 ? void 0 : _b.url;
                     if (layerFromMap) {
                         layerSource.layer = layerFromMap;
                     }
@@ -569,11 +472,11 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
                     }
                 }
             });
-            sources?.forEach((source) => {
+            sources === null || sources === void 0 ? void 0 : sources.forEach((source) => {
                 const isLocatorSource = source.hasOwnProperty("locator");
                 if (isLocatorSource) {
                     const locatorSource = source;
-                    if (locatorSource?.name === "ArcGIS World Geocoding Service") {
+                    if ((locatorSource === null || locatorSource === void 0 ? void 0 : locatorSource.name) === "ArcGIS World Geocoding Service") {
                         const outFields = locatorSource.outFields || ["Addr_type", "Match_addr", "StAddr", "City"];
                         locatorSource.outFields = outFields;
                         locatorSource.singleLineFieldName = "SingleLine";
@@ -584,10 +487,7 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
             });
         }
         else {
-            searchConfiguration = {
-                ...searchConfiguration,
-                includeDefaultSources: true
-            };
+            searchConfiguration = Object.assign(Object.assign({}, searchConfiguration), { includeDefaultSources: true });
         }
         return searchConfiguration;
     }
@@ -643,7 +543,8 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
             }
             else {
                 const oids = graphics.reduce((prev, cur) => {
-                    if (cur?.layer?.objectIdField) {
+                    var _a;
+                    if ((_a = cur === null || cur === void 0 ? void 0 : cur.layer) === null || _a === void 0 ? void 0 : _a.objectIdField) {
                         prev.push(cur.attributes[cur.layer.objectIdField]);
                     }
                     else if (cur.getObjectId) {
@@ -668,7 +569,8 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @protected
      */
     async _highlightWithOIDsOrGeoms() {
-        if (this._skipGeomOIDs?.length > 0) {
+        var _a;
+        if (((_a = this._skipGeomOIDs) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             this._selectedIds = this._skipGeomOIDs;
             return this._highlightFeatures(this._selectedIds);
         }
@@ -775,6 +677,7 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @protected
      */
     async _clearResults(clearSearchWidget = true, clearLabel = false) {
+        var _a;
         this._selectedIds = [];
         this._distance = undefined;
         this._unit = undefined;
@@ -792,7 +695,7 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
         }
         state.removeHandles();
         // checking for clear as it would throw off tests
-        if (this._drawTools?.clear) {
+        if ((_a = this._drawTools) === null || _a === void 0 ? void 0 : _a.clear) {
             this._graphics = [];
             await this._drawTools.clear();
         }
@@ -832,11 +735,12 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @protected
      */
     async _updateLabel() {
+        var _a, _b;
         if (this.enableSearchDistance) {
             const hasSketch = this._selectionLabel.indexOf(this._translations.sketch) > -1;
             const hasSelect = this._selectionLabel.indexOf(this._translations.select) > -1;
-            const hasSearch = this._selectionLabel.indexOf(this._searchResult?.name) > -1;
-            const label = this._workflowType === EWorkflowType.SEARCH ? this._searchResult?.name :
+            const hasSearch = this._selectionLabel.indexOf((_a = this._searchResult) === null || _a === void 0 ? void 0 : _a.name) > -1;
+            const label = this._workflowType === EWorkflowType.SEARCH ? (_b = this._searchResult) === null || _b === void 0 ? void 0 : _b.name :
                 this._workflowType === EWorkflowType.SELECT ?
                     this._translations.select : this._translations.sketch;
             const _unit = !this._unit ? this._bufferTools.unit : this._unit;
@@ -882,7 +786,8 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
      * @protected
      */
     async _inputLayerSelectionChange(evt) {
-        const id = evt?.detail?.length > 0 ? evt.detail[0] : "";
+        var _a;
+        const id = ((_a = evt === null || evt === void 0 ? void 0 : evt.detail) === null || _a === void 0 ? void 0 : _a.length) > 0 ? evt.detail[0] : "";
         if (!this.selectLayerView || id !== this.selectLayerView.layer.id) {
             this.selectLayerView = await getFeatureLayerView(this.mapView, id);
             await this._updateLabel();
@@ -924,12 +829,13 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
             });
             let hasOID = false;
             graphics.forEach((g) => {
+                var _a;
                 const geom = g.geometry;
                 g.symbol = geom.type === "point" ?
                     this.sketchPointSymbol : geom.type === "polyline" ?
                     this.sketchLineSymbol : geom.type === "polygon" ?
                     this.sketchPolygonSymbol : undefined;
-                hasOID = g?.layer?.hasOwnProperty("objectIdField") || g.hasOwnProperty("getObjectId");
+                hasOID = ((_a = g === null || g === void 0 ? void 0 : g.layer) === null || _a === void 0 ? void 0 : _a.hasOwnProperty("objectIdField")) || g.hasOwnProperty("getObjectId");
             });
             // OIDs are used when the addressee layer and the current "use layer features" layer are the same
             const layerViewLayer = this.layerViews[0].layer;
@@ -969,6 +875,7 @@ const MapSelectTools = /*@__PURE__*/ proxyCustomElement(class MapSelectTools ext
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "geometries": ["watchGeometriesHandler"],
         "locale": ["localeWatchHandler"],

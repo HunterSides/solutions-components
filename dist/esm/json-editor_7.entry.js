@@ -3,9 +3,9 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, g as getElement, h, H as Host, c as createEvent } from './index-df5db8e9.js';
-import { g as getLocaleComponentStrings } from './locale-7874c756.js';
-import { s as state } from './solution-store-4c39c654.js';
+import { r as registerInstance, h, H as Host, g as getElement, c as createEvent } from './index-df5db8e9.js';
+import { g as getLocaleComponentStrings } from './locale-a89fe208.js';
+import { s as state } from './solution-store-62eab39c.js';
 import { d as EUpdateType } from './interfaces-659e3836.js';
 import { E as EFileType } from './solution-resource-30a29505.js';
 import './esri-loader-c6842c6b.js';
@@ -20,13 +20,14 @@ const JsonEditorStyle0 = jsonEditorCss;
 const JsonEditor = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this._loaded = false;
+        this._useDiffEditor = false;
         this.hasChanges = false;
         this.hasErrors = false;
         this.instanceid = "";
         this.locale = undefined;
         this.value = "";
     }
-    get el() { return getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -67,6 +68,7 @@ const JsonEditor = class {
             const setModelMarkers = monaco.editor.setModelMarkers;
             const self = this;
             monaco.editor.setModelMarkers = function (model, owner, markers) {
+                var _a, _b;
                 // If this call was for our model, it acts like an onEditorChange event
                 // but gives us access to the error state as well
                 if (model.id === self._currentModel.id) {
@@ -74,8 +76,8 @@ const JsonEditor = class {
                     self._flagEditorHasErrors(markers.length > 0);
                     // Set the changed state & dispatch event if state has changed, but only if there are no errors
                     if (!self.hasErrors) {
-                        self._flagEditorHasChanges(self._currentModel?.canUndo());
-                        if (self._currentModel?.canUndo()) {
+                        self._flagEditorHasChanges((_a = self._currentModel) === null || _a === void 0 ? void 0 : _a.canUndo());
+                        if ((_b = self._currentModel) === null || _b === void 0 ? void 0 : _b.canUndo()) {
                             self._flagEditorContentChanged();
                         }
                     }
@@ -110,21 +112,6 @@ const JsonEditor = class {
     render() {
         return (h(Host, { key: 'e9c806dbfc886daac9be93350e461246339787dd' }, h("div", { key: '5f31103bc0392042581d1421530f2ddcdebcc507', id: `${this.instanceid}-editor-container`, class: "editor-container padding-right" }, h("div", { key: '560c74b9864cd94f4e689bf65cb8e1fac42b94af', class: "editor-controls" }, h("div", { key: '73ca9ac97f3d40fb408e98477641a9d94e1cd32e', class: "editor-buttons" }, h("calcite-icon", { key: '2d83934e4493595f66e047c608a87e316279ec1b', id: `${this.instanceid}-errorFlag`, icon: "exclamation-mark-triangle", title: this._translations.errorFlag, scale: "s", class: "edit-error-flag" }), h("calcite-button", { key: 'fe95dd90ec0db23c6d6d6766d6d405c32468cec1', id: `${this.instanceid}-undo`, color: "blue", appearance: "solid", title: this._translations.undo, onClick: () => this._undo(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: 'd802118d2ac7b8cbf2750f3af11252fd52173dd0', icon: "undo", scale: "s" })), h("calcite-button", { key: '9e9af33be6b712ff83ec70e024776c2429086761', id: `${this.instanceid}-redo`, color: "blue", appearance: "solid", title: this._translations.redo, onClick: () => this._redo(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: 'bb5bfd3a99902b03c4ffb704b8fdc963c006e664', icon: "redo", scale: "s" })), h("calcite-button", { key: 'a88fcffeb9c82394470717ebc6659b42ad9a1c20', id: `${this.instanceid}-diff`, color: "blue", appearance: "solid", title: this._translations.diff, onClick: () => this._toggleEditor(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: 'f902baf72fee24ef3b56da2c4d9337db96ab63b1', icon: "compare", scale: "s" })), h("calcite-button", { key: '841abd705338fb1e43c892c4858bff00591958c3', id: `${this.instanceid}-search`, appearance: "outline", color: "blue", title: this._translations.search, onClick: () => this._search(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: '01c24bdbf30cd22a06064bf26a47b38516508879', icon: "search", scale: "s" })), h("calcite-button", { key: '2d6b9dc60e26e347272c76ff9f8ada529975265b', id: `${this.instanceid}-reset`, color: "blue", appearance: "solid", disabled: true, title: this._translations.cancelEdits, onClick: () => this._reset(), scale: "s", class: "edit-button" }, h("calcite-icon", { key: 'a373dc694d97992dfbd60f49f38536ba34684381', icon: "reset", scale: "s" })))), h("div", { key: '6cdebae478b9d1b61e317155000bf62ad4c5b8a3', class: "edit-parent" }, h("div", { key: 'e3914618f86335e9538969b5cb7f7797212985c2', id: `${this.instanceid}-container`, class: "json-edit-container" }), h("div", { key: '4a17fd062060ddf2e5dca5c2fb6c9883ed9aadd4', id: `${this.instanceid}-diff-container`, class: "json-edit-container display-none" })))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    _cancelEditsBtnHandler;
-    _contentChanged;
-    _currentModel;
-    _diffEditor;
-    _editor;
-    _loaded = false;
-    _searchBtnHandler;
-    _translations;
-    _useDiffEditor = false;
-    _valueObserver;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners
@@ -167,11 +154,12 @@ const JsonEditor = class {
      * this cleanup call needs to be called manually.
      */
     async prepareForDeletion() {
-        this._searchBtnHandler?.removeEventListener("click", this._search);
-        this._cancelEditsBtnHandler?.removeEventListener("click", this._reset);
-        this._valueObserver?.disconnect();
-        this._contentChanged?.dispose();
-        this._editor?.dispose();
+        var _a, _b, _c, _d, _e;
+        (_a = this._searchBtnHandler) === null || _a === void 0 ? void 0 : _a.removeEventListener("click", this._search);
+        (_b = this._cancelEditsBtnHandler) === null || _b === void 0 ? void 0 : _b.removeEventListener("click", this._reset);
+        (_c = this._valueObserver) === null || _c === void 0 ? void 0 : _c.disconnect();
+        (_d = this._contentChanged) === null || _d === void 0 ? void 0 : _d.dispose();
+        (_e = this._editor) === null || _e === void 0 ? void 0 : _e.dispose();
     }
     /**
      * Replaces the current selection with the supplied text, inserting if nothing is selected.
@@ -214,7 +202,8 @@ const JsonEditor = class {
       * @protected
      */
     _disableButton(buttonId) {
-        document.getElementById(buttonId)?.setAttribute("disabled", "");
+        var _a;
+        (_a = document.getElementById(buttonId)) === null || _a === void 0 ? void 0 : _a.setAttribute("disabled", "");
     }
     /**
      * Enables a button.
@@ -224,7 +213,8 @@ const JsonEditor = class {
      * @protected
      */
     _enableButton(buttonId) {
-        document.getElementById(buttonId)?.removeAttribute("disabled");
+        var _a;
+        (_a = document.getElementById(buttonId)) === null || _a === void 0 ? void 0 : _a.removeAttribute("disabled");
     }
     /**
      * Dispatches an event that the editor's content has changed.
@@ -329,7 +319,8 @@ const JsonEditor = class {
      * @protected
      */
     _redo() {
-        if (this._currentModel?.canRedo()) {
+        var _a;
+        if ((_a = this._currentModel) === null || _a === void 0 ? void 0 : _a.canRedo()) {
             this._currentModel.redo();
             this._toggleUndoRedo();
         }
@@ -391,19 +382,20 @@ const JsonEditor = class {
      * @protected
      */
     _toggleUndoRedo() {
-        if (this._currentModel?.canUndo()) {
+        var _a, _b, _c, _d;
+        if ((_a = this._currentModel) === null || _a === void 0 ? void 0 : _a.canUndo()) {
             this._enableButton(`${this.instanceid}-undo`);
         }
         else {
             this._disableButton(`${this.instanceid}-undo`);
         }
-        if (this._currentModel?.canRedo()) {
+        if ((_b = this._currentModel) === null || _b === void 0 ? void 0 : _b.canRedo()) {
             this._enableButton(`${this.instanceid}-redo`);
         }
         else {
             this._disableButton(`${this.instanceid}-redo`);
         }
-        if (this._currentModel?.canUndo() || this._currentModel?.canRedo()) {
+        if (((_c = this._currentModel) === null || _c === void 0 ? void 0 : _c.canUndo()) || ((_d = this._currentModel) === null || _d === void 0 ? void 0 : _d.canRedo())) {
             this._enableButton(`${this.instanceid}-reset`);
         }
         else {
@@ -416,12 +408,14 @@ const JsonEditor = class {
      * @protected
      */
     _undo() {
-        if (this._currentModel?.canUndo()) {
+        var _a;
+        if ((_a = this._currentModel) === null || _a === void 0 ? void 0 : _a.canUndo()) {
             this._currentModel.undo();
             this._toggleUndoRedo();
         }
     }
     static get assetsDirs() { return ["assets"]; }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }
@@ -449,7 +443,6 @@ const SolutionItemDetails = class {
         this.thumbnail = undefined;
         this.thumbnailContainer = undefined;
     }
-    get el() { return getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -491,20 +484,6 @@ const SolutionItemDetails = class {
     componentDidRender() {
         this._loadThumb();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Handle to the element for browsing for a file.
-     */
-    browseForThumbnail;
-    itemType;
-    /**
-     * Handle to the snippet character-count feedback.
-     */
-    itemSnippetCount;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners
@@ -572,7 +551,8 @@ const SolutionItemDetails = class {
      *
      */
     _loadThumb() {
-        if (this.thumbnail && this.itemEdit?.thumbnail) {
+        var _a;
+        if (this.thumbnail && ((_a = this.itemEdit) === null || _a === void 0 ? void 0 : _a.thumbnail)) {
             // Show the thumbnail
             this.thumbnail.src = URL.createObjectURL(this.itemEdit.thumbnail);
             this.thumbnailContainer.classList.remove("empty-box");
@@ -631,6 +611,7 @@ const SolutionItemDetails = class {
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }
@@ -648,7 +629,6 @@ const SolutionItemSharing = class {
         this._translations = undefined;
         this.sharing = [];
     }
-    get el() { return getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -764,6 +744,7 @@ const SolutionItemSharing = class {
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "groupId": ["itemIdWatchHandler"],
         "locale": ["localeWatchHandler"]
@@ -783,7 +764,6 @@ const SolutionOrganizationVariables = class {
         this._organizationVariables = [];
         this._translations = undefined;
     }
-    get el() { return getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -817,17 +797,6 @@ const SolutionOrganizationVariables = class {
     render() {
         return (h(Host, { key: '3f72a5c1b8fb6bcdab858ee061eadb38cb9965d9' }, h("div", { key: '118c7cafc8330c44e72a59a76fd81ca0f39696e1' }, h("h4", { key: '86934bdf3cbf162a732a53579e324c5fff8beead', class: "org-var-header" }, this._translations.orgVariables)), h("div", { key: 'ed5c1df397286a7d1c8e61b5ce04623fa13d74cc', class: "container-border" }, h("calcite-tree", { key: '47f4f9bf5a81ded9a37a33a94fac6a230263e917', id: "variable-label" }, this._renderHierarchy(this._organizationVariables)))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Event Listeners
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events
-    //
-    //--------------------------------------------------------------------------
-    organizationVariableSelected;
     //--------------------------------------------------------------------------
     //
     //  Public Methods (async)
@@ -870,6 +839,7 @@ const SolutionOrganizationVariables = class {
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "value": ["valueWatchHandler"]
@@ -883,6 +853,7 @@ const SolutionResourceItemStyle0 = solutionResourceItemCss;
 const SolutionResourceItem = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this._removedResources = {};
         this.authentication = undefined;
         this.itemId = "";
         this.locale = undefined;
@@ -890,7 +861,6 @@ const SolutionResourceItem = class {
         this.resources = [];
         this._translations = undefined;
     }
-    get el() { return getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -930,7 +900,6 @@ const SolutionResourceItem = class {
         const hasValidResources = this._hasValidResources();
         return (h(Host, { key: '13f2759a882d2eca48bf9dda58e74caade76142b' }, h("div", { key: '498ced2e29b8af9138a8aa9d77ec78e07e3c64de', class: "resource-item" }, h("div", { key: 'd76a967373a990906a67d88ea6466030c41401ff', class: "margin-bottom-1" }, h("calcite-button", { key: '96cd2ee08adadef9e1b29db12c38d4748b0689c0', appearance: "solid", class: "resource-button", color: "blue", onClick: () => this._addNewResource() }, this._translations.addResource), h("calcite-button", { key: '49326139cad065995512d3e3568c7d8e7f5cef4f', appearance: "solid", color: "blue", disabled: !hasValidResources, onClick: () => this._downloadAll() }, this._translations.downloadAll)), h("div", { key: '9c056d9ab7242ea10cbcf57eaabce4bd9777541e', class: "resources-container", style: { display: hasValidResources ? "inherit" : "none" } }, this._renderResourceList()))));
     }
-    _removedResources = {};
     //--------------------------------------------------------------------------
     //
     //  Event Listeners
@@ -1149,6 +1118,7 @@ const SolutionResourceItem = class {
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "itemId": ["itemIdWatchHandler"],
         "locale": ["localeWatchHandler"]
@@ -1160,7 +1130,6 @@ const solutionTemplateDataCss = ":host{display:flexbox}.solution-data-container{
 const SolutionTemplateDataStyle0 = solutionTemplateDataCss;
 
 const SolutionTemplateData = class {
-    get el() { return getElement(this); }
     itemIdWatchHandler() {
         this._initializing = true;
         this.value = JSON.stringify(this.instanceid === "data"
@@ -1187,6 +1156,7 @@ const SolutionTemplateData = class {
     //--------------------------------------------------------------------------
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this._initializing = false;
         this.instanceid = "";
         this.itemId = "";
         this.locale = undefined;
@@ -1227,7 +1197,6 @@ const SolutionTemplateData = class {
     render() {
         return (h(Host, { key: '3f853006c19509c8cf484d4420b3f687aaad5161' }, h("div", { key: 'f524e1ee3c8dc972779be0909372c11c26092dd0', class: "solution-data-container" }, h("calcite-shell", { key: '56797702bc53b08051360975dc529c884eb7d294', class: "light var-container", dir: "ltr" }, h("calcite-panel", { key: '6208ac7b63ab8b69bc29ad88abdb9bcdeaaa707a', class: "json-editor" }, h("div", { key: '66e99550359b5665b4dd04f794d8108e4ee34284', class: "solution-data-child-container calcite-match-height" }, h("json-editor", { key: '7a7f5afa5d424fb6099b7167f274ce211e791a56', class: "solution-data-editor-container", instanceid: this.itemId + "|" + this.instanceid, locale: this.locale, value: this.value }))), h("calcite-shell-panel", { key: '7cc8bac91bfc5be96018d005cc87be457278ed6d', "height-scale": "l", position: "end", slot: "contextual-panel", "width-scale": "xs" }, h("div", { key: '4ce0c251d30d5735781394f5c213523867205886', class: this.varsOpen ? "solution-data-child-container" : "solution-data-child-container-collapsed" }, h("calcite-button", { key: '814c8996b854102b022f7ac482498dd6aac36ec8', appearance: "transparent", class: "collapse-btn", "icon-start": this.varsOpen ? "chevrons-right" : "chevrons-left", id: "collapse-vars", onClick: () => this._toggleVars(), scale: "s", title: this.varsOpen ? this._translations.collapse : this._translations.expand }), h("div", { key: '6b872cfc1c60870fb6262808f5d9f61cc35f0f44', class: this.varsOpen ? "org-vars" : "org-vars display-none", id: "orgVars" }, h("solution-organization-variables", { key: 'e8e9ee594b6dcb5ddaabd05c322fb33d568ac7b5', locale: this.locale, value: this.organizationVariables })), h("div", { key: '109d17a77a54a13818af6aa2a9beb92526100ea7', class: this.varsOpen ? "sol-vars" : "sol-vars display-none", id: "solVars" }, h("solution-variables", { key: '46902ed69897ed01334def99817fedafbda2e8d5', locale: this.locale, value: this.solutionVariables }))))))));
     }
-    _initializing = false;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners
@@ -1263,6 +1232,7 @@ const SolutionTemplateData = class {
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "itemId": ["itemIdWatchHandler"],
         "locale": ["localeWatchHandler"]
@@ -1282,7 +1252,6 @@ const SolutionVariables = class {
         this._solutionVariables = [];
         this._translations = undefined;
     }
-    get el() { return getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -1316,17 +1285,6 @@ const SolutionVariables = class {
     render() {
         return (h(Host, { key: 'a90cdfc9a32279cb07938fc57f9dd7e38d822f6d' }, h("div", { key: '6826e3dd84034368f419ff759962a721a275dc9c' }, h("h4", { key: '5ebdf456e8c4dc006b036dc182fa75218aac0e01', class: "org-var-header" }, this._translations.solVariables)), h("div", { key: '06fc04c1e61dc1897989e3cc11df7b173f1fdb2a', class: "container-border" }, h("calcite-tree", { key: '15500194129af7440ec05dc495b060fc18f22324', id: "variable-label" }, this._renderHierarchy(this._solutionVariables)))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Event Listeners
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events
-    //
-    //--------------------------------------------------------------------------
-    solutionVariableSelected;
     //--------------------------------------------------------------------------
     //
     //  Public Methods (async)
@@ -1366,7 +1324,8 @@ const SolutionVariables = class {
      * @param evt the clicks mouse event
      */
     _toggleExpand(evt = undefined) {
-        const treeItem = evt?.target?.closest("calcite-tree-item");
+        var _a;
+        const treeItem = (_a = evt === null || evt === void 0 ? void 0 : evt.target) === null || _a === void 0 ? void 0 : _a.closest("calcite-tree-item");
         if (treeItem) {
             treeItem.expanded = !treeItem.expanded;
         }
@@ -1380,6 +1339,7 @@ const SolutionVariables = class {
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "value": ["valueWatchHandler"]

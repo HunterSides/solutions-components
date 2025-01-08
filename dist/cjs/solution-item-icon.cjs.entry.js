@@ -19,7 +19,6 @@ const SolutionItemIcon = class {
         this.type = "";
         this.typeKeywords = [];
     }
-    get el() { return index.getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Lifecycle
@@ -458,6 +457,7 @@ const SolutionItemIcon = class {
         }
     }
     static get assetsDirs() { return ["item-icons"]; }
+    get el() { return index.getElement(this); }
 };
 SolutionItemIcon.style = SolutionItemIconStyle0;
 

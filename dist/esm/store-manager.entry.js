@@ -4,7 +4,7 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 import { r as registerInstance, c as createEvent, g as getElement } from './index-df5db8e9.js';
-import { s as state } from './solution-store-4c39c654.js';
+import { s as state } from './solution-store-62eab39c.js';
 import { c as getFeatureServices, d as getSpatialReferenceInfo } from './templates-60f33938.js';
 import './index-c247b62b.js';
 import './interfaces-659e3836.js';
@@ -21,7 +21,6 @@ const StoreManager = class {
         this.templates = [];
         this.authentication = undefined;
     }
-    get el() { return getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Lifecycle
@@ -41,12 +40,6 @@ const StoreManager = class {
     }
     //--------------------------------------------------------------------------
     //
-    //  Events
-    //
-    //--------------------------------------------------------------------------
-    stateLoaded;
-    //--------------------------------------------------------------------------
-    //
     //  Public Methods (async)
     //
     //--------------------------------------------------------------------------
@@ -58,12 +51,6 @@ const StoreManager = class {
     async getStoreInfo(propName) {
         return Promise.resolve(state.getStoreInfo(propName));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Private Methods
-    //
-    //--------------------------------------------------------------------------
-    _valueObserver;
     /**
      * Loads a store when supplied with a non-empty value.
      *
@@ -96,6 +83,7 @@ const StoreManager = class {
         });
         this._valueObserver.observe(this.el, { attributes: true, attributeOldValue: true });
     }
+    get el() { return getElement(this); }
 };
 
 export { StoreManager as store_manager };

@@ -23,6 +23,55 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         this.featureSelectionChange = createEvent(this, "featureSelectionChange", 7);
         this.toggleFilter = createEvent(this, "toggleFilter", 7);
         this.showDelete = createEvent(this, "showDelete", 7);
+        /**
+         * boolean: When true the ctrl key is currently pressed
+         */
+        this._ctrlIsPressed = false;
+        /**
+         * boolean: When true the default filter provided via url param has been honored and should now be ignored
+         */
+        this._defaultFilterHonored = false;
+        /**
+         * boolean: When true the default global id provided via url param has been honored and should now be ignored
+         */
+        this._defaultGlobalIdHonored = false;
+        /**
+         * boolean: When true the default OID provided via url param has been honored and should now be ignored
+         */
+        this._defaultOidHonored = false;
+        /**
+         * boolean: When true the table has been successfully loaded
+         */
+        this._loaded = false;
+        /**
+         * boolean: When true the observer has been set and we don't need to set it again
+         */
+        this._observerSet = false;
+        /**
+         * boolean: When true the current selection was done via the map and we will ignore shift->Select
+         */
+        this._selectionFromMap = false;
+        /**
+         * boolean: When true the shift key is currently pressed
+         */
+        this._shiftIsPressed = false;
+        /**
+         * boolean: When true any onChange handeling will be skipped
+         */
+        this._skipOnChange = false;
+        /**
+         * boolean: When true we will not evaluate if the editor has any pending edits
+         */
+        this._skipEditCheck = false;
+        /**
+         * Store a reference to the table node after it's first created
+         * and initializes the FeatureTable
+         *
+         * @param node HTMLDivElement The node representing the DOM element that will contain the widget.
+         */
+        this.onTableNodeCreate = (node) => {
+            this._tableNode = node;
+        };
         this.appLayout = undefined;
         this.defaultGlobalId = undefined;
         this.defaultLayerId = undefined;
@@ -62,181 +111,6 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         this._size = 0;
         this._queryingData = false;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/FeatureTable: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html
-     */
-    FeatureTable;
-    /**
-     * esri/widgets/FeatureTable/support/TableTemplate: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-support-TableTemplate.html
-     */
-    TableTemplate;
-    /**
-     * IColumnsInfo: Key/value pair with fieldname/(visible in table)
-     */
-    _columnsInfo;
-    /**
-     * boolean: When true the ctrl key is currently pressed
-     */
-    _ctrlIsPressed = false;
-    /**
-     * number: The id of the most recently selected row from the table
-     */
-    _currentId;
-    /**
-     * boolean: When false alerts will be shown to indicate that the layer must have editing enabled for edit actions
-     */
-    _editEnabled;
-    /**
-     * boolean: When true the default filter provided via url param has been honored and should now be ignored
-     */
-    _defaultFilterHonored = false;
-    /**
-     * boolean: When true the default global id provided via url param has been honored and should now be ignored
-     */
-    _defaultGlobalIdHonored = false;
-    /**
-     * boolean: When true the default OID provided via url param has been honored and should now be ignored
-     */
-    _defaultOidHonored = false;
-    /**
-     * IToolSizeInfo[]: The default list of tool size info for tools that should display outside of the dropdown
-     */
-    _defaultVisibleToolSizeInfos;
-    /**
-     * string: The current layers definition expression
-     */
-    _definitionExpression;
-    /**
-     * boolean: When false alerts will be shown to indicate that the layer must have delete and editing enabled
-     */
-    _deleteEnabled;
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor instance
-     */
-    _editor;
-    /**
-     * HTMLInstantAppsFilterListElement: Component from Instant Apps that supports interacting with the current filter config
-     */
-    _filterList;
-    /**
-     * string: The current floor expression
-     */
-    _floorExpression;
-    /**
-     * string: The name of the floor field for the current layer
-     */
-    _floorField;
-    /**
-     * string: The name of the floor facility
-     */
-    _floorFacility;
-    /**
-     * string: The name of the floor level
-     */
-    _floorLevel;
-    /**
-     * string: The name of the floor site
-     */
-    _floorSite;
-    /**
-     * LayerExpression[]: All layer expressions from the current filter config for the currently selected layer
-     */
-    _layerExpressions;
-    /**
-     * boolean: When true the table has been successfully loaded
-     */
-    _loaded = false;
-    /**
-     * IHandle: The map click handle
-     */
-    _mapClickHandle;
-    /**
-     * boolean: When true the observer has been set and we don't need to set it again
-     */
-    _observerSet = false;
-    /**
-     * number: The id of the previous current id and is used for multi select
-     */
-    _previousCurrentId;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    /**
-     * IHandle: The layers refresh handle
-     */
-    _refreshHandle;
-    /**
-     * ResizeObserver: The observer that watches for toolbar size changes
-     */
-    _resizeObserver;
-    /**
-     * HTMLCalciteCheckboxElement: Element to force selection of all records
-     */
-    _selectAllElement;
-    /**
-     * boolean: When true the current selection was done via the map and we will ignore shift->Select
-     */
-    _selectionFromMap = false;
-    /**
-     * HTMLInstantAppsSocialShareElement: Element to support app sharing to social media
-     */
-    _shareNode;
-    /**
-     * boolean: When true the shift key is currently pressed
-     */
-    _shiftIsPressed = false;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support show/hide of table columns
-     */
-    _showHideDropdown;
-    /**
-     * boolean: When true any onChange handeling will be skipped
-     */
-    _skipOnChange = false;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support overflow tools that won't fit in the current display
-     */
-    _moreDropdown;
-    /**
-     * esri/widgets/FeatureTable: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html
-     */
-    _table;
-    /**
-     * HTMLDivElement: Element to hold the FeatureTable
-     */
-    _tableNode;
-    /**
-     * any: Timeout used to limit redundancy for toolbar resizing
-     */
-    _timeout;
-    /**
-     * HTMLDivElement: The toolbars containing node
-     */
-    _toolbar;
-    /**
-     * IToolSizeInfo[]: Id and Width for the current tools
-     */
-    _toolbarSizeInfos;
-    /**
-     * string the current search expression
-     */
-    _searchExpression;
-    /**
-     * boolean: When true we will not evaluate if the editor has any pending edits
-     */
-    _skipEditCheck = false;
-    /**
-     * number[]: selected features from table
-     */
-    _tempSelectedIds;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -264,7 +138,8 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Reset the toolInfos when export csv is enabled/disabled
      */
     enableCSVWatchHandler() {
-        if (this._toolInfos?.length > 0) {
+        var _a;
+        if (((_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             this._initToolInfos();
         }
     }
@@ -290,11 +165,12 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * watch for changes to the list of controls that will currently fit in the display
      */
     _controlsThatFitWatchHandler() {
+        var _a;
         const ids = this._controlsThatFit ? this._controlsThatFit.reduce((prev, cur) => {
             prev.push(cur.id);
             return prev;
         }, []) : [];
-        this._toolInfos = this._toolInfos?.map(ti => {
+        this._toolInfos = (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.map(ti => {
             if (ti && this._controlsThatFit) {
                 const id = this._getId(ti.icon);
                 ti.isOverflow = ids.indexOf(id) < 0;
@@ -314,7 +190,8 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Reset the toolInfos when mapHidden prop changes so we can show/hide any map dependant tool(s)
      */
     mapHiddenWatchHandler() {
-        if (this._toolInfos?.length > 0) {
+        var _a;
+        if (((_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             this._initToolInfos();
         }
     }
@@ -358,10 +235,12 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * watch for changes in layer view and verify if it has editing enabled
      */
     async _layerWatchHandler() {
+        var _a;
         this._fetchingData = true;
-        await this._layer?.when(async () => {
+        await ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.when(async () => {
+            var _a;
             this._definitionExpression = this._layer.definitionExpression;
-            this._floorField = this._layer.floorInfo?.floorField;
+            this._floorField = (_a = this._layer.floorInfo) === null || _a === void 0 ? void 0 : _a.floorField;
             this._updateFloorDefinitionExpression();
             await this._resetTable();
             if (this.createFilterModal) {
@@ -369,7 +248,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
             }
             this._updateShareUrl();
             this._fetchingData = false;
-        });
+        }));
     }
     /**
      * watch for selection changes
@@ -422,23 +301,6 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
             await this._refresh();
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when a layer is selected
-     */
-    featureSelectionChange;
-    /**
-     * Emitted on demand when filter action is clicked
-     */
-    toggleFilter;
-    /**
-     * Emitted on demand when when the delete dialog should be shown
-     */
-    showDelete;
     /**
      * Listen for changes to map info and load the appropriate map
      */
@@ -599,7 +461,6 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
             .replace("{{total}}", total)
             .replace("{{selected}}", selected))) : undefined), this.createFilterModal && this._filterModal())));
     }
-    _deleteDialog;
     /**
      * Called once after the component is loaded
      */
@@ -683,14 +544,14 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
                 const searchQueryParams = this._layer.createQuery();
                 searchQueryParams.fullText = this._fullTextSearchInfo;
                 searchedIds = await this._layer.queryObjectIds(searchQueryParams);
-                if (showSelected && selectedIds?.length) {
+                if (showSelected && (selectedIds === null || selectedIds === void 0 ? void 0 : selectedIds.length)) {
                     searchedIds = searchedIds.filter((id) => selectedIds.includes(id));
                 }
-                await this._updateSearchDefinitionExpression(searchedIds?.length ? searchedIds : [-1]);
+                await this._updateSearchDefinitionExpression((searchedIds === null || searchedIds === void 0 ? void 0 : searchedIds.length) ? searchedIds : [-1]);
             }
         }
         // highlight the feature only when selected feature is present in applied filter
-        if (showSelected && searchedIds?.length) {
+        if (showSelected && (searchedIds === null || searchedIds === void 0 ? void 0 : searchedIds.length)) {
             this._showOnlySelected = true;
             this._table.highlightIds.addMany(searchedIds.reverse());
         }
@@ -705,9 +566,9 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
     _clearSearchDefinitionExpression() {
         const defExp = this._layer.definitionExpression;
         //remove previous search expression first
-        if (this._searchExpression && defExp?.indexOf(this._searchExpression) > -1) {
+        if (this._searchExpression && (defExp === null || defExp === void 0 ? void 0 : defExp.indexOf(this._searchExpression)) > -1) {
             // eslint-disable-next-line unicorn/prefer-ternary
-            if (defExp?.indexOf(' AND (' + this._searchExpression) > -1) {
+            if ((defExp === null || defExp === void 0 ? void 0 : defExp.indexOf(' AND (' + this._searchExpression)) > -1) {
                 this._layer.definitionExpression = defExp.replace(` AND (${this._searchExpression})`, '');
             }
             else {
@@ -722,9 +583,9 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      */
     async _updateSearchDefinitionExpression(searchedIds) {
         const defExp = this._layer.definitionExpression;
-        if (searchedIds?.length) {
+        if (searchedIds === null || searchedIds === void 0 ? void 0 : searchedIds.length) {
             const searchExp = `objectId in(${searchedIds})`;
-            this._layer.definitionExpression = defExp?.indexOf(this._searchExpression) > -1 ?
+            this._layer.definitionExpression = (defExp === null || defExp === void 0 ? void 0 : defExp.indexOf(this._searchExpression)) > -1 ?
                 defExp.replace(this._searchExpression, searchExp) :
                 defExp ? `${defExp} AND (${searchExp})` : searchExp;
             this._searchExpression = searchExp;
@@ -737,18 +598,20 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Validates if full text search is enabled and and indexes for fullTextSearch available on the layer
      */
     _canShowFullTextSearch() {
-        return ((this._layer?.capabilities)?.query)?.supportsFullTextSearch &&
+        var _a, _b, _c;
+        return ((_c = ((_b = ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.capabilities)) === null || _b === void 0 ? void 0 : _b.query)) === null || _c === void 0 ? void 0 : _c.supportsFullTextSearch) &&
             this._layer.indexes.items.filter(i => i.indexType == 'FullText').length > 0;
     }
     /**
      * Create list of full text search info
      */
     _getFullTextSearchInfo() {
+        var _a, _b, _c, _d;
         this._fullTextSearchInfo = [];
         //combine all the fullText index
-        if (((this._layer?.capabilities)?.query)?.supportsFullTextSearch) {
-            const fullTextIndexes = this._layer.indexes?.filter(i => i.indexType == 'FullText');
-            if (fullTextIndexes?.length) {
+        if ((_c = ((_b = ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.capabilities)) === null || _b === void 0 ? void 0 : _b.query)) === null || _c === void 0 ? void 0 : _c.supportsFullTextSearch) {
+            const fullTextIndexes = (_d = this._layer.indexes) === null || _d === void 0 ? void 0 : _d.filter(i => i.indexType == 'FullText');
+            if (fullTextIndexes === null || fullTextIndexes === void 0 ? void 0 : fullTextIndexes.length) {
                 //create the search placeholder text
                 const onFields = [];
                 fullTextIndexes.forEach((index) => {
@@ -795,9 +658,10 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @returns The dom node that contains the controls
      */
     _getActionBar() {
+        var _a;
         const containerClass = this.isMobile ? "width-full" : "";
         const mobileClass = this.isMobile ? "border-top" : "";
-        return (h("calcite-action-bar", { class: containerClass, expandDisabled: true, expanded: true, id: this._getId("bar"), layout: "horizontal" }, h("div", { class: `border-end ${containerClass} ${mobileClass}`, id: "solutions-map-layer-picker-container" }, h("map-layer-picker", { appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", scale: "l", selectedIds: this._layer ? [this._layer?.id] : [], showSingleLayerAsLabel: true, showTables: true, type: "dropdown" })), !this.isMobile ? this._getActions() : undefined));
+        return (h("calcite-action-bar", { class: containerClass, expandDisabled: true, expanded: true, id: this._getId("bar"), layout: "horizontal" }, h("div", { class: `border-end ${containerClass} ${mobileClass}`, id: "solutions-map-layer-picker-container" }, h("map-layer-picker", { appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", scale: "l", selectedIds: this._layer ? [(_a = this._layer) === null || _a === void 0 ? void 0 : _a.id] : [], showSingleLayerAsLabel: true, showTables: true, type: "dropdown" })), !this.isMobile ? this._getActions() : undefined));
     }
     /**
      * Get the actions that are used for various interactions with the table
@@ -806,7 +670,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      */
     _getActions() {
         const actions = this._getActionItems();
-        return actions?.reduce((prev, cur) => {
+        return actions === null || actions === void 0 ? void 0 : actions.reduce((prev, cur) => {
             if (cur && !cur.isOverflow) {
                 prev.push(cur.isDanger ?
                     this._getDangerAction(cur.icon, cur.label, cur.func, cur.disabled) :
@@ -841,8 +705,9 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Update actions enabled prop based on number of selected indexes
      */
     _validateEnabledActions() {
+        var _a, _b, _c, _d;
         const featuresSelected = this._featuresSelected();
-        const showMultipleEdits = this.selectedIds.length > 1 && this._layer?.capabilities?.operations?.supportsUpdate;
+        const showMultipleEdits = this.selectedIds.length > 1 && ((_c = (_b = (_a = this._layer) === null || _a === void 0 ? void 0 : _a.capabilities) === null || _b === void 0 ? void 0 : _b.operations) === null || _c === void 0 ? void 0 : _c.supportsUpdate);
         const selectionDependant = [
             "zoom-to-object",
             "pencil",
@@ -850,7 +715,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
             "erase",
             "selected-items-filter"
         ];
-        this._toolInfos?.forEach(ti => {
+        (_d = this._toolInfos) === null || _d === void 0 ? void 0 : _d.forEach(ti => {
             if (ti && selectionDependant.indexOf(ti.icon) > -1) {
                 // disable the pencil icon if multiple features are not selected
                 // For other icons disable them if any feature is not selected
@@ -862,12 +727,13 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Update actions active prop based on a stored value
      */
     _validateActiveActions() {
+        var _a;
         const activeDependant = [
             "filter",
             "list-check-all",
             "selected-items-filter"
         ];
-        this._toolInfos?.forEach(ti => {
+        (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.forEach(ti => {
             if (ti && activeDependant.indexOf(ti.icon) > -1) {
                 if (ti.icon === "filter") {
                     ti.indicator = this._filterActive;
@@ -887,9 +753,10 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Left to Right for the action bar and Top to Bottom for the dropdown.
      */
     _initToolInfos() {
+        var _a, _b, _c;
         const featuresSelected = this._featuresSelected();
         // hide multiple edits for R03
-        const showMultipleEdits = this.selectedIds.length > 1 && this._layer?.capabilities?.operations?.supportsUpdate && false;
+        const showMultipleEdits = this.selectedIds.length > 1 && ((_c = (_b = (_a = this._layer) === null || _a === void 0 ? void 0 : _a.capabilities) === null || _b === void 0 ? void 0 : _b.operations) === null || _c === void 0 ? void 0 : _c.supportsUpdate) && false;
         const featuresEmpty = this._featuresEmpty();
         const hasFilterExpressions = this._hasFilterExpressions();
         if (this._translations) {
@@ -1003,7 +870,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         if (this._floorField && this._floorLevel) {
             const floorExp = `${this._floorField} = '${this._floorLevel}'`;
             const defExp = this._layer.definitionExpression;
-            this._layer.definitionExpression = defExp?.indexOf(this._floorExpression) > -1 ?
+            this._layer.definitionExpression = (defExp === null || defExp === void 0 ? void 0 : defExp.indexOf(this._floorExpression)) > -1 ?
                 defExp.replace(this._floorExpression, floorExp) :
                 defExp ? `${defExp} AND (${floorExp})` : floorExp;
             this._floorExpression = floorExp;
@@ -1031,11 +898,12 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @returns boolean
      */
     _hasFilterExpressions() {
+        var _a, _b, _c;
         let layerExpressions;
-        if (this.mapInfo?.filterConfig?.layerExpressions && this._layer?.id) {
+        if (((_b = (_a = this.mapInfo) === null || _a === void 0 ? void 0 : _a.filterConfig) === null || _b === void 0 ? void 0 : _b.layerExpressions) && ((_c = this._layer) === null || _c === void 0 ? void 0 : _c.id)) {
             layerExpressions = this.mapInfo.filterConfig.layerExpressions.filter((exp) => exp.id === this._layer.id);
         }
-        return layerExpressions?.length > 0;
+        return (layerExpressions === null || layerExpressions === void 0 ? void 0 : layerExpressions.length) > 0;
     }
     /**
      * Add/Remove tools from the action bar and dropdown based on available size
@@ -1103,9 +971,10 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * is different from what is currently displayed
      */
     _setControlsThatFit(controlsThatFit, skipControls) {
+        var _a;
         let update = JSON.stringify(controlsThatFit) !== JSON.stringify(this._controlsThatFit);
         const actionbar = document.getElementById("solutions-action-bar");
-        actionbar?.childNodes?.forEach((n) => {
+        (_a = actionbar === null || actionbar === void 0 ? void 0 : actionbar.childNodes) === null || _a === void 0 ? void 0 : _a.forEach((n) => {
             if (skipControls.indexOf(n.id) < 0 && !update) {
                 update = this._controlsThatFit.map(c => c.id).indexOf(n.id) < 0;
             }
@@ -1154,7 +1023,8 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @returns IToolInfo[] the list of toolInfos that should not display in the overflow dropdown
      */
     _getActionItems() {
-        return this._toolInfos?.filter(toolInfo => toolInfo && !toolInfo.isOverflow);
+        var _a;
+        return (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.filter(toolInfo => toolInfo && !toolInfo.isOverflow);
     }
     /**
      * Get a list of toolInfos that should display in the dropdown
@@ -1175,7 +1045,8 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @returns IToolInfo[] the list of toolInfos that should display in the dropdown
      */
     _getDropdownItems() {
-        return this._toolInfos?.filter(toolInfo => toolInfo && toolInfo.isOverflow);
+        var _a;
+        return (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.filter(toolInfo => toolInfo && toolInfo.isOverflow);
     }
     /**
      * Get an action and tooltip
@@ -1216,25 +1087,26 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Called each time the values that are used for custom url params change
      */
     _updateShareUrl() {
-        const url = this._shareNode?.shareUrl;
+        var _a, _b, _c, _d;
+        const url = (_a = this._shareNode) === null || _a === void 0 ? void 0 : _a.shareUrl;
         if (!url) {
             return;
         }
         const urlObj = new URL(url);
         //set the additional search params
-        if (this.mapInfo?.id) {
+        if ((_b = this.mapInfo) === null || _b === void 0 ? void 0 : _b.id) {
             urlObj.searchParams.set("webmap", this.mapInfo.id);
         }
         else {
             urlObj.searchParams.delete("webmap");
         }
-        if (this._layer?.id) {
+        if ((_c = this._layer) === null || _c === void 0 ? void 0 : _c.id) {
             urlObj.searchParams.set("layer", this._layer.id);
         }
         else {
             urlObj.searchParams.delete("layer");
         }
-        if (this.selectedIds?.length > 0) {
+        if (((_d = this.selectedIds) === null || _d === void 0 ? void 0 : _d.length) > 0) {
             urlObj.searchParams.set("oid", this.selectedIds.join(","));
         }
         else {
@@ -1286,17 +1158,9 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @returns number[] the selected ids
      */
     _getIds() {
-        return this._table?.highlightIds?.map(id => parseInt(id.toString(), 10)).toArray();
+        var _a, _b;
+        return (_b = (_a = this._table) === null || _a === void 0 ? void 0 : _a.highlightIds) === null || _b === void 0 ? void 0 : _b.map(id => parseInt(id.toString(), 10)).toArray();
     }
-    /**
-     * Store a reference to the table node after it's first created
-     * and initializes the FeatureTable
-     *
-     * @param node HTMLDivElement The node representing the DOM element that will contain the widget.
-     */
-    onTableNodeCreate = (node) => {
-        this._tableNode = node;
-    };
     /**
      * Initialize the FeatureTable
      *
@@ -1371,7 +1235,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
                 this.selectedIds = ids.reverse();
                 this._tempSelectedIds = [...this.selectedIds];
             }
-            else if (this._shiftIsPressed && ids?.length > 0) {
+            else if (this._shiftIsPressed && (ids === null || ids === void 0 ? void 0 : ids.length) > 0) {
                 this._skipOnChange = true;
                 this._previousCurrentId = this._currentId;
                 this._currentId = [...ids].reverse()[0];
@@ -1470,8 +1334,9 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Check if the editor has any pending edits
      */
     _hasPendingEdits() {
-        const vmHasEdits = this._editor?.viewModel?.hasPendingEdits;
-        const awHasEdits = this._editor?.activeWorkflow?.activeWorkflow?.hasPendingEdits;
+        var _a, _b, _c, _d, _e;
+        const vmHasEdits = (_b = (_a = this._editor) === null || _a === void 0 ? void 0 : _a.viewModel) === null || _b === void 0 ? void 0 : _b.hasPendingEdits;
+        const awHasEdits = (_e = (_d = (_c = this._editor) === null || _c === void 0 ? void 0 : _c.activeWorkflow) === null || _d === void 0 ? void 0 : _d.activeWorkflow) === null || _e === void 0 ? void 0 : _e.hasPendingEdits;
         return vmHasEdits || awHasEdits;
     }
     /**
@@ -1492,9 +1357,11 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Reset the tables column templates when we get new column config
      */
     _resetColumnTemplates() {
-        const columnTemplates = this._getColumnTemplates(this._layer?.id, this._layer?.fields);
-        const hasChange = columnTemplates?.some((ct, i) => {
-            return JSON.stringify(this._table?.tableTemplate.columnTemplates[i]) !== JSON.stringify(ct);
+        var _a, _b;
+        const columnTemplates = this._getColumnTemplates((_a = this._layer) === null || _a === void 0 ? void 0 : _a.id, (_b = this._layer) === null || _b === void 0 ? void 0 : _b.fields);
+        const hasChange = columnTemplates === null || columnTemplates === void 0 ? void 0 : columnTemplates.some((ct, i) => {
+            var _a;
+            return JSON.stringify((_a = this._table) === null || _a === void 0 ? void 0 : _a.tableTemplate.columnTemplates[i]) !== JSON.stringify(ct);
         });
         if (this._table && columnTemplates && (hasChange || !this._columnsInfo)) {
             this._table.tableTemplate = new this.TableTemplate({
@@ -1508,11 +1375,12 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Reset basic table props
      */
     async _resetTable() {
+        var _a;
         this._loaded = false;
         this._clearSelection();
         this._allIds = await queryAllIds(this._layer);
         if (!this._table) {
-            const columnTemplates = this._getColumnTemplates(this._layer.id, this._layer?.fields);
+            const columnTemplates = this._getColumnTemplates(this._layer.id, (_a = this._layer) === null || _a === void 0 ? void 0 : _a.fields);
             await this._getTable(this._tableNode, columnTemplates);
         }
         else {
@@ -1581,16 +1449,17 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Handle default OID or GlobalID from url parameters
      */
     async _handleDefaults() {
-        if (!this._defaultOidHonored && this.defaultOid?.length > 0 && this.defaultOid[0] > -1 && this._table) {
+        var _a, _b;
+        if (!this._defaultOidHonored && ((_a = this.defaultOid) === null || _a === void 0 ? void 0 : _a.length) > 0 && this.defaultOid[0] > -1 && this._table) {
             await this._selectDefaultFeature(this.defaultOid);
             this._defaultOidHonored = true;
             this.defaultOid = undefined;
             this._showOnlySelected = false;
             this._toggleShowSelected();
         }
-        if (!this._defaultGlobalIdHonored && this.defaultGlobalId?.length > 0 && this._table) {
+        if (!this._defaultGlobalIdHonored && ((_b = this.defaultGlobalId) === null || _b === void 0 ? void 0 : _b.length) > 0 && this._table) {
             const features = await queryFeaturesByGlobalID(this.defaultGlobalId, this._layer);
-            const oids = features?.length > 0 ? features.map(f => f.getObjectId()) : undefined;
+            const oids = (features === null || features === void 0 ? void 0 : features.length) > 0 ? features.map(f => f.getObjectId()) : undefined;
             if (oids) {
                 await this._selectDefaultFeature(oids);
             }
@@ -1605,16 +1474,17 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @param fieldNames optional list of names from new config options
      */
     _initColumnsInfo(fieldNames) {
+        var _a, _b;
         // this._table.columns is not reflecting correct list when new
         // tableTemplate.columnTemplates have been defined on an existing FeatureTable
         // TODO review for better solution post 2024 R01 release
-        const columnsInfo = this._table?.columns.reduce((prev, cur) => {
-            if (!fieldNames || (fieldNames?.indexOf(cur.name) > -1)) {
+        const columnsInfo = (_a = this._table) === null || _a === void 0 ? void 0 : _a.columns.reduce((prev, cur) => {
+            if (!fieldNames || ((fieldNames === null || fieldNames === void 0 ? void 0 : fieldNames.indexOf(cur.name)) > -1)) {
                 prev[cur.name] = !cur.hidden;
             }
             return prev;
         }, {});
-        const oldColumnNames = this._table?.columns.map((c) => c.name);
+        const oldColumnNames = (_b = this._table) === null || _b === void 0 ? void 0 : _b.columns.map((c) => c.name);
         const newColumnNames = fieldNames ? fieldNames.filter(n => oldColumnNames.indexOf(n) < 0) : [];
         newColumnNames.forEach(c => {
             columnsInfo[c] = true;
@@ -1646,21 +1516,22 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * Sort the table with the configured field and the sort order
      */
     async _sortTable() {
+        var _a, _b, _c, _d, _e, _f;
         //By default sort the table using objectIdField and in descending order
-        let sortField = this._layer?.objectIdField;
+        let sortField = (_a = this._layer) === null || _a === void 0 ? void 0 : _a.objectIdField;
         let sortOrder = 'desc';
         let configuredLayer;
         //get the sortField and sortOrder from the configuration
-        if (this.mapInfo?.layerOptions?.layers?.length > 0 && this._layer?.id) {
+        if (((_d = (_c = (_b = this.mapInfo) === null || _b === void 0 ? void 0 : _b.layerOptions) === null || _c === void 0 ? void 0 : _c.layers) === null || _d === void 0 ? void 0 : _d.length) > 0 && ((_e = this._layer) === null || _e === void 0 ? void 0 : _e.id)) {
             configuredLayer = this.mapInfo.layerOptions.layers.filter((layer) => layer.id === this._layer.id);
             if (configuredLayer && configuredLayer.length > 0) {
                 configuredLayer = configuredLayer[0];
                 //if sort field is defined and sortField is available in the fields then use it
-                if (configuredLayer.sortField && configuredLayer.fields?.includes(configuredLayer.sortField)) {
+                if (configuredLayer.sortField && ((_f = configuredLayer.fields) === null || _f === void 0 ? void 0 : _f.includes(configuredLayer.sortField))) {
                     sortField = configuredLayer.sortField;
                 }
                 //use sort order if configured
-                sortOrder = configuredLayer?.sortOrder ? configuredLayer.sortOrder : "desc";
+                sortOrder = (configuredLayer === null || configuredLayer === void 0 ? void 0 : configuredLayer.sortOrder) ? configuredLayer.sortOrder : "desc";
             }
         }
         if (this._table && this._layer) {
@@ -1699,7 +1570,8 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @protected
      */
     _handleDocumentClick(e) {
-        const id = e.target?.id;
+        var _a;
+        const id = (_a = e.target) === null || _a === void 0 ? void 0 : _a.id;
         if (id.startsWith('layer-table-')) {
             this._moreDropdown.open = true;
         }
@@ -1734,8 +1606,9 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @protected
      */
     _filterModal() {
+        var _a, _b, _c;
         alert("_filterModal how does this one get hit??");
-        return (h("calcite-dialog", { class: "filter-content-space", heading: this._translations?.filter?.replace("{{title}}", this._layer?.title), id: "solutions-filter-dialog", kind: "brand", modal: true, onCalciteDialogClose: () => void this._closeFilter(), open: this._filterOpen, widthScale: "s" }, h("instant-apps-filter-list", { autoUpdateUrl: false, closeBtn: true, closeBtnOnClick: async () => this._closeFilter(), comboboxOverlayPositioning: "fixed", layerExpressions: this._layerExpressions, onFilterListReset: () => void this._handleFilterListReset(), onFilterUpdate: () => void this._handleFilterUpdate(this._filterList.filterCount > 0), ref: (el) => this._filterList = el, view: this.mapView, zoomBtn: false })));
+        return (h("calcite-dialog", { class: "filter-content-space", heading: (_b = (_a = this._translations) === null || _a === void 0 ? void 0 : _a.filter) === null || _b === void 0 ? void 0 : _b.replace("{{title}}", (_c = this._layer) === null || _c === void 0 ? void 0 : _c.title), id: "solutions-filter-dialog", kind: "brand", modal: true, onCalciteDialogClose: () => void this._closeFilter(), open: this._filterOpen, widthScale: "s" }, h("instant-apps-filter-list", { autoUpdateUrl: false, closeBtn: true, closeBtnOnClick: async () => this._closeFilter(), comboboxOverlayPositioning: "fixed", layerExpressions: this._layerExpressions, onFilterListReset: () => void this._handleFilterListReset(), onFilterUpdate: () => void this._handleFilterUpdate(this._filterList.filterCount > 0), ref: (el) => this._filterList = el, view: this.mapView, zoomBtn: false })));
     }
     /**
      * Reset the filter active prop
@@ -1840,9 +1713,10 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @protected
      */
     _clearSelection() {
+        var _a, _b;
         this.selectedIds = [];
-        this._table?.highlightIds.removeAll();
-        this._table?.rowHighlightIds.removeAll();
+        (_a = this._table) === null || _a === void 0 ? void 0 : _a.highlightIds.removeAll();
+        (_b = this._table) === null || _b === void 0 ? void 0 : _b.rowHighlightIds.removeAll();
         this._finishOnChange();
     }
     /**
@@ -1858,8 +1732,9 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @protected
      */
     _initLayerExpressions() {
-        const layerExpressions = this.mapInfo?.filterConfig?.layerExpressions;
-        this._layerExpressions = layerExpressions ? layerExpressions.filter((exp) => exp.id === this._layer?.id) : [];
+        var _a, _b;
+        const layerExpressions = (_b = (_a = this.mapInfo) === null || _a === void 0 ? void 0 : _a.filterConfig) === null || _b === void 0 ? void 0 : _b.layerExpressions;
+        this._layerExpressions = layerExpressions ? layerExpressions.filter((exp) => { var _a; return exp.id === ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.id); }) : [];
         this._filterList.layerExpressions = this._layerExpressions;
         this._filterActive = this._layerExpressions.filter(lyrExp => {
             return lyrExp.expressions.filter(exp => exp.active).length > 0;
@@ -1925,7 +1800,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      */
     _updateToolInfoLoading(name, isLoading) {
         this._toolInfos.some(tool => {
-            if (tool?.icon === name) {
+            if ((tool === null || tool === void 0 ? void 0 : tool.icon) === name) {
                 tool.loading = isLoading;
                 return true;
             }
@@ -1964,8 +1839,9 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @protected
      */
     async _layerSelectionChanged(evt) {
+        var _a;
         const id = evt.detail[0];
-        if (id !== this._layer?.id || this._featuresEmpty()) {
+        if (id !== ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.id) || this._featuresEmpty()) {
             this._fetchingData = true;
             const layer = await getLayerOrTable(this.mapView, id);
             layer && await layer.when(() => {
@@ -1984,19 +1860,20 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
      * @protected
      */
     _getColumnTemplates(id, fieldInfos) {
+        var _a, _b;
         let layerOption;
-        this.mapInfo?.layerOptions?.layers.some(l => {
+        (_b = (_a = this.mapInfo) === null || _a === void 0 ? void 0 : _a.layerOptions) === null || _b === void 0 ? void 0 : _b.layers.some(l => {
             if (l.id === id) {
                 layerOption = l;
                 return true;
             }
         });
-        const fieldOrder = layerOption?.fields && layerOption?.fieldOrder ?
+        const fieldOrder = (layerOption === null || layerOption === void 0 ? void 0 : layerOption.fields) && (layerOption === null || layerOption === void 0 ? void 0 : layerOption.fieldOrder) ?
             layerOption.fieldOrder.filter(f => layerOption.fields.indexOf(f) > -1) :
             undefined;
         let columnTemplates;
         if (fieldInfos) {
-            columnTemplates = layerOption && layerOption?.fields
+            columnTemplates = layerOption && (layerOption === null || layerOption === void 0 ? void 0 : layerOption.fields)
                 ? fieldInfos.reduce((prev, cur) => {
                     if (layerOption.fields.indexOf(cur.name) > -1) {
                         const template = {
@@ -2008,7 +1885,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
                         prev.push(template);
                     }
                     return prev;
-                }, []).sort(this._sortFields.bind(this, layerOption?.fieldOrder))
+                }, []).sort(this._sortFields.bind(this, layerOption === null || layerOption === void 0 ? void 0 : layerOption.fieldOrder))
                 : fieldInfos.map(fieldInfo => {
                     return {
                         type: "field",
@@ -2019,11 +1896,11 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
                 });
         }
         return fieldOrder ?
-            columnTemplates?.sort(this._sortFields.bind(this, fieldOrder)) :
+            columnTemplates === null || columnTemplates === void 0 ? void 0 : columnTemplates.sort(this._sortFields.bind(this, fieldOrder)) :
             columnTemplates;
     }
     _sortFields(sorter, a, b) {
-        return sorter?.indexOf(a.fieldName) - sorter.indexOf(b.fieldName);
+        return (sorter === null || sorter === void 0 ? void 0 : sorter.indexOf(a.fieldName)) - sorter.indexOf(b.fieldName);
     }
     /**
      * Get the menu config that adds the ability to hide the current column
@@ -2066,6 +1943,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "appLayout": ["appLayoutWatchHandler"],
         "defaultOid": ["defaultOidWatchHandler"],

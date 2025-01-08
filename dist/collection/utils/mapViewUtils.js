@@ -33,7 +33,7 @@ export async function getMapLayerHash(mapView, onlyShowUpdatableLayers) {
     let layerHash;
     await mapView.when(() => {
         layerHash = mapView.map.allLayers.toArray().reduce((prev, cur) => {
-            if (cur.type === "feature" || cur?.type === "subtype-group") {
+            if (cur.type === "feature" || (cur === null || cur === void 0 ? void 0 : cur.type) === "subtype-group") {
                 prev[cur.id] = {
                     name: cur.title,
                     supportsUpdate: undefined
@@ -210,7 +210,7 @@ export async function highlightAllFeatures(selectionSets) {
 export function getIdSets(selectionSets) {
     return selectionSets.reduce((prev, cur) => {
         const lv = cur.layerView;
-        const id = lv?.layer.id;
+        const id = lv === null || lv === void 0 ? void 0 : lv.layer.id;
         if (id && Object.keys(prev).indexOf(id) > -1) {
             prev[id].ids = [...new Set([
                     ...cur.selectedIds,
@@ -251,10 +251,7 @@ export async function flashSelection(ids, layerView, featureEffect) {
     const filter = {
         objectIds: ids
     };
-    layerView.featureEffect = {
-        ...featureEffect,
-        filter
-    };
+    layerView.featureEffect = Object.assign(Object.assign({}, featureEffect), { filter });
     setTimeout(() => {
         layerView.featureEffect = undefined;
     }, 1300);

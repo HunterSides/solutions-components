@@ -8,9 +8,9 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-af14245a.js');
-const locale = require('./locale-1c60be9c.js');
-const mapViewUtils = require('./mapViewUtils-18c46b84.js');
-const downloadUtils = require('./downloadUtils-9ce90176.js');
+const locale = require('./locale-8bc5d79a.js');
+const mapViewUtils = require('./mapViewUtils-2128e593.js');
+const downloadUtils = require('./downloadUtils-1f4ac47e.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./interfaces-09c4c40e.js');
@@ -29,6 +29,10 @@ const CardManager = class {
         this.createWorkFlowStarted = index.createEvent(this, "createWorkFlowStarted", 7);
         this.backFromCreateWorkFlow = index.createEvent(this, "backFromCreateWorkFlow", 7);
         this.featureOrRecordSubmitted = index.createEvent(this, "featureOrRecordSubmitted", 7);
+        /**
+         * boolean: Flag to maintain if recently any feature has been created
+         */
+        this._isFeatureCreated = false;
         this.customInfoText = undefined;
         this.enableEditGeometry = false;
         this.isMobile = undefined;
@@ -45,20 +49,6 @@ const CardManager = class {
         this._showSubmitBtn = false;
         this._translations = undefined;
     }
-    get el() { return index.getElement(this); }
-    /**
-     * boolean: Flag to maintain if recently any feature has been created
-     */
-    _isFeatureCreated = false;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCreateFeatureElement: Create Feature component instance
-     */
-    _createFeature;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -72,28 +62,6 @@ const CardManager = class {
         this.el.lang = this.locale;
         await this._getTranslations();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emits when create work flow started
-     */
-    createWorkFlowStarted;
-    /**
-     * Emits when back from create work flow
-     */
-    backFromCreateWorkFlow;
-    /**
-     * Emits when feature/record is submitted
-     */
-    featureOrRecordSubmitted;
     /**
      * Query the layer for the provided ids and store the result graphics
      */
@@ -125,8 +93,9 @@ const CardManager = class {
      * @returns Promise when complete
      */
     async componentWillLoad() {
+        var _a;
         await this._getTranslations();
-        if (this.selectedFeaturesIds?.length > 0) {
+        if (((_a = this.selectedFeaturesIds) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             this._graphics = await this._getFeaturesByIds(this.selectedFeaturesIds);
         }
     }
@@ -134,13 +103,14 @@ const CardManager = class {
      * Renders the component.
      */
     render() {
-        const featuresClass = this._graphics?.length > 0 ? "" : "display-none";
-        const createFeatureClass = this._graphics?.length === 0 && this._showCreateFeatureComponent ? "" : "display-none";
-        const messageClass = this._graphics?.length > 0 || this._showCreateFeatureComponent ? "display-none" : "";
-        const isTable = this.layer?.isTable;
+        var _a, _b, _c, _d, _e, _f, _g;
+        const featuresClass = ((_a = this._graphics) === null || _a === void 0 ? void 0 : _a.length) > 0 ? "" : "display-none";
+        const createFeatureClass = ((_b = this._graphics) === null || _b === void 0 ? void 0 : _b.length) === 0 && this._showCreateFeatureComponent ? "" : "display-none";
+        const messageClass = ((_c = this._graphics) === null || _c === void 0 ? void 0 : _c.length) > 0 || this._showCreateFeatureComponent ? "display-none" : "";
+        const isTable = (_d = this.layer) === null || _d === void 0 ? void 0 : _d.isTable;
         const heading = isTable ? this._translations.createRecord : this._translations.createFeature;
         const guideMsg = this.customInfoText ? this.customInfoText : this.selectingFeatureFromMap ? this._translations.selectFeaturesFromMapToStart : this._translations.selectFeaturesToStart;
-        const showCreateFeatureOrRecordBtn = this.enableCreateFeatures && this.layer?.capabilities?.operations?.supportsAdd;
+        const showCreateFeatureOrRecordBtn = this.enableCreateFeatures && ((_g = (_f = (_e = this.layer) === null || _e === void 0 ? void 0 : _e.capabilities) === null || _f === void 0 ? void 0 : _f.operations) === null || _g === void 0 ? void 0 : _g.supportsAdd);
         return (index.h(index.Host, { key: '5557aa4d80b859335e38db3f4255f4a61d00560f' }, index.h("div", { key: '6756e3314fc3444a982010a3cfa702d77f05f316', class: "overflow-auto height-full" }, index.h("calcite-shell", { key: '715eb7ed692a1d00347d44f20df370cf9a91ded5', class: "position-relative " + featuresClass }, index.h("div", { key: 'baf4e97c1884f477e4077a6dc8e59d98c77593a4', class: "position-static z-index-500" }, index.h("info-card", { key: 'e2ed262e2ebdf9b79ddd725f073f13d6a17909d2', enableEditGeometry: this.enableEditGeometry, graphics: this._graphics, isLoading: this._cardLoading, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView }))), index.h("calcite-shell", { key: '536b1dec2a539191f30b648f70a6bdcd447a6d6c', class: "position-relative " + messageClass }, index.h("calcite-flow-item", { key: 'fe3ea9d0c94b51b3c67fdd784d624479d61663d9' }, index.h("calcite-panel", { key: 'e01b6ebb54d5cf265f3b12cabf56754174c6e53e' }, index.h("div", { key: '90c3fa4e158218d6a057bb3741bfaad1d33f84d1', class: "padding-1" }, index.h("calcite-notice", { key: 'c9dfc38e3dacf0606e7688bc60008ddf3211733d', icon: this.selectingFeatureFromMap ? "map" : "table", iconFlipRtl: true, open: true }, index.h("div", { key: '09230437c58274365885d31457a758c634de6118', slot: "message" }, guideMsg))), !this.isMobile && showCreateFeatureOrRecordBtn && index.h("calcite-button", { key: '25e36e909b1b2cd9c470c7130e3b058feb6a9701', disabled: !this.layer, onClick: () => this._createFeatureBtnClicked(), slot: "footer", width: "full" }, isTable ? this._translations.createRecord : this._translations.createFeature)))), index.h("calcite-shell", { key: 'ee86348e78c6ab5bf355ada65157f7145289e7d0', class: "position-relative " + createFeatureClass }, index.h("calcite-flow-item", { key: 'a76afb730f23f07a65ff87280812084aa0b656ab' }, index.h("calcite-panel", { key: '0e8b44fecacbd09836c5cda2c75db076073de051', heading: heading }, index.h("calcite-action", { key: '8031226773c3aae1308104050cd347b1be25bf2a', class: "back-button hydrated", icon: "chevron-left", onClick: this._backFromCreateFeature.bind(this), scale: "s", slot: "header-actions-start", text: "" }), this.getEditorComponent(), this._showSubmitBtn && index.h("calcite-button", { key: '80ae2e97c96a696fd8d964231549d37a101ee34b', appearance: "solid", class: "footer-top-button footer-button", onClick: () => void this._createFeature.submit(), slot: "footer", width: "full" }, this._translations.create)))))));
     }
     /**
@@ -148,11 +118,12 @@ const CardManager = class {
    * @returns Node
    */
     getEditorComponent() {
+        var _a;
         return (index.h("div", null, this._showCreateFeatureComponent && index.h("create-feature", { customizeSubmit: true, locale: this.locale, mapView: this.mapView, onDrawComplete: () => { this._showSubmitBtn = true; }, onEditingAttachment: (evt) => { this._showSubmitBtn = !evt.detail; }, onProgressStatus: () => {
                 setTimeout(() => {
                     this._isFeatureCreated = false;
                 }, 2000);
-            }, onSuccess: this._featureCreated.bind(this), ref: el => this._createFeature = el, selectedLayerId: this.layer?.id, showGuidingMsgWhileDrawing: false })));
+            }, onSuccess: this._featureCreated.bind(this), ref: el => this._createFeature = el, selectedLayerId: (_a = this.layer) === null || _a === void 0 ? void 0 : _a.id, showGuidingMsgWhileDrawing: false })));
     }
     //--------------------------------------------------------------------------
     //
@@ -213,6 +184,7 @@ const CardManager = class {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }
@@ -228,6 +200,55 @@ const LayerTable = class {
         this.featureSelectionChange = index.createEvent(this, "featureSelectionChange", 7);
         this.toggleFilter = index.createEvent(this, "toggleFilter", 7);
         this.showDelete = index.createEvent(this, "showDelete", 7);
+        /**
+         * boolean: When true the ctrl key is currently pressed
+         */
+        this._ctrlIsPressed = false;
+        /**
+         * boolean: When true the default filter provided via url param has been honored and should now be ignored
+         */
+        this._defaultFilterHonored = false;
+        /**
+         * boolean: When true the default global id provided via url param has been honored and should now be ignored
+         */
+        this._defaultGlobalIdHonored = false;
+        /**
+         * boolean: When true the default OID provided via url param has been honored and should now be ignored
+         */
+        this._defaultOidHonored = false;
+        /**
+         * boolean: When true the table has been successfully loaded
+         */
+        this._loaded = false;
+        /**
+         * boolean: When true the observer has been set and we don't need to set it again
+         */
+        this._observerSet = false;
+        /**
+         * boolean: When true the current selection was done via the map and we will ignore shift->Select
+         */
+        this._selectionFromMap = false;
+        /**
+         * boolean: When true the shift key is currently pressed
+         */
+        this._shiftIsPressed = false;
+        /**
+         * boolean: When true any onChange handeling will be skipped
+         */
+        this._skipOnChange = false;
+        /**
+         * boolean: When true we will not evaluate if the editor has any pending edits
+         */
+        this._skipEditCheck = false;
+        /**
+         * Store a reference to the table node after it's first created
+         * and initializes the FeatureTable
+         *
+         * @param node HTMLDivElement The node representing the DOM element that will contain the widget.
+         */
+        this.onTableNodeCreate = (node) => {
+            this._tableNode = node;
+        };
         this.appLayout = undefined;
         this.defaultGlobalId = undefined;
         this.defaultLayerId = undefined;
@@ -267,181 +288,6 @@ const LayerTable = class {
         this._size = 0;
         this._queryingData = false;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/FeatureTable: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html
-     */
-    FeatureTable;
-    /**
-     * esri/widgets/FeatureTable/support/TableTemplate: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-support-TableTemplate.html
-     */
-    TableTemplate;
-    /**
-     * IColumnsInfo: Key/value pair with fieldname/(visible in table)
-     */
-    _columnsInfo;
-    /**
-     * boolean: When true the ctrl key is currently pressed
-     */
-    _ctrlIsPressed = false;
-    /**
-     * number: The id of the most recently selected row from the table
-     */
-    _currentId;
-    /**
-     * boolean: When false alerts will be shown to indicate that the layer must have editing enabled for edit actions
-     */
-    _editEnabled;
-    /**
-     * boolean: When true the default filter provided via url param has been honored and should now be ignored
-     */
-    _defaultFilterHonored = false;
-    /**
-     * boolean: When true the default global id provided via url param has been honored and should now be ignored
-     */
-    _defaultGlobalIdHonored = false;
-    /**
-     * boolean: When true the default OID provided via url param has been honored and should now be ignored
-     */
-    _defaultOidHonored = false;
-    /**
-     * IToolSizeInfo[]: The default list of tool size info for tools that should display outside of the dropdown
-     */
-    _defaultVisibleToolSizeInfos;
-    /**
-     * string: The current layers definition expression
-     */
-    _definitionExpression;
-    /**
-     * boolean: When false alerts will be shown to indicate that the layer must have delete and editing enabled
-     */
-    _deleteEnabled;
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor instance
-     */
-    _editor;
-    /**
-     * HTMLInstantAppsFilterListElement: Component from Instant Apps that supports interacting with the current filter config
-     */
-    _filterList;
-    /**
-     * string: The current floor expression
-     */
-    _floorExpression;
-    /**
-     * string: The name of the floor field for the current layer
-     */
-    _floorField;
-    /**
-     * string: The name of the floor facility
-     */
-    _floorFacility;
-    /**
-     * string: The name of the floor level
-     */
-    _floorLevel;
-    /**
-     * string: The name of the floor site
-     */
-    _floorSite;
-    /**
-     * LayerExpression[]: All layer expressions from the current filter config for the currently selected layer
-     */
-    _layerExpressions;
-    /**
-     * boolean: When true the table has been successfully loaded
-     */
-    _loaded = false;
-    /**
-     * IHandle: The map click handle
-     */
-    _mapClickHandle;
-    /**
-     * boolean: When true the observer has been set and we don't need to set it again
-     */
-    _observerSet = false;
-    /**
-     * number: The id of the previous current id and is used for multi select
-     */
-    _previousCurrentId;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    /**
-     * IHandle: The layers refresh handle
-     */
-    _refreshHandle;
-    /**
-     * ResizeObserver: The observer that watches for toolbar size changes
-     */
-    _resizeObserver;
-    /**
-     * HTMLCalciteCheckboxElement: Element to force selection of all records
-     */
-    _selectAllElement;
-    /**
-     * boolean: When true the current selection was done via the map and we will ignore shift->Select
-     */
-    _selectionFromMap = false;
-    /**
-     * HTMLInstantAppsSocialShareElement: Element to support app sharing to social media
-     */
-    _shareNode;
-    /**
-     * boolean: When true the shift key is currently pressed
-     */
-    _shiftIsPressed = false;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support show/hide of table columns
-     */
-    _showHideDropdown;
-    /**
-     * boolean: When true any onChange handeling will be skipped
-     */
-    _skipOnChange = false;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support overflow tools that won't fit in the current display
-     */
-    _moreDropdown;
-    /**
-     * esri/widgets/FeatureTable: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html
-     */
-    _table;
-    /**
-     * HTMLDivElement: Element to hold the FeatureTable
-     */
-    _tableNode;
-    /**
-     * any: Timeout used to limit redundancy for toolbar resizing
-     */
-    _timeout;
-    /**
-     * HTMLDivElement: The toolbars containing node
-     */
-    _toolbar;
-    /**
-     * IToolSizeInfo[]: Id and Width for the current tools
-     */
-    _toolbarSizeInfos;
-    /**
-     * string the current search expression
-     */
-    _searchExpression;
-    /**
-     * boolean: When true we will not evaluate if the editor has any pending edits
-     */
-    _skipEditCheck = false;
-    /**
-     * number[]: selected features from table
-     */
-    _tempSelectedIds;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -469,7 +315,8 @@ const LayerTable = class {
      * Reset the toolInfos when export csv is enabled/disabled
      */
     enableCSVWatchHandler() {
-        if (this._toolInfos?.length > 0) {
+        var _a;
+        if (((_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             this._initToolInfos();
         }
     }
@@ -495,11 +342,12 @@ const LayerTable = class {
      * watch for changes to the list of controls that will currently fit in the display
      */
     _controlsThatFitWatchHandler() {
+        var _a;
         const ids = this._controlsThatFit ? this._controlsThatFit.reduce((prev, cur) => {
             prev.push(cur.id);
             return prev;
         }, []) : [];
-        this._toolInfos = this._toolInfos?.map(ti => {
+        this._toolInfos = (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.map(ti => {
             if (ti && this._controlsThatFit) {
                 const id = this._getId(ti.icon);
                 ti.isOverflow = ids.indexOf(id) < 0;
@@ -519,7 +367,8 @@ const LayerTable = class {
      * Reset the toolInfos when mapHidden prop changes so we can show/hide any map dependant tool(s)
      */
     mapHiddenWatchHandler() {
-        if (this._toolInfos?.length > 0) {
+        var _a;
+        if (((_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.length) > 0) {
             this._initToolInfos();
         }
     }
@@ -563,10 +412,12 @@ const LayerTable = class {
      * watch for changes in layer view and verify if it has editing enabled
      */
     async _layerWatchHandler() {
+        var _a;
         this._fetchingData = true;
-        await this._layer?.when(async () => {
+        await ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.when(async () => {
+            var _a;
             this._definitionExpression = this._layer.definitionExpression;
-            this._floorField = this._layer.floorInfo?.floorField;
+            this._floorField = (_a = this._layer.floorInfo) === null || _a === void 0 ? void 0 : _a.floorField;
             this._updateFloorDefinitionExpression();
             await this._resetTable();
             if (this.createFilterModal) {
@@ -574,7 +425,7 @@ const LayerTable = class {
             }
             this._updateShareUrl();
             this._fetchingData = false;
-        });
+        }));
     }
     /**
      * watch for selection changes
@@ -627,23 +478,6 @@ const LayerTable = class {
             await this._refresh();
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when a layer is selected
-     */
-    featureSelectionChange;
-    /**
-     * Emitted on demand when filter action is clicked
-     */
-    toggleFilter;
-    /**
-     * Emitted on demand when when the delete dialog should be shown
-     */
-    showDelete;
     /**
      * Listen for changes to map info and load the appropriate map
      */
@@ -804,7 +638,6 @@ const LayerTable = class {
             .replace("{{total}}", total)
             .replace("{{selected}}", selected))) : undefined), this.createFilterModal && this._filterModal())));
     }
-    _deleteDialog;
     /**
      * Called once after the component is loaded
      */
@@ -888,14 +721,14 @@ const LayerTable = class {
                 const searchQueryParams = this._layer.createQuery();
                 searchQueryParams.fullText = this._fullTextSearchInfo;
                 searchedIds = await this._layer.queryObjectIds(searchQueryParams);
-                if (showSelected && selectedIds?.length) {
+                if (showSelected && (selectedIds === null || selectedIds === void 0 ? void 0 : selectedIds.length)) {
                     searchedIds = searchedIds.filter((id) => selectedIds.includes(id));
                 }
-                await this._updateSearchDefinitionExpression(searchedIds?.length ? searchedIds : [-1]);
+                await this._updateSearchDefinitionExpression((searchedIds === null || searchedIds === void 0 ? void 0 : searchedIds.length) ? searchedIds : [-1]);
             }
         }
         // highlight the feature only when selected feature is present in applied filter
-        if (showSelected && searchedIds?.length) {
+        if (showSelected && (searchedIds === null || searchedIds === void 0 ? void 0 : searchedIds.length)) {
             this._showOnlySelected = true;
             this._table.highlightIds.addMany(searchedIds.reverse());
         }
@@ -910,9 +743,9 @@ const LayerTable = class {
     _clearSearchDefinitionExpression() {
         const defExp = this._layer.definitionExpression;
         //remove previous search expression first
-        if (this._searchExpression && defExp?.indexOf(this._searchExpression) > -1) {
+        if (this._searchExpression && (defExp === null || defExp === void 0 ? void 0 : defExp.indexOf(this._searchExpression)) > -1) {
             // eslint-disable-next-line unicorn/prefer-ternary
-            if (defExp?.indexOf(' AND (' + this._searchExpression) > -1) {
+            if ((defExp === null || defExp === void 0 ? void 0 : defExp.indexOf(' AND (' + this._searchExpression)) > -1) {
                 this._layer.definitionExpression = defExp.replace(` AND (${this._searchExpression})`, '');
             }
             else {
@@ -927,9 +760,9 @@ const LayerTable = class {
      */
     async _updateSearchDefinitionExpression(searchedIds) {
         const defExp = this._layer.definitionExpression;
-        if (searchedIds?.length) {
+        if (searchedIds === null || searchedIds === void 0 ? void 0 : searchedIds.length) {
             const searchExp = `objectId in(${searchedIds})`;
-            this._layer.definitionExpression = defExp?.indexOf(this._searchExpression) > -1 ?
+            this._layer.definitionExpression = (defExp === null || defExp === void 0 ? void 0 : defExp.indexOf(this._searchExpression)) > -1 ?
                 defExp.replace(this._searchExpression, searchExp) :
                 defExp ? `${defExp} AND (${searchExp})` : searchExp;
             this._searchExpression = searchExp;
@@ -942,18 +775,20 @@ const LayerTable = class {
      * Validates if full text search is enabled and and indexes for fullTextSearch available on the layer
      */
     _canShowFullTextSearch() {
-        return ((this._layer?.capabilities)?.query)?.supportsFullTextSearch &&
+        var _a, _b, _c;
+        return ((_c = ((_b = ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.capabilities)) === null || _b === void 0 ? void 0 : _b.query)) === null || _c === void 0 ? void 0 : _c.supportsFullTextSearch) &&
             this._layer.indexes.items.filter(i => i.indexType == 'FullText').length > 0;
     }
     /**
      * Create list of full text search info
      */
     _getFullTextSearchInfo() {
+        var _a, _b, _c, _d;
         this._fullTextSearchInfo = [];
         //combine all the fullText index
-        if (((this._layer?.capabilities)?.query)?.supportsFullTextSearch) {
-            const fullTextIndexes = this._layer.indexes?.filter(i => i.indexType == 'FullText');
-            if (fullTextIndexes?.length) {
+        if ((_c = ((_b = ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.capabilities)) === null || _b === void 0 ? void 0 : _b.query)) === null || _c === void 0 ? void 0 : _c.supportsFullTextSearch) {
+            const fullTextIndexes = (_d = this._layer.indexes) === null || _d === void 0 ? void 0 : _d.filter(i => i.indexType == 'FullText');
+            if (fullTextIndexes === null || fullTextIndexes === void 0 ? void 0 : fullTextIndexes.length) {
                 //create the search placeholder text
                 const onFields = [];
                 fullTextIndexes.forEach((index) => {
@@ -1000,9 +835,10 @@ const LayerTable = class {
      * @returns The dom node that contains the controls
      */
     _getActionBar() {
+        var _a;
         const containerClass = this.isMobile ? "width-full" : "";
         const mobileClass = this.isMobile ? "border-top" : "";
-        return (index.h("calcite-action-bar", { class: containerClass, expandDisabled: true, expanded: true, id: this._getId("bar"), layout: "horizontal" }, index.h("div", { class: `border-end ${containerClass} ${mobileClass}`, id: "solutions-map-layer-picker-container" }, index.h("map-layer-picker", { appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", scale: "l", selectedIds: this._layer ? [this._layer?.id] : [], showSingleLayerAsLabel: true, showTables: true, type: "dropdown" })), !this.isMobile ? this._getActions() : undefined));
+        return (index.h("calcite-action-bar", { class: containerClass, expandDisabled: true, expanded: true, id: this._getId("bar"), layout: "horizontal" }, index.h("div", { class: `border-end ${containerClass} ${mobileClass}`, id: "solutions-map-layer-picker-container" }, index.h("map-layer-picker", { appearance: "transparent", defaultLayerId: this.defaultLayerId, display: "inline-flex", height: 50, isMobile: this.isMobile, locale: this.locale, mapView: this.mapView, onlyShowUpdatableLayers: this.onlyShowUpdatableLayers, placeholderIcon: "layers", scale: "l", selectedIds: this._layer ? [(_a = this._layer) === null || _a === void 0 ? void 0 : _a.id] : [], showSingleLayerAsLabel: true, showTables: true, type: "dropdown" })), !this.isMobile ? this._getActions() : undefined));
     }
     /**
      * Get the actions that are used for various interactions with the table
@@ -1011,7 +847,7 @@ const LayerTable = class {
      */
     _getActions() {
         const actions = this._getActionItems();
-        return actions?.reduce((prev, cur) => {
+        return actions === null || actions === void 0 ? void 0 : actions.reduce((prev, cur) => {
             if (cur && !cur.isOverflow) {
                 prev.push(cur.isDanger ?
                     this._getDangerAction(cur.icon, cur.label, cur.func, cur.disabled) :
@@ -1046,8 +882,9 @@ const LayerTable = class {
      * Update actions enabled prop based on number of selected indexes
      */
     _validateEnabledActions() {
+        var _a, _b, _c, _d;
         const featuresSelected = this._featuresSelected();
-        const showMultipleEdits = this.selectedIds.length > 1 && this._layer?.capabilities?.operations?.supportsUpdate;
+        const showMultipleEdits = this.selectedIds.length > 1 && ((_c = (_b = (_a = this._layer) === null || _a === void 0 ? void 0 : _a.capabilities) === null || _b === void 0 ? void 0 : _b.operations) === null || _c === void 0 ? void 0 : _c.supportsUpdate);
         const selectionDependant = [
             "zoom-to-object",
             "pencil",
@@ -1055,7 +892,7 @@ const LayerTable = class {
             "erase",
             "selected-items-filter"
         ];
-        this._toolInfos?.forEach(ti => {
+        (_d = this._toolInfos) === null || _d === void 0 ? void 0 : _d.forEach(ti => {
             if (ti && selectionDependant.indexOf(ti.icon) > -1) {
                 // disable the pencil icon if multiple features are not selected
                 // For other icons disable them if any feature is not selected
@@ -1067,12 +904,13 @@ const LayerTable = class {
      * Update actions active prop based on a stored value
      */
     _validateActiveActions() {
+        var _a;
         const activeDependant = [
             "filter",
             "list-check-all",
             "selected-items-filter"
         ];
-        this._toolInfos?.forEach(ti => {
+        (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.forEach(ti => {
             if (ti && activeDependant.indexOf(ti.icon) > -1) {
                 if (ti.icon === "filter") {
                     ti.indicator = this._filterActive;
@@ -1092,9 +930,10 @@ const LayerTable = class {
      * Left to Right for the action bar and Top to Bottom for the dropdown.
      */
     _initToolInfos() {
+        var _a, _b, _c;
         const featuresSelected = this._featuresSelected();
         // hide multiple edits for R03
-        const showMultipleEdits = this.selectedIds.length > 1 && this._layer?.capabilities?.operations?.supportsUpdate && false;
+        const showMultipleEdits = this.selectedIds.length > 1 && ((_c = (_b = (_a = this._layer) === null || _a === void 0 ? void 0 : _a.capabilities) === null || _b === void 0 ? void 0 : _b.operations) === null || _c === void 0 ? void 0 : _c.supportsUpdate) && false;
         const featuresEmpty = this._featuresEmpty();
         const hasFilterExpressions = this._hasFilterExpressions();
         if (this._translations) {
@@ -1208,7 +1047,7 @@ const LayerTable = class {
         if (this._floorField && this._floorLevel) {
             const floorExp = `${this._floorField} = '${this._floorLevel}'`;
             const defExp = this._layer.definitionExpression;
-            this._layer.definitionExpression = defExp?.indexOf(this._floorExpression) > -1 ?
+            this._layer.definitionExpression = (defExp === null || defExp === void 0 ? void 0 : defExp.indexOf(this._floorExpression)) > -1 ?
                 defExp.replace(this._floorExpression, floorExp) :
                 defExp ? `${defExp} AND (${floorExp})` : floorExp;
             this._floorExpression = floorExp;
@@ -1236,11 +1075,12 @@ const LayerTable = class {
      * @returns boolean
      */
     _hasFilterExpressions() {
+        var _a, _b, _c;
         let layerExpressions;
-        if (this.mapInfo?.filterConfig?.layerExpressions && this._layer?.id) {
+        if (((_b = (_a = this.mapInfo) === null || _a === void 0 ? void 0 : _a.filterConfig) === null || _b === void 0 ? void 0 : _b.layerExpressions) && ((_c = this._layer) === null || _c === void 0 ? void 0 : _c.id)) {
             layerExpressions = this.mapInfo.filterConfig.layerExpressions.filter((exp) => exp.id === this._layer.id);
         }
-        return layerExpressions?.length > 0;
+        return (layerExpressions === null || layerExpressions === void 0 ? void 0 : layerExpressions.length) > 0;
     }
     /**
      * Add/Remove tools from the action bar and dropdown based on available size
@@ -1308,9 +1148,10 @@ const LayerTable = class {
      * is different from what is currently displayed
      */
     _setControlsThatFit(controlsThatFit, skipControls) {
+        var _a;
         let update = JSON.stringify(controlsThatFit) !== JSON.stringify(this._controlsThatFit);
         const actionbar = document.getElementById("solutions-action-bar");
-        actionbar?.childNodes?.forEach((n) => {
+        (_a = actionbar === null || actionbar === void 0 ? void 0 : actionbar.childNodes) === null || _a === void 0 ? void 0 : _a.forEach((n) => {
             if (skipControls.indexOf(n.id) < 0 && !update) {
                 update = this._controlsThatFit.map(c => c.id).indexOf(n.id) < 0;
             }
@@ -1359,7 +1200,8 @@ const LayerTable = class {
      * @returns IToolInfo[] the list of toolInfos that should not display in the overflow dropdown
      */
     _getActionItems() {
-        return this._toolInfos?.filter(toolInfo => toolInfo && !toolInfo.isOverflow);
+        var _a;
+        return (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.filter(toolInfo => toolInfo && !toolInfo.isOverflow);
     }
     /**
      * Get a list of toolInfos that should display in the dropdown
@@ -1380,7 +1222,8 @@ const LayerTable = class {
      * @returns IToolInfo[] the list of toolInfos that should display in the dropdown
      */
     _getDropdownItems() {
-        return this._toolInfos?.filter(toolInfo => toolInfo && toolInfo.isOverflow);
+        var _a;
+        return (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.filter(toolInfo => toolInfo && toolInfo.isOverflow);
     }
     /**
      * Get an action and tooltip
@@ -1421,25 +1264,26 @@ const LayerTable = class {
      * Called each time the values that are used for custom url params change
      */
     _updateShareUrl() {
-        const url = this._shareNode?.shareUrl;
+        var _a, _b, _c, _d;
+        const url = (_a = this._shareNode) === null || _a === void 0 ? void 0 : _a.shareUrl;
         if (!url) {
             return;
         }
         const urlObj = new URL(url);
         //set the additional search params
-        if (this.mapInfo?.id) {
+        if ((_b = this.mapInfo) === null || _b === void 0 ? void 0 : _b.id) {
             urlObj.searchParams.set("webmap", this.mapInfo.id);
         }
         else {
             urlObj.searchParams.delete("webmap");
         }
-        if (this._layer?.id) {
+        if ((_c = this._layer) === null || _c === void 0 ? void 0 : _c.id) {
             urlObj.searchParams.set("layer", this._layer.id);
         }
         else {
             urlObj.searchParams.delete("layer");
         }
-        if (this.selectedIds?.length > 0) {
+        if (((_d = this.selectedIds) === null || _d === void 0 ? void 0 : _d.length) > 0) {
             urlObj.searchParams.set("oid", this.selectedIds.join(","));
         }
         else {
@@ -1491,17 +1335,9 @@ const LayerTable = class {
      * @returns number[] the selected ids
      */
     _getIds() {
-        return this._table?.highlightIds?.map(id => parseInt(id.toString(), 10)).toArray();
+        var _a, _b;
+        return (_b = (_a = this._table) === null || _a === void 0 ? void 0 : _a.highlightIds) === null || _b === void 0 ? void 0 : _b.map(id => parseInt(id.toString(), 10)).toArray();
     }
-    /**
-     * Store a reference to the table node after it's first created
-     * and initializes the FeatureTable
-     *
-     * @param node HTMLDivElement The node representing the DOM element that will contain the widget.
-     */
-    onTableNodeCreate = (node) => {
-        this._tableNode = node;
-    };
     /**
      * Initialize the FeatureTable
      *
@@ -1576,7 +1412,7 @@ const LayerTable = class {
                 this.selectedIds = ids.reverse();
                 this._tempSelectedIds = [...this.selectedIds];
             }
-            else if (this._shiftIsPressed && ids?.length > 0) {
+            else if (this._shiftIsPressed && (ids === null || ids === void 0 ? void 0 : ids.length) > 0) {
                 this._skipOnChange = true;
                 this._previousCurrentId = this._currentId;
                 this._currentId = [...ids].reverse()[0];
@@ -1675,8 +1511,9 @@ const LayerTable = class {
      * Check if the editor has any pending edits
      */
     _hasPendingEdits() {
-        const vmHasEdits = this._editor?.viewModel?.hasPendingEdits;
-        const awHasEdits = this._editor?.activeWorkflow?.activeWorkflow?.hasPendingEdits;
+        var _a, _b, _c, _d, _e;
+        const vmHasEdits = (_b = (_a = this._editor) === null || _a === void 0 ? void 0 : _a.viewModel) === null || _b === void 0 ? void 0 : _b.hasPendingEdits;
+        const awHasEdits = (_e = (_d = (_c = this._editor) === null || _c === void 0 ? void 0 : _c.activeWorkflow) === null || _d === void 0 ? void 0 : _d.activeWorkflow) === null || _e === void 0 ? void 0 : _e.hasPendingEdits;
         return vmHasEdits || awHasEdits;
     }
     /**
@@ -1697,9 +1534,11 @@ const LayerTable = class {
      * Reset the tables column templates when we get new column config
      */
     _resetColumnTemplates() {
-        const columnTemplates = this._getColumnTemplates(this._layer?.id, this._layer?.fields);
-        const hasChange = columnTemplates?.some((ct, i) => {
-            return JSON.stringify(this._table?.tableTemplate.columnTemplates[i]) !== JSON.stringify(ct);
+        var _a, _b;
+        const columnTemplates = this._getColumnTemplates((_a = this._layer) === null || _a === void 0 ? void 0 : _a.id, (_b = this._layer) === null || _b === void 0 ? void 0 : _b.fields);
+        const hasChange = columnTemplates === null || columnTemplates === void 0 ? void 0 : columnTemplates.some((ct, i) => {
+            var _a;
+            return JSON.stringify((_a = this._table) === null || _a === void 0 ? void 0 : _a.tableTemplate.columnTemplates[i]) !== JSON.stringify(ct);
         });
         if (this._table && columnTemplates && (hasChange || !this._columnsInfo)) {
             this._table.tableTemplate = new this.TableTemplate({
@@ -1713,11 +1552,12 @@ const LayerTable = class {
      * Reset basic table props
      */
     async _resetTable() {
+        var _a;
         this._loaded = false;
         this._clearSelection();
         this._allIds = await mapViewUtils.queryAllIds(this._layer);
         if (!this._table) {
-            const columnTemplates = this._getColumnTemplates(this._layer.id, this._layer?.fields);
+            const columnTemplates = this._getColumnTemplates(this._layer.id, (_a = this._layer) === null || _a === void 0 ? void 0 : _a.fields);
             await this._getTable(this._tableNode, columnTemplates);
         }
         else {
@@ -1786,16 +1626,17 @@ const LayerTable = class {
      * Handle default OID or GlobalID from url parameters
      */
     async _handleDefaults() {
-        if (!this._defaultOidHonored && this.defaultOid?.length > 0 && this.defaultOid[0] > -1 && this._table) {
+        var _a, _b;
+        if (!this._defaultOidHonored && ((_a = this.defaultOid) === null || _a === void 0 ? void 0 : _a.length) > 0 && this.defaultOid[0] > -1 && this._table) {
             await this._selectDefaultFeature(this.defaultOid);
             this._defaultOidHonored = true;
             this.defaultOid = undefined;
             this._showOnlySelected = false;
             this._toggleShowSelected();
         }
-        if (!this._defaultGlobalIdHonored && this.defaultGlobalId?.length > 0 && this._table) {
+        if (!this._defaultGlobalIdHonored && ((_b = this.defaultGlobalId) === null || _b === void 0 ? void 0 : _b.length) > 0 && this._table) {
             const features = await mapViewUtils.queryFeaturesByGlobalID(this.defaultGlobalId, this._layer);
-            const oids = features?.length > 0 ? features.map(f => f.getObjectId()) : undefined;
+            const oids = (features === null || features === void 0 ? void 0 : features.length) > 0 ? features.map(f => f.getObjectId()) : undefined;
             if (oids) {
                 await this._selectDefaultFeature(oids);
             }
@@ -1810,16 +1651,17 @@ const LayerTable = class {
      * @param fieldNames optional list of names from new config options
      */
     _initColumnsInfo(fieldNames) {
+        var _a, _b;
         // this._table.columns is not reflecting correct list when new
         // tableTemplate.columnTemplates have been defined on an existing FeatureTable
         // TODO review for better solution post 2024 R01 release
-        const columnsInfo = this._table?.columns.reduce((prev, cur) => {
-            if (!fieldNames || (fieldNames?.indexOf(cur.name) > -1)) {
+        const columnsInfo = (_a = this._table) === null || _a === void 0 ? void 0 : _a.columns.reduce((prev, cur) => {
+            if (!fieldNames || ((fieldNames === null || fieldNames === void 0 ? void 0 : fieldNames.indexOf(cur.name)) > -1)) {
                 prev[cur.name] = !cur.hidden;
             }
             return prev;
         }, {});
-        const oldColumnNames = this._table?.columns.map((c) => c.name);
+        const oldColumnNames = (_b = this._table) === null || _b === void 0 ? void 0 : _b.columns.map((c) => c.name);
         const newColumnNames = fieldNames ? fieldNames.filter(n => oldColumnNames.indexOf(n) < 0) : [];
         newColumnNames.forEach(c => {
             columnsInfo[c] = true;
@@ -1851,21 +1693,22 @@ const LayerTable = class {
      * Sort the table with the configured field and the sort order
      */
     async _sortTable() {
+        var _a, _b, _c, _d, _e, _f;
         //By default sort the table using objectIdField and in descending order
-        let sortField = this._layer?.objectIdField;
+        let sortField = (_a = this._layer) === null || _a === void 0 ? void 0 : _a.objectIdField;
         let sortOrder = 'desc';
         let configuredLayer;
         //get the sortField and sortOrder from the configuration
-        if (this.mapInfo?.layerOptions?.layers?.length > 0 && this._layer?.id) {
+        if (((_d = (_c = (_b = this.mapInfo) === null || _b === void 0 ? void 0 : _b.layerOptions) === null || _c === void 0 ? void 0 : _c.layers) === null || _d === void 0 ? void 0 : _d.length) > 0 && ((_e = this._layer) === null || _e === void 0 ? void 0 : _e.id)) {
             configuredLayer = this.mapInfo.layerOptions.layers.filter((layer) => layer.id === this._layer.id);
             if (configuredLayer && configuredLayer.length > 0) {
                 configuredLayer = configuredLayer[0];
                 //if sort field is defined and sortField is available in the fields then use it
-                if (configuredLayer.sortField && configuredLayer.fields?.includes(configuredLayer.sortField)) {
+                if (configuredLayer.sortField && ((_f = configuredLayer.fields) === null || _f === void 0 ? void 0 : _f.includes(configuredLayer.sortField))) {
                     sortField = configuredLayer.sortField;
                 }
                 //use sort order if configured
-                sortOrder = configuredLayer?.sortOrder ? configuredLayer.sortOrder : "desc";
+                sortOrder = (configuredLayer === null || configuredLayer === void 0 ? void 0 : configuredLayer.sortOrder) ? configuredLayer.sortOrder : "desc";
             }
         }
         if (this._table && this._layer) {
@@ -1904,7 +1747,8 @@ const LayerTable = class {
      * @protected
      */
     _handleDocumentClick(e) {
-        const id = e.target?.id;
+        var _a;
+        const id = (_a = e.target) === null || _a === void 0 ? void 0 : _a.id;
         if (id.startsWith('layer-table-')) {
             this._moreDropdown.open = true;
         }
@@ -1939,8 +1783,9 @@ const LayerTable = class {
      * @protected
      */
     _filterModal() {
+        var _a, _b, _c;
         alert("_filterModal how does this one get hit??");
-        return (index.h("calcite-dialog", { class: "filter-content-space", heading: this._translations?.filter?.replace("{{title}}", this._layer?.title), id: "solutions-filter-dialog", kind: "brand", modal: true, onCalciteDialogClose: () => void this._closeFilter(), open: this._filterOpen, widthScale: "s" }, index.h("instant-apps-filter-list", { autoUpdateUrl: false, closeBtn: true, closeBtnOnClick: async () => this._closeFilter(), comboboxOverlayPositioning: "fixed", layerExpressions: this._layerExpressions, onFilterListReset: () => void this._handleFilterListReset(), onFilterUpdate: () => void this._handleFilterUpdate(this._filterList.filterCount > 0), ref: (el) => this._filterList = el, view: this.mapView, zoomBtn: false })));
+        return (index.h("calcite-dialog", { class: "filter-content-space", heading: (_b = (_a = this._translations) === null || _a === void 0 ? void 0 : _a.filter) === null || _b === void 0 ? void 0 : _b.replace("{{title}}", (_c = this._layer) === null || _c === void 0 ? void 0 : _c.title), id: "solutions-filter-dialog", kind: "brand", modal: true, onCalciteDialogClose: () => void this._closeFilter(), open: this._filterOpen, widthScale: "s" }, index.h("instant-apps-filter-list", { autoUpdateUrl: false, closeBtn: true, closeBtnOnClick: async () => this._closeFilter(), comboboxOverlayPositioning: "fixed", layerExpressions: this._layerExpressions, onFilterListReset: () => void this._handleFilterListReset(), onFilterUpdate: () => void this._handleFilterUpdate(this._filterList.filterCount > 0), ref: (el) => this._filterList = el, view: this.mapView, zoomBtn: false })));
     }
     /**
      * Reset the filter active prop
@@ -2045,9 +1890,10 @@ const LayerTable = class {
      * @protected
      */
     _clearSelection() {
+        var _a, _b;
         this.selectedIds = [];
-        this._table?.highlightIds.removeAll();
-        this._table?.rowHighlightIds.removeAll();
+        (_a = this._table) === null || _a === void 0 ? void 0 : _a.highlightIds.removeAll();
+        (_b = this._table) === null || _b === void 0 ? void 0 : _b.rowHighlightIds.removeAll();
         this._finishOnChange();
     }
     /**
@@ -2063,8 +1909,9 @@ const LayerTable = class {
      * @protected
      */
     _initLayerExpressions() {
-        const layerExpressions = this.mapInfo?.filterConfig?.layerExpressions;
-        this._layerExpressions = layerExpressions ? layerExpressions.filter((exp) => exp.id === this._layer?.id) : [];
+        var _a, _b;
+        const layerExpressions = (_b = (_a = this.mapInfo) === null || _a === void 0 ? void 0 : _a.filterConfig) === null || _b === void 0 ? void 0 : _b.layerExpressions;
+        this._layerExpressions = layerExpressions ? layerExpressions.filter((exp) => { var _a; return exp.id === ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.id); }) : [];
         this._filterList.layerExpressions = this._layerExpressions;
         this._filterActive = this._layerExpressions.filter(lyrExp => {
             return lyrExp.expressions.filter(exp => exp.active).length > 0;
@@ -2130,7 +1977,7 @@ const LayerTable = class {
      */
     _updateToolInfoLoading(name, isLoading) {
         this._toolInfos.some(tool => {
-            if (tool?.icon === name) {
+            if ((tool === null || tool === void 0 ? void 0 : tool.icon) === name) {
                 tool.loading = isLoading;
                 return true;
             }
@@ -2169,8 +2016,9 @@ const LayerTable = class {
      * @protected
      */
     async _layerSelectionChanged(evt) {
+        var _a;
         const id = evt.detail[0];
-        if (id !== this._layer?.id || this._featuresEmpty()) {
+        if (id !== ((_a = this._layer) === null || _a === void 0 ? void 0 : _a.id) || this._featuresEmpty()) {
             this._fetchingData = true;
             const layer = await mapViewUtils.getLayerOrTable(this.mapView, id);
             layer && await layer.when(() => {
@@ -2189,19 +2037,20 @@ const LayerTable = class {
      * @protected
      */
     _getColumnTemplates(id, fieldInfos) {
+        var _a, _b;
         let layerOption;
-        this.mapInfo?.layerOptions?.layers.some(l => {
+        (_b = (_a = this.mapInfo) === null || _a === void 0 ? void 0 : _a.layerOptions) === null || _b === void 0 ? void 0 : _b.layers.some(l => {
             if (l.id === id) {
                 layerOption = l;
                 return true;
             }
         });
-        const fieldOrder = layerOption?.fields && layerOption?.fieldOrder ?
+        const fieldOrder = (layerOption === null || layerOption === void 0 ? void 0 : layerOption.fields) && (layerOption === null || layerOption === void 0 ? void 0 : layerOption.fieldOrder) ?
             layerOption.fieldOrder.filter(f => layerOption.fields.indexOf(f) > -1) :
             undefined;
         let columnTemplates;
         if (fieldInfos) {
-            columnTemplates = layerOption && layerOption?.fields
+            columnTemplates = layerOption && (layerOption === null || layerOption === void 0 ? void 0 : layerOption.fields)
                 ? fieldInfos.reduce((prev, cur) => {
                     if (layerOption.fields.indexOf(cur.name) > -1) {
                         const template = {
@@ -2213,7 +2062,7 @@ const LayerTable = class {
                         prev.push(template);
                     }
                     return prev;
-                }, []).sort(this._sortFields.bind(this, layerOption?.fieldOrder))
+                }, []).sort(this._sortFields.bind(this, layerOption === null || layerOption === void 0 ? void 0 : layerOption.fieldOrder))
                 : fieldInfos.map(fieldInfo => {
                     return {
                         type: "field",
@@ -2224,11 +2073,11 @@ const LayerTable = class {
                 });
         }
         return fieldOrder ?
-            columnTemplates?.sort(this._sortFields.bind(this, fieldOrder)) :
+            columnTemplates === null || columnTemplates === void 0 ? void 0 : columnTemplates.sort(this._sortFields.bind(this, fieldOrder)) :
             columnTemplates;
     }
     _sortFields(sorter, a, b) {
-        return sorter?.indexOf(a.fieldName) - sorter.indexOf(b.fieldName);
+        return (sorter === null || sorter === void 0 ? void 0 : sorter.indexOf(a.fieldName)) - sorter.indexOf(b.fieldName);
     }
     /**
      * Get the menu config that adds the ability to hide the current column
@@ -2271,6 +2120,7 @@ const LayerTable = class {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "appLayout": ["appLayoutWatchHandler"],
         "defaultOid": ["defaultOidWatchHandler"],
@@ -2339,6 +2189,26 @@ const MapCard = class {
         this.beforeMapChanged = index.createEvent(this, "beforeMapChanged", 7);
         this.toggleFilter = index.createEvent(this, "toggleFilter", 7);
         this.clearSelection = index.createEvent(this, "clearSelection", 7);
+        /**
+         * boolean: When true the default map provided via url params has been loaded and should no longer override other maps
+         */
+        this._defaultWebmapHonored = false;
+        /**
+         * string: the id of map currently displayed
+         */
+        this._loadedId = "";
+        /**
+         * boolean: When true the show/hide fields list is forced open
+         */
+        this._mapListExpanded = false;
+        /**
+         * boolean: When true an indicator will be shown on the action
+         */
+        this._filterActive = false;
+        /**
+         * boolean: When true the observer has been set and we don't need to set it again
+         */
+        this._observerSet = false;
         this.appLayout = undefined;
         this.appProxies = undefined;
         this.defaultWebmapId = "";
@@ -2381,104 +2251,6 @@ const MapCard = class {
         this._toolInfos = undefined;
         this._controlsThatFit = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/config: https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html
-     */
-    esriConfig;
-    /**
-     * esri/widgets/Home: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Home.html
-     */
-    Home;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    MapView;
-    /**
-     * esri/WebMap: https://developers.arcgis.com/javascript/latest/api-reference/esri-WebMap.html
-     */
-    WebMap;
-    /**
-     * boolean: When true the default map provided via url params has been loaded and should no longer override other maps
-     */
-    _defaultWebmapHonored = false;
-    /**
-     * esri/widgets/Home: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Home.html
-     */
-    _homeWidget;
-    /**
-     * string: the id of map currently displayed
-     */
-    _loadedId = "";
-    /**
-     * HTMLDivElement: the container div for the map
-     */
-    _mapDiv;
-    /**
-     * HTMLMapPickerElement: map layer picker element
-     */
-    _mapPicker;
-    /**
-     * HTMLMapToolsElement: the container div for the map tools
-     */
-    _mapTools;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support overflow tools that won't fit in the current display
-     */
-    _moreDropdown;
-    /**
-     * boolean: When true the show/hide fields list is forced open
-     */
-    _mapListExpanded = false;
-    /**
-     * boolean: When true an indicator will be shown on the action
-     */
-    _filterActive = false;
-    /**
-     * string: The current layers definition expression
-     */
-    _definitionExpression;
-    /**
-     * HTMLMapLayerPickerElement: The Map layer picker refrence element
-     */
-    _mapLayerPicker;
-    /**
-     * ResizeObserver: The observer that watches for toolbar size changes
-     */
-    _resizeObserver;
-    /**
-     * HTMLInstantAppsSocialShareElement: Element to support app sharing to social media
-     */
-    _shareNode;
-    /**
-     * HTMLCalciteDropdownElement: Dropdown the will support show/hide of table columns
-     */
-    _showHideDropdown;
-    /**
-     * HTMLDivElement: The toolbars containing node
-     */
-    _toolbar;
-    /**
-     * any: Timeout used to limit redundancy for toolbar resizing
-     */
-    _timeout;
-    /**
-     * IToolSizeInfo[]: Id and Width for the current tools
-     */
-    _toolbarSizeInfos;
-    /**
-     * IToolSizeInfo[]: The default list of tool size info for tools that should display outside of the dropdown
-     */
-    _defaultVisibleToolSizeInfos;
-    /**
-     * boolean: When true the observer has been set and we don't need to set it again
-     */
-    _observerSet = false;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -2526,9 +2298,10 @@ const MapCard = class {
      * watch for changes in layer view and verify if it has editing enabled
      */
     async selectedLayerWatchHandler() {
-        await this.selectedLayer?.when(async () => {
+        var _a;
+        await ((_a = this.selectedLayer) === null || _a === void 0 ? void 0 : _a.when(async () => {
             this._definitionExpression = this.selectedLayer.definitionExpression;
-        });
+        }));
     }
     /**
      * watch for features ids changes
@@ -2541,11 +2314,12 @@ const MapCard = class {
      * watch for changes to the list of controls that will currently fit in the display
      */
     _controlsThatFitWatchHandler() {
+        var _a;
         const ids = this._controlsThatFit ? this._controlsThatFit.reduce((prev, cur) => {
             prev.push(cur.id);
             return prev;
         }, []) : [];
-        this._toolInfos = this._toolInfos?.map(ti => {
+        this._toolInfos = (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.map(ti => {
             if (ti && this._controlsThatFit) {
                 const id = this._getId(ti.icon);
                 ti.isOverflow = ids.indexOf(id) < 0;
@@ -2578,27 +2352,6 @@ const MapCard = class {
     async updateLayer() {
         void this._mapLayerPicker.updateLayer();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted when a new map is loaded
-     */
-    mapChanged;
-    /**
-     * Emitted before a new map is loaded
-     */
-    beforeMapChanged;
-    /**
-     * Emitted on demand when filter action is clicked
-     */
-    toggleFilter;
-    /**
-     * Emitted on demand when clear selection button is clicked
-     */
-    clearSelection;
     /**
      * Listen for changes to map info and load the appropriate map
      */
@@ -2640,10 +2393,11 @@ const MapCard = class {
      * Renders the component.
      */
     render() {
+        var _a;
         const mapContainerClass = this.isMapLayout ? "display-flex height-49-px" : "";
         const mapClass = this.hidden ? "visibility-hidden-1" : "";
         const themeClass = this.theme === "dark" ? "calcite-mode-dark" : "calcite-mode-light";
-        const mapHeightClass = this.mapInfos?.length > 1 || this.isMapLayout ? "map-height" : "height-full";
+        const mapHeightClass = ((_a = this.mapInfos) === null || _a === void 0 ? void 0 : _a.length) > 1 || this.isMapLayout ? "map-height" : "height-full";
         const progressClass = this.isMapLayout ? "" : "display-none";
         this._validateActiveActions();
         return (index.h(index.Host, { key: 'a47f4ac21db985fb91ff3f5378594f60405f312c' }, index.h("div", { key: 'fdf76fd829a8e88725b43f8174a0d95fbf7a3dd1', class: `${mapContainerClass} width-full`, ref: (el) => this._toolbar = el }, this._getActionBar(), !this.isMobile && this.isMapLayout && this._getDropdown("more-table-options"), this.enableShare && !this.isMobile && this.isMapLayout ? this._getShare("share") : undefined), index.h("calcite-progress", { key: 'b5b672726b4a4c812c386faad2077135a1e1231c', class: progressClass, value: 0 }), index.h("div", { key: 'f815ef4dba45b53c0ec4a49fe12e741b3331ce51', class: `${mapHeightClass} ${mapClass}`, ref: (el) => (this._mapDiv = el) }), index.h("map-tools", { key: '8e2ed31f49d349786caa4827a473a8e70e6ae611', basemapConfig: this.basemapConfig, class: `box-shadow ${themeClass}`, enableBasemap: this.enableBasemap, enableFloorFilter: this.enableFloorFilter, enableFullscreen: this.enableFullscreen, enableHome: this.enableHome, enableLegend: this.enableLegend, enableSearch: this.enableSearch, enableSingleExpand: this.enableSingleExpand, homeZoomToolsSize: this.homeZoomToolsSize, locale: this.locale, mapView: this.mapView, mapWidgetsSize: this.mapWidgetsSize, position: this.mapWidgetsPosition, ref: (el) => this._mapTools = el, searchConfiguration: this._searchConfiguration, stackTools: this.stackTools, toolOrder: this.toolOrder })));
@@ -2697,14 +2451,15 @@ const MapCard = class {
      * @param webMapInfo the webmap id and name to load
      */
     async _loadMap(webMapInfo) {
+        var _a;
         // on the first render use the default webmap id if provided otherwise use the first child of the provided mapInfos
         const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
-        const defaultMap = this.mapInfos?.filter(i => i.id === this.defaultWebmapId);
+        const defaultMap = (_a = this.mapInfos) === null || _a === void 0 ? void 0 : _a.filter(i => i.id === this.defaultWebmapId);
         const mapConfigChanged = JSON.stringify(webMapInfo) !== JSON.stringify(this._webMapInfo);
         this._webMapInfo = loadDefaultMap && defaultMap ? defaultMap[0] :
-            !webMapInfo?.id && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
+            !(webMapInfo === null || webMapInfo === void 0 ? void 0 : webMapInfo.id) && this.mapInfos.length > 0 ? this.mapInfos[0] : webMapInfo;
         const id = this._webMapInfo.id;
-        const isDefaultMap = loadDefaultMap && webMapInfo?.id === this.defaultWebmapId;
+        const isDefaultMap = loadDefaultMap && (webMapInfo === null || webMapInfo === void 0 ? void 0 : webMapInfo.id) === this.defaultWebmapId;
         if ((this._loadedId !== id && !loadDefaultMap) || isDefaultMap) {
             const webMap = new this.WebMap({
                 portalItem: { id }
@@ -2816,9 +2571,10 @@ const MapCard = class {
      * @protected
      */
     _setControlsThatFit(controlsThatFit, skipControls) {
+        var _a;
         let update = JSON.stringify(controlsThatFit) !== JSON.stringify(this._controlsThatFit);
         const actionbar = document.getElementById("solutions-action-bar");
-        actionbar?.childNodes?.forEach((n) => {
+        (_a = actionbar === null || actionbar === void 0 ? void 0 : actionbar.childNodes) === null || _a === void 0 ? void 0 : _a.forEach((n) => {
             if (skipControls.indexOf(n.id) < 0 && !update) {
                 update = this._controlsThatFit.map(c => c.id).indexOf(n.id) < 0;
             }
@@ -2869,7 +2625,8 @@ const MapCard = class {
      * @protected
      */
     _getActionBar() {
-        const mapPickerClass = this.mapInfos?.length > 1 ? "" : "display-none";
+        var _a;
+        const mapPickerClass = ((_a = this.mapInfos) === null || _a === void 0 ? void 0 : _a.length) > 1 ? "" : "display-none";
         const containerClass = this.isMapLayout ? "display-flex" : "display-block";
         const mobileClass = this.isMobile ? "border-top" : "";
         const headerElements = this.isMapLayout ? "" : "display-none";
@@ -2906,7 +2663,8 @@ const MapCard = class {
      * Called each time the values that are used for custom url params change
      */
     _updateShareUrl() {
-        const url = this._shareNode?.shareUrl;
+        var _a, _b, _c;
+        const url = (_a = this._shareNode) === null || _a === void 0 ? void 0 : _a.shareUrl;
         if (!url) {
             return;
         }
@@ -2918,13 +2676,13 @@ const MapCard = class {
         else {
             urlObj.searchParams.delete("webmap");
         }
-        if (this.selectedLayer?.id) {
+        if ((_b = this.selectedLayer) === null || _b === void 0 ? void 0 : _b.id) {
             urlObj.searchParams.set("layer", this.selectedLayer.id);
         }
         else {
             urlObj.searchParams.delete("layer");
         }
-        if (this.selectedFeaturesIds?.length > 0) {
+        if (((_c = this.selectedFeaturesIds) === null || _c === void 0 ? void 0 : _c.length) > 0) {
             urlObj.searchParams.set("oid", this.selectedFeaturesIds.join(","));
         }
         else {
@@ -2947,7 +2705,8 @@ const MapCard = class {
      * @protected
      */
     _getDropdownItems() {
-        return this._toolInfos?.filter(toolInfo => toolInfo && toolInfo.isOverflow);
+        var _a;
+        return (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.filter(toolInfo => toolInfo && toolInfo.isOverflow);
     }
     /**
      * Get the full list of toolInfos.
@@ -2956,10 +2715,11 @@ const MapCard = class {
      * @protected
      */
     _initToolInfos() {
-        const featuresSelected = this.selectedFeaturesIds?.length > 0;
+        var _a, _b;
+        const featuresSelected = ((_a = this.selectedFeaturesIds) === null || _a === void 0 ? void 0 : _a.length) > 0;
         const hasFilterExpressions = this._hasFilterExpressions();
         // hide multiple edits for R03
-        const showMultipleEdits = this.selectedFeaturesIds?.length > 1 && false;
+        const showMultipleEdits = ((_b = this.selectedFeaturesIds) === null || _b === void 0 ? void 0 : _b.length) > 1 && false;
         if (this._translations) {
             this._toolInfos = [
                 {
@@ -3016,10 +2776,11 @@ const MapCard = class {
      * @protected
      */
     _validateActiveActions() {
+        var _a;
         const activeDependant = [
             "filter"
         ];
-        this._toolInfos?.forEach(ti => {
+        (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.forEach(ti => {
             if (ti && activeDependant.indexOf(ti.icon) > -1) {
                 if (ti.icon === "filter") {
                     ti.indicator = this._filterActive;
@@ -3032,14 +2793,15 @@ const MapCard = class {
      * @protected
      */
     _validateEnabledActions() {
-        const featuresSelected = this.selectedFeaturesIds?.length > 0;
-        const showMultipleEdits = this.selectedFeaturesIds?.length > 1 && this.selectedLayer?.capabilities?.operations?.supportsUpdate;
+        var _a, _b, _c, _d, _e, _f;
+        const featuresSelected = ((_a = this.selectedFeaturesIds) === null || _a === void 0 ? void 0 : _a.length) > 0;
+        const showMultipleEdits = ((_b = this.selectedFeaturesIds) === null || _b === void 0 ? void 0 : _b.length) > 1 && ((_e = (_d = (_c = this.selectedLayer) === null || _c === void 0 ? void 0 : _c.capabilities) === null || _d === void 0 ? void 0 : _d.operations) === null || _e === void 0 ? void 0 : _e.supportsUpdate);
         const selectionDependant = [
             "zoom-to-object",
             "pencil",
             "erase"
         ];
-        this._toolInfos?.forEach(ti => {
+        (_f = this._toolInfos) === null || _f === void 0 ? void 0 : _f.forEach(ti => {
             if (ti && selectionDependant.indexOf(ti.icon) > -1) {
                 // disable the pencil icon if multiple features are not selected
                 // For other icons disable them if any feature is not selected
@@ -3084,7 +2846,8 @@ const MapCard = class {
      * Close show/hide dropdown when the user clicks outside of it
      */
     _handleDocumentClick(e) {
-        const id = e.target?.id;
+        var _a;
+        const id = (_a = e.target) === null || _a === void 0 ? void 0 : _a.id;
         if (id === "solutions-subset-list") {
             this._moreDropdown.open = true;
         }
@@ -3129,11 +2892,12 @@ const MapCard = class {
      * @returns boolean
      */
     _hasFilterExpressions() {
+        var _a, _b, _c;
         let layerExpressions;
-        if (this.mapInfo?.filterConfig?.layerExpressions && this.selectedLayer?.id) {
+        if (((_b = (_a = this.mapInfo) === null || _a === void 0 ? void 0 : _a.filterConfig) === null || _b === void 0 ? void 0 : _b.layerExpressions) && ((_c = this.selectedLayer) === null || _c === void 0 ? void 0 : _c.id)) {
             layerExpressions = this.mapInfo.filterConfig.layerExpressions.filter((exp) => exp.id === this.selectedLayer.id);
         }
-        return layerExpressions?.length > 0;
+        return (layerExpressions === null || layerExpressions === void 0 ? void 0 : layerExpressions.length) > 0;
     }
     /**
      * Get the actions that are used for various interactions with the table
@@ -3142,7 +2906,7 @@ const MapCard = class {
      */
     _getActions() {
         const actions = this._getActionItems();
-        return actions?.reduce((prev, cur) => {
+        return actions === null || actions === void 0 ? void 0 : actions.reduce((prev, cur) => {
             if (cur && !cur.isOverflow) {
                 prev.push(this._getAction(cur.active, cur.icon, cur.indicator, cur.label, cur.func, cur.disabled, cur.loading));
             }
@@ -3167,7 +2931,8 @@ const MapCard = class {
      * @returns IToolInfo[] the list of toolInfos that should not display in the overflow dropdown
      */
     _getActionItems() {
-        return this._toolInfos?.filter(toolInfo => toolInfo && !toolInfo.isOverflow);
+        var _a;
+        return (_a = this._toolInfos) === null || _a === void 0 ? void 0 : _a.filter(toolInfo => toolInfo && !toolInfo.isOverflow);
     }
     /**
      * Get an action and tooltip
@@ -3207,6 +2972,7 @@ const MapCard = class {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "appLayout": ["appLayoutWatchHandler"],
         "enableHome": ["enableHomeWatchHandler"],

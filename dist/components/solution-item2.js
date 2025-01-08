@@ -30,7 +30,6 @@ const SolutionItem = /*@__PURE__*/ proxyCustomElement(class SolutionItem extends
         this.itemType = undefined;
         this._translations = undefined;
     }
-    get el() { return this; }
     itemIdWatchHandler() {
         const itemEdit = state.getItemInfo(this.itemId);
         this.itemType = itemEdit.type;
@@ -110,6 +109,7 @@ const SolutionItem = /*@__PURE__*/ proxyCustomElement(class SolutionItem extends
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "itemId": ["itemIdWatchHandler"],
         "locale": ["localeWatchHandler"]

@@ -21,7 +21,6 @@ const SolutionVariables = /*@__PURE__*/ proxyCustomElement(class SolutionVariabl
         this._solutionVariables = [];
         this._translations = undefined;
     }
-    get el() { return this; }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -55,17 +54,6 @@ const SolutionVariables = /*@__PURE__*/ proxyCustomElement(class SolutionVariabl
     render() {
         return (h(Host, { key: 'a90cdfc9a32279cb07938fc57f9dd7e38d822f6d' }, h("div", { key: '6826e3dd84034368f419ff759962a721a275dc9c' }, h("h4", { key: '5ebdf456e8c4dc006b036dc182fa75218aac0e01', class: "org-var-header" }, this._translations.solVariables)), h("div", { key: '06fc04c1e61dc1897989e3cc11df7b173f1fdb2a', class: "container-border" }, h("calcite-tree", { key: '15500194129af7440ec05dc495b060fc18f22324', id: "variable-label" }, this._renderHierarchy(this._solutionVariables)))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Event Listeners
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events
-    //
-    //--------------------------------------------------------------------------
-    solutionVariableSelected;
     //--------------------------------------------------------------------------
     //
     //  Public Methods (async)
@@ -105,7 +93,8 @@ const SolutionVariables = /*@__PURE__*/ proxyCustomElement(class SolutionVariabl
      * @param evt the clicks mouse event
      */
     _toggleExpand(evt = undefined) {
-        const treeItem = evt?.target?.closest("calcite-tree-item");
+        var _a;
+        const treeItem = (_a = evt === null || evt === void 0 ? void 0 : evt.target) === null || _a === void 0 ? void 0 : _a.closest("calcite-tree-item");
         if (treeItem) {
             treeItem.expanded = !treeItem.expanded;
         }
@@ -119,6 +108,7 @@ const SolutionVariables = /*@__PURE__*/ proxyCustomElement(class SolutionVariabl
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "value": ["valueWatchHandler"]

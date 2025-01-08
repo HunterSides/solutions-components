@@ -16,16 +16,6 @@ const PciCalculator$1 = /*@__PURE__*/ proxyCustomElement(class PciCalculator ext
         this.__attachShadow();
         this.showAddDeduct = false;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteInputElement: The html element for setting deduct values
-     */
-    _deductValuesElement;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -119,6 +109,7 @@ const PciCalculator$1 = /*@__PURE__*/ proxyCustomElement(class PciCalculator ext
         console.log(`Rating: ${rating}`);
         alert("See debug console for results");
     }
+    get el() { return this; }
     static get style() { return PciCalculatorStyle0; }
 }, [1, "pci-calculator", {
         "showAddDeduct": [32]

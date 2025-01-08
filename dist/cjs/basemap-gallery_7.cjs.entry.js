@@ -8,7 +8,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-af14245a.js');
-const locale = require('./locale-1c60be9c.js');
+const locale = require('./locale-8bc5d79a.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 
@@ -22,42 +22,16 @@ const BasemapGallery = class {
         this.basemapConfig = undefined;
         this.basemapWidget = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/BasemapGallery: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery.html
-     *
-     * BasemapGallery constructor
-     */
-    BasemapGallery;
-    /**
-     * esri/widgets/BasemapGallery/support/PortalBasemapsSource: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery-support-PortalBasemapsSource.html
-     *
-     * PortalBasemapsSource constructor
-     */
-    PortalBasemapsSource;
-    /**
-     * HTMLElement: The container div for the basemap gallery widget
-     */
-    _basemapElement;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
     //
     //--------------------------------------------------------------------------
     async basemapConfigWatchHandler() {
-        if (this.basemapWidget?.source) {
-            const portalBasemapsSource = this.basemapWidget?.source;
-            portalBasemapsSource.query = this.basemapConfig?.basemapGroupId ? `id:${this.basemapConfig.basemapGroupId}` : null;
+        var _a, _b, _c;
+        if ((_a = this.basemapWidget) === null || _a === void 0 ? void 0 : _a.source) {
+            const portalBasemapsSource = (_b = this.basemapWidget) === null || _b === void 0 ? void 0 : _b.source;
+            portalBasemapsSource.query = ((_c = this.basemapConfig) === null || _c === void 0 ? void 0 : _c.basemapGroupId) ? `id:${this.basemapConfig.basemapGroupId}` : null;
             await portalBasemapsSource.refresh();
         }
     }
@@ -127,12 +101,13 @@ const BasemapGallery = class {
      * @protected
      */
     async _initBaseMapGallery(view) {
+        var _a;
         if (this.BasemapGallery) {
             if (this.basemapWidget) {
                 this.basemapWidget.destroy();
             }
             const source = new this.PortalBasemapsSource({
-                query: this.basemapConfig?.basemapGroupId ? `id:${this.basemapConfig.basemapGroupId}` : null,
+                query: ((_a = this.basemapConfig) === null || _a === void 0 ? void 0 : _a.basemapGroupId) ? `id:${this.basemapConfig.basemapGroupId}` : null,
                 filterFunction: this.basemapConfig ? (basemap) => {
                     return !this.basemapConfig.basemapIdsToFilter.includes(basemap.portalItem.id);
                 } : () => true
@@ -145,6 +120,7 @@ const BasemapGallery = class {
             });
         }
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "basemapConfig": ["basemapConfigWatchHandler"],
         "mapView": ["mapViewWatchHandler"]
@@ -165,43 +141,6 @@ const FloorFilter = class {
         this.floorFilterWidget = undefined;
         this.mapView = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/FloorFilter: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FloorFilter.html
-     *
-     * FloorFilter constructor
-     */
-    FloorFilter;
-    /**
-     * HTMLElement: The container div for the floor filter widget
-     */
-    _floorFilterElement;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _facilityHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _levelHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _siteHandle;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -224,28 +163,6 @@ const FloorFilter = class {
             this._destroyWidget();
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the Facility is changed
-     */
-    facilityChanged;
-    /**
-     * Emitted on demand when the Level is changed
-     */
-    levelChanged;
-    /**
-     * Emitted on demand when the Site is changed
-     */
-    siteChanged;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -318,29 +235,31 @@ const FloorFilter = class {
      * Initialize the floor filter or reset the current view if it already exists
      */
     async _initFloorFilter(view) {
-        const webMap = view?.map;
+        const webMap = view === null || view === void 0 ? void 0 : view.map;
         await webMap.when(() => {
-            if (view && this.enabled && this.FloorFilter && webMap?.floorInfo) {
+            var _a, _b, _c;
+            if (view && this.enabled && this.FloorFilter && (webMap === null || webMap === void 0 ? void 0 : webMap.floorInfo)) {
                 this._initContainer();
                 this.floorFilterWidget = new this.FloorFilter({
                     container: this._floorFilterElement,
                     view
                 });
-                this._facilityHandle?.remove();
+                (_a = this._facilityHandle) === null || _a === void 0 ? void 0 : _a.remove();
                 this._facilityHandle = this.reactiveUtils.watch(() => this.floorFilterWidget.facility, (facility) => {
                     this.facilityChanged.emit(facility);
                 });
-                this._levelHandle?.remove();
+                (_b = this._levelHandle) === null || _b === void 0 ? void 0 : _b.remove();
                 this._levelHandle = this.reactiveUtils.watch(() => this.floorFilterWidget.level, (level) => {
                     this.levelChanged.emit(level);
                 });
-                this._siteHandle?.remove();
+                (_c = this._siteHandle) === null || _c === void 0 ? void 0 : _c.remove();
                 this._siteHandle = this.reactiveUtils.watch(() => this.floorFilterWidget.site, (site) => {
                     this.siteChanged.emit(site);
                 });
             }
         });
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "mapView": ["mapViewWatchHandler"],
         "enabled": ["enabledWatchHandler"]
@@ -360,32 +279,6 @@ const MapFullscreen = class {
     }
     //--------------------------------------------------------------------------
     //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Fullscreen: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Fullscreen.html
-     */
-    Fullscreen;
-    /**
-     * HTMLElement: The container div for the Fullscreen widget
-     */
-    _fullscreenElement;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _fullscreenStateChangeHandle;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    //--------------------------------------------------------------------------
-    //
     //  Watch handlers
     //
     //--------------------------------------------------------------------------
@@ -399,20 +292,6 @@ const MapFullscreen = class {
             await this._initFullscreenWidget();
         });
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the fullscreen widget state has changed
-     */
-    fullscreenStateChange;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -499,27 +378,6 @@ const MapLegend = class {
         this.mapView = undefined;
         this.legendWidget = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Legend: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend.html
-     *
-     * Legend constructor
-     */
-    Legend;
-    /**
-     * HTMLElement: The container div for the basemap gallery widget
-     */
-    _legendElement;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -600,6 +458,7 @@ const MapLegend = class {
             }
         }
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "mapView": ["mapViewWatchHandler"]
     }; }
@@ -614,6 +473,14 @@ const MapPicker = class {
         index.registerInstance(this, hostRef);
         this.beforeMapInfoChange = index.createEvent(this, "beforeMapInfoChange", 7);
         this.mapInfoChange = index.createEvent(this, "mapInfoChange", 7);
+        /**
+         * string: the id of map currently displayed
+         */
+        this._loadedId = "";
+        /**
+         * boolean: when true we will not test for any active edits onBeforeMapChange
+         */
+        this._skipEditCheck = false;
         this.locale = undefined;
         this.mapInfos = [];
         this.isMapLayout = undefined;
@@ -621,24 +488,6 @@ const MapPicker = class {
         this._translations = undefined;
         this._webMapInfo = undefined;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteListElement: this list of map names
-     */
-    _list;
-    /**
-     * string: the id of map currently displayed
-     */
-    _loadedId = "";
-    /**
-     * boolean: when true we will not test for any active edits onBeforeMapChange
-     */
-    _skipEditCheck = false;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -649,7 +498,7 @@ const MapPicker = class {
      */
     _webMapInfoWatchHandler(v, oldV) {
         if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
-            this._loadedId = v?.id;
+            this._loadedId = v === null || v === void 0 ? void 0 : v.id;
             this.mapInfoChange.emit(v);
         }
     }
@@ -675,9 +524,10 @@ const MapPicker = class {
     //
     //--------------------------------------------------------------------------
     async setMapByID(id, skipEditCheck = false) {
+        var _a;
         this._skipEditCheck = skipEditCheck;
-        const mapInfos = this.mapInfos?.filter(i => i.id === id);
-        if (id && mapInfos?.length > 0) {
+        const mapInfos = (_a = this.mapInfos) === null || _a === void 0 ? void 0 : _a.filter(i => i.id === id);
+        if (id && (mapInfos === null || mapInfos === void 0 ? void 0 : mapInfos.length) > 0) {
             this._webMapSelected(mapInfos[0]);
         }
         this._skipEditCheck = false;
@@ -696,19 +546,6 @@ const MapPicker = class {
     async toggle(mapListExpanded) {
         this._mapListExpanded = mapListExpanded;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted before a new map is loaded
-     */
-    beforeMapInfoChange;
-    /**
-     * Emitted when a new map is loaded
-     */
-    mapInfoChange;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -751,9 +588,10 @@ const MapPicker = class {
      * @protected
      */
     _getMapPicker() {
+        var _a;
         const id = "map-picker-expand-toggle";
         const mapListIcon = this._mapListExpanded ? "chevron-up" : "chevron-down";
-        return (index.h("div", { class: "width-full" }, index.h("calcite-button", { alignment: "icon-end-space-between", appearance: "transparent", class: "width-full height-full", iconEnd: mapListIcon, iconStart: "map", id: id, kind: "neutral", onClick: () => this._chooseMap(), width: "full" }, this._webMapInfo?.name), index.h("calcite-tooltip", { placement: "bottom", "reference-element": id }, index.h("span", null, this._translations.switchMap))));
+        return (index.h("div", { class: "width-full" }, index.h("calcite-button", { alignment: "icon-end-space-between", appearance: "transparent", class: "width-full height-full", iconEnd: mapListIcon, iconStart: "map", id: id, kind: "neutral", onClick: () => this._chooseMap(), width: "full" }, (_a = this._webMapInfo) === null || _a === void 0 ? void 0 : _a.name), index.h("calcite-tooltip", { placement: "bottom", "reference-element": id }, index.h("span", null, this._translations.switchMap))));
     }
     /**
      * Create the toolbar (controls used for map and app interactions)
@@ -824,6 +662,7 @@ const MapPicker = class {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "_webMapInfo": ["_webMapInfoWatchHandler"],
         "locale": ["localeWatchHandler"],
@@ -845,32 +684,6 @@ const MapSearch = class {
         this.searchTerm = undefined;
         this.searchWidget = undefined;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    FeatureLayer;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     */
-    Search;
-    /**
-     * HTMLElement: The container div for the search widget
-     */
-    _searchElement;
-    /**
-     * An array of objects representing the results of search
-     */
-    _searchResult;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -961,9 +774,7 @@ const MapSearch = class {
             };
             if (this.searchConfiguration) {
                 const searchConfiguration = this._getSearchConfig(this.searchConfiguration, this.mapView);
-                searchOptions = {
-                    ...searchConfiguration
-                };
+                searchOptions = Object.assign({}, searchConfiguration);
             }
             this.searchWidget = new this.Search(searchOptions);
             this.searchWidget.popupEnabled = this.popupEnabled;
@@ -986,15 +797,16 @@ const MapSearch = class {
     _getSearchConfig(searchConfiguration, view) {
         const INCLUDE_DEFAULT_SOURCES = "includeDefaultSources";
         const sources = searchConfiguration.sources;
-        if (sources?.length > 0) {
+        if ((sources === null || sources === void 0 ? void 0 : sources.length) > 0) {
             searchConfiguration[INCLUDE_DEFAULT_SOURCES] = false;
             sources.forEach((source) => {
+                var _a, _b;
                 const isLayerSource = source.hasOwnProperty("layer");
                 if (isLayerSource) {
                     const layerSource = source;
-                    const layerId = layerSource.layer?.id;
+                    const layerId = (_a = layerSource.layer) === null || _a === void 0 ? void 0 : _a.id;
                     const layerFromMap = layerId ? view.map.findLayerById(layerId) : null;
-                    const layerUrl = layerSource?.layer?.url;
+                    const layerUrl = (_b = layerSource === null || layerSource === void 0 ? void 0 : layerSource.layer) === null || _b === void 0 ? void 0 : _b.url;
                     if (layerFromMap) {
                         layerSource.layer = layerFromMap;
                     }
@@ -1003,11 +815,11 @@ const MapSearch = class {
                     }
                 }
             });
-            sources?.forEach((source) => {
+            sources === null || sources === void 0 ? void 0 : sources.forEach((source) => {
                 const isLocatorSource = source.hasOwnProperty("locator");
                 if (isLocatorSource) {
                     const locatorSource = source;
-                    if (locatorSource?.name === "ArcGIS World Geocoding Service") {
+                    if ((locatorSource === null || locatorSource === void 0 ? void 0 : locatorSource.name) === "ArcGIS World Geocoding Service") {
                         const outFields = locatorSource.outFields || ["Addr_type", "Match_addr", "StAddr", "City"];
                         locatorSource.outFields = outFields;
                         locatorSource.singleLineFieldName = "SingleLine";
@@ -1018,10 +830,7 @@ const MapSearch = class {
             });
         }
         else {
-            searchConfiguration = {
-                ...searchConfiguration,
-                includeDefaultSources: true
-            };
+            searchConfiguration = Object.assign(Object.assign({}, searchConfiguration), { includeDefaultSources: true });
         }
         return searchConfiguration;
     }
@@ -1038,6 +847,11 @@ const MapToolsStyle0 = mapToolsCss;
 const MapTools = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
+        /**
+         * string[]: List of widget names that have been added to the UI
+         * This prop is only used when enableSingleExpand is false
+         */
+        this._widgets = [];
         this.basemapConfig = undefined;
         this.enableLegend = undefined;
         this.enableFloorFilter = undefined;
@@ -1064,41 +878,6 @@ const MapTools = class {
         this._showLegendWidget = false;
         this._showSearchWidget = false;
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Expand: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Expand.html
-     */
-    Expand;
-    /**
-     * HTMLMapSearchElement: The search element node
-     */
-    _basemapElement;
-    /**
-     * HTMLFloorFilterElement: The floor filter element node
-     */
-    _floorFilterElement;
-    /**
-     * HTMLMapFullscreenElement: The fullscreen element node
-     */
-    _fullscreenElement;
-    /**
-     * HTMLLegendElement: The legend element node
-     */
-    _legendElement;
-    /**
-     * HTMLMapSearchElement: The search element node
-     */
-    _searchElement;
-    /**
-     * string[]: List of widget names that have been added to the UI
-     * This prop is only used when enableSingleExpand is false
-     */
-    _widgets = [];
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -1117,7 +896,8 @@ const MapTools = class {
      */
     async mapViewWatchHandler() {
         await this.mapView.when(() => {
-            this._hasFloorInfo = this.mapView?.map?.floorInfo;
+            var _a, _b;
+            this._hasFloorInfo = (_b = (_a = this.mapView) === null || _a === void 0 ? void 0 : _a.map) === null || _b === void 0 ? void 0 : _b.floorInfo;
         });
     }
     /**
@@ -1258,8 +1038,9 @@ const MapTools = class {
      * @protected
      */
     _setZoomToolsSize() {
-        const zoomIn = document.getElementsByClassName("esri-zoom")[0]?.children[0];
-        const zoomOut = document.getElementsByClassName("esri-zoom")[0]?.children[1];
+        var _a, _b;
+        const zoomIn = (_a = document.getElementsByClassName("esri-zoom")[0]) === null || _a === void 0 ? void 0 : _a.children[0];
+        const zoomOut = (_b = document.getElementsByClassName("esri-zoom")[0]) === null || _b === void 0 ? void 0 : _b.children[1];
         if (zoomIn && zoomOut) {
             const size = this.homeZoomToolsSize === "s" ? "32px" : this.homeZoomToolsSize === "m" ? "40px" : "48px";
             zoomIn.style.width = size;
@@ -1277,27 +1058,28 @@ const MapTools = class {
         const fullscreenIcon = this._showFullscreen ? "full-screen-exit" : "full-screen";
         const fullscreenTip = this._showFullscreen ? this._translations.exitFullscreen : this._translations.enterFullscreen;
         return toolOrder.map(t => {
+            var _a, _b, _c, _d, _e;
             switch (t) {
                 case "legend":
                     return this.enableLegend && this.enableSingleExpand ?
                         this._getActionGroup("legend", false, this._translations.legend, () => this._showLegend()) :
-                        this.enableLegend ? this._getWidget(t, this._legendElement?.legendWidget, true) : undefined;
+                        this.enableLegend ? this._getWidget(t, (_a = this._legendElement) === null || _a === void 0 ? void 0 : _a.legendWidget, true) : undefined;
                 case "search":
                     return this.enableSearch && this.enableSingleExpand ?
                         this._getActionGroup("magnifying-glass", false, this._translations.search, () => this._search()) :
-                        this.enableSearch ? this._getWidget(t, this._searchElement?.searchWidget, true) : undefined;
+                        this.enableSearch ? this._getWidget(t, (_b = this._searchElement) === null || _b === void 0 ? void 0 : _b.searchWidget, true) : undefined;
                 case "fullscreen":
                     return this.enableFullscreen && this.enableSingleExpand ?
                         this._getActionGroup(fullscreenIcon, false, fullscreenTip, () => this._expand()) :
-                        this.enableFullscreen ? this._getWidget(t, this._fullscreenElement?.fullscreenWidget, false) : undefined;
+                        this.enableFullscreen ? this._getWidget(t, (_c = this._fullscreenElement) === null || _c === void 0 ? void 0 : _c.fullscreenWidget, false) : undefined;
                 case "basemap":
                     return this.enableBasemap && this.enableSingleExpand ?
                         this._getActionGroup("basemap", false, this._translations.basemap, () => this._toggleBasemapPicker()) :
-                        this.enableBasemap ? this._getWidget(t, this._basemapElement?.basemapWidget, true) : undefined;
+                        this.enableBasemap ? this._getWidget(t, (_d = this._basemapElement) === null || _d === void 0 ? void 0 : _d.basemapWidget, true) : undefined;
                 case "floorfilter":
                     return this.enableFloorFilter && this._hasFloorInfo && this.enableSingleExpand ?
                         this._getActionGroup("urban-model", false, this._translations.floorFilter, () => this._toggleFloorFilter()) :
-                        this.enableFloorFilter && this._hasFloorInfo ? this._getWidget(t, this._floorFilterElement?.floorFilterWidget, true) : undefined;
+                        this.enableFloorFilter && this._hasFloorInfo ? this._getWidget(t, (_e = this._floorFilterElement) === null || _e === void 0 ? void 0 : _e.floorFilterWidget, true) : undefined;
             }
         });
     }
@@ -1414,6 +1196,7 @@ const MapTools = class {
         const messages = await locale.getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return index.getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"],

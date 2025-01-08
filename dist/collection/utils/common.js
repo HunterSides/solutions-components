@@ -193,8 +193,9 @@ function _add(solutionId, model, data, resourceFilePath, authentication, isThumb
             };
         }
         addItemResource(opts).then(results => {
+            var _a;
             if (results.success) {
-                _updateTemplateResourcePaths(data, model.itemId, EUpdateType.Add, opts.params?.resourcesPrefix ? `${opts.params.resourcesPrefix}/${opts.name}` : opts.name, "");
+                _updateTemplateResourcePaths(data, model.itemId, EUpdateType.Add, ((_a = opts.params) === null || _a === void 0 ? void 0 : _a.resourcesPrefix) ? `${opts.params.resourcesPrefix}/${opts.name}` : opts.name, "");
             }
             resolve(results);
         }, reject);

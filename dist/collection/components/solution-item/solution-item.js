@@ -31,12 +31,6 @@ export class SolutionItem {
         this.itemType = undefined;
         this._translations = undefined;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
     itemIdWatchHandler() {
         const itemEdit = state.getItemInfo(this.itemId);
         this.itemType = itemEdit.type;

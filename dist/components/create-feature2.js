@@ -21,6 +21,10 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
         this.editingAttachment = createEvent(this, "editingAttachment", 7);
         this.progressStatus = createEvent(this, "progressStatus", 7);
         this.modeChanged = createEvent(this, "modeChanged", 7);
+        /**
+         * boolean: Flag to maintain form submission using submit button
+         */
+        this._isSubmitBtnClicked = false;
         this.mapView = undefined;
         this.selectedLayerId = undefined;
         this.customizeSubmit = false;
@@ -36,93 +40,6 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
         this._currentPage = "templatePicker";
         this._translations = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor constructor
-     */
-    Editor;
-    /**
-     * esri/form/ExpressionInfo: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html
-     * The ExpressionInfo constructor
-     */
-    ExpressionInfo;
-    /**
-     * esri/form/elements/FieldElement: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html
-     * The FieldElement constructor
-     */
-    FieldElement;
-    /**
-     * esri/form/FormTemplate: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html
-     */
-    FormTemplate;
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor instance
-     */
-    _editor;
-    /**
-     * https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     * The Feature layer instance
-     */
-    FeatureLayer;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     * The MapView instance
-     */
-    MapView;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     * Updated map view instance
-     */
-    _updatedMapView;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     * The Search instance
-     */
-    Search;
-    /**
-     * "esri/widgets/Search": https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     * The Search instance
-     */
-    _search;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    /**
-     * boolean: Flag to maintain the add attachment
-     */
-    _addingAttachment;
-    /**
-     * HTMLDivElement: The node the editor will be added to
-     */
-    _container;
-    /**
-     * HTMLDivElement: The node for the map view
-     */
-    _mapViewContainer;
-    /**
-     * boolean: Flag to maintain form submission using submit button
-     */
-    _isSubmitBtnClicked = false;
-    /**
-     * __esri.FeatureLayer: selected feature layer;
-     */
-    _selectedLayer;
-    /**
-     * HTMLDivElement: refrence for search div element
-     */
-    _searchDiv;
-    /**
-     * HTMLCalciteNoticeElement: calcite notice refrence element
-     */
-    _calciteNotice;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -155,9 +72,10 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
      * When _editorLoading is true the container node will be hidden while starting the create workflow
      */
     async _editorLoadingWatchHandler(v) {
+        var _a, _b, _c;
         if (v) {
-            this._container?.classList.add("display-none");
-            if (this._selectedLayer?.isTable) {
+            (_a = this._container) === null || _a === void 0 ? void 0 : _a.classList.add("display-none");
+            if ((_b = this._selectedLayer) === null || _b === void 0 ? void 0 : _b.isTable) {
                 const template = this._selectedLayer.templates[0];
                 const creationInfo = {
                     layer: this._selectedLayer,
@@ -169,7 +87,7 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
             else {
                 await this.startCreate();
             }
-            this._container?.classList.remove("display-none");
+            (_c = this._container) === null || _c === void 0 ? void 0 : _c.classList.remove("display-none");
             this._editorLoading = false;
         }
     }
@@ -197,35 +115,6 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
             void this._setFloorLevel(floorLevel);
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the feature is created successfully
-     */
-    success;
-    /**
-     * Emitted on demand when the feature creation is failed
-     */
-    fail;
-    /**
-     * Emitted on demand when drawing is completed
-     */
-    drawComplete;
-    /**
-    * Emitted on demand when editing attachments
-    */
-    editingAttachment;
-    /**
-     * Emitted on demand when editor panel changes
-     */
-    progressStatus;
-    /**
-     * Emitted on switched form mobile to desktop or vice versa
-     */
-    modeChanged;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -356,21 +245,22 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
      * @protected
      */
     async createEditorWidget() {
+        var _a, _b;
         if (this._editor) {
             this._editor.destroy();
         }
         const layerInfos = [];
         this._container = document.createElement("div");
-        this._container?.classList.add("display-none");
+        (_a = this._container) === null || _a === void 0 ? void 0 : _a.classList.add("display-none");
         const allMapLayers = await getAllLayers(this._updatedMapView);
         this._selectedLayer = await getLayerOrTable(this.mapView, this.selectedLayerId);
         // if layer is selected then only use the layerInfos while initializing the editor widget
-        if (!this._selectedLayer?.isTable) {
+        if (!((_b = this._selectedLayer) === null || _b === void 0 ? void 0 : _b.isTable)) {
             // eslint-disable-next-line @typescript-eslint/no-misused-promises
             allMapLayers.forEach(async (eachLayer) => {
                 layerInfos.push({
                     layer: eachLayer,
-                    enabled: eachLayer?.type === "feature" && eachLayer?.id === this.selectedLayerId,
+                    enabled: (eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.type) === "feature" && (eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.id) === this.selectedLayerId,
                     addEnabled: true, // default is true, set to false to disable the ability to add a new feature
                     updateEnabled: false, // if true, enable ability to edit an existing feature
                     deleteEnabled: false // default is true, set to false to disable the ability to delete features
@@ -409,16 +299,18 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
         this._editor.viewModel.addHandles(attachmentHandle);
         //Add handle to watch featureTemplatesViewModel ready state and then start the creation
         const handle = this.reactiveUtils.watch(() => this._editor.viewModel.featureTemplatesViewModel.state, (state) => {
-            if (state === 'ready' && this._editor.viewModel?.activeWorkflow?.type !== "create-features") {
+            var _a, _b;
+            if (state === 'ready' && ((_b = (_a = this._editor.viewModel) === null || _a === void 0 ? void 0 : _a.activeWorkflow) === null || _b === void 0 ? void 0 : _b.type) !== "create-features") {
                 this.progressStatus.emit(0.5);
                 this._editorLoading = true;
             }
         });
         this._editor.viewModel.addHandles(handle);
         //Add handle to watch featureFormViewModel ready state
-        const formHandle = this.reactiveUtils.watch(() => this._editor.viewModel.featureFormViewModel?.state, (state) => {
+        const formHandle = this.reactiveUtils.watch(() => { var _a; return (_a = this._editor.viewModel.featureFormViewModel) === null || _a === void 0 ? void 0 : _a.state; }, (state) => {
+            var _a, _b;
             if (state === 'ready') {
-                this._mapViewContainer?.classList?.replace("show-map", "hide-map");
+                (_b = (_a = this._mapViewContainer) === null || _a === void 0 ? void 0 : _a.classList) === null || _b === void 0 ? void 0 : _b.replace("show-map", "hide-map");
                 this._editor.viewModel.featureFormViewModel.on('submit', this.submitted.bind(this));
                 setTimeout(() => {
                     void this._setFloorLevel(this.floorLevel);
@@ -431,9 +323,10 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
         this._editor.viewModel.addHandles(formHandle);
         //Add handle to watch editor viewmodel state and then show the search widget
         const createFeatureHandle = this.reactiveUtils.watch(() => this._editor.viewModel.state, (state) => {
+            var _a, _b;
             if (state === 'creating-features') {
                 if (this._editor.viewModel.featureFormViewModel.state === 'disabled') {
-                    this._mapViewContainer?.classList?.replace("hide-map", "show-map");
+                    (_b = (_a = this._mapViewContainer) === null || _a === void 0 ? void 0 : _a.classList) === null || _b === void 0 ? void 0 : _b.replace("hide-map", "show-map");
                     if (this._selectedLayer && !this._selectedLayer.isTable) {
                         this._currentPage = 'drawing';
                     }
@@ -450,7 +343,8 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
         // hides the header elements on template picker page
         await this.hideEditorsElements();
         return new Promise((resolve, reject) => {
-            if (this._editor.viewModel.featureTemplatesViewModel.items?.length) {
+            var _a;
+            if ((_a = this._editor.viewModel.featureTemplatesViewModel.items) === null || _a === void 0 ? void 0 : _a.length) {
                 const items = this._editor.viewModel.featureTemplatesViewModel.items[0].get("items");
                 //once the feature template is selected handle the event for formSubmit and sketch complete
                 //also, hide the headers and footer in the editor as we will be showing our own submit and cancel button
@@ -486,9 +380,7 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
         };
         if (this.searchConfiguration) {
             const searchConfiguration = this._getSearchConfig(this.searchConfiguration, this._updatedMapView);
-            searchOptions = {
-                ...searchConfiguration
-            };
+            searchOptions = Object.assign({}, searchConfiguration);
         }
         this._search = new this.Search(searchOptions);
         this._search.container = 'search-widget-ref';
@@ -497,9 +389,10 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
         let pointGeometry = null;
         // on search get the geometry of the searched location and pass it in sketchViewModel and go to featureForm page
         this._search.on('search-complete', (e) => {
+            var _a;
             void this._updatedMapView.goTo(e.results[0].results[0].extent);
             if (this._selectedLayer.geometryType === 'point') {
-                pointGeometry = e.results[0].results[0]?.feature.geometry;
+                pointGeometry = (_a = e.results[0].results[0]) === null || _a === void 0 ? void 0 : _a.feature.geometry;
             }
         });
         //Add handle to watch if search viewModel state is ready
@@ -527,15 +420,16 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
     _getSearchConfig(searchConfiguration, view) {
         const INCLUDE_DEFAULT_SOURCES = "includeDefaultSources";
         const sources = searchConfiguration.sources;
-        if (sources?.length > 0) {
+        if ((sources === null || sources === void 0 ? void 0 : sources.length) > 0) {
             searchConfiguration[INCLUDE_DEFAULT_SOURCES] = false;
             sources.forEach((source) => {
+                var _a, _b;
                 const isLayerSource = source.hasOwnProperty("layer");
                 if (isLayerSource) {
                     const layerSource = source;
-                    const layerId = layerSource.layer?.id;
+                    const layerId = (_a = layerSource.layer) === null || _a === void 0 ? void 0 : _a.id;
                     const layerFromMap = layerId ? view.map.findLayerById(layerId) : null;
-                    const layerUrl = layerSource?.layer?.url;
+                    const layerUrl = (_b = layerSource === null || layerSource === void 0 ? void 0 : layerSource.layer) === null || _b === void 0 ? void 0 : _b.url;
                     if (layerFromMap) {
                         layerSource.layer = layerFromMap;
                     }
@@ -544,11 +438,11 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
                     }
                 }
             });
-            sources?.forEach((source) => {
+            sources === null || sources === void 0 ? void 0 : sources.forEach((source) => {
                 const isLocatorSource = source.hasOwnProperty("locator");
                 if (isLocatorSource) {
                     const locatorSource = source;
-                    if (locatorSource?.name === "ArcGIS World Geocoding Service") {
+                    if ((locatorSource === null || locatorSource === void 0 ? void 0 : locatorSource.name) === "ArcGIS World Geocoding Service") {
                         const outFields = locatorSource.outFields || ["Addr_type", "Match_addr", "StAddr", "City"];
                         locatorSource.outFields = outFields;
                         locatorSource.singleLineFieldName = "SingleLine";
@@ -559,10 +453,7 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
             });
         }
         else {
-            searchConfiguration = {
-                ...searchConfiguration,
-                includeDefaultSources: true
-            };
+            searchConfiguration = Object.assign(Object.assign({}, searchConfiguration), { includeDefaultSources: true });
         }
         return searchConfiguration;
     }
@@ -573,14 +464,15 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
      * @protected
      */
     async _setFloorLevel(level) {
+        var _a;
         if (!level) {
             return;
         }
         const layer = this._selectedLayer;
-        if (layer?.floorInfo?.floorField) {
+        if ((_a = layer === null || layer === void 0 ? void 0 : layer.floorInfo) === null || _a === void 0 ? void 0 : _a.floorField) {
             const layerField = layer.fields.find((field) => field.name === layer.floorInfo.floorField);
             // if layer field is present and form template is not present only then we can set value of floorfield into feature form otherwise create a mannual formtemplate to add the floorfeild element
-            if (layerField && !layer?.formTemplate) {
+            if (layerField && !(layer === null || layer === void 0 ? void 0 : layer.formTemplate)) {
                 this._editor.viewModel.featureFormViewModel.setValue(layerField.name, level);
                 layerField.editable = false;
             }
@@ -624,17 +516,19 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
      * @protected
      */
     async hideEditorsElements() {
+        var _a, _b;
         if (!this.customizeSubmit) {
             return;
         }
         await this.timeout(700);
         //hides the header and footer on the featureForm
-        this.el.querySelector('.esri-editor')?.querySelectorAll('calcite-flow-item')?.forEach((flowItem) => {
-            const article = flowItem.shadowRoot?.querySelector('calcite-panel')?.shadowRoot?.querySelector('article');
+        (_b = (_a = this.el.querySelector('.esri-editor')) === null || _a === void 0 ? void 0 : _a.querySelectorAll('calcite-flow-item')) === null || _b === void 0 ? void 0 : _b.forEach((flowItem) => {
+            var _a, _b, _c, _d, _e;
+            const article = (_c = (_b = (_a = flowItem.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('calcite-panel')) === null || _b === void 0 ? void 0 : _b.shadowRoot) === null || _c === void 0 ? void 0 : _c.querySelector('article');
             //hide the header
-            article?.querySelector('header')?.setAttribute('style', 'display: none');
+            (_d = article === null || article === void 0 ? void 0 : article.querySelector('header')) === null || _d === void 0 ? void 0 : _d.setAttribute('style', 'display: none');
             //hide the footer
-            article?.querySelector('footer')?.setAttribute('style', 'display: none');
+            (_e = article === null || article === void 0 ? void 0 : article.querySelector('footer')) === null || _e === void 0 ? void 0 : _e.setAttribute('style', 'display: none');
         });
     }
     /**
@@ -643,6 +537,7 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
      * @protected
      */
     async submitted(evt) {
+        var _a;
         //return if any attribute is invalid , focus will be shifted to the invalid attribute in feature form
         if (evt.invalid.length) {
             this._isSubmitBtnClicked = false;
@@ -655,7 +550,7 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
             try {
                 await this._editor.activeWorkflow.commit();
                 //throw errors if any failures
-                if (this._editor.viewModel.failures?.length) {
+                if ((_a = this._editor.viewModel.failures) === null || _a === void 0 ? void 0 : _a.length) {
                     this._editor.viewModel.failures.some((failure) => {
                         if (failure.error) {
                             throw (failure.error);
@@ -687,6 +582,7 @@ const CreateFeature = /*@__PURE__*/ proxyCustomElement(class CreateFeature exten
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"],

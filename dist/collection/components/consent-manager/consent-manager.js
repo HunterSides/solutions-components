@@ -25,6 +25,15 @@ import { GoogleAnalytics } from "@esri/telemetry-google-analytics";
 import { Amazon } from "@esri/telemetry-amazon";
 export class ConsentManager {
     constructor() {
+        //--------------------------------------------------------------------------
+        //
+        //  Properties (protected)
+        //
+        //--------------------------------------------------------------------------
+        /**
+         * boolean: When true the telemetry instance has been loaded
+         */
+        this._loaded = false;
         this.amazonAppId = undefined;
         this.amazonAppName = undefined;
         this.amazonUserPoolID = undefined;
@@ -36,26 +45,6 @@ export class ConsentManager {
         this._open = undefined;
         this._translations = undefined;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the telemetry instance has been loaded
-     */
-    _loaded = false;
-    /**
-     * Telemetry: The telemetry instance that can be used to log events by the consuming application
-     * https://www.npmjs.com/package/@esri/telemetry
-     */
-    _telemetryInstance;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -87,15 +76,6 @@ export class ConsentManager {
             return undefined;
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the user accepts or denies consent
-     */
-    consentGranted;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -138,12 +118,13 @@ export class ConsentManager {
      * @protected
      */
     async _init() {
+        var _a;
         if (!this._loaded) {
             const options = {
                 plugins: [],
                 portal: this.portal
             };
-            if (this.measurementIds?.length > 0) {
+            if (((_a = this.measurementIds) === null || _a === void 0 ? void 0 : _a.length) > 0) {
                 // see https://devtopia.esri.com/WebGIS/arcgis-telemetry.js/blob/master/packages/telemetry-google-analytics/README.md for options
                 const googleAnalyticsTracker = new GoogleAnalytics({
                     measurementIds: this.measurementIds

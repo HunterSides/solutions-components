@@ -19,6 +19,19 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         this.idsFound = createEvent(this, "idsFound", 7);
         this.noLayersFound = createEvent(this, "noLayersFound", 7);
         this.layerSelectionChange = createEvent(this, "layerSelectionChange", 7);
+        //--------------------------------------------------------------------------
+        //
+        //  Properties (protected)
+        //
+        //--------------------------------------------------------------------------
+        /**
+         * boolean: When true the default layer has been loaded once and should no longer be used
+         */
+        this.defaultLayerHonored = false;
+        /**
+         * boolean: when true we will not test for any active edits on layer selection change
+         */
+        this._skipEditCheck = false;
         this.appearance = "transparent";
         this.defaultLayerId = "";
         this.display = "inline-block";
@@ -43,32 +56,6 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         this.selectedName = "";
         this._translations = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the default layer has been loaded once and should no longer be used
-     */
-    defaultLayerHonored = false;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting layers
-     */
-    _layerElement;
-    /**
-     * IMapItemHash: id/name lookup
-     */
-    _layerNameHash;
-    /**
-     * boolean: when true we will not test for any active edits on layer selection change
-     */
-    _skipEditCheck = false;
-    /**
-     * IMapItemHash: id/name lookup
-     */
-    _tableNameHash;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -126,30 +113,6 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
     }
     //--------------------------------------------------------------------------
     //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted before a new map is loaded
-     */
-    beforeLayerSelectionChange;
-    /**
-     * Emitted on demand when valid layers are found
-     *
-     */
-    idsFound;
-    /**
-     * Emitted on demand when no valid layers are found
-     *
-     */
-    noLayersFound;
-    /**
-     * Emitted on demand when a layer is selected
-     *
-     */
-    layerSelectionChange;
-    //--------------------------------------------------------------------------
-    //
     //  Functions (lifecycle)
     //
     //--------------------------------------------------------------------------
@@ -172,7 +135,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
             // update the layer name when changing the layout (for crowdsource manager)
             else {
                 const layer = await getLayerOrTable(this.mapView, this.selectedIds[0]);
-                this.selectedName = layer?.title;
+                this.selectedName = layer === null || layer === void 0 ? void 0 : layer.title;
             }
         }
     }
@@ -182,7 +145,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
     render() {
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
-        style = { ...style, "display": this.display };
+        style = Object.assign(Object.assign({}, style), { "display": this.display });
         return (h(Host, { key: 'a4d7a923fcf0b6ec488fafa3af8b3c3a9599d61a' }, h("div", { key: '54d5cde231707391537fbd649647a5b9e86a1ab3', class: "map-layer-picker-container", style: style }, h("div", { key: '1d1329f393778e561bfed22a1c1542cd75d4b55b', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
@@ -342,7 +305,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
                 return;
             }
         }
-        this.selectedName = item?.name;
+        this.selectedName = item === null || item === void 0 ? void 0 : item.name;
         this.selectedIds = [id];
         this.layerSelectionChange.emit(this.selectedIds);
     }
@@ -369,8 +332,8 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
             const tableIds = this.showTables ? this.onlyShowUpdatableLayers ?
                 this._getEditableIds(this._tableNameHash) : Object.keys(this._tableNameHash) : [];
             this.ids = [
-                ...layerIds.reverse().filter(n => this.enabledLayerIds?.length > 0 ? this.enabledLayerIds.reverse().indexOf(n) > -1 : true),
-                ...tableIds.reverse().filter(n => this.enabledTableIds?.length > 0 ? this.enabledTableIds.reverse().indexOf(n) > -1 : true),
+                ...layerIds.reverse().filter(n => { var _a; return ((_a = this.enabledLayerIds) === null || _a === void 0 ? void 0 : _a.length) > 0 ? this.enabledLayerIds.reverse().indexOf(n) > -1 : true; }),
+                ...tableIds.reverse().filter(n => { var _a; return ((_a = this.enabledTableIds) === null || _a === void 0 ? void 0 : _a.length) > 0 ? this.enabledTableIds.reverse().indexOf(n) > -1 : true; }),
             ];
             this.idsFound.emit({
                 layerIds,
@@ -406,7 +369,8 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
      * @returns boolean when true the layer will be used in the current layer picker type
      */
     _validLayer(id) {
-        const name = this._layerNameHash[id]?.name;
+        var _a;
+        const name = (_a = this._layerNameHash[id]) === null || _a === void 0 ? void 0 : _a.name;
         return name && Object.keys(state.managedLayers).indexOf(name) < 0 && (this.enabledLayerIds.length > 0 ?
             this.enabledLayerIds.indexOf(id) > -1 : true);
     }
@@ -416,7 +380,8 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
      * @returns boolean when true the table will be used in the current layer picker type
      */
     _validTable(id) {
-        const name = this._tableNameHash[id]?.name;
+        var _a;
+        const name = (_a = this._tableNameHash[id]) === null || _a === void 0 ? void 0 : _a.name;
         const validName = name && this.showTables;
         return validName ? state.managedTables.indexOf(name) < 0 &&
             (this.enabledTableIds.length > 0 ? this.enabledTableIds.indexOf(id) > -1 : true) : validName;
@@ -454,6 +419,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"]

@@ -25,12 +25,6 @@ import { wkids } from "./spatialreferences";
 export class SpatialRef {
     //--------------------------------------------------------------------------
     //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
-    //--------------------------------------------------------------------------
-    //
     //  Watch handlers
     //
     //--------------------------------------------------------------------------
@@ -85,18 +79,6 @@ export class SpatialRef {
     render() {
         return (h(Host, { key: 'e930b1eb003c8ae7710acecd0f92b6eb3461f32f' }, h("div", { key: '384c508cfc167a91c36b7341085114f78b68c5bb' }, h("calcite-input", { key: '4952f3f53985df9f6ee92c339ad8c3c77bcb1cdf', disabled: this.disabled, id: "calcite-sr-search", onKeyUp: (evt) => this._searchInputKeyDown(evt), placeholder: this._translations.spatialReferencePlaceholder }), h("calcite-tree", { key: '5369ae084bba9ba35bdf41afdeb48d7b4105d395', id: "calcite-sr-tree", slot: "children" }, this._getTreeContent()))));
     }
-    _lastHighlightedSref;
-    //--------------------------------------------------------------------------
-    //
-    //  Event Listeners
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events
-    //
-    //--------------------------------------------------------------------------
-    spatialReferenceChange;
     //--------------------------------------------------------------------------
     //
     //  Public Methods (async)
@@ -267,7 +249,8 @@ export class SpatialRef {
      *
      */
     _getTreeItem(wkid, selected) {
-        const label = wkids[wkid]?.label;
+        var _a;
+        const label = (_a = wkids[wkid]) === null || _a === void 0 ? void 0 : _a.label;
         return label ?
             (h("calcite-tree-item", { "aria-selected": selected, id: wkid, onClick: () => this._setSpatialRef(wkid), selected: selected }, h("div", null, `${label} (${wkid})`))) : (h("calcite-tree-item", { "aria-selected": selected, id: wkid, onClick: () => this._setSpatialRef(wkid), selected: selected }, h("div", null, `${wkid}`)));
     }

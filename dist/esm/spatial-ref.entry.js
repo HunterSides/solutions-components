@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { g as getElement, r as registerInstance, c as createEvent, h, H as Host } from './index-df5db8e9.js';
-import { g as getLocaleComponentStrings } from './locale-7874c756.js';
+import { r as registerInstance, c as createEvent, h, H as Host, g as getElement } from './index-df5db8e9.js';
+import { g as getLocaleComponentStrings } from './locale-a89fe208.js';
 import { n as nodeListToArray } from './common-c8dc0e85.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
@@ -21057,7 +21057,6 @@ const spatialRefCss = ".spatial-ref-container{max-height:200px;margin-bottom:1re
 const SpatialRefStyle0 = spatialRefCss;
 
 const SpatialRef = class {
-    get el() { return getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -21116,18 +21115,6 @@ const SpatialRef = class {
     render() {
         return (h(Host, { key: 'e930b1eb003c8ae7710acecd0f92b6eb3461f32f' }, h("div", { key: '384c508cfc167a91c36b7341085114f78b68c5bb' }, h("calcite-input", { key: '4952f3f53985df9f6ee92c339ad8c3c77bcb1cdf', disabled: this.disabled, id: "calcite-sr-search", onKeyUp: (evt) => this._searchInputKeyDown(evt), placeholder: this._translations.spatialReferencePlaceholder }), h("calcite-tree", { key: '5369ae084bba9ba35bdf41afdeb48d7b4105d395', id: "calcite-sr-tree", slot: "children" }, this._getTreeContent()))));
     }
-    _lastHighlightedSref;
-    //--------------------------------------------------------------------------
-    //
-    //  Event Listeners
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events
-    //
-    //--------------------------------------------------------------------------
-    spatialReferenceChange;
     //--------------------------------------------------------------------------
     //
     //  Public Methods (async)
@@ -21298,7 +21285,8 @@ const SpatialRef = class {
      *
      */
     _getTreeItem(wkid, selected) {
-        const label = wkids[wkid]?.label;
+        var _a;
+        const label = (_a = wkids[wkid]) === null || _a === void 0 ? void 0 : _a.label;
         return label ?
             (h("calcite-tree-item", { "aria-selected": selected, id: wkid, onClick: () => this._setSpatialRef(wkid), selected: selected }, h("div", null, `${label} (${wkid})`))) : (h("calcite-tree-item", { "aria-selected": selected, id: wkid, onClick: () => this._setSpatialRef(wkid), selected: selected }, h("div", null, `${wkid}`)));
     }
@@ -21311,6 +21299,7 @@ const SpatialRef = class {
         const translations = await getLocaleComponentStrings(this.el);
         this._translations = translations[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "value": ["valueChanged"]

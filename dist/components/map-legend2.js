@@ -17,27 +17,6 @@ const MapLegend = /*@__PURE__*/ proxyCustomElement(class MapLegend extends HTMLE
         this.mapView = undefined;
         this.legendWidget = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Legend: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend.html
-     *
-     * Legend constructor
-     */
-    Legend;
-    /**
-     * HTMLElement: The container div for the basemap gallery widget
-     */
-    _legendElement;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -118,6 +97,7 @@ const MapLegend = /*@__PURE__*/ proxyCustomElement(class MapLegend extends HTMLE
             }
         }
     }
+    get el() { return this; }
     static get watchers() { return {
         "mapView": ["mapViewWatchHandler"]
     }; }

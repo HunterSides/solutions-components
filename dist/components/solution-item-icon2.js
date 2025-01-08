@@ -16,7 +16,6 @@ const SolutionItemIcon = /*@__PURE__*/ proxyCustomElement(class SolutionItemIcon
         this.type = "";
         this.typeKeywords = [];
     }
-    get el() { return this; }
     //--------------------------------------------------------------------------
     //
     //  Lifecycle
@@ -455,6 +454,7 @@ const SolutionItemIcon = /*@__PURE__*/ proxyCustomElement(class SolutionItemIcon
         }
     }
     static get assetsDirs() { return ["item-icons"]; }
+    get el() { return this; }
     static get style() { return SolutionItemIconStyle0; }
 }, [0, "solution-item-icon", {
         "isPortal": [4, "is-portal"],

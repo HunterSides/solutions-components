@@ -218,20 +218,6 @@ const PdfDownload = /*@__PURE__*/ proxyCustomElement(class PdfDownload extends H
         this.locale = undefined;
         this._translations = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting buffer unit
-     */
-    _labelInfoElement;
-    /**
-     * intl: https://developers.arcgis.com/javascript/latest/api-reference/esri-intl.html
-     */
-    _intl;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -274,7 +260,8 @@ const PdfDownload = /*@__PURE__*/ proxyCustomElement(class PdfDownload extends H
      * @returns Promise resolving when function is done
      */
     async downloadPDF(webmap, exportInfos, removeDuplicates = false, title = "", initialImageDataUrl = "") {
-        return downloadPDF(webmap, exportInfos, this._labelInfoElement.selectedOption?.value, removeDuplicates, title, initialImageDataUrl);
+        var _c;
+        return downloadPDF(webmap, exportInfos, (_c = this._labelInfoElement.selectedOption) === null || _c === void 0 ? void 0 : _c.value, removeDuplicates, title, initialImageDataUrl);
     }
     //--------------------------------------------------------------------------
     //
@@ -367,6 +354,7 @@ const PdfDownload = /*@__PURE__*/ proxyCustomElement(class PdfDownload extends H
             }
         });
     }
+    get el() { return this; }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }

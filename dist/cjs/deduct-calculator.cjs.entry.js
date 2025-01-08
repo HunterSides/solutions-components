@@ -17,60 +17,11 @@ const DeductCalculator = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
         this.deductValueComplete = index.createEvent(this, "deductValueComplete", 7);
+        /**
+         * string[]: Array of the distress types
+         */
+        this._types = Object.keys(pciUtils.EDistressType).filter(k => !isNaN(Number(pciUtils.EDistressType[k])));
     }
-    get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteInputElement: The html element for setting the density value
-     */
-    _densityElement;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting the distress type
-     * 1-19 based on values defined by ASTM standard
-     */
-    _typeElement;
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting the distress severity
-     * "H" | "M" | "L"
-     */
-    _severityElement;
-    /**
-     * string[]: Array of the distress types
-     */
-    _types = Object.keys(pciUtils.EDistressType).filter(k => !isNaN(Number(pciUtils.EDistressType[k])));
-    //--------------------------------------------------------------------------
-    //
-    //  Watch handlers
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the user clicks to calculate the deduct value
-     */
-    deductValueComplete;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -148,6 +99,7 @@ const DeductCalculator = class {
             alert("Type, severity, and a density number are required");
         }
     }
+    get el() { return index.getElement(this); }
 };
 DeductCalculator.style = DeductCalculatorStyle0;
 

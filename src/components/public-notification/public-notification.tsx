@@ -35,7 +35,7 @@ export class PublicNotification {
   //  Host element access
   //
   //--------------------------------------------------------------------------
-  @Element() el: HTMLPublicNotificationElement;
+  @Element() el!: HTMLPublicNotificationElement;
 
   //--------------------------------------------------------------------------
   //

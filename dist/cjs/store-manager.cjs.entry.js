@@ -8,7 +8,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-af14245a.js');
-const solutionStore = require('./solution-store-3cf25b71.js');
+const solutionStore = require('./solution-store-afe70b28.js');
 const templates = require('./templates-1e84847a.js');
 require('./index-ffd12cb0.js');
 require('./interfaces-09c4c40e.js');
@@ -25,7 +25,6 @@ const StoreManager = class {
         this.templates = [];
         this.authentication = undefined;
     }
-    get el() { return index.getElement(this); }
     //--------------------------------------------------------------------------
     //
     //  Lifecycle
@@ -45,12 +44,6 @@ const StoreManager = class {
     }
     //--------------------------------------------------------------------------
     //
-    //  Events
-    //
-    //--------------------------------------------------------------------------
-    stateLoaded;
-    //--------------------------------------------------------------------------
-    //
     //  Public Methods (async)
     //
     //--------------------------------------------------------------------------
@@ -62,12 +55,6 @@ const StoreManager = class {
     async getStoreInfo(propName) {
         return Promise.resolve(solutionStore.state.getStoreInfo(propName));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Private Methods
-    //
-    //--------------------------------------------------------------------------
-    _valueObserver;
     /**
      * Loads a store when supplied with a non-empty value.
      *
@@ -100,6 +87,7 @@ const StoreManager = class {
         });
         this._valueObserver.observe(this.el, { attributes: true, attributeOldValue: true });
     }
+    get el() { return index.getElement(this); }
 };
 
 exports.store_manager = StoreManager;

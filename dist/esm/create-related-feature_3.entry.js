@@ -3,9 +3,9 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h, F as Fragment } from './index-df5db8e9.js';
-import { l as loadModules, g as getLocaleComponentStrings, f as formatNumber } from './locale-7874c756.js';
-import { b as getAllTables, d as getMapLayerHash, a as getAllLayers, c as getFeatureLayerView } from './mapViewUtils-f54edae3.js';
+import { r as registerInstance, c as createEvent, h, F as Fragment, g as getElement } from './index-df5db8e9.js';
+import { l as loadModules, g as getLocaleComponentStrings, f as formatNumber } from './locale-a89fe208.js';
+import { b as getAllTables, d as getMapLayerHash, a as getAllLayers, c as getFeatureLayerView } from './mapViewUtils-df4fb108.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 import './interfaces-659e3836.js';
@@ -20,6 +20,10 @@ const CreateRelatedFeature = class {
         this.fail = createEvent(this, "fail", 7);
         this.isActionPending = createEvent(this, "isActionPending", 7);
         this.formReady = createEvent(this, "formReady", 7);
+        /**
+         * boolean: Flag to maintain form submission using submit button
+         */
+        this._isSubmitBtnClicked = false;
         this.locale = undefined;
         this.mapView = undefined;
         this.table = undefined;
@@ -29,38 +33,6 @@ const CreateRelatedFeature = class {
         this._editorLoading = false;
         this._translations = undefined;
     }
-    get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor constructor
-     */
-    Editor;
-    /**
-   * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-   * The Editor instance
-   */
-    _editor;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
-    /**
-     * HTMLDivElement: The node the editor will be added to
-     */
-    _container;
-    /**
-     * boolean: Flag to maintain the add attachment
-     */
-    _addingAttachment;
-    /**
-     * boolean: Flag to maintain form submission using submit button
-     */
-    _isSubmitBtnClicked = false;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -86,10 +58,11 @@ const CreateRelatedFeature = class {
      * When _editorLoading is true the container node will be hidden while starting the create workflow
      */
     async _editorLoadingWatchHandler(v) {
+        var _a, _b;
         if (v) {
-            this._container?.classList.add("display-none");
+            (_a = this._container) === null || _a === void 0 ? void 0 : _a.classList.add("display-none");
             await this.startCreate();
-            this._container?.classList.remove("display-none");
+            (_b = this._container) === null || _b === void 0 ? void 0 : _b.classList.remove("display-none");
             this._editorLoading = false;
         }
     }
@@ -107,27 +80,6 @@ const CreateRelatedFeature = class {
             this._editor.viewModel.featureFormViewModel.submit();
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the comment is submitted successfully
-     */
-    success;
-    /**
-     * Emitted on demand when the comment submission is failed
-     */
-    fail;
-    /**
-     * Emitted on demand when any action is pending or completed
-     */
-    isActionPending;
-    /**
-     * Emitted on demand when form is ready
-     */
-    formReady;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -185,11 +137,12 @@ const CreateRelatedFeature = class {
      * @protected
      */
     async createEditorWidget() {
+        var _a;
         if (this._editor) {
             this._editor.destroy();
         }
         this._container = document.createElement("div");
-        this._container?.classList.add("display-none");
+        (_a = this._container) === null || _a === void 0 ? void 0 : _a.classList.add("display-none");
         this._editor = new this.Editor({
             view: this.mapView,
             visibleElements: {
@@ -220,7 +173,7 @@ const CreateRelatedFeature = class {
         });
         this._editor.viewModel.addHandles(attachmentHandle);
         //Add handle to watch featureFormViewModel ready state
-        const formHandle = this.reactiveUtils.watch(() => this._editor.viewModel.featureFormViewModel?.state, (state) => {
+        const formHandle = this.reactiveUtils.watch(() => { var _a; return (_a = this._editor.viewModel.featureFormViewModel) === null || _a === void 0 ? void 0 : _a.state; }, (state) => {
             if (state === 'ready') {
                 this.formReady.emit();
             }
@@ -258,17 +211,19 @@ const CreateRelatedFeature = class {
      * @protected
      */
     async hideEditorsElements() {
+        var _a, _b;
         if (!this.customizeSubmit) {
             return;
         }
         await this.timeout(700);
         //hides the header and footer on the featureForm
-        this.el.querySelector('.esri-editor')?.querySelectorAll('calcite-flow-item')?.forEach((flowItem) => {
-            const article = flowItem.shadowRoot?.querySelector('calcite-panel')?.shadowRoot?.querySelector('article');
+        (_b = (_a = this.el.querySelector('.esri-editor')) === null || _a === void 0 ? void 0 : _a.querySelectorAll('calcite-flow-item')) === null || _b === void 0 ? void 0 : _b.forEach((flowItem) => {
+            var _a, _b, _c, _d, _e;
+            const article = (_c = (_b = (_a = flowItem.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('calcite-panel')) === null || _b === void 0 ? void 0 : _b.shadowRoot) === null || _c === void 0 ? void 0 : _c.querySelector('article');
             //hide the header
-            article?.querySelector('header')?.setAttribute('style', 'display: none');
+            (_d = article === null || article === void 0 ? void 0 : article.querySelector('header')) === null || _d === void 0 ? void 0 : _d.setAttribute('style', 'display: none');
             //hide the footer
-            article?.querySelector('footer')?.setAttribute('style', 'display: none');
+            (_e = article === null || article === void 0 ? void 0 : article.querySelector('footer')) === null || _e === void 0 ? void 0 : _e.setAttribute('style', 'display: none');
         });
     }
     /**
@@ -306,6 +261,7 @@ const CreateRelatedFeature = class {
      * @protected
      */
     async submitted(evt) {
+        var _a;
         //return if any attribute is invalid , focus will be shifted to the invalid attribute in feature form
         if (evt.invalid.length) {
             this._isSubmitBtnClicked = false;
@@ -318,7 +274,7 @@ const CreateRelatedFeature = class {
             try {
                 await this._editor.activeWorkflow.commit();
                 //throw errors if any failures
-                if (this._editor.viewModel.failures?.length) {
+                if ((_a = this._editor.viewModel.failures) === null || _a === void 0 ? void 0 : _a.length) {
                     this._editor.viewModel.failures.some((failure) => {
                         if (failure.error) {
                             throw (failure.error);
@@ -350,6 +306,7 @@ const CreateRelatedFeature = class {
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"],
         "mapView": ["mapViewWatchHandler"],
@@ -369,6 +326,10 @@ const FeatureDetails = class {
         this.addComment = createEvent(this, "addComment", 7);
         this.likeOrDislikeClicked = createEvent(this, "likeOrDislikeClicked", 7);
         this.featureSelectionChange = createEvent(this, "featureSelectionChange", 7);
+        /**
+         * string[]: Valid field types for like and dislike
+         */
+        this._validFieldTypes = ["small-integer", "integer", "big-integer", "single", "long"];
         this.mapView = undefined;
         this.graphics = undefined;
         this.reportingOptions = undefined;
@@ -385,49 +346,6 @@ const FeatureDetails = class {
         this._relatedFeaturesOIDs = undefined;
         this._updating = false;
     }
-    get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCreateFeatureElement: info card component instance
-     */
-    _infoCard;
-    /**
-     * HTMLFeatureListElement: Feature list component's instance to show the comments
-     */
-    _commentsList;
-    /**
-     * __esri.Graphic: The current selected feature graphic
-     */
-    _selectedGraphic;
-    /**
-     * string: Available like field in the layer
-     */
-    _likeField;
-    /**
-     * string: Available dislike field in the layer
-     */
-    _dislikeField;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    Graphic;
-    /**
-     * https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RelationshipQuery.html
-     * used for module import
-     */
-    RelationshipQuery;
-    /**
-     * string[]: Valid field types for like and dislike
-     */
-    _validFieldTypes = ["small-integer", "integer", "big-integer", "single", "long"];
-    /**
-     *string: related table id of selected feature
-     */
-    relatedTableId;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -482,31 +400,6 @@ const FeatureDetails = class {
     async toggleListView() {
         void this._infoCard.toggleListView();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when like or dislike button is clicked
-     */
-    loadingStatus;
-    /**
-     * Emitted on demand when comment is selected using the feature-list
-     */
-    commentSelect;
-    /**
-     * Emitted on demand when comment icon is clicked
-     */
-    addComment;
-    /**
-     * Emitted on demand when like or dislike button is clicked
-     */
-    likeOrDislikeClicked;
-    /**
-     * Emitted on demand when the selected index changes
-     */
-    featureSelectionChange;
     /**
      * StencilJS: Called once just after the component is first connected to the DOM.
      *
@@ -520,13 +413,14 @@ const FeatureDetails = class {
         await this.processComments();
     }
     render() {
+        var _a, _b, _c, _d, _e;
         //When related features found show comments list of only those features else comments list will be empty
-        const commentsListWhereClause = this._relatedFeaturesOIDs?.length > 0 ? `objectId in(${this._relatedFeaturesOIDs})` : '1=0';
+        const commentsListWhereClause = ((_a = this._relatedFeaturesOIDs) === null || _a === void 0 ? void 0 : _a.length) > 0 ? `objectId in(${this._relatedFeaturesOIDs})` : '1=0';
         return (h("calcite-panel", { key: 'f66885aa1e6d13301b16a9ebce45565a0db62a7a', "full-height": true }, h("info-card", { key: 'be133b617dfa1252e5543aad4a669a924e29cdd7', allowEditing: false, graphics: this.graphics, highlightEnabled: false, isLoading: false, isMobile: false, locale: this.locale, mapView: this.mapView, onSelectionChanged: (e) => { this.featureSelectionChange.emit(e.detail); }, paginationEnabled: false, position: "relative", ref: el => this._infoCard = el }), (this._likeFieldAvailable || this._dislikeFieldAvailable || this._commentsAvailable) &&
             h("div", { key: '0ebeede82e3f3dc5d35e0a6f186b76a101b619ab', class: "buttons-container" }, this._commentsAvailable &&
                 h("calcite-button", { key: '8cd9c213f85d444139a3288cb5b7ce656baafb09', appearance: "transparent", iconEnd: "speech-bubble", kind: "neutral", onClick: () => { this.addComment.emit(); }, scale: 'm' }, this._relatedFeaturesOIDs.length), this._likeFieldAvailable &&
-                h("calcite-button", { key: '9103211674bf16c08e87dda654b492a41733c198', appearance: "transparent", iconEnd: "thumbs-up", kind: this._isLikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onLikeButtonClick.bind(this), scale: 'm' }, this._likeCount ?? this._selectedGraphic.attributes[this._likeField] ?? 0), this._dislikeFieldAvailable &&
-                h("calcite-button", { key: 'bf7ab2677cb7d6df10e28bf8ae323bd2c89ef7a7', appearance: "transparent", iconEnd: "thumbs-down", kind: this._isDislikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onDislikeButtonClick.bind(this), scale: 'm' }, this._disLikeCount ?? this._selectedGraphic.attributes[this._dislikeField] ?? 0)), this.relatedTableId && this._commentsAvailable &&
+                h("calcite-button", { key: '9103211674bf16c08e87dda654b492a41733c198', appearance: "transparent", iconEnd: "thumbs-up", kind: this._isLikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onLikeButtonClick.bind(this), scale: 'm' }, (_c = (_b = this._likeCount) !== null && _b !== void 0 ? _b : this._selectedGraphic.attributes[this._likeField]) !== null && _c !== void 0 ? _c : 0), this._dislikeFieldAvailable &&
+                h("calcite-button", { key: 'bf7ab2677cb7d6df10e28bf8ae323bd2c89ef7a7', appearance: "transparent", iconEnd: "thumbs-down", kind: this._isDislikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onDislikeButtonClick.bind(this), scale: 'm' }, (_e = (_d = this._disLikeCount) !== null && _d !== void 0 ? _d : this._selectedGraphic.attributes[this._dislikeField]) !== null && _e !== void 0 ? _e : 0)), this.relatedTableId && this._commentsAvailable &&
             h("feature-list", { key: 'c641986811d72b5e75499b33a703654631680d7e', class: "height-full", locale: this.locale, mapView: this.mapView, onFeatureSelect: (e) => { this.commentSelect.emit(e.detail); }, pageSize: 5, ref: el => this._commentsList = el, selectedLayerId: this.relatedTableId, showErrorWhenNoFeatures: false, showInitialLoading: false, showUserImageInList: this.showUserImageInCommentsList, textSize: "small", whereClause: commentsListWhereClause })));
     }
     /**
@@ -564,9 +458,10 @@ const FeatureDetails = class {
      * @protected
      */
     async processComments() {
+        var _a, _b;
         const selectedLayer = this._selectedGraphic.layer;
         const commentsConfigured = this.reportingOptions && this.reportingOptions[selectedLayer.id] &&
-            this.reportingOptions[selectedLayer.id].comment && selectedLayer.relationships?.length > 0;
+            this.reportingOptions[selectedLayer.id].comment && ((_a = selectedLayer.relationships) === null || _a === void 0 ? void 0 : _a.length) > 0;
         if (commentsConfigured) {
             //Get comments table id from map
             const allTables = await getAllTables(this.mapView);
@@ -580,7 +475,7 @@ const FeatureDetails = class {
                     return true;
                 }
             });
-            this.relatedTableId = relatedTable?.id ?? '';
+            this.relatedTableId = (_b = relatedTable === null || relatedTable === void 0 ? void 0 : relatedTable.id) !== null && _b !== void 0 ? _b : '';
             //**Get the related records for the current selected feature**
             if (this.relatedTableId) {
                 //current selected feature's objectId
@@ -796,6 +691,7 @@ const FeatureDetails = class {
         });
         localStorage.setItem(uniqueLayerId, JSON.stringify(information));
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "graphics": ["graphicsWatchHandler"]
     }; }
@@ -821,16 +717,6 @@ const LayerList = class {
         this._isLoading = false;
         this._translations = undefined;
     }
-    get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * ILayerItemHash: id/name lookup
-     */
-    _layerItemsHash;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -856,20 +742,6 @@ const LayerList = class {
     async refresh() {
         await this.setLayers();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when feature layer clicked with details layerId and layerName
-     */
-    layerSelect;
-    /**
-     * Emitted on demand when list of layers to be listed are created.
-     * When empty array received in this event means no valid layers are found to be listed
-     */
-    layersListLoaded;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -919,21 +791,22 @@ const LayerList = class {
      * @protected
      */
     async initLayerHash() {
+        var _a;
         const def = [];
         this._layerItemsHash = await getMapLayerHash(this.mapView, true);
         const allMapLayers = await getAllLayers(this.mapView);
         // eslint-disable-next-line @typescript-eslint/no-misused-promises
         for (const eachLayer of allMapLayers) {
-            if (eachLayer?.type === "feature") {
+            if ((eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.type) === "feature") {
                 if (this.showFeatureCount) {
                     const q = eachLayer.createQuery();
                     //if layer has definitionExpression append it to the where clause
-                    if (eachLayer?.definitionExpression) {
+                    if (eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.definitionExpression) {
                         q.where = q.where + ' AND ' + eachLayer.definitionExpression;
                     }
                     if (this.applyLayerViewFilter) {
                         const featureLayerView = await getFeatureLayerView(this.mapView, eachLayer.id);
-                        if (featureLayerView?.filter?.where) {
+                        if ((_a = featureLayerView === null || featureLayerView === void 0 ? void 0 : featureLayerView.filter) === null || _a === void 0 ? void 0 : _a.where) {
                             q.where = q.where ? q.where + ' AND ' + featureLayerView.filter.where : featureLayerView.filter.where;
                         }
                     }
@@ -972,7 +845,8 @@ const LayerList = class {
      * @returns array of layer ids
      */
     getLayersToBeShownInList(hash) {
-        const configuredLayers = this.layers?.length > 0 ? this.layers : [];
+        var _a;
+        const configuredLayers = ((_a = this.layers) === null || _a === void 0 ? void 0 : _a.length) > 0 ? this.layers : [];
         return Object.keys(hash).reduce((prev, cur) => {
             if (configuredLayers.indexOf(cur) > -1) {
                 prev.push(cur);
@@ -1020,6 +894,7 @@ const LayerList = class {
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return getElement(this); }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }

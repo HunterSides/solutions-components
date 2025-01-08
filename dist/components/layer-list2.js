@@ -27,16 +27,6 @@ const LayerList = /*@__PURE__*/ proxyCustomElement(class LayerList extends HTMLE
         this._isLoading = false;
         this._translations = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * ILayerItemHash: id/name lookup
-     */
-    _layerItemsHash;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -62,20 +52,6 @@ const LayerList = /*@__PURE__*/ proxyCustomElement(class LayerList extends HTMLE
     async refresh() {
         await this.setLayers();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when feature layer clicked with details layerId and layerName
-     */
-    layerSelect;
-    /**
-     * Emitted on demand when list of layers to be listed are created.
-     * When empty array received in this event means no valid layers are found to be listed
-     */
-    layersListLoaded;
     //--------------------------------------------------------------------------
     //
     //  Functions (lifecycle)
@@ -125,21 +101,22 @@ const LayerList = /*@__PURE__*/ proxyCustomElement(class LayerList extends HTMLE
      * @protected
      */
     async initLayerHash() {
+        var _a;
         const def = [];
         this._layerItemsHash = await getMapLayerHash(this.mapView, true);
         const allMapLayers = await getAllLayers(this.mapView);
         // eslint-disable-next-line @typescript-eslint/no-misused-promises
         for (const eachLayer of allMapLayers) {
-            if (eachLayer?.type === "feature") {
+            if ((eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.type) === "feature") {
                 if (this.showFeatureCount) {
                     const q = eachLayer.createQuery();
                     //if layer has definitionExpression append it to the where clause
-                    if (eachLayer?.definitionExpression) {
+                    if (eachLayer === null || eachLayer === void 0 ? void 0 : eachLayer.definitionExpression) {
                         q.where = q.where + ' AND ' + eachLayer.definitionExpression;
                     }
                     if (this.applyLayerViewFilter) {
                         const featureLayerView = await getFeatureLayerView(this.mapView, eachLayer.id);
-                        if (featureLayerView?.filter?.where) {
+                        if ((_a = featureLayerView === null || featureLayerView === void 0 ? void 0 : featureLayerView.filter) === null || _a === void 0 ? void 0 : _a.where) {
                             q.where = q.where ? q.where + ' AND ' + featureLayerView.filter.where : featureLayerView.filter.where;
                         }
                     }
@@ -178,7 +155,8 @@ const LayerList = /*@__PURE__*/ proxyCustomElement(class LayerList extends HTMLE
      * @returns array of layer ids
      */
     getLayersToBeShownInList(hash) {
-        const configuredLayers = this.layers?.length > 0 ? this.layers : [];
+        var _a;
+        const configuredLayers = ((_a = this.layers) === null || _a === void 0 ? void 0 : _a.length) > 0 ? this.layers : [];
         return Object.keys(hash).reduce((prev, cur) => {
             if (configuredLayers.indexOf(cur) > -1) {
                 prev.push(cur);
@@ -226,6 +204,7 @@ const LayerList = /*@__PURE__*/ proxyCustomElement(class LayerList extends HTMLE
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "locale": ["localeWatchHandler"]
     }; }

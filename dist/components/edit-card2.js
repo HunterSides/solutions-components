@@ -19,6 +19,11 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
         this.editorInitialized = createEvent(this, "editorInitialized", 7);
         this.editsComplete = createEvent(this, "editsComplete", 7);
         this.refreshGraphics = createEvent(this, "refreshGraphics", 7);
+        /**
+         * boolean: When true the Editor widget should be closed
+         * Without this logic we are taken to the Editors "Select" workflow step
+         */
+        this._shouldClose = false;
         this.enableEditGeometry = false;
         this.graphics = undefined;
         this.locale = undefined;
@@ -28,70 +33,6 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
         this._editorLoading = false;
         this._translations = undefined;
     }
-    get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-      * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-      */
-    _activeWorkflowHandle;
-    /**
-      * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-      */
-    _addRelatedRecordHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _attachmentHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _editHandle;
-    /**
-     * esri/core/Accessor: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle
-     */
-    _layerEditHandle;
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor constructor
-     */
-    Editor;
-    /**
-     * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-     * The Editor instance
-     */
-    _editor;
-    /**
-     * esri/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     * OR
-     * esri/layers/support/SubtypeSublayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-SubtypeSublayer.html
-     */
-    _layer;
-    /**
-     * HTMLDivElement: https://developer.mozilla.org/en-US/docs/Web/API/HTMLDivElement
-     */
-    _editContainer;
-    /**
-     * any[]: Collection of edit controls created in "MULTI" edit mode
-     * These can be calcite-input-text, calcite-input-number, calcite-input-date-picker, calcite-input-time-picker, or calcite-combobox
-     */
-    _editControlElements;
-    /**
-     * boolean: When true edit controls will be disabled
-     */
-    _editingDisabled;
-    /**
-     * boolean: When true the Editor widget should be closed
-     * Without this logic we are taken to the Editors "Select" workflow step
-     */
-    _shouldClose = false;
-    /**
-     * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-     */
-    reactiveUtils;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -114,7 +55,8 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
         await this._getTranslations();
     }
     async openWatchHandler(v) {
-        if (v && this.graphics?.length > 0 && this.graphicIndex > -1) {
+        var _a;
+        if (v && ((_a = this.graphics) === null || _a === void 0 ? void 0 : _a.length) > 0 && this.graphicIndex > -1) {
             this._editorLoading = true;
             await this._initEditorWidget();
             if (this.graphicIndex > -1 && this.graphics.length > 0 && this.open && !this._shouldClose) {
@@ -126,33 +68,6 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
             await this._closeEdit(true);
         }
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Methods (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when the Editor widget should be closed
-     */
-    closeEdit;
-    /**
-     * Emit the Editor when it is initialized
-     */
-    editorInitialized;
-    /**
-     * Emitted on demand when edits are completed on current edit layer
-     */
-    editsComplete;
-    /**
-     * Emitted on demand when the editor is closed to handle
-     * things like attachment updates that don't fire the standard edit update event when complete
-     */
-    refreshGraphics;
     async featureSelectionChange() {
         if (this.open) {
             await this._closeEdit(false);
@@ -179,7 +94,8 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
      * @returns Promise when complete
      */
     async componentWillRender() {
-        if (this.graphics?.length > 0 && this.graphics[0]?.layer) {
+        var _a, _b;
+        if (((_a = this.graphics) === null || _a === void 0 ? void 0 : _a.length) > 0 && ((_b = this.graphics[0]) === null || _b === void 0 ? void 0 : _b.layer)) {
             this._layer = this.graphics[0].layer;
             if (this._layerEditHandle) {
                 this._layerEditHandle.remove();
@@ -195,9 +111,10 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
      * Renders the component.
      */
     render() {
+        var _a;
         // This is a temp workaround hopefully...this._editingDisabled should reflect the current state but does not
         // when you use MULTI edit mode...is fine in SINGLE
-        const editDisabled = this.graphics?.length > 0 && this.graphics[0] ?
+        const editDisabled = ((_a = this.graphics) === null || _a === void 0 ? void 0 : _a.length) > 0 && this.graphics[0] ?
             !this.graphics[0].layer.editingEnabled : true;
         const tableNodeClass = this._editorLoading ? "display-none" : "position-absolute";
         const loadingClass = this._editorLoading ? "" : "display-none";
@@ -254,13 +171,14 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
                 this._editor.viewModel.state === "creating-features", () => {
                 this._shouldClose = false;
             });
-            this._activeWorkflowHandle = this.reactiveUtils.watch(() => this._editor.viewModel.activeWorkflow?.activeWorkflow, (activeWorkflow) => {
-                if (activeWorkflow?.type === "update-table-record" || activeWorkflow?.type === "create-features") {
+            this._activeWorkflowHandle = this.reactiveUtils.watch(() => { var _a; return (_a = this._editor.viewModel.activeWorkflow) === null || _a === void 0 ? void 0 : _a.activeWorkflow; }, (activeWorkflow) => {
+                var _a, _b;
+                if ((activeWorkflow === null || activeWorkflow === void 0 ? void 0 : activeWorkflow.type) === "update-table-record" || (activeWorkflow === null || activeWorkflow === void 0 ? void 0 : activeWorkflow.type) === "create-features") {
                     this._shouldClose = false;
                 }
                 // Handle back click and when feature is de-selected from the table
                 // this ensures that we are not shown the Editors "Select" workflow step
-                if ((!activeWorkflow?.type && !activeWorkflow?.hasPendingEdits && !this._editor.activeWorkflow) || !this._editor?.activeWorkflow?.started) {
+                if ((!(activeWorkflow === null || activeWorkflow === void 0 ? void 0 : activeWorkflow.type) && !(activeWorkflow === null || activeWorkflow === void 0 ? void 0 : activeWorkflow.hasPendingEdits) && !this._editor.activeWorkflow) || !((_b = (_a = this._editor) === null || _a === void 0 ? void 0 : _a.activeWorkflow) === null || _b === void 0 ? void 0 : _b.started)) {
                     this.open = false;
                 }
             });
@@ -273,16 +191,17 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
      * Close the edit widget
      */
     async _closeEdit(destroyOnClose) {
+        var _a, _b, _c, _d;
         this._shouldClose = true;
-        if (destroyOnClose && this._editor?.activeWorkflow) {
-            if (this._editor.activeWorkflow?.activeWorkflow?.hasPendingEdits) {
+        if (destroyOnClose && ((_a = this._editor) === null || _a === void 0 ? void 0 : _a.activeWorkflow)) {
+            if ((_c = (_b = this._editor.activeWorkflow) === null || _b === void 0 ? void 0 : _b.activeWorkflow) === null || _c === void 0 ? void 0 : _c.hasPendingEdits) {
                 await this._editor.activeWorkflow.reset();
                 await this._editor.cancelWorkflow();
             }
             this._editor.destroy();
         }
         else {
-            if (this.graphicIndex > -1 && this.graphics?.length > 0) {
+            if (this.graphicIndex > -1 && ((_d = this.graphics) === null || _d === void 0 ? void 0 : _d.length) > 0) {
                 this.refreshGraphics.emit(this.graphics);
             }
         }
@@ -305,6 +224,7 @@ const EditCard = /*@__PURE__*/ proxyCustomElement(class EditCard extends HTMLEle
         const messages = await getLocaleComponentStrings(this.el);
         this._translations = messages[0];
     }
+    get el() { return this; }
     static get watchers() { return {
         "graphics": ["graphicsWatchHandler"],
         "locale": ["localeWatchHandler"],

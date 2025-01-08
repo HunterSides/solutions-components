@@ -32,25 +32,6 @@ export class PdfDownload {
     }
     //--------------------------------------------------------------------------
     //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCalciteSelectElement: The html element for selecting buffer unit
-     */
-    _labelInfoElement;
-    /**
-     * intl: https://developers.arcgis.com/javascript/latest/api-reference/esri-intl.html
-     */
-    _intl;
-    //--------------------------------------------------------------------------
-    //
     //  Watch handlers
     //
     //--------------------------------------------------------------------------
@@ -91,7 +72,8 @@ export class PdfDownload {
      * @returns Promise resolving when function is done
      */
     async downloadPDF(webmap, exportInfos, removeDuplicates = false, title = "", initialImageDataUrl = "") {
-        return downloadUtils.downloadPDF(webmap, exportInfos, this._labelInfoElement.selectedOption?.value, removeDuplicates, title, initialImageDataUrl);
+        var _c;
+        return downloadUtils.downloadPDF(webmap, exportInfos, (_c = this._labelInfoElement.selectedOption) === null || _c === void 0 ? void 0 : _c.value, removeDuplicates, title, initialImageDataUrl);
     }
     //--------------------------------------------------------------------------
     //

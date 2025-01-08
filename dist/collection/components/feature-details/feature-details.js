@@ -23,6 +23,10 @@ import { loadModules } from "../../utils/loadModules";
 import { getAllTables } from "../../utils/mapViewUtils";
 export class FeatureDetails {
     constructor() {
+        /**
+         * string[]: Valid field types for like and dislike
+         */
+        this._validFieldTypes = ["small-integer", "integer", "big-integer", "single", "long"];
         this.mapView = undefined;
         this.graphics = undefined;
         this.reportingOptions = undefined;
@@ -39,54 +43,6 @@ export class FeatureDetails {
         this._relatedFeaturesOIDs = undefined;
         this._updating = false;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * HTMLCreateFeatureElement: info card component instance
-     */
-    _infoCard;
-    /**
-     * HTMLFeatureListElement: Feature list component's instance to show the comments
-     */
-    _commentsList;
-    /**
-     * __esri.Graphic: The current selected feature graphic
-     */
-    _selectedGraphic;
-    /**
-     * string: Available like field in the layer
-     */
-    _likeField;
-    /**
-     * string: Available dislike field in the layer
-     */
-    _dislikeField;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    Graphic;
-    /**
-     * https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RelationshipQuery.html
-     * used for module import
-     */
-    RelationshipQuery;
-    /**
-     * string[]: Valid field types for like and dislike
-     */
-    _validFieldTypes = ["small-integer", "integer", "big-integer", "single", "long"];
-    /**
-     *string: related table id of selected feature
-     */
-    relatedTableId;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -141,31 +97,6 @@ export class FeatureDetails {
     async toggleListView() {
         void this._infoCard.toggleListView();
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Events (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Emitted on demand when like or dislike button is clicked
-     */
-    loadingStatus;
-    /**
-     * Emitted on demand when comment is selected using the feature-list
-     */
-    commentSelect;
-    /**
-     * Emitted on demand when comment icon is clicked
-     */
-    addComment;
-    /**
-     * Emitted on demand when like or dislike button is clicked
-     */
-    likeOrDislikeClicked;
-    /**
-     * Emitted on demand when the selected index changes
-     */
-    featureSelectionChange;
     /**
      * StencilJS: Called once just after the component is first connected to the DOM.
      *
@@ -179,13 +110,14 @@ export class FeatureDetails {
         await this.processComments();
     }
     render() {
+        var _a, _b, _c, _d, _e;
         //When related features found show comments list of only those features else comments list will be empty
-        const commentsListWhereClause = this._relatedFeaturesOIDs?.length > 0 ? `objectId in(${this._relatedFeaturesOIDs})` : '1=0';
+        const commentsListWhereClause = ((_a = this._relatedFeaturesOIDs) === null || _a === void 0 ? void 0 : _a.length) > 0 ? `objectId in(${this._relatedFeaturesOIDs})` : '1=0';
         return (h("calcite-panel", { key: 'f66885aa1e6d13301b16a9ebce45565a0db62a7a', "full-height": true }, h("info-card", { key: 'be133b617dfa1252e5543aad4a669a924e29cdd7', allowEditing: false, graphics: this.graphics, highlightEnabled: false, isLoading: false, isMobile: false, locale: this.locale, mapView: this.mapView, onSelectionChanged: (e) => { this.featureSelectionChange.emit(e.detail); }, paginationEnabled: false, position: "relative", ref: el => this._infoCard = el }), (this._likeFieldAvailable || this._dislikeFieldAvailable || this._commentsAvailable) &&
             h("div", { key: '0ebeede82e3f3dc5d35e0a6f186b76a101b619ab', class: "buttons-container" }, this._commentsAvailable &&
                 h("calcite-button", { key: '8cd9c213f85d444139a3288cb5b7ce656baafb09', appearance: "transparent", iconEnd: "speech-bubble", kind: "neutral", onClick: () => { this.addComment.emit(); }, scale: 'm' }, this._relatedFeaturesOIDs.length), this._likeFieldAvailable &&
-                h("calcite-button", { key: '9103211674bf16c08e87dda654b492a41733c198', appearance: "transparent", iconEnd: "thumbs-up", kind: this._isLikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onLikeButtonClick.bind(this), scale: 'm' }, this._likeCount ?? this._selectedGraphic.attributes[this._likeField] ?? 0), this._dislikeFieldAvailable &&
-                h("calcite-button", { key: 'bf7ab2677cb7d6df10e28bf8ae323bd2c89ef7a7', appearance: "transparent", iconEnd: "thumbs-down", kind: this._isDislikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onDislikeButtonClick.bind(this), scale: 'm' }, this._disLikeCount ?? this._selectedGraphic.attributes[this._dislikeField] ?? 0)), this.relatedTableId && this._commentsAvailable &&
+                h("calcite-button", { key: '9103211674bf16c08e87dda654b492a41733c198', appearance: "transparent", iconEnd: "thumbs-up", kind: this._isLikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onLikeButtonClick.bind(this), scale: 'm' }, (_c = (_b = this._likeCount) !== null && _b !== void 0 ? _b : this._selectedGraphic.attributes[this._likeField]) !== null && _c !== void 0 ? _c : 0), this._dislikeFieldAvailable &&
+                h("calcite-button", { key: 'bf7ab2677cb7d6df10e28bf8ae323bd2c89ef7a7', appearance: "transparent", iconEnd: "thumbs-down", kind: this._isDislikeBtnClicked ? "brand" : "neutral", loading: this._updating, onClick: this.onDislikeButtonClick.bind(this), scale: 'm' }, (_e = (_d = this._disLikeCount) !== null && _d !== void 0 ? _d : this._selectedGraphic.attributes[this._dislikeField]) !== null && _e !== void 0 ? _e : 0)), this.relatedTableId && this._commentsAvailable &&
             h("feature-list", { key: 'c641986811d72b5e75499b33a703654631680d7e', class: "height-full", locale: this.locale, mapView: this.mapView, onFeatureSelect: (e) => { this.commentSelect.emit(e.detail); }, pageSize: 5, ref: el => this._commentsList = el, selectedLayerId: this.relatedTableId, showErrorWhenNoFeatures: false, showInitialLoading: false, showUserImageInList: this.showUserImageInCommentsList, textSize: "small", whereClause: commentsListWhereClause })));
     }
     /**
@@ -223,9 +155,10 @@ export class FeatureDetails {
      * @protected
      */
     async processComments() {
+        var _a, _b;
         const selectedLayer = this._selectedGraphic.layer;
         const commentsConfigured = this.reportingOptions && this.reportingOptions[selectedLayer.id] &&
-            this.reportingOptions[selectedLayer.id].comment && selectedLayer.relationships?.length > 0;
+            this.reportingOptions[selectedLayer.id].comment && ((_a = selectedLayer.relationships) === null || _a === void 0 ? void 0 : _a.length) > 0;
         if (commentsConfigured) {
             //Get comments table id from map
             const allTables = await getAllTables(this.mapView);
@@ -239,7 +172,7 @@ export class FeatureDetails {
                     return true;
                 }
             });
-            this.relatedTableId = relatedTable?.id ?? '';
+            this.relatedTableId = (_b = relatedTable === null || relatedTable === void 0 ? void 0 : relatedTable.id) !== null && _b !== void 0 ? _b : '';
             //**Get the related records for the current selected feature**
             if (this.relatedTableId) {
                 //current selected feature's objectId

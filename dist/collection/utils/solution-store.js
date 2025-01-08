@@ -33,10 +33,6 @@ const EmptySolutionStore = {
     }
 };
 class SolutionStore {
-    static _instance;
-    _store;
-    _hasChanges = false;
-    _authentication;
     /**
      * Creates singleton instance when accessed; default export from module.
      *
@@ -51,9 +47,8 @@ class SolutionStore {
      * @protected
      */
     constructor() {
-        this._store = createStore({
-            ...EmptySolutionStore
-        });
+        this._hasChanges = false;
+        this._store = createStore(Object.assign({}, EmptySolutionStore));
     }
     /**
      * Returns the stored information of an item.
@@ -560,9 +555,7 @@ class SolutionStore {
         templates.forEach((t) => {
             const customizedTemplate = customizableFeatureServices.find((fs) => fs.itemId === t.itemId);
             if (customizedTemplate) {
-                t.properties.service.spatialReference = {
-                    ...customizedTemplate.properties.service.spatialReference
-                };
+                t.properties.service.spatialReference = Object.assign({}, customizedTemplate.properties.service.spatialReference);
                 const nWkid = Number.parseInt(t.properties.service.spatialReference.wkid);
                 if (!isNaN(nWkid)) {
                     t.properties.service.spatialReference.wkid = nWkid;

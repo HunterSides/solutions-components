@@ -29,17 +29,11 @@ export class GraphicsLayer {
             this.graphics.concat(graphics);
         };
     }
-    graphics;
-    title;
-    removeAll;
-    addMany;
 }
 export class Graphic {
     constructor(options) {
         Object.assign(this, options);
     }
-    geometry;
-    symbol;
 }
 export class Sketch {
     constructor(options) {
@@ -51,14 +45,6 @@ export class Sketch {
         };
         this.on = () => { };
     }
-    layer;
-    view;
-    container;
-    creationMode;
-    defaultCreateOptions;
-    viewModel;
-    visibleElements;
-    on;
 }
 export class Search {
     constructor(options) {
@@ -66,11 +52,6 @@ export class Search {
         this.clear = () => { };
         this.on = () => { };
     }
-    clear;
-    view;
-    container;
-    searchTerm;
-    on;
 }
 export class Geometry {
     constructor(options) {
@@ -83,7 +64,6 @@ export class geometryEngine {
     }
 }
 export class highlightHandle {
-    remove;
 }
 export class LayerView {
     constructor(options) {
@@ -96,5 +76,4 @@ export class LayerView {
             }
         };
     }
-    layer;
 }
