@@ -500,6 +500,7 @@ export class PublicNotification {
    * StencilJS: Called every time the component is connected to the DOM
    */
   connectedCallback(): void {
+    console.log("PN: connectedCallback")
     this._mediaQuery = window.matchMedia("(max-width: 600px)");
     this._mediaQuery.addEventListener("change", (evt) => this._setIsMobile(evt));
   }
@@ -508,6 +509,8 @@ export class PublicNotification {
    * StencilJS: Called once just after the component is first connected to the DOM.
    */
   async componentWillLoad(): Promise<void> {
+    console.log("PN: componentWillLoad")
+
     await this._getTranslations();
     await this._initModules();
     this._initSymbols();
@@ -518,6 +521,8 @@ export class PublicNotification {
    * Renders the component.
    */
   render(): void {
+    console.log("PN: render")
+
     const headerSlot = this._isMobile ? "footer" : "header";
     return (
       <Host>
@@ -537,6 +542,8 @@ export class PublicNotification {
    * StencilJS: Called once just after the component is first loaded.
    */
   async componentDidLoad(): Promise<void> {
+    console.log("PN: componentDidLoad")
+
     this._initSearchConfiguration(this.searchConfiguration)
   }
 
@@ -544,6 +551,8 @@ export class PublicNotification {
    * StencilJS: Called every time the component is disconnected from the DOM
    */
   disconnectedCallback(): void {
+    console.log("PN: disconnectedCallback")
+
     this._mediaQuery.removeEventListener("change", (evt) => this._setIsMobile(evt));
   }
 
