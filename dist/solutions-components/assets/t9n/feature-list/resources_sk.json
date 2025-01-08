@@ -1,0 +1,6 @@
+{
+  "error": "Chyba",
+  "featureErrorMsg": "Neboli nájdené žiadne záznamy.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}

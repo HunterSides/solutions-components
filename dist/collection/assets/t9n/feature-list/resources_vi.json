@@ -1,0 +1,6 @@
+{
+  "error": "Lỗi",
+  "featureErrorMsg": "Không tìm thấy bản ghi nào.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}

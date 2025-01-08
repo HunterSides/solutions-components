@@ -1,0 +1,6 @@
+{
+  "error": "エラー",
+  "featureErrorMsg": "レコードが見つかりませんでした。",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}
