@@ -188,7 +188,7 @@ export class PublicNotification {
      * StencilJS: Called every time the component is connected to the DOM
      */
     connectedCallback() {
-        console.log("PN: connectedCallback");
+        console.log("PN: connectedCallback11111");
         this._mediaQuery = window.matchMedia("(max-width: 600px)");
         this._mediaQuery.addEventListener("change", (evt) => this._setIsMobile(evt));
     }
@@ -196,7 +196,7 @@ export class PublicNotification {
      * StencilJS: Called once just after the component is first connected to the DOM.
      */
     async componentWillLoad() {
-        console.log("PN: componentWillLoad");
+        console.log("PN: componentWillLoad11111");
         await this._getTranslations();
         await this._initModules();
         this._initSymbols();
@@ -206,9 +206,9 @@ export class PublicNotification {
      * Renders the component.
      */
     render() {
-        console.log("PN: render");
+        console.log("PN: render11111");
         const headerSlot = this._isMobile ? "footer" : "header";
-        return (h(Host, { key: '9f89715270083cef0f1ff2a16499327e9959d348' }, h("calcite-shell", { key: '8bab79f498db74e4d80ba8abd912bafba7566c72' }, h("calcite-action-bar", { key: '433c568c7cb72553d98c3d5a91710b5861a52e15', class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: headerSlot }, this._getActionGroup("list-check", EPageType.LIST, this._translations.myLists), this.showRefineSelection ? this._getActionGroup("test-data", EPageType.REFINE, this._translations.refineSelection) : null, this._getActionGroup("export", EPageType.EXPORT, this._translations.export)), this._getPage(this._pageType))));
+        return (h(Host, { key: '098914e5810c5ed949db02a373d2078308aa26db' }, h("calcite-shell", { key: '40e0dbf828d017f68a56e33810ba113eb963baf3' }, h("calcite-action-bar", { key: 'd1a61620d96f4076be749e0d99e5c9dd68b292d1', class: "border-bottom-1 action-bar-size", "expand-disabled": true, layout: "horizontal", slot: headerSlot }, this._getActionGroup("list-check", EPageType.LIST, this._translations.myLists), this.showRefineSelection ? this._getActionGroup("test-data", EPageType.REFINE, this._translations.refineSelection) : null, this._getActionGroup("export", EPageType.EXPORT, this._translations.export)), this._getPage(this._pageType))));
     }
     /**
      * StencilJS: Called once just after the component is first loaded.
