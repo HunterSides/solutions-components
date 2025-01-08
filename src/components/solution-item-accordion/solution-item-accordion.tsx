@@ -110,12 +110,6 @@ export class SolutionItemAccordion {
     "Group"
   ];
 
-  /**
-   * string[]: Array of template types.
-   * This array is used during render to ensure only one Accordion item is added for each type.
-   */
-  protected _types: string[] = [];
-
   //--------------------------------------------------------------------------
   //
   //  Watch handlers
@@ -134,7 +128,6 @@ export class SolutionItemAccordion {
 
   @Watch("templateInfos")
   async templateInfosWatchHandler(): Promise<void> {
-    this._types = [];
     this._sortedTemplateInfos = this._sortTemplates();
   }
 
@@ -160,16 +153,8 @@ export class SolutionItemAccordion {
    * StencilJS: Called once just after the component is first connected to the DOM.
    */
   async componentWillLoad(): Promise<void> {
+    this._sortedTemplateInfos = this._sortTemplates();
     await this._getTranslations();
-  }
-
-  /**
-   * StencilJS: Called before each render
-   */
-  async componentWillRender(): Promise<void> {
-    if (this._sortedTemplateInfos.length === 0 && this.templateInfos?.length > 0) {
-      this._sortedTemplateInfos = this._sortTemplates();
-    }
   }
 
   /**
@@ -197,17 +182,21 @@ export class SolutionItemAccordion {
    * @protected
    */
   protected _getAccordion(): VNode {
+    const types: string[] = [];
+    const accordion = this._sortedTemplateInfos.reduce((prev, cur) => {
+      const displayType = this._getTypeForDisplay(cur.type, cur.typeKeywords)
+
+      if (types.indexOf(displayType) < 0) {
+        types.push(displayType);
+        prev.push(this._getAccordionItem(cur));
+      }
+      return prev;
+    }, []);
+
     return (
       <calcite-accordion selectionMode="single">
         {
-          this._sortedTemplateInfos.reduce((prev, cur) => {
-            const displayType = this._getTypeForDisplay(cur.type, cur.typeKeywords)
-            if (this._types.indexOf(displayType) < 0) {
-              this._types.push(displayType);
-              prev.push(this._getAccordionItem(cur));
-            }
-            return prev;
-          }, [])
+          accordion
         }
       </calcite-accordion>
     );
