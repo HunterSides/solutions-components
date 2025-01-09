@@ -6,7 +6,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-## [0.11.6] - Jan 9th 2025
+## [0.11.7] - Jan 9th 2025
 Changed initialization of types to support changes in accordion values
 
 ## [0.11.4] - Dec 27th 2024
@@ -945,5 +945,5 @@ Recover from test releases
 [0.11.2]: https://github.com/Esri/solution.js/compare/v0.11.1...v0.11.2 "v0.11.2"
 [0.11.3]: https://github.com/Esri/solution.js/compare/v0.11.2...v0.11.3 "v0.11.3"
 [0.11.4]: https://github.com/Esri/solution.js/compare/v0.11.3...v0.11.4 "v0.11.4"
-[0.11.6]: https://github.com/Esri/solution.js/compare/v0.11.4...v0.11.6 "v0.11.6"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.6...HEAD "Unreleased Changes"
+[0.11.7]: https://github.com/Esri/solution.js/compare/v0.11.4...v0.11.7 "v0.11.7"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.7...HEAD "Unreleased Changes"
