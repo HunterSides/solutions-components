@@ -23,5 +23,17 @@
 }
 
 .font-size-override {
-  --calcite-font-size--2: var(--calcite-font-size--1);;
+  --calcite-font-size--2: var(--calcite-font-size--1);
+}
+
+.border-override {
+  --calcite-accordion-border-color: var(--calcite-color-border-1) !important;
+}
+
+.display-flex {
+  display: flex;
+}
+
+.align-center {
+  align-items: center;
 }

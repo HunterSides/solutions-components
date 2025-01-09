@@ -194,7 +194,10 @@ export class SolutionItemAccordion {
     }, []);
 
     return (
-      <calcite-accordion selectionMode="single">
+      <calcite-accordion
+        class="border-override"
+        selectionMode="single"
+      >
         {
           accordion
         }
@@ -223,7 +226,7 @@ export class SolutionItemAccordion {
     return (
       <calcite-accordion-item description={`${_type} (${templateInfos.length})`}>
         <solution-item-icon
-          class="padding-start-1"
+          class="padding-start-1 display-flex align-center"
           slot="actions-start"
           type={templateInfo.type}
           typeKeywords={templateInfo.typeKeywords}
