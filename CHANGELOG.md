@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.8] - Jan 10th 2025
+Style update for accordion for use in AGOL item details page
+
 ## [0.11.7] - Jan 9th 2025
 Changed initialization of types to support changes in accordion values
 
@@ -946,4 +949,5 @@ Recover from test releases
 [0.11.3]: https://github.com/Esri/solution.js/compare/v0.11.2...v0.11.3 "v0.11.3"
 [0.11.4]: https://github.com/Esri/solution.js/compare/v0.11.3...v0.11.4 "v0.11.4"
 [0.11.7]: https://github.com/Esri/solution.js/compare/v0.11.4...v0.11.7 "v0.11.7"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.7...HEAD "Unreleased Changes"
+[0.11.8]: https://github.com/Esri/solution.js/compare/v0.11.7...v0.11.8 "v0.11.8"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.8...HEAD "Unreleased Changes"
