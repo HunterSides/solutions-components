@@ -290,7 +290,11 @@ export class SolutionItemAccordion {
         value={templateInfo.id}
       >
         { templateInfo.url
-          ? <div slot="actions-end"><a href={templateInfo.url} target="_blank"><calcite-icon icon="launch" scale="s" style={{color:"rgb(106,106,106)"}}/></a></div>
+          ? <div slot="actions-end">
+              <a href={templateInfo.url} target="_blank">
+                <calcite-icon icon="launch" scale="s" style={{color:"rgb(106,106,106)"}} textLabel={SolutionItemAccordion_T9n.openDetails}/>
+              </a>
+            </div>
           : null
         }
       </calcite-list-item>
