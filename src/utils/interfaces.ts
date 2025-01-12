@@ -378,6 +378,7 @@ export interface ITemplateInfo {
   type: string;
   typeKeywords: string[];
   snippet: string;
+  url?: string;
 }
 
 /**

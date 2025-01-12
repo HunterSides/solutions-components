@@ -288,10 +288,14 @@ export class SolutionItemAccordion {
         onMouseEnter={() => this.solutionItemHover.emit({ itemId: templateInfo.id, entering: true })}
         onMouseLeave={() => this.solutionItemHover.emit({ itemId: templateInfo.id, entering: false })}
         value={templateInfo.id}
-      />
+      >
+        { templateInfo.url
+          ? <div slot="actions-end"><a href={templateInfo.url} target="_blank"><calcite-icon icon="launch" scale="s" style={{color:"rgb(106,106,106)"}}/></a></div>
+          : null
+        }
+      </calcite-list-item>
     );
   }
-        //???this.el.dispatchEvent(new CustomEvent("solutionItemSelect", { detail: templateInfo })) }
 
   /**
    * Sort the templates based on the title
