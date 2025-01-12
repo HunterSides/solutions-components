@@ -645,3 +645,18 @@ export interface ISortingInfo {
   field: string;
   order: 'asc' | 'desc';
 }
+
+export interface ISolutionItemHover {
+  itemId: string;
+  entering: boolean;
+}
+
+export interface ISolutionItemSelected {
+  itemId: string;
+  selected: boolean;
+}
+
+export interface ISolutionTypeHover {
+  itemType: string;
+  entering: boolean;
+}

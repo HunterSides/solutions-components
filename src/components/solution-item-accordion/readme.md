@@ -13,6 +13,15 @@
 | `templateInfos` | --        | ITemplateInfo[]: Collection of template infos             | `ITemplateInfo[]` | `[]`        |
 
 
+## Events
+
+| Event                | Description | Type                                 |
+| -------------------- | ----------- | ------------------------------------ |
+| `solutionItemHover`  |             | `CustomEvent<ISolutionItemHover>`    |
+| `solutionItemSelect` |             | `CustomEvent<ISolutionItemSelected>` |
+| `solutionTypeHover`  |             | `CustomEvent<ISolutionTypeHover>`    |
+
+
 ## Dependencies
 
 ### Depends on

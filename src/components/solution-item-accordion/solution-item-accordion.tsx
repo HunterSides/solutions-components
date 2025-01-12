@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-import { Component, Element, Host, h, Prop, State, VNode, Watch } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, h, Prop, State, VNode, Watch } from '@stencil/core';
 import SolutionItemAccordion_T9n from "../../assets/t9n/solution-item-accordion/resources.json"
 import { getLocaleComponentStrings } from "../../utils/locale";
-import { ITemplateInfo } from "../../utils/interfaces";
+import { ISolutionItemHover, ISolutionItemSelected, ISolutionTypeHover, ITemplateInfo } from "../../utils/interfaces";
 
 @Component({
   tag: 'solution-item-accordion',
@@ -143,6 +143,12 @@ export class SolutionItemAccordion {
   //
   //--------------------------------------------------------------------------
 
+  @Event() solutionItemHover: EventEmitter<ISolutionItemHover>;
+
+  @Event() solutionItemSelect: EventEmitter<ISolutionItemSelected>;
+
+  @Event() solutionTypeHover: EventEmitter<ISolutionTypeHover>;
+
   //--------------------------------------------------------------------------
   //
   //  Functions (lifecycle)
@@ -224,7 +230,11 @@ export class SolutionItemAccordion {
       return tType === _type
     });
     return (
-      <calcite-accordion-item description={`${_type} (${templateInfos.length})`}>
+      <calcite-accordion-item
+        description={`${_type} (${templateInfos.length})`}
+        onMouseEnter={() => this.solutionTypeHover.emit({ itemType: _type, entering: true })}
+        onMouseLeave={() => this.solutionTypeHover.emit({ itemType: _type, entering: false })}
+      >
         <solution-item-icon
           class="padding-start-1 display-flex align-center"
           slot="actions-start"
@@ -272,11 +282,16 @@ export class SolutionItemAccordion {
       <calcite-list-item
         class="font-size-override"
         description={templateInfo.snippet}
+        id={templateInfo.id}
         label={templateInfo.title}
+        onCalciteListItemSelect={() => this.solutionItemSelect.emit({ itemId: templateInfo.id, selected: true })}
+        onMouseEnter={() => this.solutionItemHover.emit({ itemId: templateInfo.id, entering: true })}
+        onMouseLeave={() => this.solutionItemHover.emit({ itemId: templateInfo.id, entering: false })}
         value={templateInfo.id}
       />
     );
   }
+        //???this.el.dispatchEvent(new CustomEvent("solutionItemSelect", { detail: templateInfo })) }
 
   /**
    * Sort the templates based on the title

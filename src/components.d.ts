@@ -5,11 +5,11 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeLayerSelectionChange, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
+import { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeLayerSelectionChange, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionItemHover, ISolutionItemSelected, ISolutionSpatialReferenceInfo, ISolutionTypeHover, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
 import { IReportingOptions as IReportingOptions1 } from "./components";
 import { ILayerItemsHash } from "./components/layer-list/layer-list";
 import { UserSession } from "@esri/solution-common";
-export { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeLayerSelectionChange, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionSpatialReferenceInfo, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
+export { AppLayout, ButtonType, DistanceUnit, EditType, EDrawMode, IBasemapConfig, IBeforeLayerSelectionChange, IBeforeMapChange, IConsentResponse, IDeleteIds, IExportInfos, IFeatureServiceEnabledStatus, IInventoryItem, ILayerAndTableIds, ILayerExpression, IMapChange, IMapInfo, IReportingOptions, ISearchConfiguration, ISelectionSet, ISketchGraphicsChange, ISolutionItemHover, ISolutionItemSelected, ISolutionSpatialReferenceInfo, ISolutionTypeHover, ISortingInfo, ISpatialRefRepresentation, ITemplateInfo, IValueChange, theme } from "./utils/interfaces";
 export { IReportingOptions as IReportingOptions1 } from "./components";
 export { ILayerItemsHash } from "./components/layer-list/layer-list";
 export { UserSession } from "@esri/solution-common";
@@ -2049,6 +2049,10 @@ export interface SolutionContentsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSolutionContentsElement;
 }
+export interface SolutionItemAccordionCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSolutionItemAccordionElement;
+}
 export interface SolutionOrganizationVariablesCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSolutionOrganizationVariablesElement;
@@ -2604,7 +2608,20 @@ declare global {
         prototype: HTMLSolutionItemElement;
         new (): HTMLSolutionItemElement;
     };
+    interface HTMLSolutionItemAccordionElementEventMap {
+        "solutionItemHover": ISolutionItemHover;
+        "solutionItemSelect": ISolutionItemSelected;
+        "solutionTypeHover": ISolutionTypeHover;
+    }
     interface HTMLSolutionItemAccordionElement extends Components.SolutionItemAccordion, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSolutionItemAccordionElementEventMap>(type: K, listener: (this: HTMLSolutionItemAccordionElement, ev: SolutionItemAccordionCustomEvent<HTMLSolutionItemAccordionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSolutionItemAccordionElementEventMap>(type: K, listener: (this: HTMLSolutionItemAccordionElement, ev: SolutionItemAccordionCustomEvent<HTMLSolutionItemAccordionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSolutionItemAccordionElement: {
         prototype: HTMLSolutionItemAccordionElement;
@@ -4587,6 +4604,9 @@ declare namespace LocalJSX {
           * string: Locale to use for translation of stings in the UI
          */
         "locale"?: string;
+        "onSolutionItemHover"?: (event: SolutionItemAccordionCustomEvent<ISolutionItemHover>) => void;
+        "onSolutionItemSelect"?: (event: SolutionItemAccordionCustomEvent<ISolutionItemSelected>) => void;
+        "onSolutionTypeHover"?: (event: SolutionItemAccordionCustomEvent<ISolutionTypeHover>) => void;
         /**
           * ITemplateInfo[]: Collection of template infos
          */
