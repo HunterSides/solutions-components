@@ -2731,7 +2731,7 @@ export class LayerTable {
     });
     const attributeTableTemplateElements = (this._layer as any)?.attributeTableTemplate?.elements;
     let mapFieldOrder = [];
-    if (attributeTableTemplateElements && this.honorMapFieldSettings) {
+    if (attributeTableTemplateElements?.length > 0 && this.honorMapFieldSettings) {
       mapFieldOrder = attributeTableTemplateElements.map(e => e.fieldName);
     }
 

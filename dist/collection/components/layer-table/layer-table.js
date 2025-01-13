@@ -2003,7 +2003,7 @@ export class LayerTable {
         });
         const attributeTableTemplateElements = this._layer?.attributeTableTemplate?.elements;
         let mapFieldOrder = [];
-        if (attributeTableTemplateElements && this.honorMapFieldSettings) {
+        if (attributeTableTemplateElements?.length > 0 && this.honorMapFieldSettings) {
             mapFieldOrder = attributeTableTemplateElements.map(e => e.fieldName);
         }
         const fieldOrder = layerOption?.fields && layerOption?.fieldOrder ?

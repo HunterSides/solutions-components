@@ -1,7 +1,7 @@
-Built Mon 01/13/2025 13:24:27.39 
+Built Mon 01/13/2025 13:28:25.04 
 manager-field-order-test
-commit 7f8597daacac72a962b26f777259d34d7e4d576b
+commit 2dd492798f4f652b158cef24b4d7f06b01dad1ae
 Author: John Hauck <jhauck@esri.com>
-Date:   Mon Jan 13 12:30:52 2025 -0700
+Date:   Mon Jan 13 13:26:13 2025 -0700
 
-    add some logs
+    handle map level field order
