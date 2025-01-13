@@ -1764,6 +1764,10 @@ export namespace Components {
     }
     interface SolutionItemAccordion {
         /**
+          * Specifies the selection mode of the item-type lists used in the component, where:   "multiple" allows any number of selections,   "single" allows only one selection,   "single-persist" allows one selection and prevents de-selection, and   "none" does not allow any selections (default)
+         */
+        "listSelectionMode": "multiple" | "single" | "single-persist" | "none";
+        /**
           * string: Locale to use for translation of stings in the UI
          */
         "locale": string;
@@ -4600,6 +4604,10 @@ declare namespace LocalJSX {
         "solutionVariables"?: string;
     }
     interface SolutionItemAccordion {
+        /**
+          * Specifies the selection mode of the item-type lists used in the component, where:   "multiple" allows any number of selections,   "single" allows only one selection,   "single-persist" allows one selection and prevents de-selection, and   "none" does not allow any selections (default)
+         */
+        "listSelectionMode"?: "multiple" | "single" | "single-persist" | "none";
         /**
           * string: Locale to use for translation of stings in the UI
          */
