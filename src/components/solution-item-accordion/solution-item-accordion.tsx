@@ -260,7 +260,11 @@ export class SolutionItemAccordion {
   ): VNode {
     const sortedTemplateInfos = this._sortTemplatesByTitle(templateInfos);
     return (
-      <calcite-list label="">
+      <calcite-list
+        label=""
+        selectionAppearance="border"
+        selectionMode="single"
+      >
         {sortedTemplateInfos.map(t => this._getListItem(t))}
       </calcite-list>
     );
@@ -290,16 +294,22 @@ export class SolutionItemAccordion {
         value={templateInfo.id}
       >
         { templateInfo.url
-          ? <div slot="actions-end">
-              <a href={templateInfo.url} target="_blank">
-                <calcite-icon icon="launch" scale="s" style={{color:"rgb(106,106,106)"}} textLabel={SolutionItemAccordion_T9n.openDetails}/>
-              </a>
-            </div>
+          ? <calcite-button
+            appearance="transparent"
+            href={templateInfo.url}
+            icon-end="launch"
+            label="{SolutionItemAccordion_T9n.openDetails}"
+            slot="actions-end"
+            target="_blank"
+          />
           : null
         }
       </calcite-list-item>
     );
   }
+
+  // <a href={templateInfo.url} target="_blank">
+  // <calcite-icon icon="launch" scale="s" style={{color:"rgb(106,106,106)"}} textLabel=/>
 
   /**
    * Sort the templates based on the title
