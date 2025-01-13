@@ -327,7 +327,7 @@ export class SolutionItemAccordion {
             href={templateInfo.url}
             icon-end="launch"
             kind="neutral"
-            label="{SolutionItemAccordion_T9n.openDetails}"
+            label={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
             slot="actions-end"
             target="_blank"
           />
