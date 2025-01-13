@@ -237,6 +237,7 @@ const LayerTable = class {
         this.enableCSV = undefined;
         this.enableInlineEdit = undefined;
         this.enableShare = undefined;
+        this.honorMapFieldSettings = true;
         this.isMobile = undefined;
         this.locale = undefined;
         this.mapHidden = undefined;
@@ -799,8 +800,8 @@ const LayerTable = class {
         const tableHeightClass = this.isMobile ? "height-full" : "height-full-adjusted";
         const showSearch = this._canShowFullTextSearch();
         this._validateActiveActions();
-        return (index.h(index.Host, { key: '185f3fe68fe706f1ac8fb21dc8770a99c5739413' }, index.h("div", { key: '1a108303520e85fc5088cc4279a49c3522f6fa78' }, index.h("calcite-scrim", { key: '7b7209217c3c84ab6583b5650f5a2a6ad9c00d69', class: scrimClass, loading: this._queryingData }), index.h("calcite-shell", { key: 'c0b47560ffd0b0c889505f58c5e7607702c55eed' }, this._getTableControlRow("header"), index.h("div", { key: '88c63da2af86393fd69bf92728eb29a4dc9f5252', class: `width-full ${tableHeightClass}` }, index.h("calcite-panel", { key: '0c4fc0743b3713c8b864d8013a70d251990dad14', class: "height-full width-full" }, showSearch &&
-            index.h("div", { key: '1aa9cb70deefdf7602744b1225bb79841ed1e716', class: "search-container" }, index.h("calcite-input", { key: 'e5c459eb5ca388d66a8e2b8ae67f3bc917672aba', class: "search", clearable: true, icon: "search", onCalciteInputChange: (evt) => void this._searchTextChanged(evt), placeholder: this._searchPlaceHolder, title: this._searchPlaceHolder, type: "search" })), index.h("calcite-loader", { key: 'a8aac5b169cd2081bc08aeb41d17d1d87ef8516d', class: loadingClass, label: this._translations.fetchingData, scale: "l" }), index.h("div", { key: 'af4c227af9682d072195221294ac85cf98b4089b', class: tableNodeClass, ref: this.onTableNodeCreate }))), !this.isMobile ? (index.h("div", { class: "bottom-left text-color height-19" }, this._translations.recordsSelected
+        return (index.h(index.Host, { key: 'ed7966fe85531c598cd2fff2fc1a478ff93f8e0e' }, index.h("div", { key: 'd583eb26207c73bfded1319287df80dc90b136e3' }, index.h("calcite-scrim", { key: '8208af5b65fb32da9253041f943f8d4c6dd3f4aa', class: scrimClass, loading: this._queryingData }), index.h("calcite-shell", { key: '231e27b9e50cad67a5ac296c64a3cc7573c40414' }, this._getTableControlRow("header"), index.h("div", { key: 'ae2210d36dd11e83ba1ac608f1c812b4b0308299', class: `width-full ${tableHeightClass}` }, index.h("calcite-panel", { key: '8493de6d60e592b1725c3223aca11dbbeac047eb', class: "height-full width-full" }, showSearch &&
+            index.h("div", { key: 'c09c265c76513adbd663b28c5d2374df37510407', class: "search-container" }, index.h("calcite-input", { key: 'c4017e8050c930cfb290dcef828f750a7ce78f99', class: "search", clearable: true, icon: "search", onCalciteInputChange: (evt) => void this._searchTextChanged(evt), placeholder: this._searchPlaceHolder, title: this._searchPlaceHolder, type: "search" })), index.h("calcite-loader", { key: 'd639eae9ff8461ca8fdce43cdc63e33b72d8e075', class: loadingClass, label: this._translations.fetchingData, scale: "l" }), index.h("div", { key: 'd264a52d5d9bd509f4a78379c313ebc68a8fe967', class: tableNodeClass, ref: this.onTableNodeCreate }))), !this.isMobile ? (index.h("div", { class: "bottom-left text-color height-19" }, this._translations.recordsSelected
             .replace("{{total}}", total)
             .replace("{{selected}}", selected))) : undefined), this.createFilterModal && this._filterModal())));
     }
@@ -2196,9 +2197,14 @@ const LayerTable = class {
                 return true;
             }
         });
+        const attributeTableTemplateElements = this._layer?.attributeTableTemplate?.elements;
+        let mapFieldOrder = [];
+        if (attributeTableTemplateElements && this.honorMapFieldSettings) {
+            mapFieldOrder = attributeTableTemplateElements.map(e => e.fieldName);
+        }
         const fieldOrder = layerOption?.fields && layerOption?.fieldOrder ?
             layerOption.fieldOrder.filter(f => layerOption.fields.indexOf(f) > -1) :
-            undefined;
+            mapFieldOrder.length > 0 ? mapFieldOrder : undefined;
         console.log("layer-table-fieldOrder");
         console.log(fieldOrder);
         console.log("this._layer?.id");
@@ -2220,14 +2226,23 @@ const LayerTable = class {
                     }
                     return prev;
                 }, []).sort(this._sortFields.bind(this, layerOption?.fieldOrder))
-                : fieldInfos.map(fieldInfo => {
-                    return {
+                : fieldInfos.reduce((prev, cur) => {
+                    const fieldColumnTemplate = {
                         type: "field",
-                        fieldName: fieldInfo.name,
-                        label: fieldInfo.alias,
-                        menuConfig: this._getMenuConfig(fieldInfo.name)
+                        fieldName: cur.name,
+                        label: cur.alias,
+                        menuConfig: this._getMenuConfig(cur.name)
                     };
-                });
+                    if (mapFieldOrder.length > 0) {
+                        if (mapFieldOrder.indexOf(cur.name) > -1) {
+                            prev.push(fieldColumnTemplate);
+                        }
+                    }
+                    else {
+                        prev.push(fieldColumnTemplate);
+                    }
+                    return prev;
+                }, []);
         }
         return fieldOrder ?
             columnTemplates?.sort(this._sortFields.bind(this, fieldOrder)) :

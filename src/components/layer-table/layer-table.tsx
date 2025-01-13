@@ -90,6 +90,15 @@ export class LayerTable {
   @Prop() enableShare: boolean;
 
   /**
+   * boolean: when true we will honor field order and visibility that may have been defined
+   * in the map viewer if no field order is defined in the mapInfo.
+   *
+   * Field order defined in the mapInfo as would be the case for Instant App configurations
+   * will always override this map level setting.
+   */
+  @Prop() honorMapFieldSettings = true;
+
+  /**
    * When true the component will render an optimized view for mobile devices
    */
   @Prop() isMobile: boolean;
@@ -2720,9 +2729,15 @@ export class LayerTable {
         return true;
       }
     });
+    const attributeTableTemplateElements = (this._layer as any)?.attributeTableTemplate?.elements;
+    let mapFieldOrder = [];
+    if (attributeTableTemplateElements && this.honorMapFieldSettings) {
+      mapFieldOrder = attributeTableTemplateElements.map(e => e.fieldName);
+    }
+
     const fieldOrder = layerOption?.fields && layerOption?.fieldOrder ?
       layerOption.fieldOrder.filter(f => layerOption.fields.indexOf(f) > -1) :
-      undefined;
+      mapFieldOrder.length > 0 ? mapFieldOrder : undefined;
 
     console.log("layer-table-fieldOrder")
     console.log(fieldOrder)
@@ -2747,14 +2762,22 @@ export class LayerTable {
           }
           return prev;
         }, []).sort(this._sortFields.bind(this, layerOption?.fieldOrder))
-        : fieldInfos.map(fieldInfo => {
-          return {
+        : fieldInfos.reduce((prev, cur) => {
+          const fieldColumnTemplate = {
             type: "field",
-            fieldName: fieldInfo.name,
-            label: fieldInfo.alias,
-            menuConfig: this._getMenuConfig(fieldInfo.name)
+            fieldName: cur.name,
+            label: cur.alias,
+            menuConfig: this._getMenuConfig(cur.name)
           } as __esri.FieldColumnTemplate;
-        });
+          if (mapFieldOrder.length > 0) {
+            if (mapFieldOrder.indexOf(cur.name) > -1) {
+              prev.push(fieldColumnTemplate);
+            }
+          } else {
+            prev.push(fieldColumnTemplate);
+          }
+          return prev;
+        }, []);
     }
 
     return fieldOrder ?

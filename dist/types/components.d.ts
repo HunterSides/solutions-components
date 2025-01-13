@@ -934,6 +934,10 @@ export namespace Components {
          */
         "filterUpdate": (active: boolean) => Promise<void>;
         /**
+          * boolean: when true we will honor field order and visibility that may have been defined in the map viewer if no field order is defined in the mapInfo.  Field order defined in the mapInfo as would be the case for Instant App configurations will always override this map level setting.
+         */
+        "honorMapFieldSettings": boolean;
+        /**
           * When true the component will render an optimized view for mobile devices
          */
         "isMobile": boolean;
@@ -3747,6 +3751,10 @@ declare namespace LocalJSX {
           * boolean: when true the share widget will be available
          */
         "enableShare"?: boolean;
+        /**
+          * boolean: when true we will honor field order and visibility that may have been defined in the map viewer if no field order is defined in the mapInfo.  Field order defined in the mapInfo as would be the case for Instant App configurations will always override this map level setting.
+         */
+        "honorMapFieldSettings"?: boolean;
         /**
           * When true the component will render an optimized view for mobile devices
          */
