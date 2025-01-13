@@ -45,6 +45,15 @@ export class SolutionItemAccordion {
   @Prop() locale: string;
 
   /**
+   * Specifies the selection mode of the component, where:
+   *   "multiple" allows any number of selections,
+   *   "single" allows only one selection,
+   *   "single-persist" allows one selection and prevents de-selection, and
+   *   "none" does not allow any selections (default)
+   */
+  @Prop() selectionMode: "multiple" | "single" | "single-persist" | "none" = "none";
+
+  /**
    * ITemplateInfo[]: Collection of template infos
    */
   @Prop() templateInfos: ITemplateInfo[] = [];
@@ -263,7 +272,7 @@ export class SolutionItemAccordion {
       <calcite-list
         label=""
         selectionAppearance="border"
-        selectionMode="single"
+        selectionMode={this.selectionMode}
       >
         {sortedTemplateInfos.map(t => this._getListItem(t))}
       </calcite-list>
