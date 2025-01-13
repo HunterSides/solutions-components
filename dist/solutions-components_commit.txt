@@ -1,10 +1,7 @@
-Built Fri 01/10/2025 13:31:20.33 
-develop
-commit 0c5fa21656ddb0eec82b52e30bb1fcba7553b83a
-Merge: a05f33d38 3654ffcd0
+Built Mon 01/13/2025 12:28:13.79 
+manager-field-order-test
+commit b887561e4b9c2403c30df7e6b8a5f94eb86c9708
 Author: John Hauck <jhauck@esri.com>
-Date:   Thu Jan 9 13:46:19 2025 -0800
+Date:   Mon Jan 13 12:20:52 2025 -0700
 
-    Merge pull request #1089 from Esri/accordion-style
-    
-    update for item details page use
+    add dist

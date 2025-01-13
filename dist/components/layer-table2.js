@@ -1994,6 +1994,12 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         const fieldOrder = layerOption?.fields && layerOption?.fieldOrder ?
             layerOption.fieldOrder.filter(f => layerOption.fields.indexOf(f) > -1) :
             undefined;
+        console.log("layer-table-fieldOrder");
+        console.log(fieldOrder);
+        console.log("this._layer?.id");
+        console.log(this._layer?.id);
+        console.log("(this._layer as any)?.attributeTableTemplate?.elements");
+        console.log(this._layer?.attributeTableTemplate?.elements);
         let columnTemplates;
         if (fieldInfos) {
             columnTemplates = layerOption && layerOption?.fields
