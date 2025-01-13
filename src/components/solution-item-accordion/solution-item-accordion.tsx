@@ -298,6 +298,7 @@ export class SolutionItemAccordion {
             appearance="transparent"
             href={templateInfo.url}
             icon-end="launch"
+            kind="neutral"
             label="{SolutionItemAccordion_T9n.openDetails}"
             slot="actions-end"
             target="_blank"
