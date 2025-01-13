@@ -329,6 +329,9 @@ export class SolutionItemAccordion {
             kind="neutral"
             label={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
             slot="actions-end"
+            style={{
+              '--calcite-color-transparent-hover': "rgb(243, 243, 243)"
+            }}
             target="_blank"
           />
           : null
