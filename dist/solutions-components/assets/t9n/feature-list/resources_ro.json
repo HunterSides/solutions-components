@@ -1,0 +1,6 @@
+{
+  "error": "Eroare",
+  "featureErrorMsg": "Nu s-au găsit înregistrări.",
+  "thousandsAbbreviation": "{{abbreviated_value}} k",
+  "millionsAbbreviation": "{{abbreviated_value}} M"
+}

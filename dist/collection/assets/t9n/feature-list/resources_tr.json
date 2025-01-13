@@ -1,0 +1,6 @@
+{
+  "error": "Hata",
+  "featureErrorMsg": "Kayıt bulunamadı.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}

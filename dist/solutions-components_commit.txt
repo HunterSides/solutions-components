@@ -1,0 +1,10 @@
+Built Fri 01/10/2025 13:31:20.33 
+develop
+commit 0c5fa21656ddb0eec82b52e30bb1fcba7553b83a
+Merge: a05f33d38 3654ffcd0
+Author: John Hauck <jhauck@esri.com>
+Date:   Thu Jan 9 13:46:19 2025 -0800
+
+    Merge pull request #1089 from Esri/accordion-style
+    
+    update for item details page use
