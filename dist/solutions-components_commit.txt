@@ -1,7 +1,7 @@
-Built Tue 01/14/2025 13:21:02.63 
+Built Tue 01/14/2025 15:29:03.24 
 manager-field-order-test
-commit d752ddb1de20cf927bc25cdb1b27963b34fce78c
+commit 5b1758afee7a707db55b8d83978c41c118f1559f
 Author: John Hauck <jhauck@esri.com>
-Date:   Tue Jan 14 12:37:48 2025 -0700
+Date:   Tue Jan 14 13:22:12 2025 -0700
 
-    pass honorMapFieldSettings
+    more

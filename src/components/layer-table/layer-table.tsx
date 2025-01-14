@@ -2741,43 +2741,40 @@ export class LayerTable {
 
     console.log("layer-table-fieldOrder")
     console.log(fieldOrder)
-    console.log("this._layer?.id")
-    console.log(this._layer?.id)
 
     console.log("(this._layer as any)?.attributeTableTemplate?.elements")
     console.log((this._layer as any)?.attributeTableTemplate?.elements)
 
+    if (layerOption?.fields && layerOption?.fieldOrder) {
+      "==============================USING LAYER OPTION======================================="
+    }
+
     let columnTemplates;
     if (fieldInfos) {
-      columnTemplates = layerOption && layerOption?.fields
-        ? fieldInfos.reduce((prev, cur) => {
+      columnTemplates = fieldInfos.reduce((prev, cur) => {
+        const template = {
+          type: "field",
+          fieldName: cur.name,
+          label: cur.alias,
+          menuConfig: this._getMenuConfig(cur.name)
+        } as __esri.FieldColumnTemplate;
+        if(layerOption && layerOption?.fields) {
+          console.log("inside layerOption && layerOption?.fields")
           if (layerOption.fields.indexOf(cur.name) > -1) {
-            const template = {
-              type: "field",
-              fieldName: cur.name,
-              label: cur.alias,
-              menuConfig: this._getMenuConfig(cur.name)
-            } as __esri.FieldColumnTemplate;
             prev.push(template);
           }
-          return prev;
-        }, []).sort(this._sortFields.bind(this, layerOption?.fieldOrder))
-        : fieldInfos.reduce((prev, cur) => {
-          const fieldColumnTemplate = {
-            type: "field",
-            fieldName: cur.name,
-            label: cur.alias,
-            menuConfig: this._getMenuConfig(cur.name)
-          } as __esri.FieldColumnTemplate;
+        } else {
+          console.log("inside mapFieldOrder")
           if (mapFieldOrder.length > 0) {
             if (mapFieldOrder.indexOf(cur.name) > -1) {
-              prev.push(fieldColumnTemplate);
+              prev.push(template);
             }
           } else {
-            prev.push(fieldColumnTemplate);
+            prev.push(template);
           }
-          return prev;
-        }, []);
+        }
+        return prev;
+      }, []);
     }
 
     return fieldOrder ?
