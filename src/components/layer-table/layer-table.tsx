@@ -90,6 +90,15 @@ export class LayerTable {
   @Prop() enableShare: boolean;
 
   /**
+   * boolean: when true we will honor field order and visibility that may have been defined
+   * in the map viewer if no field order is defined in the mapInfo.
+   *
+   * Field order defined in the mapInfo as would be the case for Instant App configurations
+   * will always override this map level setting.
+   */
+  @Prop() honorMapFieldSettings: boolean;
+
+  /**
    * When true the component will render an optimized view for mobile devices
    */
   @Prop() isMobile: boolean;
@@ -2720,33 +2729,40 @@ export class LayerTable {
         return true;
       }
     });
+    const attributeTableTemplateElements = (this._layer as any)?.attributeTableTemplate?.elements;
+    let mapFieldOrder = [];
+    if (attributeTableTemplateElements?.length > 0 && this.honorMapFieldSettings) {
+      mapFieldOrder = attributeTableTemplateElements.map(e => e.fieldName);
+    }
+
     const fieldOrder = layerOption?.fields && layerOption?.fieldOrder ?
       layerOption.fieldOrder.filter(f => layerOption.fields.indexOf(f) > -1) :
-      undefined;
+      mapFieldOrder.length > 0 ? mapFieldOrder : undefined;
 
     let columnTemplates;
     if (fieldInfos) {
-      columnTemplates = layerOption && layerOption?.fields
-        ? fieldInfos.reduce((prev, cur) => {
+      columnTemplates = fieldInfos.reduce((prev, cur) => {
+        const template = {
+          type: "field",
+          fieldName: cur.name,
+          label: cur.alias,
+          menuConfig: this._getMenuConfig(cur.name)
+        } as __esri.FieldColumnTemplate;
+        if (layerOption && layerOption?.fields) {
           if (layerOption.fields.indexOf(cur.name) > -1) {
-            const template = {
-              type: "field",
-              fieldName: cur.name,
-              label: cur.alias,
-              menuConfig: this._getMenuConfig(cur.name)
-            } as __esri.FieldColumnTemplate;
             prev.push(template);
           }
-          return prev;
-        }, []).sort(this._sortFields.bind(this, layerOption?.fieldOrder))
-        : fieldInfos.map(fieldInfo => {
-          return {
-            type: "field",
-            fieldName: fieldInfo.name,
-            label: fieldInfo.alias,
-            menuConfig: this._getMenuConfig(fieldInfo.name)
-          } as __esri.FieldColumnTemplate;
-        });
+        } else {
+          if (mapFieldOrder.length > 0) {
+            if (mapFieldOrder.indexOf(cur.name) > -1) {
+              prev.push(template);
+            }
+          } else {
+            prev.push(template);
+          }
+        }
+        return prev;
+      }, []);
     }
 
     return fieldOrder ?
