@@ -96,7 +96,7 @@ export class LayerTable {
    * Field order defined in the mapInfo as would be the case for Instant App configurations
    * will always override this map level setting.
    */
-  @Prop() honorMapFieldSettings = true;
+  @Prop() honorMapFieldSettings: boolean;
 
   /**
    * When true the component will render an optimized view for mobile devices

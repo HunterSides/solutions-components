@@ -32,7 +32,7 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         this.enableCSV = undefined;
         this.enableInlineEdit = undefined;
         this.enableShare = undefined;
-        this.honorMapFieldSettings = true;
+        this.honorMapFieldSettings = undefined;
         this.isMobile = undefined;
         this.locale = undefined;
         this.mapHidden = undefined;
@@ -595,8 +595,8 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         const tableHeightClass = this.isMobile ? "height-full" : "height-full-adjusted";
         const showSearch = this._canShowFullTextSearch();
         this._validateActiveActions();
-        return (h(Host, { key: 'ed7966fe85531c598cd2fff2fc1a478ff93f8e0e' }, h("div", { key: 'd583eb26207c73bfded1319287df80dc90b136e3' }, h("calcite-scrim", { key: '8208af5b65fb32da9253041f943f8d4c6dd3f4aa', class: scrimClass, loading: this._queryingData }), h("calcite-shell", { key: '231e27b9e50cad67a5ac296c64a3cc7573c40414' }, this._getTableControlRow("header"), h("div", { key: 'ae2210d36dd11e83ba1ac608f1c812b4b0308299', class: `width-full ${tableHeightClass}` }, h("calcite-panel", { key: '8493de6d60e592b1725c3223aca11dbbeac047eb', class: "height-full width-full" }, showSearch &&
-            h("div", { key: 'c09c265c76513adbd663b28c5d2374df37510407', class: "search-container" }, h("calcite-input", { key: 'c4017e8050c930cfb290dcef828f750a7ce78f99', class: "search", clearable: true, icon: "search", onCalciteInputChange: (evt) => void this._searchTextChanged(evt), placeholder: this._searchPlaceHolder, title: this._searchPlaceHolder, type: "search" })), h("calcite-loader", { key: 'd639eae9ff8461ca8fdce43cdc63e33b72d8e075', class: loadingClass, label: this._translations.fetchingData, scale: "l" }), h("div", { key: 'd264a52d5d9bd509f4a78379c313ebc68a8fe967', class: tableNodeClass, ref: this.onTableNodeCreate }))), !this.isMobile ? (h("div", { class: "bottom-left text-color height-19" }, this._translations.recordsSelected
+        return (h(Host, { key: '68d6d57fbc9122b15340e0be3426ad00d398c7b2' }, h("div", { key: 'c4839ef8df0c5d3937b68c444264ce3bbb5c808d' }, h("calcite-scrim", { key: 'd4fa1a66ddcc5d0e83ee4ee43b2a3230e7f0298f', class: scrimClass, loading: this._queryingData }), h("calcite-shell", { key: '2ae1aee8a242902f3fbc9a1a19b62a8b721e5de7' }, this._getTableControlRow("header"), h("div", { key: '73d424f4bb07f56245c2c0858544d6cb7d9fcc74', class: `width-full ${tableHeightClass}` }, h("calcite-panel", { key: 'a2404478e2daf5ebac1ff3ac10378a98c868bcb2', class: "height-full width-full" }, showSearch &&
+            h("div", { key: 'e18c71ccab7853438c51fe7168b7a98087d215e2', class: "search-container" }, h("calcite-input", { key: '39ecb52bacd4560a94310a56faf084941aa44a2a', class: "search", clearable: true, icon: "search", onCalciteInputChange: (evt) => void this._searchTextChanged(evt), placeholder: this._searchPlaceHolder, title: this._searchPlaceHolder, type: "search" })), h("calcite-loader", { key: 'ce2aeb5e108b1d76da8694a071dcd46098e6bb28', class: loadingClass, label: this._translations.fetchingData, scale: "l" }), h("div", { key: '78e596cb45427bb9d21a11368361f67e1ed306a5', class: tableNodeClass, ref: this.onTableNodeCreate }))), !this.isMobile ? (h("div", { class: "bottom-left text-color height-19" }, this._translations.recordsSelected
             .replace("{{total}}", total)
             .replace("{{selected}}", selected))) : undefined), this.createFilterModal && this._filterModal())));
     }

@@ -36,7 +36,7 @@ export class CrowdsourceManager {
         this.defaultLevel = "";
         this.defaultOid = "";
         this.defaultWebmap = "";
-        this.honorMapFieldSettings = true;
+        this.honorMapFieldSettings = false;
         this.introductionWindowEnabled = false;
         this.enableAutoRefresh = false;
         this.enableBasemap = true;
@@ -274,7 +274,7 @@ export class CrowdsourceManager {
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h(Host, { key: '09fa453560e2eaabafe5eaa9f30a258a55763f9d' }, h("calcite-shell", { key: 'bfa483480818ce68676ff6293113c37da02015b3', class: "position-relative" }, h("calcite-panel", { key: '01ab227d0ba0c44b4b1c94116e31ce16156f06a5', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal(), this._deleteModal()));
+        return (h(Host, { key: 'd7f7dffaa8e25ca2d5c110ba76b129122ec71b08' }, h("calcite-shell", { key: 'a1ad48a509eca1d065da926193ab8718f78277f4', class: "position-relative" }, h("calcite-panel", { key: '4c5e353b6ae6d066624f2eeee43c85e76b7c70b9', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal(), this._deleteModal()));
     }
     /**
      * Called after each render
@@ -1028,7 +1028,7 @@ export class CrowdsourceManager {
                 "setter": false,
                 "attribute": "honor-map-field-settings",
                 "reflect": false,
-                "defaultValue": "true"
+                "defaultValue": "false"
             },
             "introductionWindowEnabled": {
                 "type": "boolean",

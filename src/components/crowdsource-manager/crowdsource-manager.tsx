@@ -111,7 +111,7 @@ export class CrowdsourceManager {
    * Field order defined in the mapInfo as would be the case for Instant App configurations
    * will always override this map level setting.
    */
-  @Prop() honorMapFieldSettings = true;
+  @Prop() honorMapFieldSettings = false;
 
   /**
    * boolean: When true a introduction window has been enabled in the consuming application.
