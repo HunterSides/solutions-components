@@ -72,6 +72,14 @@ export declare class CrowdsourceManager {
      */
     defaultWebmap: string;
     /**
+     * boolean: when true we will honor field order and visibility that may have been defined
+     * in the map viewer if no field order is defined in the mapInfo.
+     *
+     * Field order defined in the mapInfo as would be the case for Instant App configurations
+     * will always override this map level setting.
+     */
+    honorMapFieldSettings: boolean;
+    /**
      * boolean: When true a introduction window has been enabled in the consuming application.
      * Also when true a floating button will be shown in the lower right of the window that
      * will emit an event when clicked that the consuming application can respond to that will open the introduction window.
