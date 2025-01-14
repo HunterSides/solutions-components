@@ -322,19 +322,12 @@ export class SolutionItemAccordion {
         value={templateInfo.id}
       >
         { templateInfo.url
-          ? <a
-              aria-label={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
-              href={templateInfo.url}
+          ? <calcite-action
+              icon="launch"
+              onClick={() => window.open(templateInfo.url, "_blank") }
               slot="actions-end"
-              style={{height: "100%"}}
-              target="_blank"
-            >
-              <calcite-action
-                icon="launch"
-                style={{height: "100%"}}
-                text={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
-              />
-            </a>
+              text={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
+            />
           : null
         }
       </calcite-list-item>
