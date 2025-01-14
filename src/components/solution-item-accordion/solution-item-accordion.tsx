@@ -322,26 +322,24 @@ export class SolutionItemAccordion {
         value={templateInfo.id}
       >
         { templateInfo.url
-          ? <calcite-button
-            appearance="transparent"
-            href={templateInfo.url}
-            icon-end="launch"
-            kind="neutral"
-            label={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
-            slot="actions-end"
-            style={{
-              '--calcite-color-transparent-hover': "rgb(243, 243, 243)"
-            }}
-            target="_blank"
-          />
+          ? <a
+              aria-label={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
+              href={templateInfo.url}
+              slot="actions-end"
+              style={{height: "100%"}}
+              target="_blank"
+            >
+              <calcite-action
+                icon="launch"
+                style={{height: "100%"}}
+                text={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
+              />
+            </a>
           : null
         }
       </calcite-list-item>
     );
   }
-
-  // <a href={templateInfo.url} target="_blank">
-  // <calcite-icon icon="launch" scale="s" style={{color:"rgb(106,106,106)"}} textLabel=/>
 
   /**
    * Sort the templates based on the title
