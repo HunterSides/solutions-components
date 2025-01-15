@@ -1642,6 +1642,10 @@ export namespace Components {
          */
         "featureHighlightEnabled": boolean;
         /**
+          * string: The value to show in the initial notice to help with on boarding the user. When left empty the selectLayerAndAdd text from the nls will be used.
+         */
+        "initialNotice": string;
+        /**
           * string: The current user locale.
          */
         "locale": string;
@@ -4459,6 +4463,10 @@ declare namespace LocalJSX {
           * boolean: When enabled features will be highlighted when their notification list item is clicked.
          */
         "featureHighlightEnabled"?: boolean;
+        /**
+          * string: The value to show in the initial notice to help with on boarding the user. When left empty the selectLayerAndAdd text from the nls will be used.
+         */
+        "initialNotice"?: string;
         /**
           * string: The current user locale.
          */
