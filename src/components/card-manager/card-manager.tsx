@@ -253,22 +253,20 @@ export class CardManager {
             </div>
           </calcite-shell >
           <calcite-shell class={"position-relative " + messageClass}>
-            <calcite-flow-item>
-              <calcite-panel>
-                <div class={"padding-1"}>
-                  <calcite-notice icon={this.selectingFeatureFromMap ? "map" : "table"} iconFlipRtl open>
-                    <div slot="message">{guideMsg}</div>
-                  </calcite-notice>
-                </div>
-                {!this.isMobile && showCreateFeatureOrRecordBtn && <calcite-button
-                  disabled={!this.layer}
-                  onClick={() => this._createFeatureBtnClicked()}
-                  slot="footer"
-                  width="full">
-                  {isTable ? this._translations.createRecord : this._translations.createFeature}
-                </calcite-button>}
-              </calcite-panel>
-            </calcite-flow-item>
+            <calcite-panel>
+              <div class={"padding-1"}>
+                <calcite-notice icon={this.selectingFeatureFromMap ? "map" : "table"} iconFlipRtl open>
+                  <div slot="message">{guideMsg}</div>
+                </calcite-notice>
+              </div>
+              {!this.isMobile && showCreateFeatureOrRecordBtn && <calcite-button
+                disabled={!this.layer}
+                onClick={() => this._createFeatureBtnClicked()}
+                slot="footer"
+                width="full">
+                {isTable ? this._translations.createRecord : this._translations.createFeature}
+              </calcite-button>}
+            </calcite-panel>
           </calcite-shell>
 
           <calcite-shell class={"position-relative " + createFeatureClass}>
