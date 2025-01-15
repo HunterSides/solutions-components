@@ -1277,8 +1277,8 @@ export class LayerTable {
                 label={k}
                 onClick={(e) => {
                   const target = e.target as HTMLCalciteDropdownItemElement;
-                  this._columnsInfo[target.label] = target.selected;
-                  if (!target.selected) {
+                  this._columnsInfo[target.label] = !target.selected;
+                  if (target.selected) {
                     this._table.hideColumn(target.label);
                   } else {
                     this._table.showColumn(target.label);
