@@ -138,6 +138,12 @@ export class PublicNotification {
   @Prop() noResultText: string;
 
   /**
+   * string: The value to show in the initial notice to help with on boarding the user.
+   * When left empty the selectLayerAndAdd text from the nls will be used.
+   */
+  @Prop() initialNotice = "";
+
+  /**
    * ISearchConfiguration: Configuration details for the Search widget
    */
   @Prop({ mutable: true }) searchConfiguration: ISearchConfiguration;
@@ -778,10 +784,12 @@ export class PublicNotification {
    */
   protected _getListPage(): VNode {
     const hasSets = this._hasSelections();
+    const noticeMessage = hasSets ? this._translations.listHasSetsTip :
+      this.initialNotice !== "" ? this.initialNotice : this._translations.selectLayerAndAdd;
     return (
       <calcite-panel>
         {this._getLabel(this._translations.myLists)}
-        {this._getNotice(hasSets ? this._translations.listHasSetsTip : this._translations.selectLayerAndAdd, "padding-sides-1 padding-bottom-1", "word-wrap-anywhere")}
+        {this._getNotice(noticeMessage, "padding-sides-1 padding-bottom-1", "word-wrap-anywhere")}
         {hasSets ? this._getSelectionSetList() : (this._getOnboardingImage())}
         <div class="display-flex padding-1">
           <calcite-button onClick={() => { this._setPageType(EPageType.SELECT) }} width="full"><span class="font-weight-500">{this._translations.add}</span></calcite-button>
