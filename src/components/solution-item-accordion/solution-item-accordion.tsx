@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-import { Component, Element, Host, h, Prop, State, VNode, Watch } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, h, Prop, State, VNode, Watch } from '@stencil/core';
 import SolutionItemAccordion_T9n from "../../assets/t9n/solution-item-accordion/resources.json"
 import { getLocaleComponentStrings } from "../../utils/locale";
-import { ITemplateInfo } from "../../utils/interfaces";
+import { ISolutionItemHover, ISolutionItemSelected, ISolutionTypeHover, ITemplateInfo } from "../../utils/interfaces";
 
 @Component({
   tag: 'solution-item-accordion',
@@ -43,6 +43,15 @@ export class SolutionItemAccordion {
    * string: Locale to use for translation of stings in the UI
    */
   @Prop() locale: string;
+
+  /**
+   * Specifies the selection mode of the item-type lists used in the component, where:
+   *   "multiple" allows any number of selections,
+   *   "single" allows only one selection,
+   *   "single-persist" allows one selection and prevents de-selection, and
+   *   "none" does not allow any selections (default)
+   */
+  @Prop() listSelectionMode: "multiple" | "single" | "single-persist" | "none" = "none";
 
   /**
    * ITemplateInfo[]: Collection of template infos
@@ -143,6 +152,12 @@ export class SolutionItemAccordion {
   //
   //--------------------------------------------------------------------------
 
+  @Event() solutionItemHover: EventEmitter<ISolutionItemHover>;
+
+  @Event() solutionItemSelect: EventEmitter<ISolutionItemSelected>;
+
+  @Event() solutionTypeHover: EventEmitter<ISolutionTypeHover>;
+
   //--------------------------------------------------------------------------
   //
   //  Functions (lifecycle)
@@ -173,6 +188,25 @@ export class SolutionItemAccordion {
   //  Functions (protected)
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Deselect all items in the accordion except the one with the provided id.
+   * Only applies when selectionMode is "single" or "single-persist".
+   *
+   * @param id the id of the item to keep selected
+   *
+   * @protected
+   */
+  protected _deselectOthers(id: string): void {
+    if (this.listSelectionMode === "single" || this.listSelectionMode === "single-persist") {
+      const items = this.el.shadowRoot.querySelectorAll("calcite-list-item");
+      items.forEach(item => {
+        if (item.id !== id) {
+          item.selected = false;
+        }
+      });
+    }
+  }
 
   /**
    * Get the Accordion component
@@ -224,7 +258,11 @@ export class SolutionItemAccordion {
       return tType === _type
     });
     return (
-      <calcite-accordion-item description={`${_type} (${templateInfos.length})`}>
+      <calcite-accordion-item
+        description={`${_type} (${templateInfos.length})`}
+        onMouseEnter={() => this.solutionTypeHover.emit({ itemType: _type, entering: true })}
+        onMouseLeave={() => this.solutionTypeHover.emit({ itemType: _type, entering: false })}
+      >
         <solution-item-icon
           class="padding-start-1 display-flex align-center"
           slot="actions-start"
@@ -250,7 +288,11 @@ export class SolutionItemAccordion {
   ): VNode {
     const sortedTemplateInfos = this._sortTemplatesByTitle(templateInfos);
     return (
-      <calcite-list label="">
+      <calcite-list
+        label=""
+        selectionAppearance="border"
+        selectionMode={this.listSelectionMode}
+      >
         {sortedTemplateInfos.map(t => this._getListItem(t))}
       </calcite-list>
     );
@@ -272,9 +314,23 @@ export class SolutionItemAccordion {
       <calcite-list-item
         class="font-size-override"
         description={templateInfo.snippet}
+        id={templateInfo.id}
         label={templateInfo.title}
+        onCalciteListItemSelect={() => {this._deselectOthers(templateInfo.id); this.solutionItemSelect.emit({ itemId: templateInfo.id, selected: true })}}
+        onMouseEnter={() => this.solutionItemHover.emit({ itemId: templateInfo.id, entering: true })}
+        onMouseLeave={() => this.solutionItemHover.emit({ itemId: templateInfo.id, entering: false })}
         value={templateInfo.id}
-      />
+      >
+        { templateInfo.url
+          ? <calcite-action
+              icon="launch"
+              onClick={() => window.open(templateInfo.url, "_blank") }
+              slot="actions-end"
+              text={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
+            />
+          : null
+        }
+      </calcite-list-item>
     );
   }
 
