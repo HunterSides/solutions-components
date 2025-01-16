@@ -282,11 +282,11 @@ export class ConsentManager {
    * @protected
    */
   protected _accept(): void {
-    this._open = false;
     localStorage.setItem(this.firstUseVar, "true");
     this.consentGranted.emit({
       granted: true
     });
+    this._open = false;
   }
 
   /**
