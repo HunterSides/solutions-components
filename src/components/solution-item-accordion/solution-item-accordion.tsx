@@ -312,7 +312,6 @@ export class SolutionItemAccordion {
   ): VNode {
     return (
       <calcite-list-item
-        class="font-size-override"
         description={templateInfo.snippet}
         id={templateInfo.id}
         label={templateInfo.title}
