@@ -3,7 +3,9 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import"./p-4f236b5d.js";import"./p-80cb7c73.js";
+import './p-4f236b5d.js';
+import './p-80cb7c73.js';
+
 /** @license
  * Copyright 2022 Esri
  *
@@ -18,4 +20,16 @@ import"./p-4f236b5d.js";import"./p-80cb7c73.js";
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- */function r(r){return Array.isArray(r)?r:Array.from(r)}export{r as n}
+ */
+/**
+ * Get an array from a list of nodes
+ *
+ * @param nodeList list of nodes
+ *
+ * @returns array of nodes
+ */
+function nodeListToArray(nodeList) {
+    return Array.isArray(nodeList) ? nodeList : Array.from(nodeList);
+}
+
+export { nodeListToArray as n };

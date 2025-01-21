@@ -3,4 +3,839 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import{l}from"./p-d001e961.js";import{g as n}from"./p-80262cb7.js";import{c as o}from"./p-fb75e187.js";const i=o({data:{},relationshipRampExpandStates:{},compact:!1}),u=i.state,v=i;async function d(l,n,o){var i,u,v,d,t,e,r,a,s;try{const c="group"===(null===(i=null==n?void 0:n.layer)||void 0===i?void 0:i.type),f=null===(v=null===(u=null==n?void 0:n.layer)||void 0===u?void 0:u.layers)||void 0===v?void 0:v.some((l=>l.visible)),$=null===(t=null===(d=null==n?void 0:n.layer)||void 0===d?void 0:d.layers)||void 0===t?void 0:t.every((l=>!(null==l?void 0:l.legendEnabled)));await o.whenOnce((()=>"ready"===(null==l?void 0:l.state))),!c||c&&f?c&&$?await o.whenOnce((()=>{var l;return null===(l=null==n?void 0:n.layer)||void 0===l?void 0:l.loaded})):await o.whenOnce((()=>null==n?void 0:n.ready)):await o.whenOnce((()=>null==n?void 0:n.legendElements));const y=null===(e=null==n?void 0:n.legendElements)||void 0===e?void 0:e[0],m=new Map,p=n.layer,N=await l.view.whenLayerView(p);await o.whenOnce((()=>!1===(null==N?void 0:N.updating)));const A=null===(r=p.renderer)||void 0===r?void 0:r.field;return void 0!==y&&(null===(a=null==y?void 0:y.infos)||void 0===a||a.forEach((l=>{var n;if("symbol-table"===l.type){const n=[];l.infos.forEach((l=>{n.push({count:null,selected:!1,legendElementInfo:l})})),m.set(l.title,{count:null,selected:!1,legendElementInfo:l,nestedInfos:n})}else m.set(null!==(n=l.label)&&void 0!==n?n:p.id,{count:null,selected:!1,legendElementInfo:l})}))),Promise.resolve({activeLayerInfo:n,title:null===(s=null==N?void 0:N.layer)||void 0===s?void 0:s.title,categories:m,field:A,queryExpressions:[],totalCount:null,fLayerView:N,legendElement:y})}catch(l){return Promise.resolve(null)}}async function t(l,n){const o={},i=[];l.activeLayerInfos.forEach(function(l,n,o){return i=>{var u;const v=null===(u=null==i?void 0:i.layer)||void 0===u?void 0:u.type;if("feature"===v||"group"===v){const u=d(n,i,o).then((l=>l));u&&l.push(u);const v=i=>{const u=d(n,i,o).then((l=>l));u&&l.push(u)};i.children.forEach((l=>{var n;v(l),(null===(n=null==l?void 0:l.children)||void 0===n?void 0:n.length)>0&&l.children.forEach((l=>{var n;v(l),(null===(n=null==l?void 0:l.children)||void 0===n?void 0:n.length)>0&&l.children.forEach((l=>{v(l)}))}))}))}}}(i,l,n));try{return(await Promise.all(i)).forEach((l=>{var n,i;return o[null===(i=null===(n=null==l?void 0:l.activeLayerInfo)||void 0===n?void 0:n.layer)||void 0===i?void 0:i.id]=l})),Promise.resolve(o)}catch(l){return Promise.reject(null)}}function e(l){return Array.from(l).map((l=>l[1]))}function r(l,n,o,i,u){var v,d,t;return i?null===(v=null==i?void 0:i.nestedInfos)||void 0===v?void 0:v[u]:null===(d=null==l?void 0:l.categories)||void 0===d?void 0:d.get(null!==(t=null==o?void 0:o.label)&&void 0!==t?t:null==n?void 0:n.id)}function a(l){var n;return null===(n=null==u?void 0:u.data)||void 0===n?void 0:n[null==l?void 0:l.id]}async function s(o,i,u,v,d){var t,e,r,a,s;const[$,m]=await l(["esri/layers/support/FeatureFilter","esri/layers/support/FeatureEffect"]),{queryExpressions:p,fLayerView:N}=o;!function(l,n,o,i){var u,v,d,t;const{field:e,legendElement:r,categories:a,fLayerView:s}=l,$=null==l?void 0:l.queryExpressions;i&&Array.from(l.categories).map((l=>l[1])).forEach((l=>{var n,o;(null===(n=l.nestedInfos)||void 0===n?void 0:n.every((l=>!l.selected)))&&(null===(o=l.nestedInfos)||void 0===o||o.forEach((l=>{const n=e?`${e} = '${l.legendElementInfo.value}'`:null,o=n?$.indexOf(n):-1;n&&-1!==o&&$.splice(o,1)})))}));const m=null==r?void 0:r.infos,p=y(s);let N=p?c(n,s):f(n,e,o,r,m,"");const A=a?i?null===(v=null===(u=a.get(i.title))||void 0===u?void 0:u.nestedInfos)||void 0===v?void 0:v[o]:a.get(null!==(d=n.label)&&void 0!==d?d:null===(t=null==s?void 0:s.layer)||void 0===t?void 0:t.id):null;A&&(A.selected=!(null==A?void 0:A.selected));const O=m&&1===m.length,w=$.indexOf(N);if(p){const l=$.indexOf(N);0===$.length||-1===l?($&&"1=0"===$[0]&&$.splice(0,1),$.push(N)):$&&1===$.length&&N===$[0]?$[0]="1=0":$&&1===$.length||$&&1===$.length&&N!==$[0]&&"1=0"===$[0]?$[0]=N:$&&1===$.length&&N===$[0]&&"1=0"===$[0]?$[0]=null:$.splice(l,1),$.join(" OR ")}else 0===$.length||-1===w?($&&"1=0"===$[0]&&$.splice(0,1),$.push(N)):$&&1===$.length&&N===$[0]&&!O?$[0]="1=0":$&&1===$.length&&!O||$&&1===$.length&&N!==$[0]&&"1=0"===$[0]&&!O?$[0]=N:$&&1===$.length&&N===$[0]&&"1=0"===$[0]&&!O?$[0]=null:$.splice(w,1);if(i){const n=[];Array.from(l.categories).map((l=>l[1])).forEach((l=>{var o,i;(null===(o=l.nestedInfos)||void 0===o?void 0:o.every((l=>!l.selected)))&&(null===(i=l.nestedInfos)||void 0===i||i.forEach((l=>{e&&`${e} = '${l.legendElementInfo.value}'`&&n.push(`${e} = '${l.legendElementInfo.value}'`)})))})),n.forEach((l=>{-1===$.indexOf(l)&&$.push(l)}))}}(o,i,u,d);const A=p.every((l=>l&&l.includes("<>")))?" AND ":" OR ",O=p.join(A),w=null!==(s=null!==(e=null===(t=null==N?void 0:N.filter)||void 0===t?void 0:t.timeExtent)&&void 0!==e?e:null===(a=null===(r=null==N?void 0:N.featureEffect)||void 0===r?void 0:r.filter)||void 0===a?void 0:a.timeExtent)&&void 0!==s?s:null,{type:b}=v;if("filter"===b)N.filter=new $({where:O,timeExtent:w});else if(v.effect){const{includedEffect:l,excludedEffect:o}=v.effect,i=await n(o,N,"excludedEffect"),u=await n(l,N,"includedEffect");N.featureEffect=new m({filter:new $({where:O,timeExtent:w}),includedEffect:u,excludedEffect:i})}return Promise.resolve()}function c(l,n){const o=n?n.layer.renderer.authoringInfo:null,i=o?o.fields:null,u=[];if(!i)return"";if(l.hasOwnProperty("value"))return i.forEach((n=>{l.value!==n&&u.push(`(${l.value} > ${n} OR (${n} IS NULL AND ${l.value} IS NOT NULL AND (${l.value} > 0 OR ${l.value} < 0)))`)})),u.join(" AND ");{const l=[];i.forEach((n=>{l.push(`${n} = 0`)}));const n=[];if(i.length>2){i.forEach((l=>{i.forEach((o=>{if(l===o)return;const u=[];i.forEach((n=>{l!==n&&o!==n&&u.push(`${l} = ${o} AND (${l} > ${n} OR ${l} >= ${n})`)})),n.push(`(${u.join(" AND ")})`)}))}));const o=[];return i.forEach((l=>{o.push(`${l} IS NULL`)})),`(${l.join(" AND ")}) OR (${n.join(" OR ")}) OR (${o.join(" AND ")})`}{const n=[];i.forEach((o=>{i.forEach((i=>{o!==i&&(n.push(`${o} = ${i}`),n.push(`(${l.join(" AND ")})`))}))}));const o=[];return i.forEach((l=>{i.forEach((n=>{l!==n&&o.push(`(${l} = 0 AND ${n} IS NULL) OR (${l} IS NULL AND ${n} IS NULL)`)}))})),`(${n.join(" OR ")}) OR (${o.join(" OR ")})`}}}function f(l,n,o,i,u,v){const{value:d}=l;if("symbol-table"===(null==i?void 0:i.type)){if(!l.hasOwnProperty("value")||Array.isArray(l.value)&&1===(null==u?void 0:u.length)){if((null==u?void 0:u[0].hasOwnProperty("value"))&&Array.isArray(null==u?void 0:u[0].value)&&(null==u?void 0:u[(null==u?void 0:u.length)-2])&&(null==u?void 0:u[(null==u?void 0:u.length)-2].hasOwnProperty("value"))&&Array.isArray(null==u?void 0:u[(null==u?void 0:u.length)-2].value))return v?`((${n}/${v}) > ${null==u?void 0:u[0].value[1]}) OR ((${n}/${v}) < ${null==u?void 0:u[(null==u?void 0:u.length)-2].value[0]}) OR ${v} = 0 OR ${v} IS NULL`:`${n} > ${null==u?void 0:u[0].value[1]} OR ${n} < ${null==u?void 0:u[(null==u?void 0:u.length)-2].value[0]} OR ${n} IS NULL`;if(1===(null==u?void 0:u.length))return"1=0";{const l=[];null==u||u.forEach((o=>{if(null==o?void 0:o.value){const{value:i}=o,u=-1!==i.indexOf("'")?i.split("'").join("''"):null,v=u?`${n} <> '${u}'`:isNaN(i)||"string"==typeof i&&!i.trim()?`${n} <> '${i}'`:`${n} <> ${i} AND ${n} <> '${i}'`;l.push(v)}}));const o=l.join(" AND ");return n&&o?`${o} OR ${n} IS NULL`:""}}{const i=-1!==d.indexOf("'")?d.split("'").join("''"):null,t=Array.isArray(l.value),e=(null==u?void 0:u.length)-1===o,r=!(null==u?void 0:u[(null==u?void 0:u.length)-1].hasOwnProperty("value")),a=o===(null==u?void 0:u.length)-2;return t?v?e||r&&a?`(${n}/${v}) >= ${d[0]} AND (${n}/${v}) <= ${l.value[1]}`:`(${n}/${v}) > ${d[0]} AND (${n}/${v}) <= ${l.value[1]}`:e||r&&a?`${n} >= ${d[0]} AND ${n} <= ${d[1]}`:`${n} > ${d[0]} AND ${n} <= ${d[1]}`:1===(null==u?void 0:u.length)&&n?isNaN(d)||!d.trim().length?`${n} <> '${d}'`:`${n} <> ${d} OR ${n} <> '${d}'`:i?`${n} = '${i}'`:isNaN(d)||!d.trim().length?`${n} = '${d}'`:`${n} = ${d} OR ${n} = '${d}'`}}return""}function $(l){return Array.isArray(l)?l.every((l=>!l.selected)):l&&Array.from(l.categories.entries()).every((l=>!l[1].selected))&&"1=0"!==l.queryExpressions[0]}function y(l){var n,o,i;return"predominance"===(null===(i=null===(o=null===(n=null==l?void 0:l.layer)||void 0===n?void 0:n.renderer)||void 0===o?void 0:o.authoringInfo)||void 0===i?void 0:i.type)}function m(l){var n;return"relationship-ramp"===(null===(n=null==l?void 0:l.legendElements[1])||void 0===n?void 0:n.type)}function p(l,n,o){var i,u,v,d,t,e,r,a,s,c,f,$,m,p,N,A,O,w,b;const E=l.layer,R=null===(i=null==E?void 0:E.renderer)||void 0===i?void 0:i.field,L=null==n?void 0:n.type,D=null==l?void 0:l.layerView,I=null===(v=null===(u=null==D?void 0:D.layer)||void 0===u?void 0:u.renderer)||void 0===v?void 0:v.classBreakInfos,g=(null===(t=null===(d=null==D?void 0:D.layer)||void 0===d?void 0:d.renderer)||void 0===t?void 0:t.uniqueValueInfos)&&R,x="size-ramp"===L,h="color-ramp"===L,P="opacity-ramp"===L,j="heatmap-ramp"===L,U=D&&I&&I.length>1,z=null===(a=null===(r=null===(e=null==D?void 0:D.layer)||void 0===e?void 0:e.renderer)||void 0===r?void 0:r.authoringInfo)||void 0===a?void 0:a.type,F="class-breaks-color"===z,k="class-breaks-size"===z,q=1===(null===(s=null==n?void 0:n.infos)||void 0===s?void 0:s.length)&&!R,V="relationship"===z&&"size-ramp"!==(null==n?void 0:n.type)&&"symbol-table"!==(null==n?void 0:n.type),C="feature"===(null===(c=null==l?void 0:l.layer)||void 0===c?void 0:c.type),T=C&&R&&!h&&!x&&U,M=!(!C||!R||h||x||U),B=!!(M||y(D)&&!x||F&&R||k&&R||q&&!R&&null!==R||V||g),G=(null===(f=null==l?void 0:l.layer)||void 0===f?void 0:f.featureReduction)&&"size-ramp"===(null===(m=null===($=null==l?void 0:l.legendElements)||void 0===$?void 0:$[o])||void 0===m?void 0:m.type),H="symbol-table"===(null==n?void 0:n.type)&&1===(null===(p=null==n?void 0:n.infos)||void 0===p?void 0:p.length),J=!(null==l?void 0:l.legendElements.every((l=>"color-ramp"!==l.type))),K=!(null==l?void 0:l.legendElements.every((l=>"size-ramp"!==l.type))),Q=H&&J,W=H&&K,X=null===(N=null==n?void 0:n.infos)||void 0===N?void 0:N.every((l=>"number"==typeof l.value)),Y="symbol-table"===(null===(O=null===(A=null==l?void 0:l.legendElements)||void 0===A?void 0:A[0])||void 0===O?void 0:O.type)&&"color-ramp"===(null===(b=null===(w=null==l?void 0:l.legendElements)||void 0===w?void 0:w[1])||void 0===b?void 0:b.type),Z="dot-density"===z,_=S(null==l?void 0:l.layer,R);return!(!C||G||P||j||Q||W||X||Y||Z||!_)&&(I?T||B:M||B)}function N(l){var n,o,i,u,v;return l.queryExpressions=[],(null===(o=null===(n=null==l?void 0:l.fLayerView)||void 0===n?void 0:n.filter)||void 0===o?void 0:o.where)&&(l.fLayerView.filter.where=""),(null===(v=null===(u=null===(i=null==l?void 0:l.fLayerView)||void 0===i?void 0:i.featureEffect)||void 0===u?void 0:u.filter)||void 0===v?void 0:v.where)&&(l.fLayerView.featureEffect=null),l.categories.forEach((l=>{l.selected=!1})),l}function A(l,n){var o,i,u,v,d,t,e,r,a,s,c;const f=l.categories.get(n);null===(o=null==f?void 0:f.nestedInfos)||void 0===o||o.forEach((n=>{const o=l.queryExpressions.indexOf(`${l.field} = '${n.legendElementInfo.value}'`);-1!==o&&l.queryExpressions.splice(o,1),n.selected=!1}));const $=[],y=Array.from(l.categories).map((l=>l[1]));y.forEach((n=>{var o,i;(null===(o=n.nestedInfos)||void 0===o?void 0:o.every((l=>!l.selected)))&&(null===(i=n.nestedInfos)||void 0===i||i.forEach((n=>{$.push(`${l.field} = '${n.legendElementInfo.value}'`)})))})),$.forEach((n=>{-1===l.queryExpressions.indexOf(n)&&l.queryExpressions.push(n)}));let m=l.queryExpressions.join(" OR ");const p=y.every((l=>{var n;return null===(n=l.nestedInfos)||void 0===n?void 0:n.every((l=>!l.selected))}));return p?((null===(u=null===(i=null==l?void 0:l.fLayerView)||void 0===i?void 0:i.filter)||void 0===u?void 0:u.where)&&(l.fLayerView.filter.where=""),(null===(t=null===(d=null===(v=null==l?void 0:l.fLayerView)||void 0===v?void 0:v.featureEffect)||void 0===d?void 0:d.filter)||void 0===t?void 0:t.where)&&(l.fLayerView.featureEffect=null),l.queryExpressions=[]):((null===(r=null===(e=null==l?void 0:l.fLayerView)||void 0===e?void 0:e.filter)||void 0===r?void 0:r.where)&&(l.fLayerView.filter.where=m),(null===(c=null===(s=null===(a=null==l?void 0:l.fLayerView)||void 0===a?void 0:a.featureEffect)||void 0===s?void 0:s.filter)||void 0===c?void 0:c.where)&&(l.fLayerView.featureEffect.filter.where=m)),l}async function O(l,n,o){var i,u;const v=l.fLayerView.createQuery();if(o)if(o.nestedInfos.every((l=>!l.selected))){const n=o.nestedInfos.map((n=>`${l.field} = '${n.legendElementInfo.value}'`)).join(" OR ");v.where=n}else{const n=o.nestedInfos.filter((l=>l.selected)).map((n=>`${l.field} = '${n.legendElementInfo.value}'`)).join(" OR ");v.where=n}else{const n=l.queryExpressions.join(" OR ");v.where=n}try{const{extent:o}=await(null===(u=null===(i=null==l?void 0:l.fLayerView)||void 0===i?void 0:i.layer)||void 0===u?void 0:u.queryExtent(v));await n.goTo(o)}catch(l){}}function w(l){return l.map((l=>null==l?void 0:l.count)).reduce(((l,n)=>l+n))}function b(l){return l.map((l=>{var n;return null===(n=null==l?void 0:l.nestedInfos)||void 0===n?void 0:n.map((l=>l.count)).reduce(((l,n)=>l+n))})).reduce(((l,n)=>l+n))}async function E(l,n,o,i,u,v,d,t){var e,r,a;if(!n)return;if(!S(null==n?void 0:n.layer,o))return;const s="feature"===(null===(e=null==n?void 0:n.layer)||void 0===e?void 0:e.type)?n.createQuery():null,$=y(n)?c(i,n):i.type?f(d,o,t,i,i.infos):f(i,o,u,v,v.infos);s&&$&&(s.where="1=0"===$?"1=1":$,s.geometry=l);try{const l=s?await n.queryFeatureCount(s):null;return Promise.resolve({[null!==(r=i.label)&&void 0!==r?r:null===(a=null==n?void 0:n.layer)||void 0===a?void 0:a.id]:l})}catch(l){console.error("FAILURE AT 'getInfoCount': ",l)}return Promise.resolve(null)}async function R(l,n){let o=Object.assign({},n);const{activeLayerInfos:i}=l;let u={};const v={};i.forEach((async o=>{var i,u,d,t;const e=o.legendElements[0],r=null===(u=n[null===(i=null==o?void 0:o.layer)||void 0===i?void 0:i.id])||void 0===u?void 0:u.fLayerView,a=null===(d=o.layer.renderer)||void 0===d?void 0:d.field,s=[];v[o.layer.id]=[],null===(t=null==e?void 0:e.infos)||void 0===t||t.forEach(((n,i)=>{var u;const d=null===(u=e.infos)||void 0===u?void 0:u.every((l=>"symbol-table"===l.type));if(d){const u=[];n.infos.forEach(((o,v)=>{const d=E(l.view.extent,r,a,n,i,e,o,v);u.push(d)})),v[o.layer.id].push(u)}else s.push(E(l.view.extent,r,a,n,i,e)),v[o.layer.id]=s}));const c=o=>{var i,u,d,t;const e=[],r=o.legendElements[0],a=null===(u=n[null===(i=null==o?void 0:o.layer)||void 0===i?void 0:i.id])||void 0===u?void 0:u.fLayerView,s=null===(d=o.layer.renderer)||void 0===d?void 0:d.field;null===(t=null==r?void 0:r.infos)||void 0===t||t.forEach(((n,o)=>e.push(E(l.view.extent,a,s,n,o,r)))),v[o.layer.id]=e};o.children.forEach((async l=>{var n;c(l),(null===(n=null==l?void 0:l.children)||void 0===n?void 0:n.length)>0&&l.children.forEach((l=>{var n;c(l),(null===(n=null==l?void 0:l.children)||void 0===n?void 0:n.length)>0&&l.children.forEach((l=>{c(l)}))}))}))}));for(const l in v){let n=u[l];n||(n=u[l]={});const o=await Promise.all(v[l]);if(o.every((l=>Array.isArray(l)))){const i=await Promise.all(o.map((async l=>(await Promise.all(l)).map((l=>l&&Object.values(l)[0])))));n[l]=i,u[l]=Object.assign({},n[l])}else{const i={};o.forEach((l=>{if(!l)return;const n=Object.keys(l)[0];i[n]=l[n]})),l&&(n[l]=i),u[l]=Object.assign({},n[l])}}return i.forEach((l=>{var o;const i=n[l.layer.id],v=l.layer.id;null===(o=null==i?void 0:i.categories)||void 0===o||o.forEach(((n,o)=>{var d;const t=Array.from(null==i?void 0:i.categories).findIndex((l=>l[0]===o));if(null==n?void 0:n.nestedInfos)null==n||n.nestedInfos.forEach(((n,o)=>{var i,v,d;const e=null===(d=null===(v=null==u?void 0:u[null===(i=null==l?void 0:l.layer)||void 0===i?void 0:i.id])||void 0===v?void 0:v[t])||void 0===d?void 0:d[o];n.count=isNaN(e)?null:e}));else{const l=null===(d=null==u?void 0:u[v])||void 0===d?void 0:d[o];n.count=isNaN(l)?null:l}}));const d=l=>{var o;const i=l.layer.id,v=n[i];null===(o=null==v?void 0:v.categories)||void 0===o||o.forEach(((l,n)=>{var o;const v=null===(o=null==u?void 0:u[i])||void 0===o?void 0:o[n];l.count=v}))};l.children.forEach((l=>{var n;d(l),(null===(n=null==l?void 0:l.children)||void 0===n?void 0:n.length)>0&&l.children.forEach((l=>{var n;d(l),(null===(n=null==l?void 0:l.children)||void 0===n?void 0:n.length)>0&&l.children.forEach((l=>{d(l)}))}))}))})),Promise.resolve(o)}function L(l,n){var o;return null===(o=null==l?void 0:l.nestedInfos)||void 0===o?void 0:o[n]}function D(l){return Array.from(l).map((l=>l[1])).every((l=>!!(null==l?void 0:l.nestedInfos)))}function I(l){var n,o,i,u;return!!(null===(u=null===(i=null===(o=null===(n=null==l?void 0:l.legendElements)||void 0===n?void 0:n[0])||void 0===o?void 0:o.infos)||void 0===i?void 0:i.every)||void 0===u?void 0:u.call(i,(l=>"symbol-table"===(null==l?void 0:l.type))))}function g(l,n){var o;return null===(o=null==l?void 0:l.categories)||void 0===o?void 0:o.get(null==n?void 0:n.title)}function x(l){const n="calcite-mode-",o=`${n}light`,i=`${n}dark`;return l.classList.contains(i)?i:o}function h(l){if(l.layerId&&l.intLegendLayerData){const n=l.layerId,o=l.intLegendLayerData,i=Object.assign(Object.assign({},u.data),{[n]:o});v.set("data",i)}}function P(o,i){const{type:u}=o;"filter"===u?function(l){var n,o;null===(o=null===(n=null==l?void 0:l.allLayerViews)||void 0===n?void 0:n.filter((l=>{var n;return"feature"===(null===(n=null==l?void 0:l.layer)||void 0===n?void 0:n.type)})))||void 0===o||o.forEach((l=>{const n=j(l);l.filter=n,l.set("featureEffect",null)}))}(i):"effect"===u&&function(o,i){var u;null===(u=null==i?void 0:i.allLayerViews)||void 0===u||u.filter((l=>{var n;return"feature"===(null===(n=null==l?void 0:l.layer)||void 0===n?void 0:n.type)})).forEach((async i=>{if((null==o?void 0:o.effect)&&i){const[u]=await l(["esri/layers/support/FeatureEffect"]),{includedEffect:v,excludedEffect:d}=o.effect,t=await n(d,i,"excludedEffect"),e=await n(v,i,"includedEffect"),r=j(i);i.featureEffect=new u({filter:r,includedEffect:e,excludedEffect:t}),i.set("filter",null)}}))}(o,i)}function j(l){var n;return(null==l?void 0:l.filter)||(null===(n=null==l?void 0:l.featureEffect)||void 0===n?void 0:n.filter)}function S(l,n){const o=null==l?void 0:l.fields,i=o&&o.map((l=>l.name));return!n||i&&i.includes(n)}function U(l){const n=[];return l.forEach((l=>z(l,n))),n}function z(l,n){n.push(l),l.children&&l.children.length>0&&l.children.forEach((l=>{z(l,n)}))}export{g as a,r as b,$ as c,R as d,t as e,U as f,x as g,P as h,u as i,d as j,s as k,a as l,I as m,m as n,A as o,N as p,e as q,D as r,v as s,b as t,h as u,p as v,w,L as x,O as z}
+import { l as loadModules } from './p-d001e961.js';
+import { g as getMergedEffect } from './p-80262cb7.js';
+import { c as createStore } from './p-fb75e187.js';
+
+const InteractiveLegendStore = createStore({ data: {}, relationshipRampExpandStates: {}, compact: false });
+const interactiveLegendState = InteractiveLegendStore.state;
+const store = InteractiveLegendStore;
+
+// data handling
+function activeLayerInfoCallback(intLegendDataPromises, legendViewModel, reactiveUtils) {
+    return (activeLayerInfo) => {
+        var _a;
+        const aclType = (_a = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer) === null || _a === void 0 ? void 0 : _a.type;
+        if (aclType === 'feature' || aclType === 'group') {
+            // Step 3a. Push to promises array since there are promises within function
+            const intLegendDataPromise = createInteractiveLegendDataForLayer(legendViewModel, activeLayerInfo, reactiveUtils).then(res => res);
+            if (intLegendDataPromise) {
+                intLegendDataPromises.push(intLegendDataPromise);
+            }
+            const handleALIChild = (aliChild) => {
+                const intLegendDataPromise = createInteractiveLegendDataForLayer(legendViewModel, aliChild, reactiveUtils).then(res => res);
+                if (intLegendDataPromise) {
+                    intLegendDataPromises.push(intLegendDataPromise);
+                }
+            };
+            // Take ACLs children into account
+            activeLayerInfo.children.forEach(child => {
+                var _a;
+                handleALIChild(child);
+                if (((_a = child === null || child === void 0 ? void 0 : child.children) === null || _a === void 0 ? void 0 : _a.length) > 0) {
+                    child.children.forEach(innerALIChild => {
+                        var _a;
+                        handleALIChild(innerALIChild);
+                        if (((_a = innerALIChild === null || innerALIChild === void 0 ? void 0 : innerALIChild.children) === null || _a === void 0 ? void 0 : _a.length) > 0) {
+                            innerALIChild.children.forEach(innerInnerALIChild => {
+                                handleALIChild(innerInnerALIChild);
+                            });
+                        }
+                    });
+                }
+            });
+        }
+    };
+}
+async function createInteractiveLegendDataForLayer(legendViewModel, activeLayerInfo, reactiveUtils) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+    try {
+        // Get first Legend Element from Active LayerInfo - only first legend element will be interactive
+        const isGroup = ((_a = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer) === null || _a === void 0 ? void 0 : _a.type) === 'group';
+        const someVisible = (_c = (_b = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer) === null || _b === void 0 ? void 0 : _b.layers) === null || _c === void 0 ? void 0 : _c.some(layer => layer.visible);
+        const noLegendEnabled = (_e = (_d = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer) === null || _d === void 0 ? void 0 : _d.layers) === null || _e === void 0 ? void 0 : _e.every((layer) => !(layer === null || layer === void 0 ? void 0 : layer.legendEnabled));
+        await reactiveUtils.whenOnce(() => (legendViewModel === null || legendViewModel === void 0 ? void 0 : legendViewModel.state) === 'ready');
+        if (!isGroup || (isGroup && someVisible)) {
+            if (isGroup && noLegendEnabled) {
+                await reactiveUtils.whenOnce(() => { var _a; return (_a = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer) === null || _a === void 0 ? void 0 : _a.loaded; });
+            }
+            else {
+                await reactiveUtils.whenOnce(() => activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.ready);
+            }
+        }
+        else {
+            await reactiveUtils.whenOnce(() => activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.legendElements);
+        }
+        const legendElement = (_f = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.legendElements) === null || _f === void 0 ? void 0 : _f[0];
+        // Each active layer info will have it's own property in object - we'll use the layer ID to categorize each layer
+        // Hash map for each layers interactive categories i.e. Global power plants, Hydro, Solar, Wind, etc.
+        const categories = new Map();
+        // Layer to access field from it's renderer to be used in expression
+        const fLayer = activeLayerInfo.layer;
+        // Get Feature Layer View to query
+        const fLayerView = await legendViewModel.view.whenLayerView(fLayer);
+        await reactiveUtils.whenOnce(() => (fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.updating) === false);
+        const field = (_g = fLayer.renderer) === null || _g === void 0 ? void 0 : _g.field;
+        if (legendElement !== undefined) {
+            (_h = legendElement === null || legendElement === void 0 ? void 0 : legendElement.infos) === null || _h === void 0 ? void 0 : _h.forEach(legendElementInfo => {
+                var _a;
+                const isNestedUniqueSymbol = legendElementInfo.type === 'symbol-table';
+                if (isNestedUniqueSymbol) {
+                    const nestedInfos = [];
+                    legendElementInfo.infos.forEach(nestedUniqueSymbolInfo => {
+                        const category = {
+                            count: null,
+                            selected: false,
+                            legendElementInfo: nestedUniqueSymbolInfo,
+                        };
+                        nestedInfos.push(category);
+                    });
+                    const category = {
+                        count: null,
+                        selected: false,
+                        legendElementInfo,
+                        nestedInfos,
+                    };
+                    categories.set(legendElementInfo.title, category);
+                }
+                else {
+                    const category = {
+                        count: null,
+                        selected: false,
+                        legendElementInfo,
+                    };
+                    categories.set((_a = legendElementInfo.label) !== null && _a !== void 0 ? _a : fLayer.id, category);
+                }
+            });
+        }
+        // Generated expression to apply to layer filters
+        const queryExpressions = [];
+        // Total feature count
+        return Promise.resolve({
+            activeLayerInfo,
+            title: (_j = fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.layer) === null || _j === void 0 ? void 0 : _j.title,
+            categories,
+            field,
+            queryExpressions,
+            totalCount: null,
+            fLayerView,
+            legendElement,
+        });
+    }
+    catch (_k) {
+        return Promise.resolve(null);
+    }
+}
+async function generateData(legendViewModel, reactiveUtils) {
+    // Create data object to return
+    const data = {};
+    // Set up Interactive Legend Data for each layer using it's corresponding active layer info
+    // Array of promises - needed due to queryFeatureCount and whenLayerView calls
+    const intLegendDataPromises = [];
+    // Iterate through each Active Layer Info and create data bucket for each layer
+    legendViewModel.activeLayerInfos.forEach(activeLayerInfoCallback(intLegendDataPromises, legendViewModel, reactiveUtils));
+    // Store resolved data
+    try {
+        const intLegendLayerDataObjs = await Promise.all(intLegendDataPromises);
+        intLegendLayerDataObjs.forEach(intLegendLayerDataObj => { var _a, _b; return (data[(_b = (_a = intLegendLayerDataObj === null || intLegendLayerDataObj === void 0 ? void 0 : intLegendLayerDataObj.activeLayerInfo) === null || _a === void 0 ? void 0 : _a.layer) === null || _b === void 0 ? void 0 : _b.id] = intLegendLayerDataObj); });
+        return Promise.resolve(data);
+    }
+    catch (err) {
+        return Promise.reject(null);
+    }
+}
+// data getters
+function getCategoriesArray(categories) {
+    return Array.from(categories).map((category) => category[1]);
+}
+function getCategoryData(data, layer, elementInfo, parentLegendElementInfoData, infoIndex) {
+    var _a, _b, _c;
+    return parentLegendElementInfoData ? (_a = parentLegendElementInfoData === null || parentLegendElementInfoData === void 0 ? void 0 : parentLegendElementInfoData.nestedInfos) === null || _a === void 0 ? void 0 : _a[infoIndex] : (_b = data === null || data === void 0 ? void 0 : data.categories) === null || _b === void 0 ? void 0 : _b.get((_c = elementInfo === null || elementInfo === void 0 ? void 0 : elementInfo.label) !== null && _c !== void 0 ? _c : layer === null || layer === void 0 ? void 0 : layer.id);
+}
+function getIntLegendLayerData(fLayer) {
+    var _a;
+    return (_a = interactiveLegendState === null || interactiveLegendState === void 0 ? void 0 : interactiveLegendState.data) === null || _a === void 0 ? void 0 : _a[fLayer === null || fLayer === void 0 ? void 0 : fLayer.id];
+}
+// filtering
+async function handleFilter(data, info, infoIndex, filterMode, parentLegendElementInfo) {
+    var _a, _b, _c, _d, _e;
+    const [FeatureFilter, FeatureEffect] = await loadModules(['esri/layers/support/FeatureFilter', 'esri/layers/support/FeatureEffect']);
+    const { queryExpressions, fLayerView } = data;
+    generateQueryExpressions(data, info, infoIndex, parentLegendElementInfo);
+    const sep = queryExpressions.every(expression => expression && expression.includes('<>')) ? ' AND ' : ' OR ';
+    const where = queryExpressions.join(sep);
+    const timeExtent = (_e = (_b = (_a = fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.filter) === null || _a === void 0 ? void 0 : _a.timeExtent) !== null && _b !== void 0 ? _b : (_d = (_c = fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.featureEffect) === null || _c === void 0 ? void 0 : _c.filter) === null || _d === void 0 ? void 0 : _d.timeExtent) !== null && _e !== void 0 ? _e : null;
+    const { type } = filterMode;
+    if (type === 'filter') {
+        fLayerView.filter = new FeatureFilter({ where, timeExtent });
+    }
+    else {
+        if (filterMode.effect) {
+            const { includedEffect, excludedEffect } = filterMode.effect;
+            const mergedExcludedEffect = await getMergedEffect(excludedEffect, fLayerView, 'excludedEffect');
+            const mergedIncludedEffect = await getMergedEffect(includedEffect, fLayerView, 'includedEffect');
+            fLayerView.featureEffect = new FeatureEffect({
+                filter: new FeatureFilter({ where, timeExtent }),
+                includedEffect: mergedIncludedEffect,
+                excludedEffect: mergedExcludedEffect,
+            });
+        }
+    }
+    return Promise.resolve();
+}
+function handlePredominanceExpression(elementInfo, featureLayerView) {
+    const authoringInfo = featureLayerView ? featureLayerView.layer.renderer.authoringInfo : null;
+    const fields = authoringInfo ? authoringInfo.fields : null;
+    const expressionArr = [];
+    if (!fields) {
+        return '';
+    }
+    if (elementInfo.hasOwnProperty('value')) {
+        fields.forEach(field => {
+            if (elementInfo.value === field) {
+                return;
+            }
+            const sqlQuery = `(${elementInfo.value} > ${field} OR (${field} IS NULL AND ${elementInfo.value} IS NOT NULL AND (${elementInfo.value} > 0 OR ${elementInfo.value} < 0)))`;
+            expressionArr.push(sqlQuery);
+        });
+        return expressionArr.join(' AND ');
+    }
+    else {
+        const queryForZeroes = [];
+        fields.forEach(field => {
+            queryForZeroes.push(`${field} = 0`);
+        });
+        const otherExpression = [];
+        if (fields.length > 2) {
+            fields.forEach(field1 => {
+                fields.forEach(field2 => {
+                    if (field1 === field2) {
+                        return;
+                    }
+                    const queryForMultiplePredominance = [];
+                    fields.forEach(field3 => {
+                        if (field1 === field3 || field2 === field3) {
+                            return;
+                        }
+                        queryForMultiplePredominance.push(`${field1} = ${field2} AND (${field1} > ${field3} OR ${field1} >= ${field3})`);
+                    });
+                    otherExpression.push(`(${queryForMultiplePredominance.join(' AND ')})`);
+                });
+            });
+            const isNull = [];
+            fields.forEach(field => {
+                isNull.push(`${field} IS NULL`);
+            });
+            const generatedOtherExpression = `(${queryForZeroes.join(' AND ')}) OR (${otherExpression.join(' OR ')}) OR (${isNull.join(' AND ')})`;
+            return generatedOtherExpression;
+        }
+        else {
+            const expressions = [];
+            fields.forEach(field1 => {
+                fields.forEach(field2 => {
+                    if (field1 === field2) {
+                        return;
+                    }
+                    expressions.push(`${field1} = ${field2}`);
+                    expressions.push(`(${queryForZeroes.join(' AND ')})`);
+                });
+            });
+            const zeroAndNull = [];
+            fields.forEach(field1 => {
+                fields.forEach(field2 => {
+                    if (field1 === field2) {
+                        return;
+                    }
+                    zeroAndNull.push(`(${field1} = 0 AND ${field2} IS NULL) OR (${field1} IS NULL AND ${field2} IS NULL)`);
+                });
+            });
+            return `(${expressions.join(' OR ')}) OR (${zeroAndNull.join(' OR ')})`;
+        }
+    }
+}
+function generateQueryExpressions(data, info, infoIndex, parentLegendElementInfo) {
+    var _a, _b, _c, _d;
+    const { field, legendElement, categories, fLayerView } = data;
+    const queryExpressions = data === null || data === void 0 ? void 0 : data.queryExpressions;
+    if (parentLegendElementInfo) {
+        const nestedCategories = Array.from(data.categories).map(entry => entry[1]);
+        nestedCategories.forEach(nestedCategory => {
+            var _a, _b;
+            const untouched = (_a = nestedCategory.nestedInfos) === null || _a === void 0 ? void 0 : _a.every(nestedInfo => !nestedInfo.selected);
+            if (untouched) {
+                (_b = nestedCategory.nestedInfos) === null || _b === void 0 ? void 0 : _b.forEach(nestedInfo => {
+                    const expression = field ? `${field} = '${nestedInfo.legendElementInfo.value}'` : null;
+                    const expressionIndex = expression ? queryExpressions.indexOf(expression) : -1;
+                    if (expression && expressionIndex !== -1) {
+                        queryExpressions.splice(expressionIndex, 1);
+                    }
+                });
+            }
+        });
+    }
+    const legendElementInfos = legendElement === null || legendElement === void 0 ? void 0 : legendElement.infos;
+    const isPredominance = checkPredominance(fLayerView);
+    let queryExpression = isPredominance
+        ? handlePredominanceExpression(info, fLayerView)
+        : generateQueryExpression(info, field, infoIndex, legendElement, legendElementInfos, '');
+    const category = categories
+        ? parentLegendElementInfo
+            ? (_b = (_a = categories.get(parentLegendElementInfo.title)) === null || _a === void 0 ? void 0 : _a.nestedInfos) === null || _b === void 0 ? void 0 : _b[infoIndex]
+            : categories.get((_c = info.label) !== null && _c !== void 0 ? _c : (_d = fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.layer) === null || _d === void 0 ? void 0 : _d.id)
+        : null;
+    if (category)
+        category.selected = !(category === null || category === void 0 ? void 0 : category.selected);
+    const hasOneValue = legendElementInfos && legendElementInfos.length === 1;
+    const expressionIndex = queryExpressions.indexOf(queryExpression);
+    if (isPredominance) {
+        const expressionIndex = queryExpressions.indexOf(queryExpression);
+        if (queryExpressions.length === 0 || expressionIndex === -1) {
+            if (queryExpressions && queryExpressions[0] === '1=0') {
+                queryExpressions.splice(0, 1);
+            }
+            queryExpressions.push(queryExpression);
+        }
+        else if (queryExpressions && queryExpressions.length === 1 && queryExpression === queryExpressions[0]) {
+            queryExpressions[0] = '1=0';
+        }
+        else if (queryExpressions && queryExpressions.length === 1) {
+            queryExpressions[0] = queryExpression;
+        }
+        else if (queryExpressions && queryExpressions.length === 1 && queryExpression !== queryExpressions[0] && queryExpressions[0] === '1=0') {
+            queryExpressions[0] = queryExpression;
+        }
+        else if (queryExpressions && queryExpressions.length === 1 && queryExpression === queryExpressions[0] && queryExpressions[0] === '1=0') {
+            queryExpressions[0] = null;
+        }
+        else {
+            queryExpressions.splice(expressionIndex, 1);
+        }
+        queryExpressions.join(' OR ');
+    }
+    else if (queryExpressions.length === 0 || expressionIndex === -1) {
+        if (queryExpressions && queryExpressions[0] === '1=0') {
+            queryExpressions.splice(0, 1);
+        }
+        queryExpressions.push(queryExpression);
+    }
+    else if (queryExpressions && queryExpressions.length === 1 && queryExpression === queryExpressions[0] && !hasOneValue) {
+        queryExpressions[0] = '1=0';
+    }
+    else if (queryExpressions && queryExpressions.length === 1 && !hasOneValue) {
+        queryExpressions[0] = queryExpression;
+    }
+    else if (queryExpressions && queryExpressions.length === 1 && queryExpression !== queryExpressions[0] && queryExpressions[0] === '1=0' && !hasOneValue) {
+        queryExpressions[0] = queryExpression;
+    }
+    else if (queryExpressions && queryExpressions.length === 1 && queryExpression === queryExpressions[0] && queryExpressions[0] === '1=0' && !hasOneValue) {
+        queryExpressions[0] = null;
+    }
+    else {
+        queryExpressions.splice(expressionIndex, 1);
+    }
+    if (parentLegendElementInfo) {
+        const expressionList = [];
+        const nestedCategories = Array.from(data.categories).map(entry => entry[1]);
+        nestedCategories.forEach(nestedCategory => {
+            var _a, _b;
+            const untouched = (_a = nestedCategory.nestedInfos) === null || _a === void 0 ? void 0 : _a.every(nestedInfo => !nestedInfo.selected);
+            if (untouched) {
+                (_b = nestedCategory.nestedInfos) === null || _b === void 0 ? void 0 : _b.forEach(nestedInfo => {
+                    const expression = field ? `${field} = '${nestedInfo.legendElementInfo.value}'` : null;
+                    if (expression)
+                        expressionList.push(`${field} = '${nestedInfo.legendElementInfo.value}'`);
+                });
+            }
+        });
+        expressionList.forEach(expression => {
+            if (queryExpressions.indexOf(expression) === -1) {
+                queryExpressions.push(expression);
+            }
+        });
+    }
+}
+function generateQueryExpression(info, field, infoIndex, legendElement, legendElementInfos, normalizationField) {
+    const { value } = info;
+    if ((legendElement === null || legendElement === void 0 ? void 0 : legendElement.type) === 'symbol-table') {
+        // Classify data size/color ramp
+        if (!info.hasOwnProperty('value') || (Array.isArray(info.value) && (legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) === 1)) {
+            // Classify data size/color ramp - 'Other' category
+            if ((legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[0].hasOwnProperty('value')) &&
+                Array.isArray(legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[0].value) &&
+                (legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[(legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) - 2]) &&
+                (legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[(legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) - 2].hasOwnProperty('value')) &&
+                Array.isArray(legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[(legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) - 2].value)) {
+                const expression = normalizationField
+                    ? `((${field}/${normalizationField}) > ${legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[0].value[1]}) OR ((${field}/${normalizationField}) < ${legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[(legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) - 2].value[0]}) OR ${normalizationField} = 0 OR ${normalizationField} IS NULL`
+                    : `${field} > ${legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[0].value[1]} OR ${field} < ${legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[(legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) - 2].value[0]} OR ${field} IS NULL`;
+                return expression;
+            }
+            else if ((legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) === 1) {
+                return '1=0';
+            }
+            else {
+                // Types unique symbols - 'Other' category
+                const expressionList = [];
+                legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.forEach(legendElementInfo => {
+                    if (legendElementInfo === null || legendElementInfo === void 0 ? void 0 : legendElementInfo.value) {
+                        const { value } = legendElementInfo;
+                        const singleQuote = value.indexOf("'") !== -1 ? value.split("'").join("''") : null;
+                        const expression = singleQuote
+                            ? `${field} <> '${singleQuote}'`
+                            : isNaN(value) || (typeof value === 'string' && !value.trim())
+                                ? `${field} <> '${value}'`
+                                : `${field} <> ${value} AND ${field} <> '${value}'`;
+                        expressionList.push(expression);
+                    }
+                });
+                const noExpression = expressionList.join(' AND ');
+                return field && noExpression ? `${noExpression} OR ${field} IS NULL` : '';
+            }
+        }
+        else {
+            const singleQuote = value.indexOf("'") !== -1 ? value.split("'").join("''") : null;
+            const isArray = Array.isArray(info.value);
+            const isLastElement = (legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) - 1 === infoIndex;
+            const lastElementAndNoValue = !(legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos[(legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) - 1].hasOwnProperty('value'));
+            const secondToLastElement = infoIndex === (legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) - 2;
+            const expression = isArray
+                ? normalizationField
+                    ? isLastElement || (lastElementAndNoValue && secondToLastElement)
+                        ? `(${field}/${normalizationField}) >= ${value[0]} AND (${field}/${normalizationField}) <= ${info.value[1]}`
+                        : `(${field}/${normalizationField}) > ${value[0]} AND (${field}/${normalizationField}) <= ${info.value[1]}`
+                    : isLastElement || (lastElementAndNoValue && secondToLastElement)
+                        ? `${field} >= ${value[0]} AND ${field} <= ${value[1]}`
+                        : `${field} > ${value[0]} AND ${field} <= ${value[1]}`
+                : (legendElementInfos === null || legendElementInfos === void 0 ? void 0 : legendElementInfos.length) === 1 && field
+                    ? isNaN(value) || !value.trim().length
+                        ? `${field} <> '${value}'`
+                        : `${field} <> ${value} OR ${field} <> '${value}'`
+                    : singleQuote
+                        ? `${field} = '${singleQuote}'`
+                        : isNaN(value) || !value.trim().length
+                            ? `${field} = '${value}'`
+                            : `${field} = ${value} OR ${field} = '${value}'`;
+            return expression;
+        }
+    }
+    else {
+        return '';
+    }
+}
+function checkNoneSelected(data) {
+    if (Array.isArray(data)) {
+        return data.every(entry => !entry.selected);
+    }
+    else {
+        return data && Array.from(data.categories.entries()).every(entry => !entry[1].selected) && data.queryExpressions[0] !== '1=0';
+    }
+}
+function checkPredominance(fLayerView) {
+    var _a, _b, _c;
+    const authoringInfoType = (_c = (_b = (_a = fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.layer) === null || _a === void 0 ? void 0 : _a.renderer) === null || _b === void 0 ? void 0 : _b.authoringInfo) === null || _c === void 0 ? void 0 : _c.type;
+    return authoringInfoType === 'predominance';
+}
+function checkRelationshipRamp(activeLayerInfo) {
+    var _a;
+    return ((_a = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.legendElements[1]) === null || _a === void 0 ? void 0 : _a.type) === 'relationship-ramp';
+}
+function validateInteractivity(activeLayerInfo, legendElement, legendElementIndex) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u;
+    const fLayer = activeLayerInfo.layer;
+    const field = (_a = fLayer === null || fLayer === void 0 ? void 0 : fLayer.renderer) === null || _a === void 0 ? void 0 : _a.field;
+    const type = legendElement === null || legendElement === void 0 ? void 0 : legendElement.type;
+    const layerView = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layerView;
+    const classBreakInfos = (_c = (_b = layerView === null || layerView === void 0 ? void 0 : layerView.layer) === null || _b === void 0 ? void 0 : _b.renderer) === null || _c === void 0 ? void 0 : _c.classBreakInfos;
+    const uniqueValueInfos = ((_e = (_d = layerView === null || layerView === void 0 ? void 0 : layerView.layer) === null || _d === void 0 ? void 0 : _d.renderer) === null || _e === void 0 ? void 0 : _e.uniqueValueInfos) && field;
+    const isSizeRamp = type === 'size-ramp';
+    const isColorRamp = type === 'color-ramp';
+    const opacityRamp = type === 'opacity-ramp';
+    const heatmapRamp = type === 'heatmap-ramp';
+    const hasMoreThanOneClassBreak = layerView && classBreakInfos && classBreakInfos.length > 1;
+    const authoringInfoType = (_h = (_g = (_f = layerView === null || layerView === void 0 ? void 0 : layerView.layer) === null || _f === void 0 ? void 0 : _f.renderer) === null || _g === void 0 ? void 0 : _g.authoringInfo) === null || _h === void 0 ? void 0 : _h.type;
+    const classifyDataCheckedColorRamp = authoringInfoType === 'class-breaks-color';
+    const classifyDataCheckedSizeRamp = authoringInfoType === 'class-breaks-size';
+    const singleSymbol = ((_j = legendElement === null || legendElement === void 0 ? void 0 : legendElement.infos) === null || _j === void 0 ? void 0 : _j.length) === 1 && !field;
+    const isRelationshipRamp = authoringInfoType === 'relationship' && (legendElement === null || legendElement === void 0 ? void 0 : legendElement.type) !== 'size-ramp' && (legendElement === null || legendElement === void 0 ? void 0 : legendElement.type) !== 'symbol-table';
+    const isFeatureLayer = ((_k = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer) === null || _k === void 0 ? void 0 : _k.type) === 'feature';
+    const moreThanOneClassBreak = isFeatureLayer && field && !isColorRamp && !isSizeRamp && hasMoreThanOneClassBreak;
+    const oneClassBreak = isFeatureLayer && field && !isColorRamp && !isSizeRamp && !hasMoreThanOneClassBreak ? true : false;
+    const validate = oneClassBreak ||
+        (checkPredominance(layerView) && !isSizeRamp) ||
+        (classifyDataCheckedColorRamp && field) ||
+        (classifyDataCheckedSizeRamp && field) ||
+        (singleSymbol && !field && field !== null) ||
+        isRelationshipRamp ||
+        uniqueValueInfos
+        ? true
+        : false;
+    const hasClustering = ((_l = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer) === null || _l === void 0 ? void 0 : _l.featureReduction) && ((_o = (_m = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.legendElements) === null || _m === void 0 ? void 0 : _m[legendElementIndex]) === null || _o === void 0 ? void 0 : _o.type) === 'size-ramp';
+    const isSingleSymbol = (legendElement === null || legendElement === void 0 ? void 0 : legendElement.type) === 'symbol-table' && ((_p = legendElement === null || legendElement === void 0 ? void 0 : legendElement.infos) === null || _p === void 0 ? void 0 : _p.length) === 1;
+    const hasColorRamp = !(activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.legendElements.every(legendElement => legendElement.type !== 'color-ramp'));
+    const hasSizeRamp = !(activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.legendElements.every(legendElement => legendElement.type !== 'size-ramp'));
+    const singleSymbolColor = isSingleSymbol && hasColorRamp;
+    const singleSymbolSize = isSingleSymbol && hasSizeRamp;
+    const isUnclassifiedSizeRamp = (_q = legendElement === null || legendElement === void 0 ? void 0 : legendElement.infos) === null || _q === void 0 ? void 0 : _q.every(info => typeof info.value === 'number');
+    const isBinning = ((_s = (_r = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.legendElements) === null || _r === void 0 ? void 0 : _r[0]) === null || _s === void 0 ? void 0 : _s.type) === 'symbol-table' && ((_u = (_t = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.legendElements) === null || _t === void 0 ? void 0 : _t[1]) === null || _u === void 0 ? void 0 : _u.type) === 'color-ramp';
+    const isDotDensity = authoringInfoType === 'dot-density';
+    const fieldExists = checkIfFieldExists(activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer, field);
+    const isValidated = isFeatureLayer &&
+        !hasClustering &&
+        !opacityRamp &&
+        !heatmapRamp &&
+        !singleSymbolColor &&
+        !singleSymbolSize &&
+        !isUnclassifiedSizeRamp &&
+        !isBinning &&
+        !isDotDensity &&
+        fieldExists
+        ? classBreakInfos
+            ? moreThanOneClassBreak || validate
+            : oneClassBreak || validate
+        : false;
+    return isValidated;
+}
+// ui interactions
+function showAll(data) {
+    var _a, _b, _c, _d, _e;
+    data.queryExpressions = [];
+    if ((_b = (_a = data === null || data === void 0 ? void 0 : data.fLayerView) === null || _a === void 0 ? void 0 : _a.filter) === null || _b === void 0 ? void 0 : _b.where)
+        data.fLayerView.filter.where = '';
+    if ((_e = (_d = (_c = data === null || data === void 0 ? void 0 : data.fLayerView) === null || _c === void 0 ? void 0 : _c.featureEffect) === null || _d === void 0 ? void 0 : _d.filter) === null || _e === void 0 ? void 0 : _e.where)
+        data.fLayerView.featureEffect = null;
+    data.categories.forEach(category => {
+        category.selected = false;
+    });
+    return data;
+}
+function showAllNestedUniqueSymbol(data, nestedUniqueSymbolCategoryId) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+    const nestedUniqueInfoCategory = data.categories.get(nestedUniqueSymbolCategoryId);
+    (_a = nestedUniqueInfoCategory === null || nestedUniqueInfoCategory === void 0 ? void 0 : nestedUniqueInfoCategory.nestedInfos) === null || _a === void 0 ? void 0 : _a.forEach(nestedInfo => {
+        const expression = `${data.field} = '${nestedInfo.legendElementInfo.value}'`;
+        const existingIndex = data.queryExpressions.indexOf(expression);
+        if (existingIndex !== -1) {
+            data.queryExpressions.splice(existingIndex, 1);
+        }
+        nestedInfo.selected = false;
+    });
+    const expressionList = [];
+    const nestedCategories = Array.from(data.categories).map(entry => entry[1]);
+    nestedCategories.forEach(nestedCategory => {
+        var _a, _b;
+        const untouched = (_a = nestedCategory.nestedInfos) === null || _a === void 0 ? void 0 : _a.every(nestedInfo => !nestedInfo.selected);
+        if (untouched) {
+            (_b = nestedCategory.nestedInfos) === null || _b === void 0 ? void 0 : _b.forEach(nestedInfo => {
+                expressionList.push(`${data.field} = '${nestedInfo.legendElementInfo.value}'`);
+            });
+        }
+    });
+    expressionList.forEach(expression => {
+        if (data.queryExpressions.indexOf(expression) === -1) {
+            data.queryExpressions.push(expression);
+        }
+    });
+    let where = data.queryExpressions.join(' OR ');
+    const allUntouched = nestedCategories.every(nestedCategory => { var _a; return (_a = nestedCategory.nestedInfos) === null || _a === void 0 ? void 0 : _a.every(nestedInfo => !nestedInfo.selected); });
+    if (allUntouched) {
+        if ((_c = (_b = data === null || data === void 0 ? void 0 : data.fLayerView) === null || _b === void 0 ? void 0 : _b.filter) === null || _c === void 0 ? void 0 : _c.where)
+            data.fLayerView.filter.where = '';
+        if ((_f = (_e = (_d = data === null || data === void 0 ? void 0 : data.fLayerView) === null || _d === void 0 ? void 0 : _d.featureEffect) === null || _e === void 0 ? void 0 : _e.filter) === null || _f === void 0 ? void 0 : _f.where)
+            data.fLayerView.featureEffect = null;
+        data.queryExpressions = [];
+    }
+    else {
+        if ((_h = (_g = data === null || data === void 0 ? void 0 : data.fLayerView) === null || _g === void 0 ? void 0 : _g.filter) === null || _h === void 0 ? void 0 : _h.where)
+            data.fLayerView.filter.where = where;
+        if ((_l = (_k = (_j = data === null || data === void 0 ? void 0 : data.fLayerView) === null || _j === void 0 ? void 0 : _j.featureEffect) === null || _k === void 0 ? void 0 : _k.filter) === null || _l === void 0 ? void 0 : _l.where)
+            data.fLayerView.featureEffect.filter.where = where;
+    }
+    return data;
+}
+async function zoomTo(data, view, nestedCategory) {
+    var _a, _b;
+    const query = data.fLayerView.createQuery();
+    if (nestedCategory) {
+        const noneSelected = nestedCategory.nestedInfos.every((nestedInfo) => !nestedInfo.selected);
+        if (noneSelected) {
+            const expression = nestedCategory.nestedInfos.map(nestedInfo => `${data.field} = '${nestedInfo.legendElementInfo.value}'`).join(' OR ');
+            query.where = expression;
+        }
+        else {
+            const expression = nestedCategory.nestedInfos
+                .filter(nestedInfo => nestedInfo.selected)
+                .map(nestedInfo => `${data.field} = '${nestedInfo.legendElementInfo.value}'`)
+                .join(' OR ');
+            query.where = expression;
+        }
+    }
+    else {
+        const where = data.queryExpressions.join(' OR ');
+        query.where = where;
+    }
+    try {
+        const { extent } = await ((_b = (_a = data === null || data === void 0 ? void 0 : data.fLayerView) === null || _a === void 0 ? void 0 : _a.layer) === null || _b === void 0 ? void 0 : _b.queryExtent(query));
+        await view.goTo(extent);
+    }
+    catch (_c) { }
+}
+// count
+function calculateTotalCount(categoriesArr) {
+    const totalCount = categoriesArr.map((category) => category === null || category === void 0 ? void 0 : category.count).reduce((acc, curr) => acc + curr);
+    return totalCount;
+}
+function calculateTotalFeatureCountForNestedSymbols(categoriesArr) {
+    return categoriesArr
+        .map(category => { var _a; return (_a = category === null || category === void 0 ? void 0 : category.nestedInfos) === null || _a === void 0 ? void 0 : _a.map(nestedInfo => nestedInfo.count).reduce((acc, curr) => acc + curr); })
+        .reduce((acc, curr) => acc + curr);
+}
+async function getInfoCount(extent, fLayerView, field, info, infoIndex, legendElement, nestedUniqueSymbolInfo, nestedUniqueSymbolInfoIndex) {
+    var _a, _b, _c;
+    if (!fLayerView)
+        return;
+    const fieldExists = checkIfFieldExists(fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.layer, field);
+    if (!fieldExists)
+        return;
+    const query = ((_a = fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.layer) === null || _a === void 0 ? void 0 : _a.type) === 'feature' ? fLayerView.createQuery() : null;
+    const where = checkPredominance(fLayerView)
+        ? handlePredominanceExpression(info, fLayerView)
+        : info.type
+            ? generateQueryExpression(nestedUniqueSymbolInfo, field, nestedUniqueSymbolInfoIndex, info, info.infos)
+            : generateQueryExpression(info, field, infoIndex, legendElement, legendElement.infos);
+    if (query && where) {
+        query.where = where === '1=0' ? '1=1' : where;
+        query.geometry = extent;
+    }
+    try {
+        const featureCount = query ? await fLayerView.queryFeatureCount(query) : null;
+        return Promise.resolve({ [(_b = info.label) !== null && _b !== void 0 ? _b : (_c = fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.layer) === null || _c === void 0 ? void 0 : _c.id]: featureCount });
+    }
+    catch (err) {
+        console.error("FAILURE AT 'getInfoCount': ", err);
+    }
+    return Promise.resolve(null);
+}
+async function handleFeatureCount(legendViewModel, data) {
+    let updatedData = Object.assign({}, data);
+    const { activeLayerInfos } = legendViewModel;
+    let dataCount = {};
+    const countPromises = {};
+    activeLayerInfos.forEach(async (activeLayerInfo) => {
+        var _a, _b, _c, _d;
+        const legendElement = activeLayerInfo.legendElements[0];
+        const fLayer = activeLayerInfo.layer;
+        const fLayerView = (_b = data[(_a = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer) === null || _a === void 0 ? void 0 : _a.id]) === null || _b === void 0 ? void 0 : _b.fLayerView;
+        const field = (_c = fLayer.renderer) === null || _c === void 0 ? void 0 : _c.field;
+        const counts = [];
+        countPromises[activeLayerInfo.layer.id] = [];
+        (_d = legendElement === null || legendElement === void 0 ? void 0 : legendElement.infos) === null || _d === void 0 ? void 0 : _d.forEach((info, infoIndex) => {
+            var _a;
+            const isNestedUniqueSymbol = (_a = legendElement.infos) === null || _a === void 0 ? void 0 : _a.every(info => info.type === 'symbol-table');
+            if (isNestedUniqueSymbol) {
+                const nestedInfoCounts = [];
+                info.infos.forEach((nestedUniqueSymbolInfo, nestedUniqueSymbolInfoIndex) => {
+                    const infoCount = getInfoCount(legendViewModel.view.extent, fLayerView, field, info, infoIndex, legendElement, nestedUniqueSymbolInfo, nestedUniqueSymbolInfoIndex);
+                    nestedInfoCounts.push(infoCount);
+                });
+                countPromises[activeLayerInfo.layer.id].push(nestedInfoCounts);
+            }
+            else {
+                counts.push(getInfoCount(legendViewModel.view.extent, fLayerView, field, info, infoIndex, legendElement));
+                countPromises[activeLayerInfo.layer.id] = counts;
+            }
+        });
+        const handleALIChild = (aliChild) => {
+            var _a, _b, _c, _d;
+            const childCounts = [];
+            const legendElement = aliChild.legendElements[0];
+            const fLayer = aliChild.layer;
+            const fLayerView = (_b = data[(_a = aliChild === null || aliChild === void 0 ? void 0 : aliChild.layer) === null || _a === void 0 ? void 0 : _a.id]) === null || _b === void 0 ? void 0 : _b.fLayerView;
+            const field = (_c = fLayer.renderer) === null || _c === void 0 ? void 0 : _c.field;
+            (_d = legendElement === null || legendElement === void 0 ? void 0 : legendElement.infos) === null || _d === void 0 ? void 0 : _d.forEach((info, infoIndex) => childCounts.push(getInfoCount(legendViewModel.view.extent, fLayerView, field, info, infoIndex, legendElement)));
+            countPromises[aliChild.layer.id] = childCounts;
+        };
+        activeLayerInfo.children.forEach(async (aliChild) => {
+            var _a;
+            handleALIChild(aliChild);
+            if (((_a = aliChild === null || aliChild === void 0 ? void 0 : aliChild.children) === null || _a === void 0 ? void 0 : _a.length) > 0) {
+                aliChild.children.forEach(innerALIChild => {
+                    var _a;
+                    handleALIChild(innerALIChild);
+                    if (((_a = innerALIChild === null || innerALIChild === void 0 ? void 0 : innerALIChild.children) === null || _a === void 0 ? void 0 : _a.length) > 0) {
+                        innerALIChild.children.forEach(innerInnerALIChild => {
+                            handleALIChild(innerInnerALIChild);
+                        });
+                    }
+                });
+            }
+        });
+    });
+    for (const countPromise in countPromises) {
+        let countObj = dataCount[countPromise];
+        if (!countObj)
+            countObj = dataCount[countPromise] = {};
+        const countRes = await Promise.all(countPromises[countPromise]);
+        if (countRes.every(countResItem => Array.isArray(countResItem))) {
+            const countArr2d = await Promise.all(countRes.map(async (countResItem) => {
+                const promise = await Promise.all(countResItem);
+                const count = promise.map(promiseItem => promiseItem && Object.values(promiseItem)[0]);
+                return count;
+            }));
+            countObj[countPromise] = countArr2d;
+            dataCount[countPromise] = Object.assign({}, countObj[countPromise]);
+        }
+        else {
+            const layerCountObj = {};
+            countRes.forEach(countResItem => {
+                if (!countResItem)
+                    return;
+                const id = Object.keys(countResItem)[0];
+                layerCountObj[id] = countResItem[id];
+            });
+            if (countPromise)
+                countObj[countPromise] = layerCountObj;
+            dataCount[countPromise] = Object.assign({}, countObj[countPromise]);
+        }
+    }
+    activeLayerInfos.forEach(activeLayerInfo => {
+        var _a;
+        const dataFromActiveLayerInfo = data[activeLayerInfo.layer.id];
+        const layerId = activeLayerInfo.layer.id;
+        (_a = dataFromActiveLayerInfo === null || dataFromActiveLayerInfo === void 0 ? void 0 : dataFromActiveLayerInfo.categories) === null || _a === void 0 ? void 0 : _a.forEach((category, key) => {
+            var _a;
+            const categoriesArr = Array.from(dataFromActiveLayerInfo === null || dataFromActiveLayerInfo === void 0 ? void 0 : dataFromActiveLayerInfo.categories);
+            const categoryIndex = categoriesArr.findIndex((categoryArrItem) => categoryArrItem[0] === key);
+            if (category === null || category === void 0 ? void 0 : category.nestedInfos) {
+                category === null || category === void 0 ? void 0 : category.nestedInfos.forEach((nestedInfo, nestedInfoIndex) => {
+                    var _a, _b, _c;
+                    const count = (_c = (_b = dataCount === null || dataCount === void 0 ? void 0 : dataCount[(_a = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.layer) === null || _a === void 0 ? void 0 : _a.id]) === null || _b === void 0 ? void 0 : _b[categoryIndex]) === null || _c === void 0 ? void 0 : _c[nestedInfoIndex];
+                    nestedInfo.count = !isNaN(count) ? count : null;
+                });
+            }
+            else {
+                const count = (_a = dataCount === null || dataCount === void 0 ? void 0 : dataCount[layerId]) === null || _a === void 0 ? void 0 : _a[key];
+                category.count = !isNaN(count) ? count : null;
+            }
+        });
+        const handleALIChild = (aliChild) => {
+            var _a;
+            const childLayerId = aliChild.layer.id;
+            const dataFromActiveLayerInfo = data[childLayerId];
+            (_a = dataFromActiveLayerInfo === null || dataFromActiveLayerInfo === void 0 ? void 0 : dataFromActiveLayerInfo.categories) === null || _a === void 0 ? void 0 : _a.forEach((category, key) => {
+                var _a;
+                const count = (_a = dataCount === null || dataCount === void 0 ? void 0 : dataCount[childLayerId]) === null || _a === void 0 ? void 0 : _a[key];
+                category.count = count;
+            });
+        };
+        activeLayerInfo.children.forEach(aliChild => {
+            var _a;
+            handleALIChild(aliChild);
+            if (((_a = aliChild === null || aliChild === void 0 ? void 0 : aliChild.children) === null || _a === void 0 ? void 0 : _a.length) > 0) {
+                aliChild.children.forEach(innerALIChild => {
+                    var _a;
+                    handleALIChild(innerALIChild);
+                    if (((_a = innerALIChild === null || innerALIChild === void 0 ? void 0 : innerALIChild.children) === null || _a === void 0 ? void 0 : _a.length) > 0) {
+                        innerALIChild.children.forEach(innerInnerALIChild => {
+                            handleALIChild(innerInnerALIChild);
+                        });
+                    }
+                });
+            }
+        });
+    });
+    return Promise.resolve(updatedData);
+}
+// nested
+function getNestedInfoData(category, infoIndex) {
+    var _a;
+    return (_a = category === null || category === void 0 ? void 0 : category.nestedInfos) === null || _a === void 0 ? void 0 : _a[infoIndex];
+}
+function checkNestedUniqueSymbol(categories) {
+    const categoriesArr = Array.from(categories).map((category) => category[1]);
+    return categoriesArr.every((category) => !!(category === null || category === void 0 ? void 0 : category.nestedInfos));
+}
+function checkNestedUniqueSymbolLegendElement(activeLayerInfo) {
+    var _a, _b, _c, _d;
+    return !!((_d = (_c = (_b = (_a = activeLayerInfo === null || activeLayerInfo === void 0 ? void 0 : activeLayerInfo.legendElements) === null || _a === void 0 ? void 0 : _a[0]) === null || _b === void 0 ? void 0 : _b.infos) === null || _c === void 0 ? void 0 : _c.every) === null || _d === void 0 ? void 0 : _d.call(_c, info => (info === null || info === void 0 ? void 0 : info.type) === 'symbol-table'));
+}
+function getParentLegendElementInfoData(data, parentLegendElementInfo) {
+    var _a;
+    return (_a = data === null || data === void 0 ? void 0 : data.categories) === null || _a === void 0 ? void 0 : _a.get(parentLegendElementInfo === null || parentLegendElementInfo === void 0 ? void 0 : parentLegendElementInfo.title);
+}
+// theme
+function getTheme(el) {
+    const calciteMode = `calcite-mode-`;
+    const light = `${calciteMode}light`;
+    const dark = `${calciteMode}dark`;
+    const isDarkTheme = el.classList.contains(dark);
+    return isDarkTheme ? dark : light;
+}
+// store
+function updateStore(layerData) {
+    if (layerData.layerId && layerData.intLegendLayerData) {
+        const layerId = layerData.layerId;
+        const layerDataToSet = layerData.intLegendLayerData;
+        const data = Object.assign(Object.assign({}, interactiveLegendState.data), { [layerId]: layerDataToSet });
+        store.set('data', data);
+    }
+}
+// handleFilterChange - Configuration experience
+function handleFilterChange(filterMode, view) {
+    const { type } = filterMode;
+    if (type === 'filter') {
+        updateExistingFilterToFeatureFilter(view);
+    }
+    else if (type === 'effect') {
+        updateExistingFilterToFeatureEffect(filterMode, view);
+    }
+}
+function updateExistingFilterToFeatureFilter(view) {
+    var _a, _b;
+    (_b = (_a = view === null || view === void 0 ? void 0 : view.allLayerViews) === null || _a === void 0 ? void 0 : _a.filter((layerView) => { var _a; return ((_a = layerView === null || layerView === void 0 ? void 0 : layerView.layer) === null || _a === void 0 ? void 0 : _a.type) === 'feature'; })) === null || _b === void 0 ? void 0 : _b.forEach((fLayerView) => {
+        const existingFilter = getExistingFilter(fLayerView);
+        fLayerView.filter = existingFilter;
+        fLayerView.set('featureEffect', null);
+    });
+}
+function updateExistingFilterToFeatureEffect(filterMode, view) {
+    var _a;
+    (_a = view === null || view === void 0 ? void 0 : view.allLayerViews) === null || _a === void 0 ? void 0 : _a.filter((layerView) => { var _a; return ((_a = layerView === null || layerView === void 0 ? void 0 : layerView.layer) === null || _a === void 0 ? void 0 : _a.type) === 'feature'; }).forEach(async (fLayerView) => {
+        if ((filterMode === null || filterMode === void 0 ? void 0 : filterMode.effect) && fLayerView) {
+            const [FeatureEffect] = await loadModules(['esri/layers/support/FeatureEffect']);
+            const { includedEffect, excludedEffect } = filterMode.effect;
+            const mergedExcludedEffect = await getMergedEffect(excludedEffect, fLayerView, 'excludedEffect');
+            const mergedIncludedEffect = await getMergedEffect(includedEffect, fLayerView, 'includedEffect');
+            const existingFilter = getExistingFilter(fLayerView);
+            fLayerView.featureEffect = new FeatureEffect({
+                filter: existingFilter,
+                includedEffect: mergedIncludedEffect,
+                excludedEffect: mergedExcludedEffect,
+            });
+            fLayerView.set('filter', null);
+        }
+    });
+}
+function getExistingFilter(fLayerView) {
+    var _a;
+    return (fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.filter) || ((_a = fLayerView === null || fLayerView === void 0 ? void 0 : fLayerView.featureEffect) === null || _a === void 0 ? void 0 : _a.filter);
+}
+function checkIfFieldExists(fLayer, field) {
+    const fields = fLayer === null || fLayer === void 0 ? void 0 : fLayer.fields;
+    const fieldNames = fields && fields.map(field => field.name);
+    return field ? fieldNames && fieldNames.includes(field) : true;
+}
+function getAllActiveLayerInfos(activeLayerInfos) {
+    const arr = [];
+    activeLayerInfos.forEach(acl => flattenActiveLayerInfos(acl, arr));
+    return arr;
+}
+function flattenActiveLayerInfos(activeLayerInfo, arr) {
+    arr.push(activeLayerInfo);
+    if (activeLayerInfo.children && activeLayerInfo.children.length > 0) {
+        activeLayerInfo.children.forEach(child => {
+            flattenActiveLayerInfos(child, arr);
+        });
+    }
+}
+
+export { getParentLegendElementInfoData as a, getCategoryData as b, checkNoneSelected as c, handleFeatureCount as d, generateData as e, getAllActiveLayerInfos as f, getTheme as g, handleFilterChange as h, interactiveLegendState as i, createInteractiveLegendDataForLayer as j, handleFilter as k, getIntLegendLayerData as l, checkNestedUniqueSymbolLegendElement as m, checkRelationshipRamp as n, showAllNestedUniqueSymbol as o, showAll as p, getCategoriesArray as q, checkNestedUniqueSymbol as r, store as s, calculateTotalFeatureCountForNestedSymbols as t, updateStore as u, validateInteractivity as v, calculateTotalCount as w, getNestedInfoData as x, zoomTo as z };

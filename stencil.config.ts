@@ -11,7 +11,7 @@ import { makeArcgisExternal, makeCalciteExternal } from './src/utils/makeExterna
 export const config: Config = {
   namespace: 'solutions-components',
   globalStyle: 'src/assets/styles/styles.scss',
-  minifyJs: true,
+  minifyJs: false,
   minifyCss: true,
   sourceMap: false,
   outputTargets: [

@@ -3,4 +3,140 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import{b as n}from"./p-3df0f3d3.js";import{c as t}from"./p-fb75e187.js";var e,l,a,o;!function(n){n.User="user",n.Translation="translation"}(e||(e={})),function(n){n.String="string",n.TextEditor="textEditor"}(l||(l={})),function(n){n.ExpandCollapse="list-merge",n.SettingIndicator="list-button",n.Popover="information",n.Expanded="chevron-down",n.Collapsed="chevron-right",n.Copy="copy-to-clipboard",n.Breadcrumb="chevron-right",n.DefaultIcon="language",n.Title="title",n.Subtitle="subheading",n.Text="text",n.Description="description",n.Button="button",n.String="string"}(a||(a={})),function(n){n.Light="calcite-mode-light",n.Dark="calcite-mode-dark"}(o||(o={}));const u=t({uiData:null,currentLanguage:null,lastSave:null,saving:!1,currentLocaleSettingItem:null,portalItemResource:null,portalItemResourceT9n:null}),c=u.state,i=u;function r(n,t){var e;if(!n)return;const l=i.get("uiData"),a=new Map;a.set("locales",t),a.set("translatedLanguageLabels",Object.assign({},n.translatedLanguageLabels)),n.content.forEach((n=>{var t,e;const{type:o,label:u,value:c,uiLocation:i}=n,r=null==l?void 0:l.get(n.id);a.set(n.id,{userLocaleData:{type:null!=o?o:null,label:null!=u?u:null,value:null!=c?c:null},expanded:!0,selected:null!==(t=null==r?void 0:r.selected)&&void 0!==t&&t,uiLocation:i,tip:null!==(e=null==n?void 0:n.tip)&&void 0!==e?e:null})}));const o=n.content.map((n=>n.id)),u=o.every((n=>!a.get(n).selected)),c=a.get(o[0]);if(u&&c){const n=null==l?void 0:l.get(o[0]);c.selected=null===(e=null==n?void 0:n.selected)||void 0===e||e}return a}async function s(t){return(await n(t))[0]}function d(){var n;const t=[];return null===(n=c.uiData)||void 0===n||n.forEach(((n,e)=>{"locales"!==e&&"translatedLanguageLabels"!==e&&t.push(e)})),t}function v(n,t){const e=i.get("portalItemResourceT9n");let l;return(null==e?void 0:e[n])||(e[n]={}),l=Object.assign(Object.assign({},e),{[n]:Object.assign(Object.assign({},e[n]),t)}),l}function p(n){var t;return null!==(t=null==n?void 0:n.map((n=>n.locale)))&&void 0!==t?t:[]}function f(){return document.body.classList.contains(o.Dark)}function g(){const n=document.createElement("style");n.innerHTML="\n  .instant-apps-language-translator-item__nested-input .ck.ck-reset.ck-editor.ck-rounded-corners {\n    margin-left: 30px !important;\n  }\n",document.head.appendChild(n)}async function b(n){const t=i.get("portalItemResourceT9n"),e=Date.now();i.set("lastSave",e);const l=JSON.stringify(Object.assign(Object.assign({},t),{lastSave:e})),a=new Blob([l],{type:"application/json"});n.update(a)}export{a as E,r as a,p as b,d as c,l as d,f as e,o as f,s as g,e as h,g as i,v as j,c as l,i as s,b as u}
+import { b as getLocaleComponentStrings } from './p-3df0f3d3.js';
+import { c as createStore } from './p-fb75e187.js';
+
+var EInputType;
+(function (EInputType) {
+    EInputType["User"] = "user";
+    EInputType["Translation"] = "translation";
+})(EInputType || (EInputType = {}));
+var ESettingType;
+(function (ESettingType) {
+    ESettingType["String"] = "string";
+    ESettingType["TextEditor"] = "textEditor";
+})(ESettingType || (ESettingType = {}));
+var EIcons;
+(function (EIcons) {
+    EIcons["ExpandCollapse"] = "list-merge";
+    EIcons["SettingIndicator"] = "list-button";
+    EIcons["Popover"] = "information";
+    EIcons["Expanded"] = "chevron-down";
+    EIcons["Collapsed"] = "chevron-right";
+    EIcons["Copy"] = "copy-to-clipboard";
+    EIcons["Breadcrumb"] = "chevron-right";
+    EIcons["DefaultIcon"] = "language";
+    EIcons["Title"] = "title";
+    EIcons["Subtitle"] = "subheading";
+    EIcons["Text"] = "text";
+    EIcons["Description"] = "description";
+    EIcons["Button"] = "button";
+    EIcons["String"] = "string";
+})(EIcons || (EIcons = {}));
+var ECalciteMode;
+(function (ECalciteMode) {
+    ECalciteMode["Light"] = "calcite-mode-light";
+    ECalciteMode["Dark"] = "calcite-mode-dark";
+})(ECalciteMode || (ECalciteMode = {}));
+
+const CKEditorStyles = `
+  .instant-apps-language-translator-item__nested-input .ck.ck-reset.ck-editor.ck-rounded-corners {
+    margin-left: 30px !important;
+  }
+`;
+
+const LanguageTranslatorStore = createStore({
+    uiData: null,
+    currentLanguage: null,
+    lastSave: null,
+    saving: false,
+    currentLocaleSettingItem: null,
+    portalItemResource: null,
+    portalItemResourceT9n: null,
+});
+const languageTranslatorState = LanguageTranslatorStore.state;
+const store = LanguageTranslatorStore;
+
+function generateUIData(appSettings, locales) {
+    var _a;
+    if (!appSettings)
+        return;
+    const existingUIData = store.get('uiData');
+    const uiData = new Map();
+    uiData.set('locales', locales);
+    uiData.set('translatedLanguageLabels', Object.assign({}, appSettings.translatedLanguageLabels));
+    appSettings.content.forEach(contentItem => {
+        var _a, _b;
+        const { type, label, value, uiLocation } = contentItem;
+        const setting = existingUIData === null || existingUIData === void 0 ? void 0 : existingUIData.get(contentItem.id);
+        uiData.set(contentItem.id, {
+            userLocaleData: {
+                type: type !== null && type !== void 0 ? type : null,
+                label: label !== null && label !== void 0 ? label : null,
+                value: value !== null && value !== void 0 ? value : null,
+            },
+            expanded: true,
+            selected: (_a = setting === null || setting === void 0 ? void 0 : setting['selected']) !== null && _a !== void 0 ? _a : false,
+            uiLocation,
+            tip: (_b = contentItem === null || contentItem === void 0 ? void 0 : contentItem.tip) !== null && _b !== void 0 ? _b : null,
+        });
+    });
+    const settingKeys = appSettings.content.map(contentItem => contentItem.id);
+    const noneSelected = settingKeys.every((key) => {
+        const setting = uiData.get(key);
+        return !setting.selected;
+    });
+    const setting = uiData.get(settingKeys[0]);
+    if (noneSelected && setting) {
+        const existingData = existingUIData === null || existingUIData === void 0 ? void 0 : existingUIData.get(settingKeys[0]);
+        setting.selected = (_a = existingData === null || existingData === void 0 ? void 0 : existingData['selected']) !== null && _a !== void 0 ? _a : true;
+    }
+    return uiData;
+}
+async function getMessages(el) {
+    const messages = await getLocaleComponentStrings(el);
+    return messages[0];
+}
+function getUIDataKeys() {
+    var _a;
+    const settingKeys = [];
+    (_a = languageTranslatorState.uiData) === null || _a === void 0 ? void 0 : _a.forEach((_value, key) => {
+        if (key !== 'locales' && key !== 'translatedLanguageLabels') {
+            settingKeys.push(key);
+        }
+    });
+    return settingKeys;
+}
+function getT9nData(locale, data) {
+    const portalItemResourceT9n = store.get('portalItemResourceT9n');
+    let dataToWrite;
+    if (!(portalItemResourceT9n === null || portalItemResourceT9n === void 0 ? void 0 : portalItemResourceT9n[locale])) {
+        portalItemResourceT9n[locale] = {};
+    }
+    dataToWrite = Object.assign(Object.assign({}, portalItemResourceT9n), { [locale]: Object.assign(Object.assign({}, portalItemResourceT9n[locale]), data) });
+    return dataToWrite;
+}
+function getLocales(localeItems) {
+    var _a;
+    return (_a = localeItems === null || localeItems === void 0 ? void 0 : localeItems.map(localeItem => localeItem.locale)) !== null && _a !== void 0 ? _a : [];
+}
+function isCalciteModeDark() {
+    return document.body.classList.contains(ECalciteMode.Dark);
+}
+function initExternalCKEditorStyles() {
+    const style = document.createElement('style');
+    style.innerHTML = CKEditorStyles;
+    document.head.appendChild(style);
+}
+async function updateLastSave(resource) {
+    const data = store.get('portalItemResourceT9n');
+    const lastSave = Date.now();
+    store.set('lastSave', lastSave);
+    const dataStr = JSON.stringify(Object.assign(Object.assign({}, data), { lastSave }));
+    const blobParts = [dataStr];
+    const options = { type: 'application/json' };
+    const blob = new Blob(blobParts, options);
+    resource.update(blob);
+}
+
+export { EIcons as E, generateUIData as a, getLocales as b, getUIDataKeys as c, ESettingType as d, isCalciteModeDark as e, ECalciteMode as f, getMessages as g, EInputType as h, initExternalCKEditorStyles as i, getT9nData as j, languageTranslatorState as l, store as s, updateLastSave as u };

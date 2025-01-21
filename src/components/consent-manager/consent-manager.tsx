@@ -240,7 +240,8 @@ export class ConsentManager {
     if (!this._loaded) {
       const options = {
         plugins: [],
-        portal: this.portal
+        portal: this.portal,
+        ipCntryCode: "US"
       };
       if (this.measurementIds?.length > 0) {
         // see https://devtopia.esri.com/WebGIS/arcgis-telemetry.js/blob/master/packages/telemetry-google-analytics/README.md for options
@@ -257,7 +258,8 @@ export class ConsentManager {
             name: this.amazonAppName,
             id: this.amazonAppId,
             version: this.amazonVersion
-          }
+          },
+          ipCntryCode: "US"
         });
         options.plugins.push(amazonTracker);
       }

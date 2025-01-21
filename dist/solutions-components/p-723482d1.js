@@ -3,7 +3,9 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import{_ as t}from"./p-419233a3.js";import{l as s}from"./p-7ded7b2e.js";
+import { _ as _prepareAttributeValue } from './p-419233a3.js';
+import { l as loadModules } from './p-7ded7b2e.js';
+
 /** @license
  * Copyright 2022 Esri
 *
@@ -18,4 +20,100 @@ import{_ as t}from"./p-419233a3.js";import{l as s}from"./p-7ded7b2e.js";
 * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 * See the License for the specific language governing permissions and
 * limitations under the License.
-*/class e{arcade;intl;async getPopupTitle(s,e){this.arcade||await this._initModules();let i={};for(const[t,e]of Object.entries(s.attributes))i={...i,[`{${t.toUpperCase()}}`]:e};const a=s.layer,o=this._removeTags(a?.popupTemplate?.title);if(o.includes("{expression/expr")&&null!=a?.popupTemplate?.expressionInfos)for(let t=0;t<a.popupTemplate?.expressionInfos.length;t++){const o=a.popupTemplate.expressionInfos[t],n=this.arcade.createArcadeProfile("popup");try{const t=await this.arcade.createArcadeExecutor(o.expression,n),r=await t.executeAsync({$feature:s,$layer:a,$map:e});null==r&&""===r||(i[`{expression/${o.name}}`.toUpperCase()]=r)}catch(t){console.error(t);continue}}return a.popupTemplate?.fieldInfos&&a.fields.forEach((e=>{const o=s.attributes[e.name],n=a.popupTemplate.fieldInfos.find((t=>t.fieldName.toLowerCase()===e.name.toLowerCase())),r=t(o,e.type,e.domain,n?.format,this.intl);i[`{${e.name.toUpperCase()}}`]=r??o})),o?.replace(/{.*?}/g,(t=>null!=i[t.toUpperCase()]?i[t.toUpperCase()]:""))}_removeTags(t){return null==t||""===t?"":t.toString().replace(/(<([^>]+)>)/gi,"")}async _initModules(){const[t,e]=await s(["esri/arcade","esri/intl"]);this.arcade=t,this.intl=e}}export{e as P}
+*/
+class PopupUtils {
+    /**
+     * esri/arcade: https://developers.arcgis.com/javascript/latest/api-reference/esri-arcade.html
+     */
+    arcade;
+    /**
+     * esri/intl: https://developers.arcgis.com/javascript/latest/api-reference/esri-intl.html
+     */
+    intl;
+    /**
+     * Get the popup title that honors arcade expressions
+     * @param graphic selected graphic
+     * @param map __esri.Map
+     * @returns Promise resolving with the popup title
+     *
+     * @protected
+     */
+    async getPopupTitle(graphic, map) {
+        if (!this.arcade) {
+            await this._initModules();
+        }
+        let attributes = {};
+        for (const [key, value] of Object.entries(graphic.attributes)) {
+            attributes = {
+                ...attributes,
+                [`{${key.toUpperCase()}}`]: value
+            };
+        }
+        const layer = graphic.layer;
+        const popupTitle = this._removeTags(layer?.popupTemplate?.title);
+        //resolve arcade expression from the popup title
+        if (popupTitle.includes("{expression/expr") && layer?.popupTemplate?.expressionInfos != null) {
+            for (let i = 0; i < layer.popupTemplate?.expressionInfos.length; i++) {
+                const info = layer.popupTemplate.expressionInfos[i];
+                //create arcade profile for popup
+                const profile = this.arcade.createArcadeProfile('popup');
+                try {
+                    const arcadeExecutor = await this.arcade.createArcadeExecutor(info.expression, profile);
+                    const arcadeTitle = await arcadeExecutor.executeAsync({ $feature: graphic, $layer: layer, $map: map });
+                    if (arcadeTitle != null || arcadeTitle !== "") {
+                        attributes[`{expression/${info.name}}`.toUpperCase()] = arcadeTitle;
+                    }
+                }
+                catch (e) {
+                    //log error in console to understand if the arcade expressions are failing
+                    console.error(e);
+                    continue;
+                }
+            }
+        }
+        //Format field values
+        if (layer.popupTemplate?.fieldInfos) {
+            layer.fields.forEach((field) => {
+                const attributeValue = graphic.attributes[field.name];
+                //get the field info from popupTemplate
+                const fieldInfo = layer.popupTemplate.fieldInfos.find((fInfo) => fInfo.fieldName.toLowerCase() === field.name.toLowerCase());
+                //format the attribute value
+                const formattedAttributeValue = _prepareAttributeValue(attributeValue, field.type, field.domain, fieldInfo?.format, this.intl);
+                attributes[`{${field.name.toUpperCase()}}`] = formattedAttributeValue ?? attributeValue;
+            });
+        }
+        return popupTitle?.replace(/{.*?}/g, (placeholder) => {
+            return attributes[placeholder.toUpperCase()] != null ? attributes[placeholder.toUpperCase()] : "";
+        });
+    }
+    /**
+     * Remove any tags from the title
+     *
+     * @returns title string without tags
+     *
+     * @protected
+     */
+    _removeTags(str) {
+        if (str == null || str === "") {
+            return "";
+        }
+        return str.toString().replace(/(<([^>]+)>)/gi, "");
+    }
+    /**
+     * Load esri javascript api modules
+     *
+     * @returns Promise resolving when function is done
+     *
+     * @protected
+     */
+    async _initModules() {
+        const [arcade, intl] = await loadModules([
+            "esri/arcade",
+            "esri/intl"
+        ]);
+        this.arcade = arcade;
+        this.intl = intl;
+    }
+}
+
+export { PopupUtils as P };
