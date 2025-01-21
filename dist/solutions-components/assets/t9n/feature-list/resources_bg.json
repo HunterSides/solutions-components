@@ -1,0 +1,6 @@
+{
+  "error": "Грешка",
+  "featureErrorMsg": "Няма намерени записи.",
+  "thousandsAbbreviation": "{{abbreviated_value}}к",
+  "millionsAbbreviation": "{{abbreviated_value}}м"
+}

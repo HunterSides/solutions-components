@@ -1,0 +1,6 @@
+{
+  "error": "Hiba",
+  "featureErrorMsg": "Nincsenek rekordok.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}H"
+}

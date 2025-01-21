@@ -1,0 +1,6 @@
+{
+  "error": "Tõrge",
+  "featureErrorMsg": "Kirjeid ei leitud.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}

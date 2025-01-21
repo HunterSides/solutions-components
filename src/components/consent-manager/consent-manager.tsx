@@ -236,6 +236,7 @@ export class ConsentManager {
    * @protected
    */
   protected async _init(): Promise<void> {
+    console.log("init tel")
     if (!this._loaded) {
       const options = {
         plugins: [],
@@ -261,6 +262,8 @@ export class ConsentManager {
         options.plugins.push(amazonTracker);
       }
       this._telemetryInstance = new Telemetry(options);
+    console.log("init tel 2")
+
       await this._telemetryInstance.init();
       this._loaded = true;
     }

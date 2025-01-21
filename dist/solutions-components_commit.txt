@@ -1,0 +1,10 @@
+Built Tue 01/21/2025 10:28:13.54 
+telemetry-instance-test
+commit 0d96538d647fefb961678d1b87cef9b13b2542a4
+Merge: f3095f167 a9555ab06
+Author: Mike Tschudi <mtschudi@esri.com>
+Date:   Tue Jan 21 09:02:40 2025 -0800
+
+    Merge pull request #1112 from Esri/ch/update-hub
+    
+    Updated hub packages

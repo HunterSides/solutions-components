@@ -1,0 +1,6 @@
+{
+  "error": "ข้อผิดพลาด",
+  "featureErrorMsg": "ไม่พบบันทึกข้อมูล",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}
