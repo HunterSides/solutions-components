@@ -1,10 +1,7 @@
-Built Wed 01/22/2025 12:05:46.75 
+Built Wed 01/22/2025 14:17:24.05 
 field-test
-commit 0d96538d647fefb961678d1b87cef9b13b2542a4
-Merge: f3095f167 a9555ab06
-Author: Mike Tschudi <mtschudi@esri.com>
-Date:   Tue Jan 21 09:02:40 2025 -0800
+commit 00720ff1a1cc02371998284085d641a700aacbcc
+Author: John Hauck <jhauck@esri.com>
+Date:   Wed Jan 22 12:07:47 2025 -0700
 
-    Merge pull request #1112 from Esri/ch/update-hub
-    
-    Updated hub packages
+    test
