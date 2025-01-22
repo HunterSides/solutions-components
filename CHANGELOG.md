@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.13] - Jan 22nd 2025
+This is just a test publish to troubleshoot an issue in the IA Manager app
+
 ## [0.11.12] - Jan 16th 2025
 update consent-manager message and fix issue with accept
 
@@ -968,4 +971,5 @@ Recover from test releases
 [0.11.10]: https://github.com/Esri/solution.js/compare/v0.11.9...v0.11.10 "v0.11.10"
 [0.11.11]: https://github.com/Esri/solution.js/compare/v0.11.10...v0.11.11 "v0.11.11"
 [0.11.12]: https://github.com/Esri/solution.js/compare/v0.11.11...v0.11.12 "v0.11.12"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.12...HEAD "Unreleased Changes"
+[0.11.13]: https://github.com/Esri/solution.js/compare/v0.11.12...v0.11.13 "v0.11.13"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.13...HEAD "Unreleased Changes"
