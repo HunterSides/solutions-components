@@ -1,0 +1,6 @@
+{
+  "error": "خطأ",
+  "featureErrorMsg": "لم يتم العثور على سجلات.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}

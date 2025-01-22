@@ -1,0 +1,6 @@
+{
+  "error": "Fel",
+  "featureErrorMsg": "Inga poster hittades.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}

@@ -1,0 +1,6 @@
+{
+  "error": "Greška",
+  "featureErrorMsg": "Nema pronađenih zapisa.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}

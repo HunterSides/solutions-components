@@ -1,0 +1,6 @@
+{
+  "error": "Ошибка",
+  "featureErrorMsg": "Записей не найдено.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}
