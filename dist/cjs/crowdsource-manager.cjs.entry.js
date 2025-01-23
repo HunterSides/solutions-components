@@ -308,7 +308,7 @@ const CrowdsourceManager = class {
      * boolean: When true the map view will be set after render due to popup obstructing the view
      * MapView.when is not fired when mapView is not currently visible
      */
-    _shouldSetMapView = false;
+    _shouldSetMapView = true;
     /**
      * LayerExpression[]: All layer expressions from the current filter config for the currently selected layer
      */
@@ -457,7 +457,7 @@ const CrowdsourceManager = class {
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (index.h(index.Host, { key: 'fc673e842bb3c8e65b8352e6a204bcc0bec28c53' }, index.h("calcite-shell", { key: 'fcd3b57b1f6e397b127f5ce6c1fb74ef17abddd3', class: "position-relative" }, index.h("calcite-panel", { key: '1d6821f3248f083891e0bfb43f269b6f4c5b4d9e', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal(), this._deleteModal()));
+        return (index.h(index.Host, { key: '1544e6d015df450a65fcfe4ee32b9a56ea73a170' }, index.h("calcite-shell", { key: 'cd0118e1f56f0b98e1c58dc62da8dac2e8459451', class: "position-relative" }, index.h("calcite-panel", { key: 'e9663184b643683551a56d2fef285689ad05eaa8', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal(), this._deleteModal()));
     }
     /**
      * Called after each render

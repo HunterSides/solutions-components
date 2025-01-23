@@ -384,7 +384,7 @@ export class CrowdsourceManager {
    * boolean: When true the map view will be set after render due to popup obstructing the view
    * MapView.when is not fired when mapView is not currently visible
    */
-  protected _shouldSetMapView = false;
+  protected _shouldSetMapView = true;
 
   /**
    * LayerExpression[]: All layer expressions from the current filter config for the currently selected layer
