@@ -5,7 +5,9 @@
     "skipLibCheck": true
   },
   "types": [
-    "node"
+    "node",
+    "arcgis-js-api",
+    "@esri/instant-apps-components"
   ],
   "include": [
     "src",

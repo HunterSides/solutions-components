@@ -1,0 +1,6 @@
+{
+  "error": "Kļūda",
+  "featureErrorMsg": "Nav atrasts neviens ieraksts.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}

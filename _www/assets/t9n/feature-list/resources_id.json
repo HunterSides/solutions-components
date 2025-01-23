@@ -1,0 +1,6 @@
+{
+  "error": "Kesalahan",
+  "featureErrorMsg": "Tidak ada catatan ditemukan.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}
