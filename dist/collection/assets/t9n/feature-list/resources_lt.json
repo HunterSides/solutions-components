@@ -1,0 +1,6 @@
+{
+  "error": "Klaida",
+  "featureErrorMsg": "Įrašų nerasta.",
+  "thousandsAbbreviation": "{{abbreviated_value}} tūkst.",
+  "millionsAbbreviation": "{{abbreviated_value}} mln."
+}

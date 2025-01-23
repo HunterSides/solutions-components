@@ -1,0 +1,6 @@
+{
+  "error": "Errore",
+  "featureErrorMsg": "Nessun record trovato.",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}

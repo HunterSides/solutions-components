@@ -1,0 +1,6 @@
+{
+  "error": "錯誤",
+  "featureErrorMsg": "找不到任何記錄。",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M"
+}
