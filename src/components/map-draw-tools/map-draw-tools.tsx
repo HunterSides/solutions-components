@@ -401,6 +401,7 @@ export class MapDrawTools {
       container: this._sketchElement,
       creationMode: "single",
       visibleElements: {
+        deleteButton: true,
         duplicateButton: false,
         selectionTools: {
           "lasso-selection": false,
@@ -409,6 +410,7 @@ export class MapDrawTools {
           circle: false
         },
         undoRedoMenu: false,
+        selectionCountLabel: true,
         settingsMenu: this.drawMode === EDrawMode.SKETCH
       }
     });

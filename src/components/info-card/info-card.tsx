@@ -555,6 +555,7 @@ export class InfoCard {
           visibleElements: {
             actionBar: false,
             closeButton: false,
+            featureMenuHeading: true,
             heading: !this.isMobile
           }
         });

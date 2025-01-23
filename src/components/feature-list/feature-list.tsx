@@ -488,7 +488,7 @@ export class FeatureList {
       if (this._highlights) {
         (selectedLayerView as any).highlights = JSON.parse(this._highlights);
       }
-      selectedLayerView.highlightOptions = { color: new this.Color("#FFFF00") };
+      selectedLayerView.highlightOptions = { color: new this.Color("#FFFF00")} as any;
 
       this._highlights = JSON.stringify((selectedLayerView as any).highlights);
       this._highlightHandle = selectedLayerView.highlight([oId]);
