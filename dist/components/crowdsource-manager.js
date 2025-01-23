@@ -460,6 +460,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
      * @returns Promise when complete
      */
     async componentWillLoad() {
+        console.log("componentWillLoad");
         await this._getTranslations();
         this._resizeObserver = new ResizeObserver(() => this._onResize());
     }
@@ -469,7 +470,7 @@ const CrowdsourceManager$1 = /*@__PURE__*/ proxyCustomElement(class CrowdsourceM
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h(Host, { key: '0d6339deea1d790055c4edbb42cffc3867462cf6' }, h("calcite-shell", { key: 'aba1954c8c9f864a10909668e41411e008efef43', class: "position-relative" }, h("calcite-panel", { key: '551007ae662873629ec157eb75e4e4de83387571', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal(), this._deleteModal()));
+        return (h(Host, { key: 'fc673e842bb3c8e65b8352e6a204bcc0bec28c53' }, h("calcite-shell", { key: 'fcd3b57b1f6e397b127f5ce6c1fb74ef17abddd3', class: "position-relative" }, h("calcite-panel", { key: '1d6821f3248f083891e0bfb43f269b6f4c5b4d9e', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal(), this._deleteModal()));
     }
     /**
      * Called after each render
