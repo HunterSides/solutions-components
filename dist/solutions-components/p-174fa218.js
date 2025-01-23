@@ -3,4 +3,47 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import{l as t}from"./p-08ad0b7a.js";async function n(t){try{const n=await t.fetch("json",{cacheBust:!0});return Promise.resolve(n)}catch(t){console.error("Unable to get resource t9n data.")}}async function o(n){if(!n)return null;const[o]=await t(["esri/portal/PortalItemResource"]),a=await n.fetchResources({num:100}),r=`t9n/${null==n?void 0:n.id}.json`,e=new o({path:r,portalItem:n}),s=a.resources.filter((t=>t.resource.path===r));if(0!==s.length)return Promise.resolve(s[0].resource);{const t="application/json",o=new Blob([JSON.stringify({})],{type:t});try{await n.addResource(e,o);const t=await n.fetchResources(),a=`t9n/${null==n?void 0:n.id}.json`,r=t.resources.filter((t=>t.resource.path===a));return Promise.resolve(r[0].resource)}catch(t){return console.error("ERROR: ",t),Promise.reject(null)}}}export{n as f,o as g}
+import { l as loadModules } from './p-08ad0b7a.js';
+
+async function fetchResourceData(resource) {
+    try {
+        const t9nData = await resource.fetch('json', { cacheBust: true });
+        return Promise.resolve(t9nData);
+    }
+    catch (err) {
+        console.error('Unable to get resource t9n data.');
+    }
+}
+async function getPortalItemResource(portalItem) {
+    if (!portalItem)
+        return null;
+    const [PortalItemResource] = await loadModules(['esri/portal/PortalItemResource']);
+    const existingResourcesRes = await portalItem.fetchResources({
+        num: 100,
+    });
+    const path = `t9n/${portalItem === null || portalItem === void 0 ? void 0 : portalItem.id}.json`;
+    const resource = new PortalItemResource({ path, portalItem });
+    const existingResourceArr = existingResourcesRes.resources.filter(resourceItem => resourceItem.resource.path === path);
+    if (existingResourceArr.length === 0) {
+        const type = 'application/json';
+        const content = new Blob([JSON.stringify({})], { type });
+        try {
+            await portalItem.addResource(resource, content);
+            const existingResourcesRes = await portalItem.fetchResources();
+            const path = `t9n/${portalItem === null || portalItem === void 0 ? void 0 : portalItem.id}.json`;
+            const existingResourceArr = existingResourcesRes.resources.filter(resourceItem => resourceItem.resource.path === path);
+            const existingResource = existingResourceArr[0].resource;
+            return Promise.resolve(existingResource);
+        }
+        catch (err) {
+            console.error('ERROR: ', err);
+            return Promise.reject(null);
+        }
+    }
+    else {
+        const existingResource = existingResourceArr[0].resource;
+        return Promise.resolve(existingResource);
+    }
+}
+
+export { fetchResourceData as f, getPortalItemResource as g };

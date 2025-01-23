@@ -91,7 +91,7 @@ export class MapLayerPicker {
   /**
    * boolean: When true only editable layers that support the update capability will be available
    */
-  @Prop() onlyShowUpdatableLayers: boolean;
+  @Prop() _onlyShowUpdatableLayers: boolean;
 
   /**
    * string: optional placeholder icon used with "combobox" type
@@ -582,7 +582,7 @@ export class MapLayerPicker {
     itemType: "layer" | "table"
   ): VNode {
     const item = itemType === "layer" ? this._layerNameHash[id] : this._tableNameHash[id];
-    const disabled = this.onlyShowUpdatableLayers ? !item.supportsUpdate : false;
+    const disabled = this._onlyShowUpdatableLayers ? !item.supportsUpdate : false;
     const name = item.name;
     const selected = this.selectedIds.indexOf(id) > -1;
     return this.type === "combobox" ? (
@@ -669,9 +669,9 @@ export class MapLayerPicker {
   async _setLayers(): Promise<void> {
     if (this.mapView) {
       await this._initLayerTableHash();
-      const layerIds = this.onlyShowUpdatableLayers ?
+      const layerIds = this._onlyShowUpdatableLayers ?
         this._getEditableIds(this._layerNameHash) : Object.keys(this._layerNameHash);
-      const tableIds = this.showTables ? this.onlyShowUpdatableLayers ?
+      const tableIds = this.showTables ? this._onlyShowUpdatableLayers ?
         this._getEditableIds(this._tableNameHash) : Object.keys(this._tableNameHash) : [];
       this.ids = [
         ...layerIds.reverse().filter(n => this.enabledLayerIds?.length > 0 ? this.enabledLayerIds.reverse().indexOf(n) > -1 : true),
@@ -706,9 +706,9 @@ export class MapLayerPicker {
    * @returns Promise when the operation has completed
    */
   protected async _initLayerTableHash(): Promise<void> {
-    this._layerNameHash = await getMapLayerHash(this.mapView, this.onlyShowUpdatableLayers);
+    this._layerNameHash = await getMapLayerHash(this.mapView, this._onlyShowUpdatableLayers);
     this._tableNameHash = this.showTables ? await getMapTableHash(
-      this.mapView, this.onlyShowUpdatableLayers) : {};
+      this.mapView, this._onlyShowUpdatableLayers) : {};
   }
 
   /**

@@ -220,7 +220,7 @@ export class MapCard {
   /**
    * boolean: When true only editable layers that support the update capability will be available
    */
-  @Prop() onlyShowUpdatableLayers: boolean;
+  @Prop() _onlyShowUpdatableLayers: boolean;
 
   /**
    * When true the component will render an optimized view for mobile devices
@@ -899,6 +899,7 @@ export class MapCard {
         <div class={`mapView-header display-flex ${headerElements}`} id="solutions-map-layer-picker-container">
           <div class={`border-end ${containerClass} ${mobileClass}`}>
             {this.mapView && <map-layer-picker
+              _onlyShowUpdatableLayers={this._onlyShowUpdatableLayers}
               appearance="transparent"
               defaultLayerId={this.defaultLayerId}
               display="inline-flex"
@@ -906,7 +907,6 @@ export class MapCard {
               isMobile={this.isMobile}
               locale={this.locale}
               mapView={this.mapView}
-              onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
               placeholderIcon="layers"
               ref={(el) => this._mapLayerPicker = el}
               scale="l"

@@ -188,7 +188,7 @@ export class CrowdsourceManager {
   /**
    * boolean: When true only editable layers that support the update capability will be available
    */
-  @Prop() onlyShowUpdatableLayers = true;
+  @Prop() _onlyShowUpdatableLayers = true;
 
   /**
    * string: The background color to apply to the popup header
@@ -886,6 +886,7 @@ export class CrowdsourceManager {
     return (
       <div class={`${mapContainerClass} overflow-hidden`} id="card-mapView">
         <map-card
+          _onlyShowUpdatableLayers={this._onlyShowUpdatableLayers}
           appLayout={this.appLayout}
           appProxies={this.appProxies}
           basemapConfig={this.basemapConfig}
@@ -913,7 +914,6 @@ export class CrowdsourceManager {
           mapWidgetsPosition={"top-right"}
           mapWidgetsSize={"m"}
           onToggleFilter={this._toggleFilter.bind(this)}
-          onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
           ref={(el) => this._mapCard = el}
           selectedFeaturesIds={this._layerTable?.selectedIds}
           selectedLayer={this._layer}
@@ -1049,6 +1049,7 @@ export class CrowdsourceManager {
         }
         <div class={`width-full height-full position-relative z-index-0 ${tableClass}`}>
           <layer-table
+            _onlyShowUpdatableLayers={this._onlyShowUpdatableLayers}
             appLayout={this.appLayout}
             createFilterModal={false}
             defaultGlobalId={hasMapAndLayer ? globalId : undefined}
@@ -1066,7 +1067,6 @@ export class CrowdsourceManager {
             mapInfo={this._mapInfo}
             mapView={this?._mapView}
             onToggleFilter={this._toggleFilter.bind(this)}
-            onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
             ref={(el) => this._layerTable = el}
             shareIncludeEmbed={this.shareIncludeEmbed}
             shareIncludeSocial={this.shareIncludeSocial}

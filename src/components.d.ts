@@ -240,6 +240,10 @@ export namespace Components {
     }
     interface CrowdsourceManager {
         /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "_onlyShowUpdatableLayers": boolean;
+        /**
           * AppLayout: The type of layout the application should use. Valid values: "mapView" or "tableView" or "splitView"
          */
         "appLayout": AppLayout;
@@ -347,10 +351,6 @@ export namespace Components {
           * IMapInfo[]: array of map infos (name and id)
          */
         "mapInfos": IMapInfo[];
-        /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers": boolean;
         /**
           * string: The background color to apply to the popup header
          */
@@ -886,6 +886,10 @@ export namespace Components {
     }
     interface LayerTable {
         /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "_onlyShowUpdatableLayers": boolean;
+        /**
           * AppLayout: the current app layout
          */
         "appLayout": AppLayout;
@@ -962,10 +966,6 @@ export namespace Components {
          */
         "mapView": __esri.MapView;
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers": boolean;
-        /**
           * refresh the feature table
          */
         "refresh": () => Promise<void>;
@@ -999,6 +999,10 @@ export namespace Components {
         "zoomToScale": number;
     }
     interface MapCard {
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "_onlyShowUpdatableLayers": boolean;
         /**
           * AppLayout: the current app layout
          */
@@ -1103,10 +1107,6 @@ export namespace Components {
           * "s" | "m" | "l": Used for optional map tool widget
          */
         "mapWidgetsSize": "s" | "m" | "l";
-        /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers": boolean;
         /**
           * Reset the filter
          */
@@ -1220,6 +1220,10 @@ export namespace Components {
     }
     interface MapLayerPicker {
         /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "_onlyShowUpdatableLayers": boolean;
+        /**
           * "transparent" | "solid": controls the button appearance when using the "dropdown" type
          */
         "appearance": "transparent" | "solid";
@@ -1255,10 +1259,6 @@ export namespace Components {
           * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
          */
         "mapView": __esri.MapView;
-        /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers": boolean;
         /**
           * string: optional placeholder icon used with "combobox" type
          */
@@ -3081,6 +3081,10 @@ declare namespace LocalJSX {
     }
     interface CrowdsourceManager {
         /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "_onlyShowUpdatableLayers"?: boolean;
+        /**
           * AppLayout: The type of layout the application should use. Valid values: "mapView" or "tableView" or "splitView"
          */
         "appLayout"?: AppLayout;
@@ -3196,10 +3200,6 @@ declare namespace LocalJSX {
           * Emitted on demand when a info button is clicked
          */
         "onShowIntroductionWindow"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
-        /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers"?: boolean;
         /**
           * string: The background color to apply to the popup header
          */
@@ -3745,6 +3745,10 @@ declare namespace LocalJSX {
     }
     interface LayerTable {
         /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "_onlyShowUpdatableLayers"?: boolean;
+        /**
           * AppLayout: the current app layout
          */
         "appLayout"?: AppLayout;
@@ -3821,10 +3825,6 @@ declare namespace LocalJSX {
          */
         "onToggleFilter"?: (event: LayerTableCustomEvent<void>) => void;
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers"?: boolean;
-        /**
           * number[]: A list of ids that are currently selected
          */
         "selectedIds"?: number[];
@@ -3850,6 +3850,10 @@ declare namespace LocalJSX {
         "zoomToScale"?: number;
     }
     interface MapCard {
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "_onlyShowUpdatableLayers"?: boolean;
         /**
           * AppLayout: the current app layout
          */
@@ -3971,10 +3975,6 @@ declare namespace LocalJSX {
          */
         "onToggleFilter"?: (event: MapCardCustomEvent<void>) => void;
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers"?: boolean;
-        /**
           * number[]: A list of ids that are currently selected
          */
         "selectedFeaturesIds"?: number[];
@@ -4085,6 +4085,10 @@ declare namespace LocalJSX {
     }
     interface MapLayerPicker {
         /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "_onlyShowUpdatableLayers"?: boolean;
+        /**
           * "transparent" | "solid": controls the button appearance when using the "dropdown" type
          */
         "appearance"?: "transparent" | "solid";
@@ -4136,10 +4140,6 @@ declare namespace LocalJSX {
           * Emitted on demand when no valid layers are found
          */
         "onNoLayersFound"?: (event: MapLayerPickerCustomEvent<void>) => void;
-        /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers"?: boolean;
         /**
           * string: optional placeholder icon used with "combobox" type
          */

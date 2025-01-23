@@ -87,7 +87,7 @@ export declare class LayerTable {
     /**
      * boolean: When true only editable layers that support the update capability will be available
      */
-    onlyShowUpdatableLayers: boolean;
+    _onlyShowUpdatableLayers: boolean;
     /**
      * number[]: A list of ids that are currently selected
      */

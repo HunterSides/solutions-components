@@ -126,7 +126,7 @@ export class LayerTable {
   /**
    * boolean: When true only editable layers that support the update capability will be available
    */
-  @Prop() onlyShowUpdatableLayers: boolean;
+  @Prop() _onlyShowUpdatableLayers: boolean;
 
   /**
    * number[]: A list of ids that are currently selected
@@ -1197,6 +1197,7 @@ export class LayerTable {
       >
         <div class={`border-end ${containerClass} ${mobileClass}`} id="solutions-map-layer-picker-container">
           <map-layer-picker
+            _onlyShowUpdatableLayers={this._onlyShowUpdatableLayers}
             appearance="transparent"
             defaultLayerId={this.defaultLayerId}
             display="inline-flex"
@@ -1204,7 +1205,7 @@ export class LayerTable {
             isMobile={this.isMobile}
             locale={this.locale}
             mapView={this.mapView}
-            onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
+
             placeholderIcon="layers"
             scale="l"
             selectedIds={this._layer ? [this._layer?.id] : []}

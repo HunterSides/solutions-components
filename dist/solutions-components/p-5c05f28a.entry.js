@@ -1,6 +1,0 @@
-/*!
- * Copyright 2022 Esri
- * Licensed under the Apache License, Version 2.0
- * http://www.apache.org/licenses/LICENSE-2.0
- */
-import{r as t,c as e,g as s}from"./p-8c40bdec.js";import{s as r}from"./p-1309ac58.js";import{c as a,d as i}from"./p-f6e81cf8.js";import"./p-fa639501.js";import"./p-80cb7c73.js";import"./p-4f236b5d.js";import"./p-d4056c1c.js";import"./p-570b13d9.js";import"./p-0668e30d.js";const o=class{constructor(s){t(this,s),this.stateLoaded=e(this,"stateLoaded",7)}get el(){return s(this)}value="";templates=[];authentication;connectedCallback(){this._handleValueChange(this.value),this._initValueObserver()}render(){return null}stateLoaded;async getStoreInfo(t){return Promise.resolve(r.getStoreInfo(t))}_valueObserver;_handleValueChange(t){if(""!==t){const e=JSON.parse(t);r.setStoreInfo("solutionData",e);const s=a(e.templates);r.setStoreInfo("featureServices",s),r.setStoreInfo("spatialReferenceInfo",i(s,e)),this.templates=e.templates,this.stateLoaded.emit(r)}}_initValueObserver(){this._valueObserver=new MutationObserver((t=>{t.some((t=>{const e=t.target[t.attributeName];if("attributes"===t.type&&"value"===t.attributeName&&e!==t.oldValue)return this._handleValueChange(e),!0}))})),this._valueObserver.observe(this.el,{attributes:!0,attributeOldValue:!0})}};export{o as store_manager}

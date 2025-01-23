@@ -68,7 +68,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
     /**
      * boolean: When true only editable layers that support the update capability will be available
      */
-    onlyShowUpdatableLayers;
+    _onlyShowUpdatableLayers;
     /**
      * string: optional placeholder icon used with "combobox" type
      */
@@ -268,7 +268,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         const id = "map-layer-picker";
         let style = this.height > 0 ? { "height": `${this.height.toString()}px` } : {};
         style = { ...style, "display": this.display };
-        return (h(Host, { key: '61600c26f6e6f66b2b8fdfc4694059015cc83235' }, h("div", { key: '211b48bb10b86e2b48729a02c21b2cb2d320b581', class: "map-layer-picker-container", style: style }, h("div", { key: 'b2f00e60282715337af2d0db3a1d4552b77aefae', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
+        return (h(Host, { key: '35f924319c345f3a247d1500c34404c0b9f2dae6' }, h("div", { key: 'cb66d4d9cf9bf4ac06052c8972bc25728e868400', class: "map-layer-picker-container", style: style }, h("div", { key: 'bddac940095623d9c097723f3283fb9944e44725', class: "map-layer-picker", style: style }, !this._hasValidLayers ? this._getInvalidPlaceholder() :
             !this._hasMultipleLayers && this.showSingleLayerAsLabel ? this._getSingleLayerPlaceholder() :
                 this.type === "combobox" ? this._getCombobox(id) :
                     this.type === "select" ? this._getSelect(id) : this._getDropdown(id)))));
@@ -399,7 +399,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
      */
     _getItem(id, itemType) {
         const item = itemType === "layer" ? this._layerNameHash[id] : this._tableNameHash[id];
-        const disabled = this.onlyShowUpdatableLayers ? !item.supportsUpdate : false;
+        const disabled = this._onlyShowUpdatableLayers ? !item.supportsUpdate : false;
         const name = item.name;
         const selected = this.selectedIds.indexOf(id) > -1;
         return this.type === "combobox" ? (h("calcite-combobox-item", { disabled: disabled, selected: selected, textLabel: name, value: id })) :
@@ -449,9 +449,9 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
     async _setLayers() {
         if (this.mapView) {
             await this._initLayerTableHash();
-            const layerIds = this.onlyShowUpdatableLayers ?
+            const layerIds = this._onlyShowUpdatableLayers ?
                 this._getEditableIds(this._layerNameHash) : Object.keys(this._layerNameHash);
-            const tableIds = this.showTables ? this.onlyShowUpdatableLayers ?
+            const tableIds = this.showTables ? this._onlyShowUpdatableLayers ?
                 this._getEditableIds(this._tableNameHash) : Object.keys(this._tableNameHash) : [];
             this.ids = [
                 ...layerIds.reverse().filter(n => this.enabledLayerIds?.length > 0 ? this.enabledLayerIds.reverse().indexOf(n) > -1 : true),
@@ -482,8 +482,8 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
      * @returns Promise when the operation has completed
      */
     async _initLayerTableHash() {
-        this._layerNameHash = await getMapLayerHash(this.mapView, this.onlyShowUpdatableLayers);
-        this._tableNameHash = this.showTables ? await getMapTableHash(this.mapView, this.onlyShowUpdatableLayers) : {};
+        this._layerNameHash = await getMapLayerHash(this.mapView, this._onlyShowUpdatableLayers);
+        this._tableNameHash = this.showTables ? await getMapTableHash(this.mapView, this._onlyShowUpdatableLayers) : {};
     }
     /**
      * Evaluate if the id exists in the current hash and verify if it should be excluded
@@ -554,7 +554,7 @@ const MapLayerPicker = /*@__PURE__*/ proxyCustomElement(class MapLayerPicker ext
         "isMobile": [4, "is-mobile"],
         "locale": [1],
         "mapView": [16],
-        "onlyShowUpdatableLayers": [4, "only-show-updatable-layers"],
+        "_onlyShowUpdatableLayers": [4, "_only-show-updatable-layers"],
         "placeholderIcon": [1, "placeholder-icon"],
         "selectedIds": [1040],
         "scale": [1],
