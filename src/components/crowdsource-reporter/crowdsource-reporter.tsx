@@ -213,6 +213,11 @@ export class CrowdsourceReporter {
    */
   @Prop() floorLevel: string;
 
+  /**
+   * boolean: When false comment will shown in single line in the comments list
+   */
+  @Prop() showFullCommentTitle: boolean = true;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -1536,6 +1541,7 @@ export class CrowdsourceReporter {
             onLoadingStatus={(evt) => void this.updatingFeatureDetails(evt.detail)}
             ref={el => this._featureDetails = el}
             reportingOptions={this.reportingOptions}
+            showFullCommentTitle={this.showFullCommentTitle}
             showUserImageInCommentsList={this.showUserImageInCommentsList}
           />
           {showCommentBtn &&

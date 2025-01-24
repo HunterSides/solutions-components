@@ -70,6 +70,11 @@ export class FeatureDetails {
    */
   @Prop() showUserImageInCommentsList: boolean = false;
 
+  /**
+   * boolean: When false comment will shown in single line in the comments list
+   */
+  @Prop() showFullCommentTitle: boolean = true;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -342,6 +347,7 @@ export class FeatureDetails {
             ref={el => this._commentsList = el}
             selectedLayerId={this.relatedTableId}
             showErrorWhenNoFeatures={false}
+            showFullTitle={this.showFullCommentTitle}
             showInitialLoading={false}
             showUserImageInList={this.showUserImageInCommentsList}
             textSize={"small"}

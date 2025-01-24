@@ -42,8 +42,11 @@
   white-space: pre-line;
 }
 
-.feature-list-popup-title-padding {
-  padding: 10px 12px;
+.feature-list-popup-title-small-ellipsis {
+  font-size: small;
+  white-space: nowrap !important;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 .feature-list-popup-title-padding-reduced {
@@ -51,7 +54,7 @@
 }
 
 .profile-img {
-  margin: 0 0.75rem;
+  padding: 0 5px;
   min-width: 32px;
 }
 
@@ -64,7 +67,7 @@
 }
 
 .feature-symbol {
-  padding: 3px 10px;
+  padding: 0 3px;
   min-width: 30px;
   display: flex;
   justify-content: center;

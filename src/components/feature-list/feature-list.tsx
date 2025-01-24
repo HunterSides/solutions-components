@@ -122,6 +122,11 @@ export class FeatureList {
    */
   @Prop() reportingOptions: IReportingOptions;
 
+  /**
+   * boolean: When false popup title will shown in single line
+   */
+  @Prop() showFullTitle: boolean = true;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -197,6 +202,11 @@ export class FeatureList {
    * HTMLCalcitePaginationElement: Calcite pagination element instance
    */
   protected _pagination: HTMLCalcitePaginationElement;
+
+  /**
+   * HTMLCalciteListElement: Calcite List element instance
+   */
+  protected _calciteList: HTMLCalciteListElement;
 
   /**
    * string[]: Valid field types for like
@@ -338,7 +348,9 @@ export class FeatureList {
             </div>
           </calcite-notice>}
         <calcite-list
+          class={this.textSize === 'small' && !this.showFullTitle ? 'overflow-hidden' : ''}
           label=""
+          ref={el => this._calciteList = el}
           selection-appearance="border"
           selection-mode="none" >
           {!this._isLoading && this._featureItems.length > 0 && this._featureItems}
@@ -602,8 +614,10 @@ export class FeatureList {
     popupTitle = popupTitle ?? oId;
     // get the formatted like count
     const formattedLikeCount = Number(selectedFeature.attributes[this.reportingOptions?.[this._selectedLayer.id].likeField]).toLocaleString();
-    const popupTitleClass = this.textSize === 'small' ? 'feature-list-popup-title-small' : 'feature-list-popup-title'
-    const popupTitlePaddingClass = this.showUserImageInList || this.showFeatureSymbol ? 'feature-list-popup-title-padding-reduced' : 'feature-list-popup-title-padding'
+    const popupTitleClass = (this.textSize === 'small' && !this.showFullTitle) ? 'feature-list-popup-title-small-ellipsis' : this.textSize === 'small' ? 'feature-list-popup-title-small' : 'feature-list-popup-title';
+    // Set the width of the popuptitle class depending on calcite list width to avoid icon's overflow
+    const deductedWidth = this.showUserImageInList ? 115 : 65;
+    const width = this._calciteList.offsetWidth - deductedWidth;
     return (
       <calcite-list-item
         onCalciteListItemSelect={(e) => { void this.featureClicked(e, selectedFeature) }}
@@ -627,8 +641,9 @@ export class FeatureList {
             slot="content-start" />}
 
         <div
-          class={`${popupTitleClass} ${popupTitlePaddingClass}`}
-          slot="content-start">
+          class={`popup-title ${popupTitleClass}`}
+          slot="content-start"
+          style={{ maxWidth: this.textSize === 'large' ? 'none' : `${width}px` }}>
           {popupTitle}
         </div>
 
