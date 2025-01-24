@@ -49,8 +49,9 @@
   overflow: hidden;
 }
 
-.feature-list-popup-title-padding-reduced {
-  padding: 10px 0;
+.popup-title {
+  padding: 0 5px;
+  word-break: break-word;
 }
 
 .profile-img {

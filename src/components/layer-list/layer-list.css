@@ -24,9 +24,9 @@
 
 .layer-name {
   font-weight: 500;
-  padding: 10px 12px;
+  word-break: break-word;
 }
 
 .feature-count {
-  padding-right: 12px;
+  padding: 0 10px;
 }

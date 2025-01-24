@@ -332,7 +332,7 @@ export class LayerList {
       <calcite-list-item onCalciteListItemSelect={() => { this.onLayerItemSelected(layerId) }}>
         {/* --TODO ellipsis--*/}
         <div class="layer-name" slot="content-start">{layerName}</div>
-        {this.showFeatureCount && featureCount !== undefined && featureCount !== "" && <div class={!this.showNextIcon ? "feature-count" : ""} slot="content-end">{"(" + featureCount + ")"}</div>}
+        {this.showFeatureCount && featureCount !== undefined && featureCount !== "" && <div class="feature-count" slot="content-end">{"(" + featureCount + ")"}</div>}
         {this.showNextIcon && <calcite-icon
           flipRtl
           icon="chevron-right"

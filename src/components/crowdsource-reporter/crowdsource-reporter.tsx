@@ -283,7 +283,7 @@ export class CrowdsourceReporter {
   /**
    * number: Show the updated progress bar status
    */
-  @State() _updatedProgressBarStatus = 0.25;
+  @State() _updatedProgressBarStatus = 25;
 
   /**
    * ISortingInfo: Sort the feature list depending on the sort field and order
@@ -1122,7 +1122,7 @@ export class CrowdsourceReporter {
     void this.updateNonVisibleLayersOnMap(false);
     await this.navigateToHomePage();
     this._reportSubmitted = true;
-    this._updatedProgressBarStatus = 0.25;
+    this._updatedProgressBarStatus = 25;
      //on report submit form will be closed, so update the form state
     if (this._showFullPanel) {
       this.updatePanelState(this._sidePanelCollapsed, false);
@@ -1279,7 +1279,7 @@ export class CrowdsourceReporter {
    * @protected
    */
   protected backFromSelectedPanel(): void {
-    this._updatedProgressBarStatus = 0.25;
+    this._updatedProgressBarStatus = 25;
     const updatedFlowItems = [...this._flowItems];
     // when back from comment details or add comment page don't clear the highlighted feature of map
     if (!(updatedFlowItems[updatedFlowItems.length - 1] === 'comment-details' ||
@@ -1357,10 +1357,10 @@ export class CrowdsourceReporter {
   }
 
   /**
- * On Feature details change update the Layer title and the current selected layer id
- * @param evt Event hold the details of current feature graphic from the feature-details
- * @protected
- */
+   * On Feature details change update the Layer title and the current selected layer id
+   * @param evt Event hold the details of current feature graphic from the feature-details
+   * @protected
+   */
   protected async selectionChanged(evt: CustomEvent): Promise<void> {
     void this.updatingFeatureDetails(true);
     await this.setCurrentFeature(evt.detail.selectedFeature[0]);
