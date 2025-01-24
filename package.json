@@ -81,7 +81,7 @@
     "workbox-build": "^7.1.1"
   },
   "dependencies": {
-    "@arcgis/core": "^4.32.0-next.20241229",
+    "@arcgis/core": "4.32.0-next.20241229",
     "@esri/arcgis-html-sanitizer": "^4.1.0",
     "@esri/arcgis-rest-auth": "^3.7.0",
     "@esri/arcgis-rest-feature-layer": "^3.7.0",
