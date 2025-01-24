@@ -39,6 +39,7 @@
 | `searchConfiguration`         | --                                 | ISearchConfiguration: Configuration details for the Search widget                                         | `ISearchConfiguration` | `undefined` |
 | `showComments`                | `show-comments`                    | boolean: When true the comments from all users will be visible                                            | `boolean`              | `undefined` |
 | `showFeatureSymbol`           | `show-feature-symbol`              | boolean: When true the feature symbology of the feature will shown in the features list                   | `boolean`              | `false`     |
+| `showFullCommentTitle`        | `show-full-comment-title`          | boolean: When false comment will shown in single line in the comments list                                | `boolean`              | `true`      |
 | `showMyReportsOnly`           | `show-my-reports-only`             | boolean: To show only those features which are created by the logged in user                              | `boolean`              | `false`     |
 | `showUserImageInCommentsList` | `show-user-image-in-comments-list` | boolean: When true the profile image of the comment creator will be shown in the comments list            | `boolean`              | `false`     |
 | `theme`                       | `theme`                            | theme: "light" \| "dark" theme to be used                                                                 | `"dark" \| "light"`    | `"light"`   |

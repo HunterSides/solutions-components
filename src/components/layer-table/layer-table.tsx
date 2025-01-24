@@ -1230,7 +1230,7 @@ export class LayerTable {
         prev.push(
           cur.isDanger ?
             this._getDangerAction(cur.icon, cur.label, cur.func, cur.disabled) :
-            cur.isSublist ? (
+            cur.isSublist && this._table?.columns?.length > 0 ? (
               <calcite-dropdown
                 closeOnSelectDisabled={true}
                 id={this._getId(cur.icon)}
@@ -2141,9 +2141,16 @@ export class LayerTable {
    */
   protected _resetColumnTemplates(): void {
     const columnTemplates = this._getColumnTemplates(this._layer?.id, this._layer?.fields);
-    const hasChange = columnTemplates?.some((ct, i) => {
-      return JSON.stringify(this._table?.tableTemplate.columnTemplates[i]) !== JSON.stringify(ct)
-    });
+    if (columnTemplates?.length === 0) {
+      this._tableNode?.classList.add("display-none");
+    } else {
+      this._tableNode?.classList.remove("display-none");
+    }
+    const tableColumnTemplates = this._table?.tableTemplate?.columnTemplates;
+    const hasChange = tableColumnTemplates?.length !== columnTemplates?.length ||
+      columnTemplates?.some((ct, i) => {
+        return JSON.stringify(tableColumnTemplates[i]) !== JSON.stringify(ct)
+      });
     if (this._table && columnTemplates && (hasChange || !this._columnsInfo)) {
       this._table.tableTemplate = new this.TableTemplate({
         columnTemplates
