@@ -161,7 +161,7 @@ export class SolutionItemAccordion {
   }
 
   /**
-   * Selects an item in the accordion.
+   * Selects an item in the accordion and expands the accordion item containing it.
    * Only applies when selectionMode is "single" or "single-persist".
    *
    * @param id the id of the item to select
@@ -173,6 +173,7 @@ export class SolutionItemAccordion {
       items.forEach(item => {
         if (item.id === id) {
           item.selected = true;
+          (item.parentElement.parentElement as HTMLCalciteAccordionItemElement).expanded = true;
         }
       });
     }
