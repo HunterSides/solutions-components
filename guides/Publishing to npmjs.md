@@ -6,6 +6,7 @@
 * \[ \] Switch to `master` branch
 * \[ \] Merge in--but don't commit--the source branch, e.g., `develop` or the current `release/X.X.X` branch
 * \[ \] Run `npm run clean:src`
+* \[ \] Run `build.bat`
 * \[ \] Change the package version number in package.json
 * \[ \] Run `npm install --package-lock-only` to update package-lock.json
 * \[ \] Add entry for version in CHANGELOG.md; there are three places to add or to modify:

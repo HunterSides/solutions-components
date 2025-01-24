@@ -14,6 +14,7 @@
 | `locale`                      | `locale`                           | string: Locale to use for translation of stings in the UI                                                 | `string`            | `undefined` |
 | `mapView`                     | --                                 | esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html | `MapView`           | `undefined` |
 | `reportingOptions`            | --                                 | IReportingOptions: Key options for reporting                                                              | `IReportingOptions` | `undefined` |
+| `showFullCommentTitle`        | `show-full-comment-title`          | boolean: When false comment will shown in single line in the comments list                                | `boolean`           | `true`      |
 | `showUserImageInCommentsList` | `show-user-image-in-comments-list` | boolean: When true the profile image of the comment creator will be shown in the comments list            | `boolean`           | `false`     |
 
 
