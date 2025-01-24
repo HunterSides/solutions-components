@@ -909,7 +909,8 @@ export class CrowdsourceReporter {
     return (
       <calcite-flow-item
         collapsed={this.isMobile && this._sidePanelCollapsed}
-        heading={this.reportsHeader}>
+        heading={this.reportsHeader}
+        selected={this._flowItems[this._flowItems.length - 1] === "layer-list"}>
         {this.isMobile && this.getActionToExpandCollapsePanel()}
         {this._hasValidLayers && this.enableNewReports &&
           <calcite-button
@@ -950,7 +951,8 @@ export class CrowdsourceReporter {
       <calcite-flow-item
         collapsed={this.isMobile && this._sidePanelCollapsed}
         heading={this.reportButtonText ? this.reportButtonText : this._translations.createReportButtonText}
-        onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}>
+        onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}
+        selected={this._flowItems[this._flowItems.length - 1] === "reporting-layer-list"}>
         <calcite-panel
           full-height
           full-width>
@@ -986,7 +988,8 @@ export class CrowdsourceReporter {
       <calcite-flow-item
         collapsed={this.isMobile && this._sidePanelCollapsed}
         heading={this._selectedLayerName}
-        onCalciteFlowItemBack={this.backFromCreateFeaturePanel.bind(this)}>
+        onCalciteFlowItemBack={this.backFromCreateFeaturePanel.bind(this)}
+        selected={this._flowItems[this._flowItems.length - 1] === "feature-create"}>
         {this._showSubmitCancelButton && <div class={"width-full"}
           slot="footer">
           <calcite-button
@@ -1402,7 +1405,8 @@ export class CrowdsourceReporter {
         collapsed={this.isMobile && this._sidePanelCollapsed}
         heading={layerName}
         loading={this._showLoadingIndicator}
-        onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}>
+        onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}
+        selected={this._flowItems[this._flowItems.length - 1] === "feature-list"}>
         {this._toggleSort()}
         <calcite-action
           icon="sort-ascending-arrow"
@@ -1457,7 +1461,8 @@ export class CrowdsourceReporter {
         collapsed={this.isMobile && this._sidePanelCollapsed}
         heading={this._translations?.filterLayerTitle?.replace("{{title}}", this._selectedLayerName)}
         loading={this._showLoadingIndicator}
-        onCalciteFlowItemBack={this.backFromFilterPanel.bind(this)}>
+        onCalciteFlowItemBack={this.backFromFilterPanel.bind(this)}
+        selected={this._flowItems[this._flowItems.length - 1] === "filter-panel"}>
         {this.isMobile && this.getActionToExpandCollapsePanel()}
         <div class={"width-full"}
           slot="footer">
@@ -1509,7 +1514,8 @@ export class CrowdsourceReporter {
         collapsed={this.isMobile && this._sidePanelCollapsed}
         heading={this._selectedLayerName}
         loading={this._showLoadingIndicator}
-        onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}>
+        onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}
+        selected={this._flowItems[this._flowItems.length - 1] === "feature-details"}>
         {this.isMobile && this.getActionToExpandCollapsePanel()}
         {/* Create share button */}
         <instant-apps-social-share
@@ -1613,7 +1619,8 @@ export class CrowdsourceReporter {
       <calcite-flow-item
         collapsed={this.isMobile && this._sidePanelCollapsed}
         heading={this._relatedTable.title}
-        onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}>
+        onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}
+        selected={this._flowItems[this._flowItems.length - 1] === "comment-details"}>
         {this.isMobile && this.getActionToExpandCollapsePanel()}
         <calcite-panel full-height>
           <info-card
@@ -1640,7 +1647,8 @@ export class CrowdsourceReporter {
       <calcite-flow-item
         collapsed={this.isMobile && this._sidePanelCollapsed}
         heading={this._relatedTable.title}
-        onCalciteFlowItemBack={this.backFromCreateRelatedFeaturePanel.bind(this)}>
+        onCalciteFlowItemBack={this.backFromCreateRelatedFeaturePanel.bind(this)}
+        selected={this._flowItems[this._flowItems.length - 1] === "add-comment"}>
         {this.isMobile && this.getActionToExpandCollapsePanel()}
         <div class={"width-full"}
           slot="footer">
