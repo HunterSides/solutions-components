@@ -149,6 +149,16 @@ export class FeatureList {
   @State() _isLoading = false;
 
   /**
+   * string: Placeholder string to show fields included in full text search
+   */
+  @State() _searchPlaceHolder: string = '';
+
+  /**
+   * any[]: Contains full text search info object
+   */
+  @State() _fullTextSearchInfo: any[];
+
+  /**
    * Contains the translations for this component.
    * All UI strings should be defined here.
    */
@@ -223,6 +233,11 @@ export class FeatureList {
    */
   protected _likeFieldAvailable = false;
 
+  /**
+   * string: The current search expression
+   */
+  protected _searchExpression: string;
+
   //--------------------------------------------------------------------------
   //
   //  Watch handlers
@@ -282,6 +297,8 @@ export class FeatureList {
         }
       }
       await this.pageChanged(event)
+    } else if (this._searchExpression) {
+      await this._searchFullText();
     } else {
       await this.initializeFeatureItems();
     }
@@ -318,6 +335,7 @@ export class FeatureList {
     this._popupUtils = new PopupUtils();
     if (this.mapView && this.selectedLayerId) {
       this._selectedLayer = await getLayerOrTable(this.mapView, this.selectedLayerId);
+      this._getFullTextSearchInfo();
     }
   }
 
@@ -332,10 +350,20 @@ export class FeatureList {
    * Renders the component.
    */
   render() {
+    const showSearch = this._canShowFullTextSearch();
     return (
       <calcite-panel
         full-height
         full-width>
+        {showSearch &&
+          <calcite-input
+            class={"search"}
+            clearable
+            icon="search"
+            onCalciteInputChange={this._searchTextChanged.bind(this)}
+            placeholder={this._searchPlaceHolder}
+            title={''}
+            type="search" />}
         {this._isLoading && <calcite-loader label="" scale="m" />}
         {this.showErrorWhenNoFeatures && this._featureItems.length === 0 && !this._isLoading &&
           <calcite-notice
@@ -452,6 +480,116 @@ export class FeatureList {
     this._featureItems = await this.queryPage(page);
     this._isLoading = false;
   }
+
+  /**
+   * Validates if full text search is enabled and and indexes for fullTextSearch is set as display field on layer
+   * @protected
+   */
+  protected _canShowFullTextSearch(): boolean {
+    return (((this._selectedLayer as any)?.capabilities)?.query)?.supportsFullTextSearch &&
+      (this._selectedLayer as any).indexes.items.filter(i => i.indexType == 'FullText').length > 0;
+  }
+
+  /**
+   * Create list of full text search info
+   */
+  protected _getFullTextSearchInfo(): void {
+    this._fullTextSearchInfo = [];
+    //combine all the fullText index
+    if ((((this._selectedLayer as any)?.capabilities)?.query)?.supportsFullTextSearch) {
+      const fullTextIndexes = (this._selectedLayer as any).indexes?.filter(i => i.indexType == 'FullText');
+      if (fullTextIndexes?.length) {
+        //create the search placeholder text
+        const onFields = [];
+        fullTextIndexes.forEach((index) => {
+          onFields.push(...index.fields.split(','));
+        })
+        //get field alias for fields
+        const fieldAlias: string[] = [];
+        onFields.forEach(fieldName => {
+          //We splitting the fields array so we get leading/trailing spaces, hence trim the fieldName
+          const fieldInfo = this._selectedLayer.getField(fieldName.trim());
+          fieldAlias.push(fieldInfo.alias);
+        });
+        this._searchPlaceHolder = this._translations.searchPlaceholder.replace("{{fields}}", fieldAlias.join(', '));
+        this._fullTextSearchInfo.push({
+          'onFields': ['*'],
+          'searchTerm': '',
+          'searchType': 'prefix'
+        });
+      }
+    }
+  }
+
+  /**
+   * Search using the fullTextSearch on layer and filter the list
+   * @param event The input change event
+   * @protected
+   */
+  protected async _searchTextChanged(event: any): Promise<void> {
+    this._fullTextSearchInfo.forEach(searchInfo => {
+      searchInfo.searchTerm = event.target.value;
+    })
+    await this._searchFullText();
+  }
+
+  /**
+   * Search using the fullTextSearch on layer
+   * @param event The input change event
+   * @protected
+   */
+  protected async _searchFullText(): Promise<void> {
+    //always clear previous search definition
+    if (this._searchExpression) {
+      this._clearSearchDefinitionExpression();
+    }
+    let searchedIds = [];
+    if (this._fullTextSearchInfo) {
+      if (this._fullTextSearchInfo[0].searchTerm) {
+        const searchQueryParams = this._selectedLayer.createQuery();
+        (searchQueryParams as any).fullText = this._fullTextSearchInfo;
+        searchedIds = await this._selectedLayer.queryObjectIds(searchQueryParams);
+        await this._updateSearchDefinitionExpression(searchedIds?.length ? searchedIds : [-1]);
+      }
+    }
+    await this.initializeFeatureItems();
+  }
+
+  /**
+   * Update the search expression in layer
+   * @param searchedIds Array of objectIds satisfying the full search text
+   * @protected
+   */
+  protected async _updateSearchDefinitionExpression(searchedIds: number[]): Promise<void> {
+      const defExp = this._selectedLayer.definitionExpression;
+      if (searchedIds?.length) {
+        const searchExp = `objectId in(${searchedIds})`;
+        this._selectedLayer.definitionExpression = defExp?.indexOf(this._searchExpression) > -1 ?
+          defExp.replace(this._searchExpression, searchExp) :
+          defExp ? `${defExp} AND (${searchExp})` : searchExp;
+        this._searchExpression = searchExp;
+      } else {
+        this._clearSearchDefinitionExpression();
+      }
+    }
+
+  /**
+   * Clears the applied search expression on the layer
+   *@protected
+   */
+  protected _clearSearchDefinitionExpression(): void {
+      const defExp = this._selectedLayer.definitionExpression;
+      //remove previous search expression first
+      if (this._searchExpression && defExp?.indexOf(this._searchExpression) > -1) {
+        // eslint-disable-next-line unicorn/prefer-ternary
+        if (defExp?.indexOf(' AND (' + this._searchExpression) > -1) {
+          this._selectedLayer.definitionExpression = defExp.replace(` AND (${this._searchExpression})`, '');
+        } else {
+          this._selectedLayer.definitionExpression = defExp.replace(this._searchExpression, '');
+        }
+      }
+      this._searchExpression = undefined;
+    }
 
   /**
    * On feature click in feature list highlight the feature on the map
