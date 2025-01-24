@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, Element, Event, EventEmitter, Host, h, Prop, State, VNode, Watch } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, h, Method, Prop, State, VNode, Watch } from '@stencil/core';
 import SolutionItemAccordion_T9n from "../../assets/t9n/solution-item-accordion/resources.json"
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { ISolutionItemHover, ISolutionItemSelected, ISolutionTypeHover, ITemplateInfo } from "../../utils/interfaces";
@@ -145,6 +145,38 @@ export class SolutionItemAccordion {
   //  Methods (public)
   //
   //--------------------------------------------------------------------------
+
+  /**
+   * Deselect all items in the accordion.
+   * Only applies when selectionMode is "single" or "single-persist".
+   */
+  @Method()
+  async deselectAll(): Promise<void> {
+    if (this.listSelectionMode === "single" || this.listSelectionMode === "single-persist") {
+      const items = this.el.shadowRoot.querySelectorAll("calcite-list-item");
+      items.forEach(item => {
+        item.selected = false;
+      });
+    }
+  }
+
+  /**
+   * Selects an item in the accordion.
+   * Only applies when selectionMode is "single" or "single-persist".
+   *
+   * @param id the id of the item to select
+   */
+  @Method()
+  async selectItem(id: string): Promise<void> {
+    if (this.listSelectionMode === "single" || this.listSelectionMode === "single-persist") {
+      const items = this.el.shadowRoot.querySelectorAll("calcite-list-item");
+      items.forEach(item => {
+        if (item.id === id) {
+          item.selected = true;
+        }
+      });
+    }
+  }
 
   //--------------------------------------------------------------------------
   //
@@ -315,7 +347,12 @@ export class SolutionItemAccordion {
         description={templateInfo.snippet}
         id={templateInfo.id}
         label={templateInfo.title}
-        onCalciteListItemSelect={() => {this._deselectOthers(templateInfo.id); this.solutionItemSelect.emit({ itemId: templateInfo.id, selected: true })}}
+        onCalciteListItemSelect={
+          () => {
+            this._deselectOthers(templateInfo.id);
+            this.solutionItemSelect.emit({ itemId: templateInfo.id, selected: true })
+          }
+        }
         onMouseEnter={() => this.solutionItemHover.emit({ itemId: templateInfo.id, entering: true })}
         onMouseLeave={() => this.solutionItemHover.emit({ itemId: templateInfo.id, entering: false })}
         value={templateInfo.id}
