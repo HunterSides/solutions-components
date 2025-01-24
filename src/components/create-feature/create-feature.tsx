@@ -827,9 +827,8 @@ export class CreateFeature {
       this._isSubmitBtnClicked = false;
       return;
     }
-    //Submit only when valid attributes
     //emit success or fail based on the result
-    if (evt.valid.length && this._isSubmitBtnClicked) {
+    if (this._isSubmitBtnClicked) {
       this._isSubmitBtnClicked = false;
       try {
         await this._editor.activeWorkflow.commit();
