@@ -1939,8 +1939,6 @@ export class LayerTable {
     node: HTMLDivElement,
     columnTemplates?: __esri.FieldColumnTemplate[]
   ): Promise<void> {
-    console.log("_getTable")
-    console.log(columnTemplates)
     if (this._layer) {
       await this._layer.when(() => {
         this._table = new this.FeatureTable({
@@ -2724,7 +2722,6 @@ export class LayerTable {
     id: string,
     fieldInfos: __esri.Field[]
   ): __esri.FieldColumnTemplate[] {
-    console.log("_getColumnTemplates SOMETHING IS OFF HERE I THINK")
     let layerOption: ILayerDef;
     this.mapInfo?.layerOptions?.layers.some(l => {
       if (l.id === id) {
@@ -2738,7 +2735,6 @@ export class LayerTable {
       mapFieldOrder = attributeTableTemplateElements.map(e => e.fieldName);
     }
 
-    //const fieldOrder = layerOption?.fields && layerOption?.fieldOrder ?
     const fieldOrder = layerOption?.fields && layerOption?.fieldOrder ?
       layerOption.fieldOrder.filter(f => layerOption.fields.indexOf(f) > -1) :
       mapFieldOrder.length > 0 ? mapFieldOrder : undefined;
@@ -2768,9 +2764,6 @@ export class LayerTable {
         return prev;
       }, []);
     }
-
-    console.log("columnTemplates")
-    console.log(columnTemplates)
 
     return fieldOrder ?
       columnTemplates?.sort(this._sortFields.bind(this, fieldOrder)) :
