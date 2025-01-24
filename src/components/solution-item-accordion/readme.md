@@ -23,6 +23,37 @@
 | `solutionTypeHover`  |             | `CustomEvent<ISolutionTypeHover>`    |
 
 
+## Methods
+
+### `deselectAll() => Promise<void>`
+
+Deselect all items in the accordion.
+Only applies when selectionMode is "single" or "single-persist".
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `selectItem(id: string) => Promise<void>`
+
+Selects an item in the accordion.
+Only applies when selectionMode is "single" or "single-persist".
+
+#### Parameters
+
+| Name | Type     | Description                  |
+| ---- | -------- | ---------------------------- |
+| `id` | `string` | the id of the item to select |
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
 ## Dependencies
 
 ### Depends on

@@ -501,11 +501,22 @@
       }];
 
     }
+
+    function selectItem() {
+      var accordion = document.getElementById("demo");
+      accordion.selectItem("07d6ef318e6d4a5fa06768e33c8c199b");
+    }
+
+    function deselectAll() {
+      var accordion = document.getElementById("demo");
+      accordion.deselectAll();
+    }
   </script>
 </head>
 
 <body onload="addValues()">
-  <solution-item-accordion id="demo" class="main column"/>
+  <button onclick="selectItem()">Select Adopt-A-Catch Basis Web Map</button> <button onclick="deselectAll()">Deselect all</button>
+  <solution-item-accordion id="demo" class="main column" list-selection-mode="single"/>
 </body>
 
 </html>
