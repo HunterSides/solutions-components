@@ -518,6 +518,10 @@ export namespace Components {
          */
         "showFeatureSymbol": boolean;
         /**
+          * boolean: When false comment will shown in single line in the comments list
+         */
+        "showFullCommentTitle": boolean;
+        /**
           * boolean: To show only those features which are created by the logged in user
          */
         "showMyReportsOnly"?: boolean;
@@ -649,6 +653,10 @@ export namespace Components {
          */
         "reportingOptions": IReportingOptions1;
         /**
+          * boolean: When false comment will shown in single line in the comments list
+         */
+        "showFullCommentTitle": boolean;
+        /**
           * boolean: When true the profile image of the comment creator will be shown in the comments list
          */
         "showUserImageInCommentsList": boolean;
@@ -708,6 +716,10 @@ export namespace Components {
           * boolean: If true display's feature symbol on each feature item
          */
         "showFeatureSymbol"?: boolean;
+        /**
+          * boolean: When false popup title will shown in single line
+         */
+        "showFullTitle": boolean;
         /**
           * boolean: Show initial loading indicator when creating list
          */
@@ -3380,6 +3392,10 @@ declare namespace LocalJSX {
          */
         "showFeatureSymbol"?: boolean;
         /**
+          * boolean: When false comment will shown in single line in the comments list
+         */
+        "showFullCommentTitle"?: boolean;
+        /**
           * boolean: To show only those features which are created by the logged in user
          */
         "showMyReportsOnly"?: boolean;
@@ -3546,6 +3562,10 @@ declare namespace LocalJSX {
          */
         "reportingOptions"?: IReportingOptions1;
         /**
+          * boolean: When false comment will shown in single line in the comments list
+         */
+        "showFullCommentTitle"?: boolean;
+        /**
           * boolean: When true the profile image of the comment creator will be shown in the comments list
          */
         "showUserImageInCommentsList"?: boolean;
@@ -3599,6 +3619,10 @@ declare namespace LocalJSX {
           * boolean: If true display's feature symbol on each feature item
          */
         "showFeatureSymbol"?: boolean;
+        /**
+          * boolean: When false popup title will shown in single line
+         */
+        "showFullTitle"?: boolean;
         /**
           * boolean: Show initial loading indicator when creating list
          */

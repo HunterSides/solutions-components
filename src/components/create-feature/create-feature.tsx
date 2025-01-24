@@ -569,7 +569,7 @@ export class CreateFeature {
       () => this._editor.viewModel.featureTemplatesViewModel.state,
       (state) => {
         if (state === 'ready' && this._editor.viewModel?.activeWorkflow?.type !== "create-features") {
-          this.progressStatus.emit(0.5);
+          this.progressStatus.emit(50);
           this._editorLoading = true;
         }
       });
@@ -586,7 +586,7 @@ export class CreateFeature {
             void this._setFloorLevel(this.floorLevel);
           }, 50);
           this._currentPage = 'featureForm';
-          this.progressStatus.emit(1);
+          this.progressStatus.emit(100);
           this.drawComplete.emit();
         }
       });
@@ -617,11 +617,11 @@ export class CreateFeature {
     await this.hideEditorsElements();
     return new Promise<any>((resolve, reject) => {
       if (this._editor.viewModel.featureTemplatesViewModel.items?.length) {
-        const items: __esri.TemplateItem[] = this._editor.viewModel.featureTemplatesViewModel.items[0].get("items");
+        const items: __esri.TemplateItem[] = (this._editor.viewModel.featureTemplatesViewModel.items[0] as any).items;
         //once the feature template is selected handle the event for formSubmit and sketch complete
         //also, hide the headers and footer in the editor as we will be showing our own submit and cancel button
         this._editor.viewModel.featureTemplatesViewModel.on('select', () => {
-          this.progressStatus.emit(0.75);
+          this.progressStatus.emit(75);
           setTimeout(() => {
             //hides the header and footer elements in editor widget
             this.hideEditorsElements().then(() => {
@@ -827,9 +827,8 @@ export class CreateFeature {
       this._isSubmitBtnClicked = false;
       return;
     }
-    //Submit only when valid attributes
     //emit success or fail based on the result
-    if (evt.valid.length && this._isSubmitBtnClicked) {
+    if (this._isSubmitBtnClicked) {
       this._isSubmitBtnClicked = false;
       try {
         await this._editor.activeWorkflow.commit();
