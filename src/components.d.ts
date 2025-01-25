@@ -1800,7 +1800,7 @@ export namespace Components {
          */
         "locale": string;
         /**
-          * Selects an item in the accordion. Only applies when selectionMode is "single" or "single-persist".
+          * Selects an item in the accordion and expands the accordion item containing it. Only applies when selectionMode is "single" or "single-persist".
           * @param id the id of the item to select
          */
         "selectItem": (id: string) => Promise<void>;
