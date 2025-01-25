@@ -38,7 +38,7 @@ Type: `Promise<void>`
 
 ### `selectItem(id: string) => Promise<void>`
 
-Selects an item in the accordion.
+Selects an item in the accordion and expands the accordion item containing it.
 Only applies when selectionMode is "single" or "single-persist".
 
 #### Parameters
