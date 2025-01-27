@@ -1491,8 +1491,8 @@ export class CrowdsourceReporter {
             closeBtnOnClick={() => undefined}
             comboboxOverlayPositioning="fixed"
             layerExpressions={this._currentLayerExpressions}
-            onFilterListReset={() => this._handleFilterListReset()}
-            onFilterUpdate={() => this._handleFilterUpdate(this._filterList.filterCount > 0)}
+            onFilterListReset={() => void this._handleFilterListReset()}
+            onFilterUpdate={() => void this._handleFilterUpdate(this._filterList.filterCount > 0)}
             ref={(el) => this._filterList = el}
             resetBtn={false}
             resetFiltersOnDisconnect={false}

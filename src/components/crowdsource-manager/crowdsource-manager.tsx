@@ -1198,18 +1198,14 @@ export class CrowdsourceManager {
         <instant-apps-filter-list
           autoUpdateUrl={false}
           closeBtn={true}
-          closeBtnOnClick={async () => this._closeFilter()}
+          closeBtnOnClick={() => void this._closeFilter()}
           comboboxOverlayPositioning="fixed"
           layerExpressions={this._layerExpressions}
           onFilterListReset={() => {
             this._handleFilterListReset();
             void this._mapCard.resetFilter();
           }}
-          onFilterUpdate={async () => {
-            const active = this._filterList.filterCount > 0;
-            await this._layerTable?.filterUpdate(active);
-            await this._mapCard.updateFilterState(active);
-          }}
+          onFilterUpdate={() => void this._updateFilter()}
           ref={(el) => this._filterList = el}
           view={this._mapView}
           zoomBtn={false}
@@ -1262,6 +1258,17 @@ export class CrowdsourceManager {
       this._filterOpen = false;
       void this._layerTable.closeFilter();
     }
+  }
+
+  /**
+   * Update the filter state
+   *
+   * @protected
+   */
+  protected async _updateFilter(): Promise<void> {
+    const active = this._filterList.filterCount > 0;
+    await this._layerTable?.filterUpdate(active);
+    await this._mapCard.updateFilterState(active);
   }
 
   /**
