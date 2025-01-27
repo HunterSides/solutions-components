@@ -1,6 +1,8 @@
 {
   "error": "Fejl",
   "featureErrorMsg": "Ingen poster fundet.",
+  "featureErrorMsgInCurrentMapView": "ø_No results within the current map view____________________å",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M"
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "ø_Search text in {{fields}} field_________________å"
 }

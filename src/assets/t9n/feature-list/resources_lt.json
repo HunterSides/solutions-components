@@ -1,6 +1,8 @@
 {
   "error": "Klaida",
   "featureErrorMsg": "Įrašų nerasta.",
+  "featureErrorMsgInCurrentMapView": "Į_No results within the current map view____________________š",
   "thousandsAbbreviation": "{{abbreviated_value}} tūkst.",
-  "millionsAbbreviation": "{{abbreviated_value}} mln."
+  "millionsAbbreviation": "{{abbreviated_value}} mln.",
+  "searchPlaceholder": "Į_Search text in {{fields}} field_________________š"
 }
