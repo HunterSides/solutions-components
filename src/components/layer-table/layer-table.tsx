@@ -2147,7 +2147,7 @@ export class LayerTable {
       this._tableNode?.classList.remove("display-none");
     }
     const tableColumnTemplates = this._table?.tableTemplate?.columnTemplates;
-    const hasChange = tableColumnTemplates?.length !== columnTemplates?.length ||
+    const hasChange = (tableColumnTemplates && columnTemplates && tableColumnTemplates.length !== columnTemplates.length) ||
       columnTemplates?.some((ct, i) => {
         return JSON.stringify(tableColumnTemplates[i]) !== JSON.stringify(ct)
       });
