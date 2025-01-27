@@ -26,5 +26,6 @@
   "sortHighestVoted": "Suara tertinggi",
   "sortLowestVoted": "Suara terendah",
   "resetFilter": "Reset filter",
-  "close": "Tutup"
+  "close": "Tutup",
+  "submitNewReports": "ng_Submit new reports below_________________________ny"
 }
