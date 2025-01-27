@@ -26,5 +26,7 @@
   "sortHighestVoted": "Highest voted",
   "sortLowestVoted": "Lowest voted",
   "resetFilter": "Reset filter",
-  "close": "Close"
+  "close": "Close",
+  "submitBelow": "Submit new reports below",
+  "noResultsMsg": "No results within the current map view"
 }
