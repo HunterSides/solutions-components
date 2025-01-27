@@ -2435,7 +2435,7 @@ export class LayerTable {
         <instant-apps-filter-list
           autoUpdateUrl={false}
           closeBtn={true}
-          closeBtnOnClick={async () => this._closeFilter()}
+          closeBtnOnClick={() => void this._closeFilter()}
           comboboxOverlayPositioning="fixed"
           layerExpressions={this._layerExpressions}
           onFilterListReset={() => void this._handleFilterListReset()}

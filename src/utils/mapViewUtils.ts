@@ -144,7 +144,7 @@ export async function getLayerOrTable(
   id: string
 ): Promise<__esri.FeatureLayer> {
   let layers = [];
-  await mapView.when(() => {
+  await mapView?.when(() => {
     layers = [
       ...mapView.map.allLayers.toArray(),
       ...mapView.map.allTables.toArray()
