@@ -1,6 +1,8 @@
 {
   "error": "Napaka",
   "featureErrorMsg": "Ni najdenih zapisov.",
+  "featureErrorMsgInCurrentMapView": "Š_No results within the current map view____________________č",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M"
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "Š_Search text in {{fields}} field_________________č"
 }

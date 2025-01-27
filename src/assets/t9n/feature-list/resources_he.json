@@ -1,6 +1,8 @@
 {
   "error": "שגיאה",
   "featureErrorMsg": "לא נמצאו רשומות",
+  "featureErrorMsgInCurrentMapView": "כן_No results within the current map view____________________ש",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M"
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "כן_Search text in {{fields}} field_________________ש"
 }

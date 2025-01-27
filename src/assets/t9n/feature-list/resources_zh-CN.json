@@ -1,6 +1,8 @@
 {
   "error": "错误",
   "featureErrorMsg": "找不到任何记录。",
+  "featureErrorMsgInCurrentMapView": "试_No results within the current map view____________________验",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M"
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "试_Search text in {{fields}} field_________________验"
 }

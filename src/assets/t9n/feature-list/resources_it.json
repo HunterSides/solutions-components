@@ -1,6 +1,8 @@
 {
   "error": "Errore",
   "featureErrorMsg": "Nessun record trovato.",
+  "featureErrorMsgInCurrentMapView": "é_No results within the current map view____________________È",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M"
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "é_Search text in {{fields}} field_________________È"
 }

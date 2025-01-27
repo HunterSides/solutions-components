@@ -26,5 +26,6 @@
   "sortHighestVoted": "Наибольшее количество голосов",
   "sortLowestVoted": "Наименьшее количество голосов",
   "resetFilter": "Сбросить фильтр",
-  "close": "Закрыть"
+  "close": "Закрыть",
+  "submitNewReports": "Ж_Submit new reports below_________________________Я"
 }
