@@ -19,7 +19,7 @@ import LayerTable_T9n from "../../assets/t9n/layer-table/resources.json";
 import { loadModules } from "../../utils/loadModules";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { getFeatureLayerView, getLayerOrTable, goToSelection } from "../../utils/mapViewUtils";
-import { queryAllIds, queryAllOidsWithQueryFeatures, queryFeaturesByGlobalID } from "../../utils/queryUtils";
+import { queryFeaturesByGlobalID } from "../../utils/queryUtils";
 import * as downloadUtils from "../../utils/downloadUtils";
 import { AppLayout, EditType, IColumnsInfo, IDeleteIds, IExportInfos, ILayerDef, IMapClick, IMapInfo, IToolInfo, IToolSizeInfo, TooltipPlacement } from "../../utils/interfaces";
 import "@esri/instant-apps-components/dist/components/instant-apps-social-share";
@@ -272,11 +272,6 @@ export class LayerTable {
   protected _columnsInfo: IColumnsInfo;
 
   /**
-   * boolean: When true the ctrl key is currently pressed
-   */
-  protected _ctrlIsPressed = false;
-
-  /**
    * number: The id of the most recently selected row from the table
    */
   protected _currentId: number;
@@ -408,19 +403,9 @@ export class LayerTable {
   protected _shareNode: HTMLInstantAppsSocialShareElement;
 
   /**
-   * boolean: When true the shift key is currently pressed
-   */
-  protected _shiftIsPressed = false;
-
-  /**
    * HTMLCalciteDropdownElement: Dropdown the will support show/hide of table columns
    */
   protected _showHideDropdown: HTMLCalciteDropdownElement;
-
-  /**
-   * boolean: When true any onChange handeling will be skipped
-   */
-  protected _skipOnChange = false;
 
   /**
    * HTMLCalciteDropdownElement: Dropdown the will support overflow tools that won't fit in the current display
@@ -984,8 +969,6 @@ export class LayerTable {
   componentDidRender(): void {
     // need to be called after each render to get the clicked mouseEvent
     document.onclick = (e) => this._handleDocumentClick(e);
-    document.onkeydown = (e) => this._handleKeyDown(e);
-    document.onkeyup = (e) => this._handleKeyUp(e);
     this._updateToolbar();
   }
 
@@ -1991,87 +1974,9 @@ export class LayerTable {
     }
 
     const ids = [...this._getIds()];
-    if (!this._skipOnChange) {
-      if ((!this._ctrlIsPressed && !this._shiftIsPressed) || (this._selectionFromMap && this._shiftIsPressed)) {
-        if (this.selectedIds.length > 0) {
-          this._skipOnChange = true;
-          // only readd in specific case where we have multiple selected and then click one of the currently selected
-          const reAdd = this.selectedIds.length > 1 && evt.removed.length === 1;
-          const newIds = reAdd ? evt.removed : ids.filter(id => this.selectedIds.indexOf(id) < 0);
-          this._tempSelectedIds = newIds.length ? [...newIds] : [...this.selectedIds];
-          this._clearSelection();
-          this.selectedIds = [...newIds];
-          if (newIds.length > 0) {
-            this._table.highlightIds.add(newIds[0]);
-          } else {
-            this._skipOnChange = false;
-          }
-        } else {
-          // https://github.com/Esri/solutions-components/issues/365
-          this.selectedIds = ids.reverse();
-          this._tempSelectedIds = [...this.selectedIds];
-        }
-      } else if (this._ctrlIsPressed) {
-        this.selectedIds = ids.reverse();
-        this._tempSelectedIds = [...this.selectedIds];
-      } else if (this._shiftIsPressed && ids?.length > 0) {
-        this._skipOnChange = true;
-        this._previousCurrentId = this._currentId;
-        this._currentId = [...ids].reverse()[0];
-        if (ids.length === 1) {
-          this._skipOnChange = false;
-        } else if (this._previousCurrentId !== this._currentId) {
-          // query the layer based on current sort and filters then grab between the current id and previous id
-          const orderBy = this._table.activeSortOrders.reduce((prev, cur) => {
-            prev.push(`${cur.fieldName} ${cur.direction}`)
-            return prev;
-          }, []);
-
-          // when dealing with a feature layer with many features shift-select can take a very long time.
-          // don't allow the user to make additional interactions with the table if it takes more than 500 miliseconds
-          let queryComplete = false;
-          setTimeout(() => {
-            if (!queryComplete) {
-              this._queryingData = true;
-            }
-          }, 500);
-          const oids = await queryAllOidsWithQueryFeatures(0, this._layer, [], orderBy);
-          queryComplete = true;
-          this._queryingData = false;
-
-          let isBetween = false;
-          const _start = this._table.viewModel.getObjectIdIndex(this._previousCurrentId);
-          const _end = this._table.viewModel.getObjectIdIndex(this._currentId);
-
-          const startIndex = _start < _end ? _start : _end;
-          const endIndex = _end > _start ? _end : _start;
-
-          this._skipOnChange = startIndex + 1 !== endIndex;
-
-          const idsInRange = oids.reduce((prev, cur) => {
-            const id = cur;
-            if ((id === this._currentId || id === this._previousCurrentId)) {
-              isBetween = !isBetween;
-              if (prev.indexOf(id) < 0) {
-                prev.push(id);
-              }
-            } else if (isBetween && prev.indexOf(id) < 0) {
-              prev.push(id);
-            }
-            return prev;
-          }, []);
-
-          const selectedIds = _start < _end ? idsInRange.reverse() : idsInRange;
-          this.selectedIds = [...new Set([...selectedIds, ...this.selectedIds])];
-          this._tempSelectedIds = [...this.selectedIds];
-          this._table.highlightIds.addMany(this.selectedIds.filter(i => ids.indexOf(i) < 0));
-        }
-      }
-      this._finishOnChange();
-    } else {
-      this._skipOnChange = false;
-    }
-    this._currentId = [...this._getIds()].reverse()[0];
+    this.selectedIds = ids.reverse();
+    this._tempSelectedIds = [...this.selectedIds];
+    this._finishOnChange();
     this._selectionFromMap = false;
   }
 
@@ -2226,7 +2131,6 @@ export class LayerTable {
     }
     this._refreshHandle = this._layer.on("refresh", (evt) => {
       if (evt.dataChanged) {
-        this._skipOnChange = true;
         void this._updateAllIds();
       }
     });
@@ -2395,26 +2299,6 @@ export class LayerTable {
   }
 
   /**
-   * Keep track of key down for ctrl and shift
-   */
-  protected _handleKeyDown(
-    e: KeyboardEvent
-  ): void {
-    this._ctrlIsPressed = e.ctrlKey;
-    this._shiftIsPressed = e.shiftKey;
-  }
-
-  /**
-   * Keep track of key up for ctrl and shift
-   */
-  protected _handleKeyUp(
-    e: KeyboardEvent
-  ): void {
-    this._ctrlIsPressed = e.ctrlKey;
-    this._shiftIsPressed = e.shiftKey;
-  }
-
-  /**
    * Show filter component in modal
    *
    * @returns node to interact with any configured filters for the current layer
@@ -2532,7 +2416,6 @@ export class LayerTable {
     const editsDiscarded = await this._validateActiveEdits(addedIds, this.selectedIds);
     if (editsDiscarded) {
       this._table.highlightIds.removeAll();
-      this._skipOnChange = true;
       this._table.highlightIds.addMany(ids);
       this.selectedIds = ids;
       this._finishOnChange();
@@ -2562,6 +2445,7 @@ export class LayerTable {
    */
   protected _clearSelection(): void {
     this.selectedIds = [];
+    this._outOFExtentOids = [];
     this._table?.highlightIds.removeAll();
     (this._table as any)?.rowHighlightIds.removeAll();
     this._finishOnChange();
@@ -2605,7 +2489,6 @@ export class LayerTable {
     const editsDiscarded = await this._validateActiveEdits(ids, currentIndexes);
     if (editsDiscarded) {
       this._table.highlightIds.removeAll();
-      this._skipOnChange = true;
       this._table.highlightIds.addMany(ids);
       this.selectedIds = ids;
       this._finishOnChange();

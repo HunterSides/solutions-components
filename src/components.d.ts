@@ -815,6 +815,10 @@ export namespace Components {
          */
         "refresh": () => Promise<any>;
         /**
+          * boolean: If true show close button on the feature info
+         */
+        "showCloseBtn"?: boolean;
+        /**
           * Toggle the visibility of the features list view
          */
         "toggleListView": () => Promise<void>;
@@ -1788,10 +1792,6 @@ export namespace Components {
     }
     interface SolutionItemAccordion {
         /**
-          * Deselect all items in the accordion. Only applies when selectionMode is "single" or "single-persist".
-         */
-        "deselectAll": () => Promise<void>;
-        /**
           * Specifies the selection mode of the item-type lists used in the component, where:   "multiple" allows any number of selections,   "single" allows only one selection,   "single-persist" allows one selection and prevents de-selection, and   "none" does not allow any selections (default)
          */
         "listSelectionMode": "multiple" | "single" | "single-persist" | "none";
@@ -1799,11 +1799,6 @@ export namespace Components {
           * string: Locale to use for translation of stings in the UI
          */
         "locale": string;
-        /**
-          * Selects an item in the accordion and expands the accordion item containing it. Only applies when selectionMode is "single" or "single-persist".
-          * @param id the id of the item to select
-         */
-        "selectItem": (id: string) => Promise<void>;
         /**
           * ITemplateInfo[]: Collection of template infos
          */
@@ -2380,6 +2375,7 @@ declare global {
     };
     interface HTMLInfoCardElementEventMap {
         "popupClosed": void;
+        "clearSelection": void;
         "selectionChanged": { selectedFeature: __esri.Graphic[], selectedFeatureIndex: number };
     }
     interface HTMLInfoCardElement extends Components.InfoCard, HTMLStencilElement {
@@ -3704,6 +3700,10 @@ declare namespace LocalJSX {
          */
         "mapView"?: __esri.MapView;
         /**
+          * Emitted on demand when close button is clicked
+         */
+        "onClearSelection"?: (event: InfoCardCustomEvent<void>) => void;
+        /**
           * Emitted on demand when the popup is closed
          */
         "onPopupClosed"?: (event: InfoCardCustomEvent<void>) => void;
@@ -3719,6 +3719,10 @@ declare namespace LocalJSX {
           * string: Set the position of the feature info
          */
         "position"?: string;
+        /**
+          * boolean: If true show close button on the feature info
+         */
+        "showCloseBtn"?: boolean;
     }
     interface JsonEditor {
         /**

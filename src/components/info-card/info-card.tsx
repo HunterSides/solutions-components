@@ -91,6 +91,11 @@ export class InfoCard {
    */
   @Prop() position? = 'absolute';
 
+  /**
+   * boolean: If true show close button on the feature info
+   */
+  @Prop() showCloseBtn?: boolean = false;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -305,6 +310,11 @@ export class InfoCard {
    * Emitted on demand when the popup is closed
    */
   @Event() popupClosed: EventEmitter<void>;
+
+  /**
+   * Emitted on demand when close button is clicked
+   */
+  @Event() clearSelection: EventEmitter<void>;
 
   /**
    * Emitted on demand when the selected index changes
@@ -570,7 +580,7 @@ export class InfoCard {
           container: this._featuresNodeId,
           visibleElements: {
             actionBar: false,
-            closeButton: false,
+            closeButton: this.showCloseBtn,
             heading: !this.isMobile
           }
         });
@@ -603,10 +613,15 @@ export class InfoCard {
             }
           });
 
+        // get the info card node element and emit clear selection while clicking the close button
+        const infoCard = this.el.querySelector('#' + this._featuresNodeId);
+        infoCard.addEventListener('calciteFlowItemClose', () => {
+          this.clearSelection.emit();
+        })
       } else {
         this._features.view = this.mapView;
         this._features.visibleElements.actionBar = false;
-        this._features.visibleElements.closeButton = false;
+        this._features.visibleElements.closeButton = this.showCloseBtn;
         this._features.visibleElements.heading = !this.isMobile;
       }
     }) : Promise.resolve();
