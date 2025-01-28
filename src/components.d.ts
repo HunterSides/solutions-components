@@ -1804,6 +1804,10 @@ export namespace Components {
     }
     interface SolutionItemAccordion {
         /**
+          * Deselects all items in the accordion and closes the accordion item containing it. Only applies when selectionMode is "single" or "single-persist".
+         */
+        "deselectAll": () => Promise<void>;
+        /**
           * Specifies the selection mode of the item-type lists used in the component, where:   "multiple" allows any number of selections,   "single" allows only one selection,   "single-persist" allows one selection and prevents de-selection, and   "none" does not allow any selections (default)
          */
         "listSelectionMode": "multiple" | "single" | "single-persist" | "none";
