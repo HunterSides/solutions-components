@@ -155,7 +155,7 @@ export class CrowdsourceManager {
     /**
      * boolean: When true only editable layers that support the update capability will be available
      */
-    showUpdatableLayers = true;
+    showUpdatableLayersOnly = true;
     /**
      * string: The background color to apply to the popup header
      */
@@ -467,7 +467,7 @@ export class CrowdsourceManager {
     render() {
         // only avoid border when we have a header color that is not white
         const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
-        return (h(Host, { key: '78f78bc46868fb18b7453bc5096058c546ac1e26' }, h("calcite-shell", { key: '4a5bd1816447fa0bf837d06fc28ff54922440a92', class: "position-relative" }, h("calcite-panel", { key: '596891eb05d75756077d60ae29e12d21ed1fab71', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal(), this._deleteModal()));
+        return (h(Host, { key: 'ce6cee62716eba59e3f2d0d3f220a12ad804e451' }, h("calcite-shell", { key: '6c2399b1b60911751b27fea08bd2f41566973098', class: "position-relative" }, h("calcite-panel", { key: 'f10abec261e9ea6ca6b00d372ca7d52a838b4511', class: `width-full height-full ${borderClass}`, loading: this._isLoading }, this._getBody(this._layoutMode, this._panelOpen, this._hideTable)), this._getFooter()), this._filterModal(), this._deleteModal()));
     }
     /**
      * Called after each render
@@ -1519,7 +1519,7 @@ export class CrowdsourceManager {
                 "setter": false,
                 "defaultValue": "[]"
             },
-            "showUpdatableLayers": {
+            "showUpdatableLayersOnly": {
                 "type": "boolean",
                 "mutable": false,
                 "complexType": {
@@ -1535,7 +1535,7 @@ export class CrowdsourceManager {
                 },
                 "getter": false,
                 "setter": false,
-                "attribute": "show-updatable-layers",
+                "attribute": "show-updatable-layers-only",
                 "reflect": false,
                 "defaultValue": "true"
             },

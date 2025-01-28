@@ -382,7 +382,7 @@ export namespace Components {
         /**
           * boolean: When true only editable layers that support the update capability will be available
          */
-        "showUpdatableLayers": boolean;
+        "showUpdatableLayersOnly": boolean;
         /**
           * theme: "light" | "dark" theme to be used
          */
@@ -3261,7 +3261,7 @@ declare namespace LocalJSX {
         /**
           * boolean: When true only editable layers that support the update capability will be available
          */
-        "showUpdatableLayers"?: boolean;
+        "showUpdatableLayersOnly"?: boolean;
         /**
           * theme: "light" | "dark" theme to be used
          */

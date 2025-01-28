@@ -188,7 +188,7 @@ export class CrowdsourceManager {
   /**
    * boolean: When true only editable layers that support the update capability will be available
    */
-  @Prop() showUpdatableLayers = true;
+  @Prop() showUpdatableLayersOnly = true;
 
   /**
    * string: The background color to apply to the popup header
