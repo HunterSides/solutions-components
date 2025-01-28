@@ -1,0 +1,7 @@
+Built Tue 01/28/2025 15:38:04.95 
+develop
+commit 8efea83b01c7109a7cc2caebb037540e27a89e90
+Author: John Hauck <jhauck@esri.com>
+Date:   Tue Jan 28 09:43:26 2025 -0700
+
+    update version and build

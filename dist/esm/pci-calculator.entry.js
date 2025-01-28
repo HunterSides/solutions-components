@@ -1,0 +1,136 @@
+/*!
+ * Copyright 2022 Esri
+ * Licensed under the Apache License, Version 2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
+ */
+import { r as registerInstance, g as getElement, h, H as Host } from './index-3702583a.js';
+import { c as calculatePCI } from './pciUtils-986ddad9.js';
+
+const pciCalculatorCss = ":host{display:block;--calcite-label-margin-bottom:0}.label-display{display:block;padding-bottom:1rem}.display-flex{display:flex}.display-grid{display:grid}.display-table{display:table}.display-inline-table{display:inline-table}.display-none{display:none}.display-inherit{display:inherit}.padding-top-1{padding-top:1rem}.main-input{width:300px;padding-inline-end:1rem}.float-end{float:inline-end}.position-relative{position:relative}.position-right{position:absolute;right:0px}";
+const PciCalculatorStyle0 = pciCalculatorCss;
+
+const PciCalculator = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+    }
+    get el() { return getElement(this); }
+    //--------------------------------------------------------------------------
+    //
+    //  Properties (public)
+    //
+    //--------------------------------------------------------------------------
+    //--------------------------------------------------------------------------
+    //
+    //  State (internal)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Boolean: Show/Hide the calculate deduct value UI
+     */
+    showAddDeduct = false;
+    //--------------------------------------------------------------------------
+    //
+    //  Properties (protected)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * HTMLCalciteInputElement: The html element for setting deduct values
+     */
+    _deductValuesElement;
+    //--------------------------------------------------------------------------
+    //
+    //  Watch handlers
+    //
+    //--------------------------------------------------------------------------
+    //--------------------------------------------------------------------------
+    //
+    //  Methods (public)
+    //
+    //--------------------------------------------------------------------------
+    //--------------------------------------------------------------------------
+    //
+    //  Events (public)
+    //
+    //--------------------------------------------------------------------------
+    //--------------------------------------------------------------------------
+    //
+    //  Functions (lifecycle)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Renders the component.
+     */
+    render() {
+        const pciClass = !this.showAddDeduct ? "display-grid" : "display-none";
+        const deductClass = this.showAddDeduct ? "position-relative" : "display-none";
+        return (h(Host, { key: '6ee5741fe10030324155d5f05a9e4a0eeb337028' }, h("div", { key: '14e0c3495ad57d8d1ec4da9b6c5df80323ef1735', class: pciClass }, h("div", { key: 'ef2e48f06b194ee7806e2f6b5c60d77e17ac1e5f', class: "label-display" }, h("calcite-label", { key: '60695651cdad1e30570f76f3621740fb8c0b62e9', class: "label-display" }, "Enter comma delimited deduct values", this._getDeductValuesInput())), h("div", { key: '19e2db05e7b45fb012892ffa539cb2037da9f449' }, this._getCalculateButton())), h("div", { key: '4a2cd1a80a86d2ba7e4b24935dbebbaecd316cd0', class: deductClass }, h("div", { key: 'f288ef667dd2532c8f409ef12a033d6b4f13ad7e', class: "position-right" }, h("calcite-action", { key: '0d62669dd9660098f6ac4eb10334c5a9ea3897aa', appearance: 'transparent', class: "float-end", icon: "x", onClick: () => this._toggleShowAddDeduct(), scale: "s", text: '' })), h("deduct-calculator", { key: 'dd0a3cb656e7e2c707b1956e40e8a597d8972cfa', class: "display-grid padding-top-1", onDeductValueComplete: (evt) => this._addDeductValue(evt) }))));
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Functions (protected)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Load the calculate deduct values calculate UI
+     *
+     * @returns calculate deduct value UI node
+     *
+     * @protected
+     */
+    _getDeductValuesInput() {
+        return (h("div", { class: "display-flex" }, h("calcite-input", { class: "main-input", ref: (el) => { this._deductValuesElement = el; } }), h("calcite-action", { appearance: 'transparent', icon: "plus-circle", onClick: () => this._toggleShowAddDeduct(), scale: "s", text: '' })));
+    }
+    /**
+     * Add the calculate PCI button
+     *
+     * @returns calculate PCI button
+     *
+     * @protected
+     */
+    _getCalculateButton() {
+        return (h("calcite-button", { onClick: () => this._calculatePCI(this._deductValuesElement.value) }, "Calculate PCI"));
+    }
+    /**
+     * Toggle the value that controls show/hide of the deduct value UI
+     *
+     * @protected
+     */
+    _toggleShowAddDeduct() {
+        this.showAddDeduct = !this.showAddDeduct;
+    }
+    /**
+     * Hide the calculate deduct value UI and add the newly calculated value
+     *
+     * @param event the event from the calculate deduct value control
+     *
+     * @protected
+     */
+    _addDeductValue(evt) {
+        this._toggleShowAddDeduct();
+        this._deductValuesElement.value += Math.abs(parseFloat(this._deductValuesElement.value)) > 0 ? `,${evt.detail}` : evt.detail;
+    }
+    /**
+     * Calculate the PCI value based on the ASTM methodology
+     *
+     * @param deductValuesString string with comma delimited numbers
+     * Survery123 does not accept array type arguments for passing to scripts.
+     * The string will be parsed within the script that will be consumed by Survey123
+     *
+     * @protected
+     */
+    _calculatePCI(deductValuesString) {
+        const pci = calculatePCI(deductValuesString, true);
+        const rating = pci <= 10 ? "Failed" :
+            pci <= 25 ? "Serious" :
+                pci <= 40 ? "Very Poor" :
+                    pci <= 55 ? "Poor" :
+                        pci <= 70 ? "Fair" :
+                            pci <= 85 ? "Satisfactory" : "Good";
+        console.log(`PCI: ${pci}`);
+        console.log(`Rating: ${rating}`);
+        alert("See debug console for results");
+    }
+};
+PciCalculator.style = PciCalculatorStyle0;
+
+export { PciCalculator as pci_calculator };

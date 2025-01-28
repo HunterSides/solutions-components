@@ -1,0 +1,8 @@
+{
+  "error": "Feil",
+  "featureErrorMsg": "Fant ingen poster.",
+  "featureErrorMsgInCurrentMapView": "å_No results within the current map view____________________ø",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "å_Search text in {{fields}} field_________________ø"
+}

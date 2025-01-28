@@ -1,0 +1,137 @@
+/*!
+ * Copyright 2022 Esri
+ * Licensed under the Apache License, Version 2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
+ */
+import { proxyCustomElement, HTMLElement, createEvent, h, Host } from '@stencil/core/internal/client';
+import { d as defineCustomElement$1 } from './solution-item-icon2.js';
+
+const solutionContentsCss = ".icon-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
+const SolutionContentsStyle0 = solutionContentsCss;
+
+const SolutionContents = /*@__PURE__*/ proxyCustomElement(class SolutionContents extends HTMLElement {
+    constructor() {
+        super();
+        this.__registerHost();
+        this.solutionItemSelected = createEvent(this, "solutionItemSelected", 7);
+    }
+    get el() { return this; }
+    //--------------------------------------------------------------------------
+    //
+    //  Properties (public)
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Contains the current item that is selected.
+     */
+    selectedItemId;
+    /**
+     * Contains the public value for this component.
+     */
+    templateHierarchy = [];
+    valueWatchHandler(v, oldV) {
+        if (v && v !== oldV && Array.isArray(v) && v.length > 0) {
+            this._treeItemSelected(v[0].id);
+        }
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Lifecycle
+    //
+    //--------------------------------------------------------------------------
+    componentWillLoad() {
+        this.valueWatchHandler(this.templateHierarchy, []);
+    }
+    /**
+     * Renders the component.
+     */
+    render() {
+        return (h(Host, { key: 'cf80f637e998eda76162eb1cf3fe94dfb2aeae3e' }, h("calcite-tree", { key: '3bb27819fff1f63b28ed70c360fe8f7a63619d3c' }, this.renderHierarchy(this.templateHierarchy))));
+    }
+    renderHierarchy(objs) {
+        return objs.map((obj) => {
+            const selected = this.selectedItemId && this.selectedItemId === obj.id;
+            return (obj.dependencies && obj.dependencies.length > 0) ?
+                (h("calcite-tree-item", { onClick: (evt) => this._treeItemSelected(obj.id, evt), selected: selected }, h("solution-item-icon", { type: obj.type, typeKeywords: obj.typeKeywords }), h("span", { class: "icon-text", title: obj.title }, obj.title), h("calcite-tree", { slot: "children" }, this.renderHierarchy(obj.dependencies))))
+                :
+                    (h("calcite-tree-item", { onClick: (evt) => this._treeItemSelected(obj.id, evt), selected: selected }, h("solution-item-icon", { type: obj.type, typeKeywords: obj.typeKeywords }), h("span", { class: "icon-text", title: obj.title }, obj.title)));
+        });
+    }
+    //--------------------------------------------------------------------------
+    //
+    //  Properties (protected)
+    //
+    //--------------------------------------------------------------------------
+    //--------------------------------------------------------------------------
+    //
+    //  Event Listeners
+    //
+    //--------------------------------------------------------------------------
+    /*@Listen("solutionLoaded", { target: "window" })
+    _solutionLoaded(): void {
+      this._treeItemSelected(this.templateHierarchy[0].solutionItem);
+    }*/
+    //--------------------------------------------------------------------------
+    //
+    //  Events
+    //
+    //--------------------------------------------------------------------------
+    solutionItemSelected;
+    //--------------------------------------------------------------------------
+    //
+    //  Public Methods (async)
+    //
+    //--------------------------------------------------------------------------
+    //--------------------------------------------------------------------------
+    //
+    //  Private Methods
+    //
+    //--------------------------------------------------------------------------
+    /**
+     * Publishes the `solutionItemSelected` event containing `solutionItem` of the selected item.
+     *
+     * Also toggles the expanded state of the tree item.
+     *
+     * @param solutionItem the selected solution item to emit
+     * @param evt MouseEvent or undefined
+     */
+    _treeItemSelected(itemId, evt = undefined) {
+        const treeItem = evt?.target?.closest("calcite-tree-item");
+        if (treeItem) {
+            treeItem.expanded = !treeItem?.expanded;
+        }
+        this.selectedItemId = itemId;
+        this.solutionItemSelected.emit(itemId);
+    }
+    static get assetsDirs() { return ["item-type-icons"]; }
+    static get watchers() { return {
+        "templateHierarchy": ["valueWatchHandler"]
+    }; }
+    static get style() { return SolutionContentsStyle0; }
+}, [0, "solution-contents", {
+        "selectedItemId": [1537, "selected-item-id"],
+        "templateHierarchy": [1040]
+    }, undefined, {
+        "templateHierarchy": ["valueWatchHandler"]
+    }]);
+function defineCustomElement() {
+    if (typeof customElements === "undefined") {
+        return;
+    }
+    const components = ["solution-contents", "solution-item-icon"];
+    components.forEach(tagName => { switch (tagName) {
+        case "solution-contents":
+            if (!customElements.get(tagName)) {
+                customElements.define(tagName, SolutionContents);
+            }
+            break;
+        case "solution-item-icon":
+            if (!customElements.get(tagName)) {
+                defineCustomElement$1();
+            }
+            break;
+    } });
+}
+defineCustomElement();
+
+export { SolutionContents as S, defineCustomElement as d };
