@@ -199,7 +199,15 @@ export class InfoCard {
    */
   @Watch("graphics")
   async graphicsWatchHandler(): Promise<void> {
-    await this.setGraphics()
+    // if user has been navigated to related record and graphics is changed then close the feature widget and then set graphics to avoid blank popup issue
+    // https://github.com/Esri/solutions-components/issues/1113
+    if (this._navigatedToRelatedFeature && this._features) {
+      this._features.clear();
+      this._features.close();
+      this._count = "";
+      this._navigatedToRelatedFeature = false;
+    }
+    await this.setGraphics();
   }
 
   /**
