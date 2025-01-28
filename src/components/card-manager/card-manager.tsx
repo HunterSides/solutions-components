@@ -249,6 +249,7 @@ export class CardManager {
                 isMobile={this.isMobile}
                 locale={this.locale}
                 mapView={this.mapView}
+                showCloseBtn={true}
               />
             </div>
           </calcite-shell >

@@ -450,6 +450,10 @@ export namespace Components {
          */
         "enableZoom": boolean;
         /**
+          * boolean: When true the features from extent will be shown
+         */
+        "filterByMapExtent": boolean;
+        /**
           * string: selected floor level
          */
         "floorLevel": string;
@@ -671,6 +675,10 @@ export namespace Components {
          */
         "applyLayerViewFilter"?: boolean;
         /**
+          * boolean: when true the feature from map view extent will shown
+         */
+        "filterByMapExtent": boolean;
+        /**
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight when hover on Feature in list
          */
         "highlightOnHover"?: boolean;
@@ -815,6 +823,10 @@ export namespace Components {
          */
         "refresh": () => Promise<any>;
         /**
+          * boolean: If true show close button on the feature info
+         */
+        "showCloseBtn"?: boolean;
+        /**
           * Toggle the visibility of the features list view
          */
         "toggleListView": () => Promise<void>;
@@ -870,6 +882,10 @@ export namespace Components {
           * boolean: If true will consider the FeatureFilter applied on the layerview
          */
         "applyLayerViewFilter"?: boolean;
+        /**
+          * boolean: when true the features count from map view extent will shown
+         */
+        "filterByMapExtent": boolean;
         /**
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */
@@ -948,7 +964,7 @@ export namespace Components {
         /**
           * Updates the filter
          */
-        "filterUpdate": (active: boolean) => Promise<void>;
+        "filterUpdate": (filterActive: boolean, keepTableUpdatingOnMapExtentChange?: boolean) => Promise<void>;
         /**
           * boolean: when true we will honor field order and visibility that may have been defined in the map viewer if no field order is defined in the mapInfo.  Field order defined in the mapInfo as would be the case for Instant App configurations will always override this map level setting.
          */
@@ -1800,11 +1816,6 @@ export namespace Components {
          */
         "locale": string;
         /**
-          * Selects an item in the accordion and expands the accordion item containing it. Only applies when selectionMode is "single" or "single-persist".
-          * @param id the id of the item to select
-         */
-        "selectItem": (id: string) => Promise<void>;
-        /**
           * ITemplateInfo[]: Collection of template infos
          */
         "templateInfos": ITemplateInfo[];
@@ -2380,6 +2391,7 @@ declare global {
     };
     interface HTMLInfoCardElementEventMap {
         "popupClosed": void;
+        "clearSelection": void;
         "selectionChanged": { selectedFeature: __esri.Graphic[], selectedFeatureIndex: number };
     }
     interface HTMLInfoCardElement extends Components.InfoCard, HTMLStencilElement {
@@ -3320,6 +3332,10 @@ declare namespace LocalJSX {
          */
         "enableZoom"?: boolean;
         /**
+          * boolean: When true the features from extent will be shown
+         */
+        "filterByMapExtent"?: boolean;
+        /**
           * string: selected floor level
          */
         "floorLevel"?: string;
@@ -3576,6 +3592,10 @@ declare namespace LocalJSX {
          */
         "applyLayerViewFilter"?: boolean;
         /**
+          * boolean: when true the feature from map view extent will shown
+         */
+        "filterByMapExtent"?: boolean;
+        /**
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight when hover on Feature in list
          */
         "highlightOnHover"?: boolean;
@@ -3704,6 +3724,10 @@ declare namespace LocalJSX {
          */
         "mapView"?: __esri.MapView;
         /**
+          * Emitted on demand when close button is clicked
+         */
+        "onClearSelection"?: (event: InfoCardCustomEvent<void>) => void;
+        /**
           * Emitted on demand when the popup is closed
          */
         "onPopupClosed"?: (event: InfoCardCustomEvent<void>) => void;
@@ -3719,6 +3743,10 @@ declare namespace LocalJSX {
           * string: Set the position of the feature info
          */
         "position"?: string;
+        /**
+          * boolean: If true show close button on the feature info
+         */
+        "showCloseBtn"?: boolean;
     }
     interface JsonEditor {
         /**
@@ -3747,6 +3775,10 @@ declare namespace LocalJSX {
           * boolean: If true will consider the FeatureFilter applied on the layerview
          */
         "applyLayerViewFilter"?: boolean;
+        /**
+          * boolean: when true the features count from map view extent will shown
+         */
+        "filterByMapExtent"?: boolean;
         /**
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */

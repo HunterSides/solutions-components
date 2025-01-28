@@ -231,3 +231,26 @@
 .filter-content-space {
   --calcite-dialog-content-space: 0px;
 }
+
+.background-dark {
+  background: var(--calcite-color-background);
+}
+
+.filter-extent-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.filter-modal-buttons {
+  display: flex;
+  padding: 12px;
+  gap: 10px;
+}
+
+.filter-extent-message {
+  align-items: center;
+  display: flex;
+  gap: 5px;
+}

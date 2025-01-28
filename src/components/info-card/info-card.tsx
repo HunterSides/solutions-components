@@ -91,6 +91,11 @@ export class InfoCard {
    */
   @Prop() position? = 'absolute';
 
+  /**
+   * boolean: If true show close button on the feature info
+   */
+  @Prop() showCloseBtn?: boolean = false;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -129,6 +134,11 @@ export class InfoCard {
    * All UI strings should be defined here.
    */
   @State() _translations: typeof InfoCard_T9n;
+
+  /**
+   * boolean: When true user has been navigated to related feature 
+   */
+  @State() _navigatedToRelatedFeature: boolean;
 
   //--------------------------------------------------------------------------
   //
@@ -173,6 +183,11 @@ export class InfoCard {
    */
   protected reactiveUtils: typeof import("esri/core/reactiveUtils");
 
+  /**
+   * __esri.Graphic: Related feature selected from the features widget
+   */
+  protected _relatedFeature: __esri.Graphic;
+
   //--------------------------------------------------------------------------
   //
   //  Watch handlers
@@ -184,7 +199,15 @@ export class InfoCard {
    */
   @Watch("graphics")
   async graphicsWatchHandler(): Promise<void> {
-    await this.setGraphics()
+    // if user has been navigated to related record and graphics is changed then close the feature widget and then set graphics to avoid blank popup issue
+    // https://github.com/Esri/solutions-components/issues/1113
+    if (this._navigatedToRelatedFeature && this._features) {
+      this._features.clear();
+      this._features.close();
+      this._count = "";
+      this._navigatedToRelatedFeature = false;
+    }
+    await this.setGraphics();
   }
 
   /**
@@ -297,6 +320,11 @@ export class InfoCard {
   @Event() popupClosed: EventEmitter<void>;
 
   /**
+   * Emitted on demand when close button is clicked
+   */
+  @Event() clearSelection: EventEmitter<void>;
+
+  /**
    * Emitted on demand when the selected index changes
    */
   @Event() selectionChanged: EventEmitter<{ selectedFeature: __esri.Graphic[], selectedFeatureIndex: number }>;
@@ -330,7 +358,10 @@ export class InfoCard {
   async refreshGraphics(
     evt: CustomEvent
   ): Promise<void> {
-    this.graphics = [...evt.detail];
+    // if if user is not navigated to related feature then only update the graphics otherwise the related feature will shown instead of selected feature
+    if (!this._navigatedToRelatedFeature) {
+      this.graphics = [...evt.detail];
+    }
   }
 
   //--------------------------------------------------------------------------
@@ -368,11 +399,14 @@ export class InfoCard {
     const featureNodeClass = this.isLoading || this._editRecordOpen ? "visibility-hidden" : "position-absolute";
     const editClass = !this.isLoading && this._editRecordOpen ? "position-absolute" : "display-none";
     const editButtonClass = (!this.isLoading && this._editRecordOpen) || this._showListView ? "display-none" : "";
-    const nextBackDisabled = this._features?.features?.length < 2;
+    const nextBackDisabled = this._features?.features?.length < 2 || this._navigatedToRelatedFeature;
     const nextBackClass = this.isMobile ? "display-none" : "";
     const id = this._features?.selectedFeature?.getObjectId();
     const ids = parseInt(id?.toString(), 10) > -1 ? [id] : [];
     const deleteEnabled = this._layer?.editingEnabled && this._layer?.capabilities?.operations?.supportsDelete;
+    // if user has navigated to the related feature then pass the related feature to the graphics
+    const graphics = this._relatedFeature ? [this._relatedFeature] : this.graphics;
+    const selectedFeatureIndex = this._navigatedToRelatedFeature ? 0 : this._features?.selectedFeatureIndex;
     return (
       <Host>
         <calcite-shell style={{ position: this.position }}>
@@ -468,8 +502,8 @@ export class InfoCard {
           <edit-card
             class={editClass}
             enableEditGeometry={this.enableEditGeometry}
-            graphicIndex={this._features?.selectedFeatureIndex}
-            graphics={this.graphics}
+            graphicIndex={selectedFeatureIndex}
+            graphics={graphics}
             locale={this.locale}
             mapView={this.mapView}
             open={this._editRecordOpen}
@@ -554,7 +588,7 @@ export class InfoCard {
           container: this._featuresNodeId,
           visibleElements: {
             actionBar: false,
-            closeButton: false,
+            closeButton: this.showCloseBtn,
             heading: !this.isMobile
           }
         });
@@ -574,10 +608,28 @@ export class InfoCard {
               this.selectionChanged.emit({ selectedFeature: [this._features.selectedFeature], selectedFeatureIndex: this._features.selectedFeatureIndex });
             }
           });
+
+        this.reactiveUtils.watch(
+          () => (this._features as any).selectedDrillInFeature,
+          (f) => {
+            if (f) {
+              this._relatedFeature = f;
+              this._navigatedToRelatedFeature = true;
+            } else {
+              this._relatedFeature = null;
+              this._navigatedToRelatedFeature = false;
+            }
+          });
+
+        // get the info card node element and emit clear selection while clicking the close button
+        const infoCard = this.el.querySelector('#' + this._featuresNodeId);
+        infoCard.addEventListener('calciteFlowItemClose', () => {
+          this.clearSelection.emit();
+        })
       } else {
         this._features.view = this.mapView;
         this._features.visibleElements.actionBar = false;
-        this._features.visibleElements.closeButton = false;
+        this._features.visibleElements.closeButton = this.showCloseBtn;
         this._features.visibleElements.heading = !this.isMobile;
       }
     }) : Promise.resolve();

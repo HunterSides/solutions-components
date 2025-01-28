@@ -337,6 +337,11 @@ export class CrowdsourceManager {
    */
   @State() _isLoading: boolean = true;
 
+  /**
+   * boolean: if true map extent filter is applied
+   */
+  @State() _mapExtentFilterChecked: boolean;
+
   //--------------------------------------------------------------------------
   //
   //  Properties (protected)
@@ -421,6 +426,7 @@ export class CrowdsourceManager {
     oldAppLayout: AppLayout
   ): void {
     if (newAppLayout !== oldAppLayout) {
+      this._layerTable.validateTableUpdate(newAppLayout === 'splitView');
       this._setActiveLayout(newAppLayout);
       // update the layer if table selected while switching to map view
       if (this.appLayout === "mapView" && this._layer?.isTable) {
@@ -532,6 +538,7 @@ export class CrowdsourceManager {
       }
       this._layer = layer;
       this._initLayerExpressions();
+      this._handleFilterListReset();
       this._isLoading = false;
     });
   }
@@ -1178,12 +1185,70 @@ export class CrowdsourceManager {
   }
 
   /**
+   * Shows the map extent filter
+   * @returns map extent filter
+   * @protected
+   */
+  protected _mapExtentFilter(): VNode {
+    const showButtons = this._layerExpressions?.length === 0;
+    return (
+      <calcite-panel>
+        <div>
+          <calcite-block
+            class={this.theme === "dark" ? "background-dark" : ""}
+            heading={''}
+            menu-placement={'bottom-end'}
+            open>
+            <div class="filter-extent-container">
+              <div class="filter-extent-message">
+                <span>{this._translations.filterByExtentMsg} </span>
+                <calcite-icon
+                  icon="information"
+                  id="filter-message-info"
+                  scale="s" />
+                <calcite-tooltip
+                  overlayPositioning="fixed"
+                  placement="top" reference-element="filter-message-info" >
+                  {this._translations.filterByExtentTooltipMsg}
+                </calcite-tooltip>
+              </div>
+              <calcite-switch
+                checked={this._mapExtentFilterChecked}
+                onCalciteSwitchChange={(e) => {
+                  const active = e.target.checked || this._filterList?.filterCount > 0;
+                  void this._layerTable.filterUpdate(active, e.target.checked);
+                  this._mapExtentFilterChecked = e.target.checked;
+                }}
+                scale="m" />
+            </div>
+          </calcite-block>
+          {showButtons &&
+            <div class="filter-modal-buttons"
+              slot="footer">
+              <calcite-button
+                appearance="outline"
+                onClick={this._handleFilterListReset.bind(this)}
+                width="full">
+                {this._translations.Resetfilter}
+              </calcite-button>
+              <calcite-button
+                onClick={this._closeFilter.bind(this)}
+                width="full">{this._translations.close}
+              </calcite-button>
+            </div>}
+        </div>
+      </calcite-panel>
+    )
+  }   
+
+  /**
    * Show filter component in modal
    *
    * @returns node to interact with any configured filters for the current layer
    * @protected
    */
   protected _filterModal(): VNode {
+    const showFilterModal = this._layerExpressions?.length > 0;
     return (
       <calcite-dialog
         class="filter-content-space"
@@ -1195,21 +1260,23 @@ export class CrowdsourceManager {
         open={this._filterOpen}
         widthScale="s"
       >
-        <instant-apps-filter-list
+        {this._mapExtentFilter()}
+        {showFilterModal && <instant-apps-filter-list
           autoUpdateUrl={false}
           closeBtn={true}
-          closeBtnOnClick={() => void this._closeFilter()}
+          closeBtnOnClick={async () => this._closeFilter()}
           comboboxOverlayPositioning="fixed"
           layerExpressions={this._layerExpressions}
-          onFilterListReset={() => {
-            this._handleFilterListReset();
-            void this._mapCard.resetFilter();
+          onFilterListReset={this._handleFilterListReset.bind(this)}
+          onFilterUpdate={async () => {
+            const active = this._filterList.filterCount > 0 || this._mapExtentFilterChecked;
+            await this._layerTable?.filterUpdate(active);
+            await this._mapCard.updateFilterState(active);
           }}
-          onFilterUpdate={() => void this._updateFilter()}
           ref={(el) => this._filterList = el}
           view={this._mapView}
           zoomBtn={false}
-        />
+        />}
       </calcite-dialog>
     );
   }
@@ -1224,7 +1291,6 @@ export class CrowdsourceManager {
     const layerExpressions = this._mapInfo?.filterConfig?.layerExpressions;
     this._layerExpressions = layerExpressions ? layerExpressions.filter(
       (exp) => exp.id === this._layer?.id) : [];
-    this._filterList.layerExpressions = this._layerExpressions;
     this._layerExpressions.filter(lyrExp => {
       return lyrExp.expressions.filter(exp => exp.active).length > 0
     }).length > 0;
@@ -1240,11 +1306,13 @@ export class CrowdsourceManager {
   }
 
   /**
-   * Reset the filter active prop
+   * Reset the applied filters
    *
    * @protected
    */
   protected _handleFilterListReset(): void {
+    this._mapExtentFilterChecked = false;
+    void this._mapCard.resetFilter();
     void this._layerTable.filterReset();
   }
 
@@ -1258,17 +1326,6 @@ export class CrowdsourceManager {
       this._filterOpen = false;
       void this._layerTable.closeFilter();
     }
-  }
-
-  /**
-   * Update the filter state
-   *
-   * @protected
-   */
-  protected async _updateFilter(): Promise<void> {
-    const active = this._filterList.filterCount > 0;
-    await this._layerTable?.filterUpdate(active);
-    await this._mapCard.updateFilterState(active);
   }
 
   /**
