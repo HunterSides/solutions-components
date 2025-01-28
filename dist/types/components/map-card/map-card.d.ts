@@ -157,7 +157,7 @@ export declare class MapCard {
     /**
      * boolean: When true only editable layers that support the update capability will be available
      */
-    onlyShowUpdatableLayers: boolean;
+    showUpdatableLayersOnly: boolean;
     /**
      * When true the component will render an optimized view for mobile devices
      */

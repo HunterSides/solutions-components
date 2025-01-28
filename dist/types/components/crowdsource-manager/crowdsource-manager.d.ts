@@ -140,7 +140,7 @@ export declare class CrowdsourceManager {
     /**
      * boolean: When true only editable layers that support the update capability will be available
      */
-    onlyShowUpdatableLayers: boolean;
+    showUpdatableLayers: boolean;
     /**
      * string: The background color to apply to the popup header
      */

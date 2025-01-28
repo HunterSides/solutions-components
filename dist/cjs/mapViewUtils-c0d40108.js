@@ -3,7 +3,9 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { a as EWorkflowType } from './interfaces-659e3836.js';
+'use strict';
+
+const interfaces = require('./interfaces-09c4c40e.js');
 
 /** @license
  * Copyright 2022 Esri
@@ -193,12 +195,12 @@ async function _intersectQuery(geometry, layer) {
  * Gets the layer names from the current map
  *
  * @param mapView the map view to fetch the layer names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
+ * @param showUpdatableLayersOnly when true only layers that support editing and updates will be returned
  *
  * @returns Promise resolving with an array of layer names
  *
  */
-async function getMapLayerHash(mapView, onlyShowUpdatableLayers) {
+async function getMapLayerHash(mapView, showUpdatableLayersOnly) {
     let layerHash;
     await mapView.when(() => {
         layerHash = mapView.map.allLayers.toArray().reduce((prev, cur) => {
@@ -211,18 +213,18 @@ async function getMapLayerHash(mapView, onlyShowUpdatableLayers) {
             return prev;
         }, {});
     });
-    return _getFinalHash(onlyShowUpdatableLayers, layerHash, mapView);
+    return _getFinalHash(showUpdatableLayersOnly, layerHash, mapView);
 }
 /**
  * Gets the table names from the current map
  *
  * @param mapView the map view to fetch the table names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
+ * @param showUpdatableLayersOnly when true only layers that support editing and updates will be returned
  *
  * @returns Promise resolving with an array of table names
  *
  */
-async function getMapTableHash(mapView, onlyShowUpdatableTables) {
+async function getMapTableHash(mapView, showUpdatableTablesOnly) {
     let tableHash;
     await mapView.when(() => {
         tableHash = mapView.map.allTables.toArray().reduce((prev, cur) => {
@@ -233,7 +235,7 @@ async function getMapTableHash(mapView, onlyShowUpdatableTables) {
             return prev;
         }, {});
     });
-    return _getFinalHash(onlyShowUpdatableTables, tableHash, mapView);
+    return _getFinalHash(showUpdatableTablesOnly, tableHash, mapView);
 }
 /**
  * Get the final hash
@@ -392,7 +394,7 @@ function getIdSets(selectionSets) {
                 ids: cur.selectedIds
             };
         }
-        if (cur.workflowType === EWorkflowType.REFINE) {
+        if (cur.workflowType === interfaces.EWorkflowType.REFINE) {
             Object.keys(cur.refineInfos).forEach(k => {
                 const refineInfo = cur.refineInfos[k];
                 if (Object.keys(prev).indexOf(k) > -1) {
@@ -452,4 +454,18 @@ async function goToSelection(ids, layerView, mapView, flashFeatures = true, feat
     }
 }
 
-export { getAllLayers as a, getAllTables as b, getFeatureLayerView as c, getMapLayerHash as d, goToSelection as e, queryFeaturesByGlobalID as f, getLayerOrTable as g, highlightFeatures as h, queryObjectIds as i, getQueryGeoms as j, queryFeaturesByGeometry as k, getIdSets as l, highlightAllFeatures as m, getMapTableHash as n, queryFeaturesByID as q };
+exports.getAllLayers = getAllLayers;
+exports.getAllTables = getAllTables;
+exports.getFeatureLayerView = getFeatureLayerView;
+exports.getIdSets = getIdSets;
+exports.getLayerOrTable = getLayerOrTable;
+exports.getMapLayerHash = getMapLayerHash;
+exports.getMapTableHash = getMapTableHash;
+exports.getQueryGeoms = getQueryGeoms;
+exports.goToSelection = goToSelection;
+exports.highlightAllFeatures = highlightAllFeatures;
+exports.highlightFeatures = highlightFeatures;
+exports.queryFeaturesByGeometry = queryFeaturesByGeometry;
+exports.queryFeaturesByGlobalID = queryFeaturesByGlobalID;
+exports.queryFeaturesByID = queryFeaturesByID;
+exports.queryObjectIds = queryObjectIds;

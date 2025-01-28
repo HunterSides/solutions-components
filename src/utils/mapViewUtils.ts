@@ -21,14 +21,14 @@ import { EWorkflowType, IMapItemHash, ISelectionSet } from "./interfaces";
  * Gets the layer names from the current map
  *
  * @param mapView the map view to fetch the layer names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
+ * @param showUpdatableLayersOnly when true only layers that support editing and updates will be returned
  *
  * @returns Promise resolving with an array of layer names
  *
  */
 export async function getMapLayerHash(
   mapView: __esri.MapView,
-  onlyShowUpdatableLayers: boolean
+  showUpdatableLayersOnly: boolean
 ): Promise<IMapItemHash> {
   let layerHash;
   await mapView.when(() => {
@@ -43,7 +43,7 @@ export async function getMapLayerHash(
     }, {});
   });
   return _getFinalHash(
-    onlyShowUpdatableLayers,
+    showUpdatableLayersOnly,
     layerHash,
     mapView
   );
@@ -53,14 +53,14 @@ export async function getMapLayerHash(
  * Gets the table names from the current map
  *
  * @param mapView the map view to fetch the table names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
+ * @param showUpdatableLayersOnly when true only layers that support editing and updates will be returned
  *
  * @returns Promise resolving with an array of table names
  *
  */
 export async function getMapTableHash(
   mapView: __esri.MapView,
-  onlyShowUpdatableTables: boolean
+  showUpdatableTablesOnly: boolean
 ): Promise<IMapItemHash> {
   let tableHash;
   await mapView.when(() => {
@@ -73,7 +73,7 @@ export async function getMapTableHash(
     }, {});
   });
   return _getFinalHash(
-    onlyShowUpdatableTables,
+    showUpdatableTablesOnly,
     tableHash,
     mapView
   );

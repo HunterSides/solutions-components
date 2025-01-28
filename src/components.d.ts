@@ -348,10 +348,6 @@ export namespace Components {
          */
         "mapInfos": IMapInfo[];
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers": boolean;
-        /**
           * string: The background color to apply to the popup header
          */
         "popupHeaderColor": string;
@@ -383,6 +379,10 @@ export namespace Components {
           * boolean: when true the table will be sorted by objectid in descending order by default
          */
         "showNewestFirst": boolean;
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "showUpdatableLayers": boolean;
         /**
           * theme: "light" | "dark" theme to be used
          */
@@ -978,10 +978,6 @@ export namespace Components {
          */
         "mapView": __esri.MapView;
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers": boolean;
-        /**
           * refresh the feature table
          */
         "refresh": () => Promise<void>;
@@ -1001,6 +997,10 @@ export namespace Components {
           * boolean: when true the table will be sorted by objectid in descending order by default
          */
         "showNewestFirst": boolean;
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "showUpdatableLayersOnly": boolean;
         /**
           * Validate if the editor has any pending edits
          */
@@ -1124,10 +1124,6 @@ export namespace Components {
          */
         "mapWidgetsSize": "s" | "m" | "l";
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers": boolean;
-        /**
           * Reset the filter
          */
         "resetFilter": () => Promise<void>;
@@ -1147,6 +1143,10 @@ export namespace Components {
           * boolean: When true the share options will include social media sharing
          */
         "shareIncludeSocial": boolean;
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "showUpdatableLayersOnly": boolean;
         /**
           * boolean: When true the map widget tools will have no margin between them. When false the map widget tools will have a margin between them.
          */
@@ -1276,10 +1276,6 @@ export namespace Components {
          */
         "mapView": __esri.MapView;
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers": boolean;
-        /**
           * string: optional placeholder icon used with "combobox" type
          */
         "placeholderIcon": string;
@@ -1311,6 +1307,10 @@ export namespace Components {
           * boolean: when true table will shown as disabled
          */
         "showTablesDisabled": boolean;
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "showUpdatableLayersOnly": boolean;
         /**
           * "select" | "combobox" | "dropdown": type of component to leverage
          */
@@ -3227,10 +3227,6 @@ declare namespace LocalJSX {
          */
         "onShowIntroductionWindow"?: (event: CrowdsourceManagerCustomEvent<void>) => void;
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers"?: boolean;
-        /**
           * string: The background color to apply to the popup header
          */
         "popupHeaderColor"?: string;
@@ -3262,6 +3258,10 @@ declare namespace LocalJSX {
           * boolean: when true the table will be sorted by objectid in descending order by default
          */
         "showNewestFirst"?: boolean;
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "showUpdatableLayers"?: boolean;
         /**
           * theme: "light" | "dark" theme to be used
          */
@@ -3871,10 +3871,6 @@ declare namespace LocalJSX {
          */
         "onToggleFilter"?: (event: LayerTableCustomEvent<void>) => void;
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers"?: boolean;
-        /**
           * number[]: A list of ids that are currently selected
          */
         "selectedIds"?: number[];
@@ -3890,6 +3886,10 @@ declare namespace LocalJSX {
           * boolean: when true the table will be sorted by objectid in descending order by default
          */
         "showNewestFirst"?: boolean;
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "showUpdatableLayersOnly"?: boolean;
         /**
           * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
          */
@@ -4021,10 +4021,6 @@ declare namespace LocalJSX {
          */
         "onToggleFilter"?: (event: MapCardCustomEvent<void>) => void;
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers"?: boolean;
-        /**
           * number[]: A list of ids that are currently selected
          */
         "selectedFeaturesIds"?: number[];
@@ -4040,6 +4036,10 @@ declare namespace LocalJSX {
           * boolean: When true the share options will include social media sharing
          */
         "shareIncludeSocial"?: boolean;
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "showUpdatableLayersOnly"?: boolean;
         /**
           * boolean: When true the map widget tools will have no margin between them. When false the map widget tools will have a margin between them.
          */
@@ -4187,10 +4187,6 @@ declare namespace LocalJSX {
          */
         "onNoLayersFound"?: (event: MapLayerPickerCustomEvent<void>) => void;
         /**
-          * boolean: When true only editable layers that support the update capability will be available
-         */
-        "onlyShowUpdatableLayers"?: boolean;
-        /**
           * string: optional placeholder icon used with "combobox" type
          */
         "placeholderIcon"?: string;
@@ -4214,6 +4210,10 @@ declare namespace LocalJSX {
           * boolean: when true table will shown as disabled
          */
         "showTablesDisabled"?: boolean;
+        /**
+          * boolean: When true only editable layers that support the update capability will be available
+         */
+        "showUpdatableLayersOnly"?: boolean;
         /**
           * "select" | "combobox" | "dropdown": type of component to leverage
          */

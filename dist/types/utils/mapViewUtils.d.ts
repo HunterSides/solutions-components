@@ -18,22 +18,22 @@ import { IMapItemHash, ISelectionSet } from "./interfaces";
  * Gets the layer names from the current map
  *
  * @param mapView the map view to fetch the layer names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
+ * @param showUpdatableLayersOnly when true only layers that support editing and updates will be returned
  *
  * @returns Promise resolving with an array of layer names
  *
  */
-export declare function getMapLayerHash(mapView: __esri.MapView, onlyShowUpdatableLayers: boolean): Promise<IMapItemHash>;
+export declare function getMapLayerHash(mapView: __esri.MapView, showUpdatableLayersOnly: boolean): Promise<IMapItemHash>;
 /**
  * Gets the table names from the current map
  *
  * @param mapView the map view to fetch the table names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
+ * @param showUpdatableLayersOnly when true only layers that support editing and updates will be returned
  *
  * @returns Promise resolving with an array of table names
  *
  */
-export declare function getMapTableHash(mapView: __esri.MapView, onlyShowUpdatableTables: boolean): Promise<IMapItemHash>;
+export declare function getMapTableHash(mapView: __esri.MapView, showUpdatableTablesOnly: boolean): Promise<IMapItemHash>;
 /**
  * Get a layer view by id
  *

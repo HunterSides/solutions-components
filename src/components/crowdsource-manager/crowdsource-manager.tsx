@@ -188,7 +188,7 @@ export class CrowdsourceManager {
   /**
    * boolean: When true only editable layers that support the update capability will be available
    */
-  @Prop() onlyShowUpdatableLayers = true;
+  @Prop() showUpdatableLayers = true;
 
   /**
    * string: The background color to apply to the popup header
@@ -426,14 +426,14 @@ export class CrowdsourceManager {
     oldAppLayout: AppLayout
   ): Promise<void> {
     if (newAppLayout !== oldAppLayout) {
-      await this._layerTable.validateTableUpdate(newAppLayout === 'splitView');
+      await this._layerTable?.validateTableUpdate(newAppLayout === 'splitView');
       this._setActiveLayout(newAppLayout);
       // update the layer if table selected while switching to map view
       if (this.appLayout === "mapView" && this._layer?.isTable) {
-        void this._mapCard.updateLayer()
+        void this._mapCard?.updateLayer()
       }
       if (this._isMapViewOnLoad) {
-        void this._layerTable.refresh();
+        void this._layerTable?.refresh();
         this._isMapViewOnLoad = false;
       }
     }
@@ -920,12 +920,12 @@ export class CrowdsourceManager {
           mapWidgetsPosition={"top-right"}
           mapWidgetsSize={"m"}
           onToggleFilter={this._toggleFilter.bind(this)}
-          onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
           ref={(el) => this._mapCard = el}
           selectedFeaturesIds={this._layerTable?.selectedIds}
           selectedLayer={this._layer}
           shareIncludeEmbed={this.shareIncludeEmbed}
           shareIncludeSocial={this.shareIncludeSocial}
+          showUpdatableLayersOnly={this.showUpdatableLayersOnly}
           stackTools={true}
           theme={this.theme}
           toolOrder={["legend", "search", "fullscreen", "basemap", "floorfilter"]}
@@ -1073,11 +1073,11 @@ export class CrowdsourceManager {
             mapInfo={this._mapInfo}
             mapView={this?._mapView}
             onToggleFilter={this._toggleFilter.bind(this)}
-            onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
             ref={(el) => this._layerTable = el}
             shareIncludeEmbed={this.shareIncludeEmbed}
             shareIncludeSocial={this.shareIncludeSocial}
             showNewestFirst={this.showNewestFirst}
+            showUpdatableLayersOnly={this.showUpdatableLayersOnly}
             zoomAndScrollToSelected={this.zoomAndScrollToSelected}
             zoomToScale={this.zoomToScale}
           />

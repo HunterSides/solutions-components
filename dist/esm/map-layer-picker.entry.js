@@ -5,7 +5,7 @@
  */
 import { r as registerInstance, c as createEvent, g as getElement, h, H as Host } from './index-3702583a.js';
 import { g as getLocaleComponentStrings } from './locale-aa656a2c.js';
-import { g as getLayerOrTable, d as getMapLayerHash, n as getMapTableHash } from './mapViewUtils-9da9be1c.js';
+import { g as getLayerOrTable, d as getMapLayerHash, n as getMapTableHash } from './mapViewUtils-ce7c3662.js';
 import { s as state } from './publicNotificationStore-70219049.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
@@ -71,7 +71,7 @@ const MapLayerPicker = class {
     /**
      * boolean: When true only editable layers that support the update capability will be available
      */
-    onlyShowUpdatableLayers;
+    showUpdatableLayersOnly;
     /**
      * string: optional placeholder icon used with "combobox" type
      */
@@ -402,7 +402,7 @@ const MapLayerPicker = class {
      */
     _getItem(id, itemType) {
         const item = itemType === "layer" ? this._layerNameHash[id] : this._tableNameHash[id];
-        const disabled = this.onlyShowUpdatableLayers ? !item.supportsUpdate : false;
+        const disabled = this.showUpdatableLayersOnly ? !item.supportsUpdate : false;
         const name = item.name;
         const selected = this.selectedIds.indexOf(id) > -1;
         return this.type === "combobox" ? (h("calcite-combobox-item", { disabled: disabled, selected: selected, textLabel: name, value: id })) :
@@ -452,9 +452,9 @@ const MapLayerPicker = class {
     async _setLayers() {
         if (this.mapView) {
             await this._initLayerTableHash();
-            const layerIds = this.onlyShowUpdatableLayers ?
+            const layerIds = this.showUpdatableLayersOnly ?
                 this._getEditableIds(this._layerNameHash) : Object.keys(this._layerNameHash);
-            const tableIds = this.showTables ? this.onlyShowUpdatableLayers ?
+            const tableIds = this.showTables ? this.showUpdatableLayersOnly ?
                 this._getEditableIds(this._tableNameHash) : Object.keys(this._tableNameHash) : [];
             this.ids = [
                 ...layerIds.reverse().filter(n => this.enabledLayerIds?.length > 0 ? this.enabledLayerIds.reverse().indexOf(n) > -1 : true),
@@ -485,8 +485,8 @@ const MapLayerPicker = class {
      * @returns Promise when the operation has completed
      */
     async _initLayerTableHash() {
-        this._layerNameHash = await getMapLayerHash(this.mapView, this.onlyShowUpdatableLayers);
-        this._tableNameHash = this.showTables ? await getMapTableHash(this.mapView, this.onlyShowUpdatableLayers) : {};
+        this._layerNameHash = await getMapLayerHash(this.mapView, this.showUpdatableLayersOnly);
+        this._tableNameHash = this.showTables ? await getMapTableHash(this.mapView, this.showUpdatableLayersOnly) : {};
     }
     /**
      * Evaluate if the id exists in the current hash and verify if it should be excluded

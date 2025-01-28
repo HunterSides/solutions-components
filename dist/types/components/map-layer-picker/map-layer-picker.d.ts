@@ -60,7 +60,7 @@ export declare class MapLayerPicker {
     /**
      * boolean: When true only editable layers that support the update capability will be available
      */
-    onlyShowUpdatableLayers: boolean;
+    showUpdatableLayersOnly: boolean;
     /**
      * string: optional placeholder icon used with "combobox" type
      */

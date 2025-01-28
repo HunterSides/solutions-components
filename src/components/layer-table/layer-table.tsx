@@ -126,7 +126,7 @@ export class LayerTable {
   /**
    * boolean: When true only editable layers that support the update capability will be available
    */
-  @Prop() onlyShowUpdatableLayers: boolean;
+  @Prop() showUpdatableLayersOnly: boolean;
 
   /**
    * number[]: A list of ids that are currently selected
@@ -463,7 +463,7 @@ export class LayerTable {
   protected _outOFExtentOids: number[] = [];
 
   /**
-   * boolean: When true allow table to update the records 
+   * boolean: When true allow table to update the records
    */
   protected _shouldUpdateTableOnExtentChange: boolean = true;
 
@@ -1240,12 +1240,12 @@ export class LayerTable {
             isMobile={this.isMobile}
             locale={this.locale}
             mapView={this.mapView}
-            onlyShowUpdatableLayers={this.onlyShowUpdatableLayers}
             placeholderIcon="layers"
             scale="l"
             selectedIds={this._layer ? [this._layer?.id] : []}
             showSingleLayerAsLabel={true}
             showTables={true}
+            showUpdatableLayersOnly={this.showUpdatableLayersOnly}
             type="dropdown"
           />
         </div>

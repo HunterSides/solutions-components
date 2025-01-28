@@ -24,12 +24,12 @@ import { EWorkflowType } from "./interfaces";
  * Gets the layer names from the current map
  *
  * @param mapView the map view to fetch the layer names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
+ * @param showUpdatableLayersOnly when true only layers that support editing and updates will be returned
  *
  * @returns Promise resolving with an array of layer names
  *
  */
-export async function getMapLayerHash(mapView, onlyShowUpdatableLayers) {
+export async function getMapLayerHash(mapView, showUpdatableLayersOnly) {
     let layerHash;
     await mapView.when(() => {
         layerHash = mapView.map.allLayers.toArray().reduce((prev, cur) => {
@@ -42,18 +42,18 @@ export async function getMapLayerHash(mapView, onlyShowUpdatableLayers) {
             return prev;
         }, {});
     });
-    return _getFinalHash(onlyShowUpdatableLayers, layerHash, mapView);
+    return _getFinalHash(showUpdatableLayersOnly, layerHash, mapView);
 }
 /**
  * Gets the table names from the current map
  *
  * @param mapView the map view to fetch the table names from
- * @param onlyShowUpdatableLayers when true only layers that support editing and updates will be returned
+ * @param showUpdatableLayersOnly when true only layers that support editing and updates will be returned
  *
  * @returns Promise resolving with an array of table names
  *
  */
-export async function getMapTableHash(mapView, onlyShowUpdatableTables) {
+export async function getMapTableHash(mapView, showUpdatableTablesOnly) {
     let tableHash;
     await mapView.when(() => {
         tableHash = mapView.map.allTables.toArray().reduce((prev, cur) => {
@@ -64,7 +64,7 @@ export async function getMapTableHash(mapView, onlyShowUpdatableTables) {
             return prev;
         }, {});
     });
-    return _getFinalHash(onlyShowUpdatableTables, tableHash, mapView);
+    return _getFinalHash(showUpdatableTablesOnly, tableHash, mapView);
 }
 /**
  * Get the final hash

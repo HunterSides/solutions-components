@@ -1,7 +1,7 @@
-Built Tue 01/28/2025 15:38:04.95 
-develop
-commit 8efea83b01c7109a7cc2caebb037540e27a89e90
+Built Tue 01/28/2025 16:10:51.48 
+ia-2-test
+commit c4791523906c37834f2b07a7d17368ebd0e5e6d3
 Author: John Hauck <jhauck@esri.com>
-Date:   Tue Jan 28 09:43:26 2025 -0700
+Date:   Tue Jan 28 15:40:15 2025 -0700
 
-    update version and build
+    add dist
