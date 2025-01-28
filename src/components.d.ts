@@ -450,10 +450,6 @@ export namespace Components {
          */
         "enableZoom": boolean;
         /**
-          * boolean: When true the features from extent will be shown
-         */
-        "filterByMapExtent": boolean;
-        /**
           * string: selected floor level
          */
         "floorLevel": string;
@@ -675,10 +671,6 @@ export namespace Components {
          */
         "applyLayerViewFilter"?: boolean;
         /**
-          * boolean: when true the feature from map view extent will shown
-         */
-        "filterByMapExtent": boolean;
-        /**
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight when hover on Feature in list
          */
         "highlightOnHover"?: boolean;
@@ -883,10 +875,6 @@ export namespace Components {
          */
         "applyLayerViewFilter"?: boolean;
         /**
-          * boolean: when true the features count from map view extent will shown
-         */
-        "filterByMapExtent": boolean;
-        /**
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */
         "layers": string[];
@@ -1017,6 +1005,10 @@ export namespace Components {
           * Validate if the editor has any pending edits
          */
         "validateActiveEdits": () => Promise<boolean>;
+        /**
+          * Validate if the table should update
+         */
+        "validateTableUpdate": (shouldUpdateTableOnExtentChange: boolean) => Promise<void>;
         /**
           * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
          */
@@ -1815,6 +1807,11 @@ export namespace Components {
           * string: Locale to use for translation of stings in the UI
          */
         "locale": string;
+        /**
+          * Selects an item in the accordion and expands the accordion item containing it. Only applies when selectionMode is "single" or "single-persist".
+          * @param id the id of the item to select
+         */
+        "selectItem": (id: string) => Promise<void>;
         /**
           * ITemplateInfo[]: Collection of template infos
          */
@@ -3332,10 +3329,6 @@ declare namespace LocalJSX {
          */
         "enableZoom"?: boolean;
         /**
-          * boolean: When true the features from extent will be shown
-         */
-        "filterByMapExtent"?: boolean;
-        /**
           * string: selected floor level
          */
         "floorLevel"?: string;
@@ -3592,10 +3585,6 @@ declare namespace LocalJSX {
          */
         "applyLayerViewFilter"?: boolean;
         /**
-          * boolean: when true the feature from map view extent will shown
-         */
-        "filterByMapExtent"?: boolean;
-        /**
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight when hover on Feature in list
          */
         "highlightOnHover"?: boolean;
@@ -3775,10 +3764,6 @@ declare namespace LocalJSX {
           * boolean: If true will consider the FeatureFilter applied on the layerview
          */
         "applyLayerViewFilter"?: boolean;
-        /**
-          * boolean: when true the features count from map view extent will shown
-         */
-        "filterByMapExtent"?: boolean;
         /**
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */

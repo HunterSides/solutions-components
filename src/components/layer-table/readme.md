@@ -65,15 +65,16 @@ Type: `Promise<void>`
 
 
 
-### `filterUpdate(active: boolean) => Promise<void>`
+### `filterUpdate(filterActive: boolean, keepTableUpdatingOnMapExtentChange?: boolean) => Promise<void>`
 
 Updates the filter
 
 #### Parameters
 
-| Name     | Type      | Description |
-| -------- | --------- | ----------- |
-| `active` | `boolean` |             |
+| Name                                 | Type      | Description |
+| ------------------------------------ | --------- | ----------- |
+| `filterActive`                       | `boolean` |             |
+| `keepTableUpdatingOnMapExtentChange` | `boolean` |             |
 
 #### Returns
 
@@ -98,6 +99,22 @@ Validate if the editor has any pending edits
 #### Returns
 
 Type: `Promise<boolean>`
+
+
+
+### `validateTableUpdate(shouldUpdateTableOnExtentChange: boolean) => Promise<void>`
+
+Validate if the table should update
+
+#### Parameters
+
+| Name                              | Type      | Description |
+| --------------------------------- | --------- | ----------- |
+| `shouldUpdateTableOnExtentChange` | `boolean` |             |
+
+#### Returns
+
+Type: `Promise<void>`
 
 
 

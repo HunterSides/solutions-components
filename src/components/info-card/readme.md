@@ -19,12 +19,14 @@
 | `mapView`            | --                     | esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html | `MapView`   | `undefined`  |
 | `paginationEnabled`  | `pagination-enabled`   | boolean: If true will show the pagination for multiple features                                           | `boolean`   | `true`       |
 | `position`           | `position`             | string: Set the position of the feature info                                                              | `string`    | `'absolute'` |
+| `showCloseBtn`       | `show-close-btn`       | boolean: If true show close button on the feature info                                                    | `boolean`   | `false`      |
 
 
 ## Events
 
 | Event              | Description                                       | Type                                                                         |
 | ------------------ | ------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `clearSelection`   | Emitted on demand when close button is clicked    | `CustomEvent<void>`                                                          |
 | `popupClosed`      | Emitted on demand when the popup is closed        | `CustomEvent<void>`                                                          |
 | `selectionChanged` | Emitted on demand when the selected index changes | `CustomEvent<{ selectedFeature: Graphic[]; selectedFeatureIndex: number; }>` |
 

@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.18] - Jan 28th 2025
+* Accordion update
+* CT Delivery for Manager AGOL-2025.R01 - Sprint1
+
 ## [0.11.17] - Jan 27th 2025
 * layer table update
 * package updates
@@ -989,4 +993,5 @@ Recover from test releases
 [0.11.14]: https://github.com/Esri/solution.js/compare/v0.11.13...v0.11.14 "v0.11.14"
 [0.11.16]: https://github.com/Esri/solution.js/compare/v0.11.14...v0.11.16 "v0.11.16"
 [0.11.17]: https://github.com/Esri/solution.js/compare/v0.11.16...v0.11.17 "v0.11.17"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.17...HEAD "Unreleased Changes"
+[0.11.18]: https://github.com/Esri/solution.js/compare/v0.11.17...v0.11.18 "v0.11.18"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.18...HEAD "Unreleased Changes"
