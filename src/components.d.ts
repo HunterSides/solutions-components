@@ -450,6 +450,10 @@ export namespace Components {
          */
         "enableZoom": boolean;
         /**
+          * boolean: When true the features from extent will be shown
+         */
+        "filterByMapExtent": boolean;
+        /**
           * string: selected floor level
          */
         "floorLevel": string;
@@ -671,6 +675,10 @@ export namespace Components {
          */
         "applyLayerViewFilter"?: boolean;
         /**
+          * boolean: when true the feature from map view extent will shown
+         */
+        "filterByMapExtent": boolean;
+        /**
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight when hover on Feature in list
          */
         "highlightOnHover"?: boolean;
@@ -875,6 +883,10 @@ export namespace Components {
          */
         "applyLayerViewFilter"?: boolean;
         /**
+          * boolean: when true the features count from map view extent will shown
+         */
+        "filterByMapExtent": boolean;
+        /**
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */
         "layers": string[];
@@ -952,7 +964,7 @@ export namespace Components {
         /**
           * Updates the filter
          */
-        "filterUpdate": (active: boolean) => Promise<void>;
+        "filterUpdate": (filterActive: boolean, keepTableUpdatingOnMapExtentChange?: boolean) => Promise<void>;
         /**
           * boolean: when true we will honor field order and visibility that may have been defined in the map viewer if no field order is defined in the mapInfo.  Field order defined in the mapInfo as would be the case for Instant App configurations will always override this map level setting.
          */
@@ -3316,6 +3328,10 @@ declare namespace LocalJSX {
          */
         "enableZoom"?: boolean;
         /**
+          * boolean: When true the features from extent will be shown
+         */
+        "filterByMapExtent"?: boolean;
+        /**
           * string: selected floor level
          */
         "floorLevel"?: string;
@@ -3572,6 +3588,10 @@ declare namespace LocalJSX {
          */
         "applyLayerViewFilter"?: boolean;
         /**
+          * boolean: when true the feature from map view extent will shown
+         */
+        "filterByMapExtent"?: boolean;
+        /**
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight when hover on Feature in list
          */
         "highlightOnHover"?: boolean;
@@ -3751,6 +3771,10 @@ declare namespace LocalJSX {
           * boolean: If true will consider the FeatureFilter applied on the layerview
          */
         "applyLayerViewFilter"?: boolean;
+        /**
+          * boolean: when true the features count from map view extent will shown
+         */
+        "filterByMapExtent"?: boolean;
         /**
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */

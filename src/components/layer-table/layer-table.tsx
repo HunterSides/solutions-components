@@ -448,9 +448,24 @@ export class LayerTable {
   protected _skipEditCheck = false;
 
   /**
+   * __esri.Handle: handle for the filter by extent
+   */
+  protected _filterByExtentHandle: __esri.Handle;
+
+  /**
    * number[]: selected features from table
    */
   protected _tempSelectedIds: number[];
+
+  /**
+   * number[]: out of extent oids which are selected but now out of extent
+   */
+  protected _outOFExtentOids: number[] = [];
+
+  /**
+   * boolean: When true allow table to update the records 
+   */
+  protected _shouldUpdateTableOnExtentChange: boolean = true;
 
   //--------------------------------------------------------------------------
   //
@@ -652,6 +667,11 @@ export class LayerTable {
    */
   @Method()
   async filterReset(): Promise<void> {
+    if (this._filterByExtentHandle) {
+      this._table.filterGeometry = undefined;
+      this._filterByExtentHandle.remove();
+      this._filterByExtentHandle = undefined;
+    }
     await this._handleFilterListReset();
   }
 
@@ -660,9 +680,28 @@ export class LayerTable {
    */
   @Method()
   async filterUpdate(
-    active: boolean
+    filterActive: boolean,
+    keepTableUpdatingOnMapExtentChange?: boolean
   ): Promise<void> {
-    await this._handleFilterUpdate(active);
+    await this._handleFilterUpdate(filterActive);
+    if (keepTableUpdatingOnMapExtentChange) {
+      this._shouldUpdateTableOnExtentChange = true;
+      this._handleTableOnMapExtent();
+    } else if (keepTableUpdatingOnMapExtentChange === false) {
+      this._table.filterGeometry = undefined;
+      this._filterByExtentHandle.remove();
+      this._filterByExtentHandle = undefined;
+      // update all the ids when filter is unchecked or toggled off
+      await this._updateAllIds();
+    }
+  }
+
+  /**
+   * Validate if the table should update
+   */
+  @Method()
+  async validateTableUpdate(shouldUpdateTableOnExtentChange: boolean): Promise<void> {
+    this._shouldUpdateTableOnExtentChange = shouldUpdateTableOnExtentChange;
   }
 
   /**
@@ -732,7 +771,21 @@ export class LayerTable {
   async editorInitialized(
     evt: CustomEvent
   ): Promise<void> {
+    this._shouldUpdateTableOnExtentChange = false;
     this._editor = evt.detail;
+  }
+
+  /**
+   * Respond to and close the edit record display
+   *
+   * @returns a promise when the operation has completed
+   */
+  @Listen("closeEdit", { target: "window" })
+  async closeEdit(): Promise<void> {
+    this._shouldUpdateTableOnExtentChange = true;
+    if (this._filterByExtentHandle) {
+      this._handleTableOnMapExtent();
+    }
   }
 
   /**
@@ -811,7 +864,7 @@ export class LayerTable {
   ): Promise<void> {
     const editType: EditType = evt.detail;
     if (editType === "delete" || editType === "add") {
-      this._allIds = await queryAllIds(this._layer);
+      this._allIds = await this.queryAllIds();
     }
     await this._refresh();
   }
@@ -1319,6 +1372,7 @@ export class LayerTable {
         }
         if (ti.icon === "selected-items-filter") {
           ti.active = this._showOnlySelected;
+          ti.label = this._showOnlySelected ? this._translations.showAll : this._translations.showSelected
         }
       }
     });
@@ -1334,7 +1388,6 @@ export class LayerTable {
     // hide multiple edits for R03
     const showMultipleEdits = this.selectedIds.length > 1 && this._layer?.capabilities?.operations?.supportsUpdate && false;
     const featuresEmpty = this._featuresEmpty();
-    const hasFilterExpressions = this._hasFilterExpressions();
     if (this._translations) {
       this._toolInfos = [
         !this.mapHidden ? {
@@ -1346,7 +1399,7 @@ export class LayerTable {
           disabled: !featuresSelected,
           isOverflow: false
         } : undefined,
-        hasFilterExpressions ? {
+        {
           active: false,
           icon: "filter",
           indicator: false,
@@ -1354,7 +1407,7 @@ export class LayerTable {
           func: () => this.createFilterModal ? this._toggleFilter() : this.toggleFilter.emit(),
           disabled: false,
           isOverflow: false
-        } : undefined,
+        },
         showMultipleEdits ? {
           active: false,
           icon: "pencil",
@@ -2016,6 +2069,7 @@ export class LayerTable {
       handleOnChange = !this._skipEditCheck;
       this._skipEditCheck = false;
     }
+    this._shouldUpdateTableOnExtentChange = handleOnChange;
     return handleOnChange;
   }
 
@@ -2034,7 +2088,7 @@ export class LayerTable {
   protected _finishOnChange(): void {
     if (this._showOnlySelected) {
       if (this._featuresSelected()) {
-        this._table.filterBySelection();
+        this._table.filterBySelectionEnabled = true;
       } else {
         this._toggleShowSelected();
       }
@@ -2072,7 +2126,7 @@ export class LayerTable {
   protected async _resetTable(): Promise<void> {
     this._loaded = false;
     this._clearSelection();
-    this._allIds = await queryAllIds(this._layer);
+    this._allIds = await this.queryAllIds();
 
     if (!this._table) {
       const columnTemplates = this._getColumnTemplates(this._layer.id, this._layer?.fields);
@@ -2140,7 +2194,7 @@ export class LayerTable {
    * Reset _allIds when the layers data has changed and refresh the selection ids and table
    */
   protected async _updateAllIds(): Promise<void> {
-    this._allIds = await queryAllIds(this._layer);
+    this._allIds = await this.queryAllIds();
     this.selectedIds = this.selectedIds.filter(id => this._allIds.indexOf(id) > -1)
     await this._refresh();
   }
@@ -2365,15 +2419,64 @@ export class LayerTable {
   }
 
   /**
+   * Update the table when extent is changed
+   */
+  protected _handleTableOnMapExtent(): void {
+    if (this._table) {
+      this._filterByExtentHandle = this.reactiveUtils.when(
+        () => this.mapView.stationary,
+        // eslint-disable-next-line @typescript-eslint/no-misused-promises
+        async () => {
+          if (this._shouldUpdateTableOnExtentChange) {
+            //Added timeout while updating table records to avoid the issue in which we see empty table records when extent is changed
+            await new Promise(resolve => setTimeout(resolve, 800));
+            this._table.filterGeometry = this.mapView.extent;
+            const query = {
+              geometry: this.mapView.extent
+            }
+            const objectIdsInExtent = await this._layer.queryObjectIds(query);
+            // remove the highlight of features which are not in the map extent
+            const outOids = this.selectedIds.filter(id => !objectIdsInExtent.includes(id));
+            const restoreOids = this._outOFExtentOids.filter(id => objectIdsInExtent.includes(id));
+            if (outOids.length > 0) {
+              this._table.highlightIds.removeMany(outOids);
+              this._outOFExtentOids = [...this._outOFExtentOids, ...outOids];
+            }
+            if (restoreOids.length > 0) {
+              this._table.highlightIds.addMany(restoreOids);
+              this._outOFExtentOids = this._outOFExtentOids.filter(oid => !restoreOids.includes(oid));
+            }
+          }
+          this._allIds = await this.queryAllIds();
+        },
+        {
+          initial: true
+        }
+      );
+    }
+  }
+
+  /**
    * Close the filter modal
    * @protected
    */
   protected async _closeFilter(): Promise<void> {
     if (this._filterOpen) {
       // reset allIds
-      this._allIds = await queryAllIds(this._layer);
+      this._allIds = await this.queryAllIds();
       this._filterOpen = false;
     }
+  }
+
+  /**
+   * Query the layer for applied filter
+   * @returns Promise with the featureSet from the layer that match the provided ids
+   */
+  protected async queryAllIds(): Promise<number[]> {
+    const query = this._layer.createQuery();
+    query.geometry = this._filterByExtentHandle ? this.mapView.extent : null;
+    query.where = this._layer.definitionExpression || "1=1";
+    return await this._layer.queryObjectIds(query);
   }
 
   /**
@@ -2399,7 +2502,7 @@ export class LayerTable {
         }
       });
       if (this._showOnlySelected) {
-        this._table.filterBySelection();
+        this._table.filterBySelectionEnabled = true
       }
     } else {
       await this.clearSelection();
@@ -2432,11 +2535,7 @@ export class LayerTable {
    */
   protected _toggleShowSelected(): void {
     this._showOnlySelected = !this._showOnlySelected;
-    if (this._showOnlySelected) {
-      this._table.filterBySelection();
-    } else {
-      (this._table as any).objectIds.removeAll();
-    }
+    this._table.filterBySelectionEnabled = this._showOnlySelected;
   }
 
   /**
@@ -2559,8 +2658,8 @@ export class LayerTable {
   protected async _refresh(): Promise<void> {
     const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
     if (editsDiscarded) {
-      await this._table.refresh();
-      this._allIds = await queryAllIds(this._layer);
+      await this._table?.refresh();
+      this._allIds = await this.queryAllIds();
       this.featureSelectionChange.emit(this.selectedIds);
     }
   }
@@ -2594,6 +2693,7 @@ export class LayerTable {
       this._fetchingData = true;
       const layer = await getLayerOrTable(this.mapView, id);
       layer && await layer.when(() => {
+        this._shouldUpdateTableOnExtentChange = true;
         this._layer = layer;
         this._getFullTextSearchInfo();
       });
