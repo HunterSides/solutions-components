@@ -1788,7 +1788,7 @@ export namespace Components {
     }
     interface SolutionItemAccordion {
         /**
-          * Deselect all items in the accordion. Only applies when selectionMode is "single" or "single-persist".
+          * Deselects all items in the accordion and closes the accordion item containing it. Only applies when selectionMode is "single" or "single-persist".
          */
         "deselectAll": () => Promise<void>;
         /**

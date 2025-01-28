@@ -147,7 +147,7 @@ export class SolutionItemAccordion {
   //--------------------------------------------------------------------------
 
   /**
-   * Deselect all items in the accordion.
+   * Deselects all items in the accordion and closes the accordion item containing it.
    * Only applies when selectionMode is "single" or "single-persist".
    */
   @Method()
@@ -155,7 +155,10 @@ export class SolutionItemAccordion {
     if (this.listSelectionMode === "single" || this.listSelectionMode === "single-persist") {
       const items = this.el.shadowRoot.querySelectorAll("calcite-list-item");
       items.forEach(item => {
-        item.selected = false;
+        if (item.selected) {
+          item.selected = false;
+          (item.parentElement.parentElement as HTMLCalciteAccordionItemElement).expanded = false;
+        }
       });
     }
   }
