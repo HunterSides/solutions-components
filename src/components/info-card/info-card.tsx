@@ -130,6 +130,11 @@ export class InfoCard {
    */
   @State() _translations: typeof InfoCard_T9n;
 
+  /**
+   * boolean: When true user has been navigated to related feature 
+   */
+  @State() _navigatedToRelatedFeature: boolean;
+
   //--------------------------------------------------------------------------
   //
   //  Properties (protected)
@@ -172,6 +177,11 @@ export class InfoCard {
    * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
    */
   protected reactiveUtils: typeof import("esri/core/reactiveUtils");
+
+  /**
+   * __esri.Graphic: Related feature selected from the features widget
+   */
+  protected _relatedFeature: __esri.Graphic;
 
   //--------------------------------------------------------------------------
   //
@@ -330,7 +340,10 @@ export class InfoCard {
   async refreshGraphics(
     evt: CustomEvent
   ): Promise<void> {
-    this.graphics = [...evt.detail];
+    // if if user is not navigated to related feature then only update the graphics otherwise the related feature will shown instead of selected feature
+    if (!this._navigatedToRelatedFeature) {
+      this.graphics = [...evt.detail];
+    }
   }
 
   //--------------------------------------------------------------------------
@@ -368,11 +381,14 @@ export class InfoCard {
     const featureNodeClass = this.isLoading || this._editRecordOpen ? "visibility-hidden" : "position-absolute";
     const editClass = !this.isLoading && this._editRecordOpen ? "position-absolute" : "display-none";
     const editButtonClass = (!this.isLoading && this._editRecordOpen) || this._showListView ? "display-none" : "";
-    const nextBackDisabled = this._features?.features?.length < 2;
+    const nextBackDisabled = this._features?.features?.length < 2 || this._navigatedToRelatedFeature;
     const nextBackClass = this.isMobile ? "display-none" : "";
     const id = this._features?.selectedFeature?.getObjectId();
     const ids = parseInt(id?.toString(), 10) > -1 ? [id] : [];
     const deleteEnabled = this._layer?.editingEnabled && this._layer?.capabilities?.operations?.supportsDelete;
+    // if user has navigated to the related feature then pass the related feature to the graphics
+    const graphics = this._relatedFeature ? [this._relatedFeature] : this.graphics;
+    const selectedFeatureIndex = this._navigatedToRelatedFeature ? 0 : this._features?.selectedFeatureIndex;
     return (
       <Host>
         <calcite-shell style={{ position: this.position }}>
@@ -468,8 +484,8 @@ export class InfoCard {
           <edit-card
             class={editClass}
             enableEditGeometry={this.enableEditGeometry}
-            graphicIndex={this._features?.selectedFeatureIndex}
-            graphics={this.graphics}
+            graphicIndex={selectedFeatureIndex}
+            graphics={graphics}
             locale={this.locale}
             mapView={this.mapView}
             open={this._editRecordOpen}
@@ -574,6 +590,19 @@ export class InfoCard {
               this.selectionChanged.emit({ selectedFeature: [this._features.selectedFeature], selectedFeatureIndex: this._features.selectedFeatureIndex });
             }
           });
+
+        this.reactiveUtils.watch(
+          () => (this._features as any).selectedDrillInFeature,
+          (f) => {
+            if (f) {
+              this._relatedFeature = f;
+              this._navigatedToRelatedFeature = true;
+            } else {
+              this._relatedFeature = null;
+              this._navigatedToRelatedFeature = false;
+            }
+          });
+
       } else {
         this._features.view = this.mapView;
         this._features.visibleElements.actionBar = false;
