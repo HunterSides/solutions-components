@@ -1949,6 +1949,7 @@ export class LayerTable {
           editingEnabled: this._editEnabled && this.enableInlineEdit,
           highlightEnabled: true,
           multiSortEnabled: false,
+          attachmentsEnabled: true,
           visibleElements: {
             columnDescriptions: false,
             header: false,
