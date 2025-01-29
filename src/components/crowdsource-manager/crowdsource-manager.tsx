@@ -426,8 +426,7 @@ export class CrowdsourceManager {
     oldAppLayout: AppLayout
   ): void {
     if (newAppLayout !== oldAppLayout) {
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      this._layerTable.validateTableUpdate(newAppLayout === 'splitView');
+      void this._layerTable?.validateTableUpdate(newAppLayout === 'splitView');
       this._setActiveLayout(newAppLayout);
       // update the layer if table selected while switching to map view
       if (this.appLayout === "mapView" && this._layer?.isTable) {
