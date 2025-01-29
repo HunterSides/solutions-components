@@ -543,7 +543,8 @@ export class CreateFeature {
       visibleElements: {
         snappingControls: false,
         createFeaturesSection: true,
-        editFeaturesSection: false
+        editFeaturesSection: false,
+        flow: true
       },
       container: this._container
     });

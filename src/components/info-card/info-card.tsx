@@ -136,7 +136,7 @@ export class InfoCard {
   @State() _translations: typeof InfoCard_T9n;
 
   /**
-   * boolean: When true user has been navigated to related feature 
+   * boolean: When true user has been navigated to related feature
    */
   @State() _navigatedToRelatedFeature: boolean;
 
@@ -589,6 +589,7 @@ export class InfoCard {
           visibleElements: {
             actionBar: false,
             closeButton: this.showCloseBtn,
+            featureMenuHeading: false,
             heading: !this.isMobile
           }
         });
