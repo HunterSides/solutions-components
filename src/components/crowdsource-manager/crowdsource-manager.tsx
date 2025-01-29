@@ -576,6 +576,7 @@ export class CrowdsourceManager {
    * @returns Promise when complete
    */
   async componentWillLoad(): Promise<void> {
+    console.log("componentWillLoad")
     await this._getTranslations();
     this._resizeObserver = new ResizeObserver(() => this._onResize());
   }
@@ -584,6 +585,8 @@ export class CrowdsourceManager {
    * Renders the component.
    */
   render() {
+    console.log("render")
+
     // only avoid border when we have a header color that is not white
     const borderClass = this.popupHeaderColor && this.popupHeaderColor !== "#FFFFFF" ? "border-width-0" : "";
     return (

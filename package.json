@@ -38,9 +38,7 @@
     "@babel/types": "7.26.5",
     "@esri/arcgis-rest-service-admin": "3.7.0",
     "@esri/eslint-plugin-calcite-components": "1.2.1",
-
     "@esri/instant-apps-components": "1.0.0-beta.307",
-
     "@esri/telemetry": "8.0.0",
     "@esri/telemetry-amazon": "3.0.1",
     "@esri/telemetry-google-analytics": "2.0.1",
