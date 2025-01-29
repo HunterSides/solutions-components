@@ -1,0 +1,7 @@
+Built Tue 01/28/2025 21:07:59.40 
+package-test
+commit d8778381e99355a5fefdd7d345510571f6287591
+Author: John Hauck <jhauck@esri.com>
+Date:   Tue Jan 28 21:02:47 2025 -0700
+
+    fresh test
