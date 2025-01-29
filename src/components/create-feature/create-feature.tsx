@@ -44,35 +44,15 @@ export class CreateFeature {
   //--------------------------------------------------------------------------
 
   /**
-   * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-   */
-  @Prop() mapView: __esri.MapView;
-
-  /**
-   * string: Layer id of the feature layer in which the new feature is to be created
-   */
-  @Prop() selectedLayerId: string;
-
-  /**
    * boolean: Set this to true when have a custom submit button in the app.
    * This will hide the header and footer elements of the editor and user needs to execute the submit method manually.
    */
   @Prop() customizeSubmit?: boolean = false;
 
   /**
-   * string: Locale to use for translation of stings in the UI
+   * boolean: When true the Search box will be displayed
    */
-  @Prop() locale: string;
-
-  /**
-   * ISearchConfiguration: Configuration details for the Search widget
-   */
-  @Prop() searchConfiguration: ISearchConfiguration;
-
-  /**
-   * boolean: When true the application will be in mobile mode, controls the mobile or desktop view
-   */
-  @Prop() isMobile: boolean;
+  @Prop() enableSearch?: boolean = false;
 
   /**
    * string: selected floor level
@@ -85,9 +65,29 @@ export class CreateFeature {
   @Prop() formElements: any;
 
   /**
-   * boolean: When true the Search box will be displayed
+   * boolean: When true the application will be in mobile mode, controls the mobile or desktop view
    */
-  @Prop() enableSearch?: boolean = false;
+  @Prop() isMobile: boolean;
+
+  /**
+   * string: Locale to use for translation of stings in the UI
+   */
+  @Prop() locale: string;
+
+  /**
+   * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
+   */
+  @Prop() mapView: __esri.MapView;
+
+  /**
+   * ISearchConfiguration: Configuration details for the Search widget
+   */
+  @Prop() searchConfiguration: ISearchConfiguration;
+
+  /**
+   * string: Layer id of the feature layer in which the new feature is to be created
+   */
+  @Prop() selectedLayerId: string;
 
   /**
    * boolean: When true the notice message with the current state should be shown
@@ -99,6 +99,11 @@ export class CreateFeature {
    */
   @Prop() showGuidingMsgWhileDrawing?: boolean = true;
 
+  /**
+   * string: Text to be displayed that will allow user to know they can submit new reports
+   */
+  @Prop() submitNewReportsMessage: string;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -106,14 +111,14 @@ export class CreateFeature {
   //--------------------------------------------------------------------------
 
   /**
-   * boolean: When true a loading indicator will be shown while the editor loads
-   */
-  @State() _editorLoading = false;
-
-  /**
    * ICurrentPage: specifies the current page
    */
   @State() _currentPage: ICurrentPage = "templatePicker";
+
+  /**
+   * boolean: When true a loading indicator will be shown while the editor loads
+   */
+  @State() _editorLoading = false;
 
   /**
    * Contains the translations for this component.
@@ -140,6 +145,12 @@ export class CreateFeature {
   protected ExpressionInfo: typeof import("esri/form/ExpressionInfo");
 
   /**
+   * https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
+   * The Feature layer instance
+   */
+  protected FeatureLayer: typeof import("esri/layers/FeatureLayer");
+
+  /**
    * esri/form/elements/FieldElement: https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html
    * The FieldElement constructor
    */
@@ -151,28 +162,10 @@ export class CreateFeature {
   protected FormTemplate: typeof import("esri/form/FormTemplate");
 
   /**
-   * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
-   * The Editor instance
-   */
-  protected _editor: __esri.Editor;
-
-  /**
-   * https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-   * The Feature layer instance
-   */
-  protected FeatureLayer: typeof import("esri/layers/FeatureLayer");
-
-  /**
    * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
    * The MapView instance
    */
   protected MapView: typeof import("esri/views/MapView");
-
-  /**
-   * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-   * Updated map view instance
-   */
-  protected _updatedMapView: __esri.MapView;
 
   /**
    * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
@@ -181,20 +174,14 @@ export class CreateFeature {
   protected Search: typeof import("esri/widgets/Search");
 
   /**
-   * "esri/widgets/Search": https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-   * The Search instance
-   */
-  protected _search: __esri.widgetsSearch;
-
-  /**
-   * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
-   */
-  protected reactiveUtils: typeof import("esri/core/reactiveUtils");
-
-  /**
    * boolean: Flag to maintain the add attachment
    */
   protected _addingAttachment: boolean
+
+  /**
+   * HTMLCalciteNoticeElement: calcite notice refrence element
+   */
+  protected _calciteNotice: HTMLCalciteNoticeElement;
 
   /**
    * HTMLDivElement: The node the editor will be added to
@@ -202,9 +189,10 @@ export class CreateFeature {
   protected _container: HTMLDivElement;
 
   /**
-   * HTMLDivElement: The node for the map view
+   * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
+   * The Editor instance
    */
-  protected _mapViewContainer: HTMLDivElement;
+  protected _editor: __esri.Editor;
 
   /**
    * boolean: Flag to maintain form submission using submit button
@@ -212,9 +200,20 @@ export class CreateFeature {
   protected _isSubmitBtnClicked = false;
 
   /**
-   * __esri.FeatureLayer: selected feature layer;
+   * HTMLDivElement: The node for the map view
    */
-  protected _selectedLayer: __esri.FeatureLayer;
+  protected _mapViewContainer: HTMLDivElement;
+
+  /**
+   * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
+   */
+  protected reactiveUtils: typeof import("esri/core/reactiveUtils");
+
+  /**
+   * "esri/widgets/Search": https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
+   * The Search instance
+   */
+  protected _search: __esri.widgetsSearch;
 
   /**
    * HTMLDivElement: refrence for search div element
@@ -222,9 +221,15 @@ export class CreateFeature {
   protected _searchDiv: HTMLDivElement;
 
   /**
-   * HTMLCalciteNoticeElement: calcite notice refrence element
+   * __esri.FeatureLayer: selected feature layer;
    */
-  protected _calciteNotice: HTMLCalciteNoticeElement;
+  protected _selectedLayer: __esri.FeatureLayer;
+
+  /**
+   * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
+   * Updated map view instance
+   */
+  protected _updatedMapView: __esri.MapView;
 
   //--------------------------------------------------------------------------
   //

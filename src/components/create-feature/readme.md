@@ -20,6 +20,7 @@
 | `selectedLayerId`            | `selected-layer-id`              | string: Layer id of the feature layer in which the new feature is to be created                                                                                                          | `string`               | `undefined` |
 | `showGuidingMsg`             | `show-guiding-msg`               | boolean: When true the notice message with the current state should be shown                                                                                                             | `boolean`              | `true`      |
 | `showGuidingMsgWhileDrawing` | `show-guiding-msg-while-drawing` | boolean: When false the notice message at drawing page will be hidden                                                                                                                    | `boolean`              | `true`      |
+| `submitNewReportsMessage`    | `submit-new-reports-message`     | string: Text to be displayed that will allow user to know they can submit new reports                                                                                                    | `string`               | `undefined` |
 
 
 ## Events
