@@ -373,7 +373,7 @@ export class SolutionItemAccordion {
                 overlay-positioning="fixed"
                 reference-element={templateInfo.id + "-launch"}
               >
-                <span>{this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}</span>
+                <span>{this._translations?.openDetails}</span>
               </calcite-tooltip>
             </div>
           : null
