@@ -262,6 +262,7 @@ const MapDrawTools = /*@__PURE__*/ proxyCustomElement(class MapDrawTools extends
             ...sketchOptions,
             container: this._sketchElement,
             creationMode: "single",
+            toolbarKind: "docked",
             visibleElements: {
                 duplicateButton: false,
                 selectionTools: {
@@ -271,7 +272,7 @@ const MapDrawTools = /*@__PURE__*/ proxyCustomElement(class MapDrawTools extends
                     circle: false
                 },
                 undoRedoMenu: false,
-                settingsMenu: this.drawMode === EDrawMode.SKETCH
+                settingsMenu: this.drawMode === EDrawMode.SKETCH,
             }
         });
         this._sketchViewModel = new this.SketchViewModel({

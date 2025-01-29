@@ -272,6 +272,7 @@ export class MapDrawTools {
             ...sketchOptions,
             container: this._sketchElement,
             creationMode: "single",
+            toolbarKind: "docked",
             visibleElements: {
                 duplicateButton: false,
                 selectionTools: {
@@ -281,7 +282,7 @@ export class MapDrawTools {
                     circle: false
                 },
                 undoRedoMenu: false,
-                settingsMenu: this.drawMode === EDrawMode.SKETCH
+                settingsMenu: this.drawMode === EDrawMode.SKETCH,
             }
         });
         this._sketchViewModel = new this.SketchViewModel({
