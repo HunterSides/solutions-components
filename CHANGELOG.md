@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.20] - Jan 29th 2025
+* add submitNewReportsMessage prop
+* set Sketch widget to docked
+
 ## [0.11.19] - Jan 29th 2025
 * Fix @stencil/core at 4.23.0 to avoid build problems
 * Fix solution-item-accordion details-button's tooltip
@@ -999,4 +1003,5 @@ Recover from test releases
 [0.11.17]: https://github.com/Esri/solution.js/compare/v0.11.16...v0.11.17 "v0.11.17"
 [0.11.18]: https://github.com/Esri/solution.js/compare/v0.11.17...v0.11.18 "v0.11.18"
 [0.11.19]: https://github.com/Esri/solution.js/compare/v0.11.18...v0.11.19 "v0.11.19"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.19...HEAD "Unreleased Changes"
+[0.11.20]: https://github.com/Esri/solution.js/compare/v0.11.19...v0.11.20 "v0.11.20"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.20...HEAD "Unreleased Changes"
