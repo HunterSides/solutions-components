@@ -1,7 +1,7 @@
-Built Tue 01/28/2025 21:07:59.40 
+Built Tue 01/28/2025 21:34:25.77 
 package-test
-commit d8778381e99355a5fefdd7d345510571f6287591
+commit a028a9790660bee4106e6dfe1c8fdb76e5176f3d
 Author: John Hauck <jhauck@esri.com>
-Date:   Tue Jan 28 21:02:47 2025 -0700
+Date:   Tue Jan 28 21:08:49 2025 -0700
 
-    fresh test
+    add dist
