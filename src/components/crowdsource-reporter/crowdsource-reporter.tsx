@@ -199,6 +199,11 @@ export class CrowdsourceReporter {
   @Prop() showMyReportsOnly?: boolean = false;
 
   /**
+   * string: Text to be displayed that will allow user to know they can submit new reports
+   */
+  @Prop() submitNewReportsMessage: string;
+
+  /**
    * theme: "light" | "dark" theme to be used
    */
   @Prop() theme: theme = "light";
@@ -1030,6 +1035,7 @@ export class CrowdsourceReporter {
             ref={el => this._createFeature = el}
             searchConfiguration={this.searchConfiguration}
             selectedLayerId={this._selectedLayerId}
+            submitNewReportsMessage={this.submitNewReportsMessage}
           />
         </calcite-panel>
       </calcite-flow-item>);

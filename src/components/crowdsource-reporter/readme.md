@@ -42,6 +42,7 @@
 | `showFullCommentTitle`        | `show-full-comment-title`          | boolean: When false comment will shown in single line in the comments list                                | `boolean`              | `true`      |
 | `showMyReportsOnly`           | `show-my-reports-only`             | boolean: To show only those features which are created by the logged in user                              | `boolean`              | `false`     |
 | `showUserImageInCommentsList` | `show-user-image-in-comments-list` | boolean: When true the profile image of the comment creator will be shown in the comments list            | `boolean`              | `false`     |
+| `submitNewReportsMessage`     | `submit-new-reports-message`       | string: Text to be displayed that will allow user to know they can submit new reports                     | `string`               | `undefined` |
 | `theme`                       | `theme`                            | theme: "light" \| "dark" theme to be used                                                                 | `"dark" \| "light"`    | `"light"`   |
 | `zoomToScale`                 | `zoom-to-scale`                    | number: default scale to zoom to when zooming to a single point feature                                   | `number`               | `undefined` |
 

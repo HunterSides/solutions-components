@@ -207,6 +207,10 @@ export namespace Components {
           * @returns Promise that resolves when the operation is complete
          */
         "submit": () => Promise<void>;
+        /**
+          * string: Text to be displayed that will allow user to know they can submit new reports
+         */
+        "submitNewReportsMessage": string;
     }
     interface CreateRelatedFeature {
         /**
@@ -529,6 +533,10 @@ export namespace Components {
           * boolean: When true the profile image of the comment creator will be shown in the comments list
          */
         "showUserImageInCommentsList": boolean;
+        /**
+          * string: Text to be displayed that will allow user to know they can submit new reports
+         */
+        "submitNewReportsMessage": string;
         /**
           * theme: "light" | "dark" theme to be used
          */
@@ -3066,6 +3074,10 @@ declare namespace LocalJSX {
           * boolean: When false the notice message at drawing page will be hidden
          */
         "showGuidingMsgWhileDrawing"?: boolean;
+        /**
+          * string: Text to be displayed that will allow user to know they can submit new reports
+         */
+        "submitNewReportsMessage"?: string;
     }
     interface CreateRelatedFeature {
         /**
@@ -3412,6 +3424,10 @@ declare namespace LocalJSX {
           * boolean: When true the profile image of the comment creator will be shown in the comments list
          */
         "showUserImageInCommentsList"?: boolean;
+        /**
+          * string: Text to be displayed that will allow user to know they can submit new reports
+         */
+        "submitNewReportsMessage"?: string;
         /**
           * theme: "light" | "dark" theme to be used
          */
