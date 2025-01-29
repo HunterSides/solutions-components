@@ -362,12 +362,20 @@ export class SolutionItemAccordion {
         value={templateInfo.id}
       >
         { templateInfo.url
-          ? <calcite-action
-              icon="launch"
-              onClick={() => window.open(templateInfo.url, "_blank") }
-              slot="actions-end"
-              text={this._translations?.openDetails?.replace("{{solutionTitle}}", templateInfo.title)}
-            />
+          ? <div slot="actions-end">
+              <calcite-action
+                icon="launch"
+                id={templateInfo.id + "-launch"}
+                onClick={() => window.open(templateInfo.url, "_blank") }
+                text=""
+              />
+              <calcite-tooltip
+                overlay-positioning="fixed"
+                reference-element={templateInfo.id + "-launch"}
+              >
+                <span>{this._translations?.openDetails}</span>
+              </calcite-tooltip>
+            </div>
           : null
         }
       </calcite-list-item>
