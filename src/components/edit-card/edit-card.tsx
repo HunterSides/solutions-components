@@ -366,6 +366,7 @@ export class EditCard {
         view: this.mapView,
         layerInfos,
         visibleElements: {
+          flow: true,
           snappingControls: false
         },
         container

@@ -295,6 +295,7 @@ export class CreateRelatedFeature {
     this._editor = new this.Editor({
       view: this.mapView,
       visibleElements: {
+        flow: true,
         snappingControls: false
       },
       container: this._container
