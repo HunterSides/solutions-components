@@ -421,12 +421,12 @@ export class CrowdsourceManager {
    * Adjust layout based on current appLayout value
    */
   @Watch("appLayout")
-  appLayoutWatchHandler(
+  async appLayoutWatchHandler(
     newAppLayout: AppLayout,
     oldAppLayout: AppLayout
-  ): void {
+  ): Promise<void> {
     if (newAppLayout !== oldAppLayout) {
-      this._layerTable.validateTableUpdate(newAppLayout === 'splitView');
+      await this._layerTable?.validateTableUpdate(newAppLayout === 'splitView');
       this._setActiveLayout(newAppLayout);
       // update the layer if table selected while switching to map view
       if (this.appLayout === "mapView" && this._layer?.isTable) {
@@ -1239,7 +1239,7 @@ export class CrowdsourceManager {
         </div>
       </calcite-panel>
     )
-  }   
+  }
 
   /**
    * Show filter component in modal

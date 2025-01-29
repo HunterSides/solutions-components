@@ -1,0 +1,7 @@
+Built Tue 01/28/2025 21:59:08.02 
+just-core-test
+commit e35277dd0e8f342a44338ad23afe67512e6d1b30
+Author: John Hauck <jhauck@esri.com>
+Date:   Tue Jan 28 21:55:05 2025 -0700
+
+    just core
