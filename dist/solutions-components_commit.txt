@@ -1,7 +1,7 @@
-Built Wed 01/29/2025 11:11:30.20 
-develop
-commit 9aa8d29f6ca239489e919be9f3f8d58aee94ff6f
-Author: Mike Tschudi <mtschudi@esri.com>
-Date:   Wed Jan 29 07:38:17 2025 -0800
+Built Wed 01/29/2025 11:23:25.85 
+more-test
+commit 0a69223038f1f1e0f22fc9753b83624c3897dc49
+Author: John Hauck <jhauck@esri.com>
+Date:   Wed Jan 29 11:19:30 2025 -0700
 
-    V0.11.19
+    add dist
