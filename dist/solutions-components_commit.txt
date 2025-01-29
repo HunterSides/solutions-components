@@ -1,0 +1,7 @@
+Built Wed 01/29/2025 11:11:30.20 
+develop
+commit 9aa8d29f6ca239489e919be9f3f8d58aee94ff6f
+Author: Mike Tschudi <mtschudi@esri.com>
+Date:   Wed Jan 29 07:38:17 2025 -0800
+
+    V0.11.19

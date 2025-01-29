@@ -1,0 +1,8 @@
+{
+  "error": "Błąd",
+  "featureErrorMsg": "Nie znaleziono rekordów.",
+  "featureErrorMsgInCurrentMapView": "ł_No results within the current map view____________________ą",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "ł_Search text in {{fields}} field_________________ą"
+}
