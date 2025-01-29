@@ -7,15 +7,15 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
+const index = require('./index-af14245a.js');
 const interfaces = require('./interfaces-09c4c40e.js');
-const locale = require('./locale-c09e93fb.js');
+const locale = require('./locale-1c60be9c.js');
 const mapViewUtils = require('./mapViewUtils-c0d40108.js');
-const publicNotificationStore = require('./publicNotificationStore-ee00411f.js');
-const downloadUtils = require('./downloadUtils-9d1eb36f.js');
+const publicNotificationStore = require('./publicNotificationStore-beb782de.js');
+const downloadUtils = require('./downloadUtils-7f7866a9.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
-require('./index-90ef3c01.js');
+require('./index-ffd12cb0.js');
 require('./typeof-2a7e2dec.js');
 require('./index-5d8d6ae2.js');
 require('./solution-resource-d0a2f7fe.js');
@@ -29,197 +29,47 @@ const PublicNotification = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
         this.searchConfigurationChange = index.createEvent(this, "searchConfigurationChange", 7);
+        this.addresseeLayerIds = [];
+        this.bufferColor = [227, 139, 79, 0.8];
+        this.bufferOutlineColor = [255, 255, 255];
+        this.customLabelEnabled = undefined;
+        this.defaultBufferDistance = undefined;
+        this.defaultBufferUnit = undefined;
+        this.defaultExportTitle = "";
+        this.defaultNumLabelsPerPage = 6;
+        this.enableLayerFeatures = true;
+        this.enableLayerFeaturesOnLoad = false;
+        this.enableSearchDistance = true;
+        this.enableSearchDistanceOnLoad = false;
+        this.enableSketchTools = true;
+        this.featureEffect = undefined;
+        this.featureHighlightEnabled = undefined;
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.noResultText = undefined;
+        this.initialNotice = "";
+        this.searchConfiguration = undefined;
+        this.selectionLayerIds = [];
+        this.showRefineSelection = false;
+        this.showSearchSettings = true;
+        this.sketchLineSymbol = undefined;
+        this.sketchPointSymbol = undefined;
+        this.sketchPolygonSymbol = undefined;
+        this._exportGraphics = false;
+        this._addMap = false;
+        this._addResults = true;
+        this._addTitle = false;
+        this._downloadActive = true;
+        this._exportType = interfaces.EExportType.PDF;
+        this._fetchingData = false;
+        this._isMobile = undefined;
+        this._numDuplicates = 0;
+        this._pageType = interfaces.EPageType.LIST;
+        this._saveEnabled = false;
+        this._selectionSets = [];
+        this._translations = undefined;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string[]: List of layer ids that should be shown as potential addressee layers
-     */
-    addresseeLayerIds = [];
-    /**
-     * string | number[] |  object with r, g, b, a: https://developers.arcgis.com/javascript/latest/api-reference/esri-Color.html
-     */
-    bufferColor = [227, 139, 79, 0.8];
-    /**
-     * string | number[] | object with r, g, b, a: https://developers.arcgis.com/javascript/latest/api-reference/esri-Color.html
-     */
-    bufferOutlineColor = [255, 255, 255];
-    /**
-     * boolean: When true the user can define a name for each notification list
-     */
-    customLabelEnabled;
-    /**
-     * number: The default value to show for the buffer distance
-     */
-    defaultBufferDistance;
-    /**
-     * number: The default value to show for the buffer unit ("feet"|"meters"|"miles"|"kilometers")
-     */
-    defaultBufferUnit;
-    /**
-     * string: The default value to use for the export title
-     */
-    defaultExportTitle = "";
-    /**
-     * number: The default number of labels per page to export
-     */
-    defaultNumLabelsPerPage = 6;
-    /**
-     * boolean: When true users will be allowed to optionally use features from a layer as the selection geometry
-     */
-    enableLayerFeatures = true;
-    /**
-     * boolean: When true the use features from a layer options will be enabled when the component loads
-     */
-    enableLayerFeaturesOnLoad = false;
-    /**
-     * boolean: When true users will be allowed to optionally create a buffer around the selection geometry
-     */
-    enableSearchDistance = true;
-    /**
-     * boolean: When true the serach distance options will be enabled when the component loads
-     */
-    enableSearchDistanceOnLoad = false;
-    /**
-     * boolean: When true sketch tools will be provided to allow users to draw a selection geometry
-     */
-    enableSketchTools = true;
-    /**
-     * The effect that will be applied when featureHighlightEnabled is true
-     *
-     * esri/layers/support/FeatureEffect: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-FeatureEffect.html
-     *
-     */
-    featureEffect;
-    /**
-     * boolean: When enabled features will be highlighted when their notification list item is clicked.
-     */
-    featureHighlightEnabled;
-    /**
-     * string: The current user locale.
-     */
-    locale;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * string: The value to show for no results
-     * when left empty the default text "0 selected features from {layerTitle}" will be shown
-     */
-    noResultText;
-    /**
-     * string: The value to show in the initial notice to help with on boarding the user.
-     * When left empty the selectLayerAndAdd text from the nls will be used.
-     */
-    initialNotice = "";
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    searchConfiguration;
-    /**
-     * string[]: List of layer ids that should be shown as potential selection layers
-     * when skectching with "Use layer features" option
-     */
-    selectionLayerIds = [];
-    /**
-     * boolean: When true the refine selection workflow will be included in the UI
-     */
-    showRefineSelection = false;
-    /**
-     * boolean: When false no buffer distance or unit controls will be exposed
-     */
-    showSearchSettings = true;
-    /**
-     * esri/symbols/SimpleLineSymbol | JSON representation : https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleLineSymbol.html
-     *
-     * A JSON representation of the instance in the ArcGIS format.
-     * See the ArcGIS REST API documentation for examples of the structure of various input JSON objects.
-     * https://developers.arcgis.com/documentation/common-data-types/symbol-objects.htm
-     */
-    // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
-    sketchLineSymbol;
-    /**
-     * esri/symbols/SimpleMarkerSymbol | JSON representation: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleMarkerSymbol.html
-     *
-     * A JSON representation of the instance in the ArcGIS format.
-     * See the ArcGIS REST API documentation for examples of the structure of various input JSON objects.
-     * https://developers.arcgis.com/documentation/common-data-types/symbol-objects.htm
-     */
-    // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
-    sketchPointSymbol;
-    /**
-     * esri/symbols/SimpleFillSymbol | JSON representation: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleFillSymbol.html
-     *
-     * A JSON representation of the instance in the ArcGIS format.
-     * See the ArcGIS REST API documentation for examples of the structure of various input JSON objects.
-     * https://developers.arcgis.com/documentation/common-data-types/symbol-objects.htm
-     */
-    // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
-    sketchPolygonSymbol;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true a graphics will be added to the map on export
-     */
-    _exportGraphics = false;
-    /**
-     * boolean: When true a map will be added on export
-     */
-    _addMap = false;
-    /**
-     * boolean: When true the selected results will be added on export
-     */
-    _addResults = true;
-    /**
-     * boolean: When true a title will be added above the map on export
-     */
-    _addTitle = false;
-    /**
-     * boolean: Enabled when we have 1 or more selection sets that is enabled in the download pages.
-     * By default all selection sets are enabled for download when they are first created.
-     */
-    _downloadActive = true;
-    /**
-     * utils/interfaces/EExportType: PDF or CSV
-     */
-    _exportType = interfaces.EExportType.PDF;
-    /**
-     * boolean: Flag that will control a loading indicator on the export button
-     */
-    _fetchingData = false;
-    /**
-     * boolean: When window size is 600px or less this value will be true
-     */
-    _isMobile;
-    /**
-     * number: The number of duplicate labels from all selection sets
-     */
-    _numDuplicates = 0;
-    /**
-     * utils/interfaces/EPageType: LIST | SELECT | EXPORT | REFINE
-     */
-    _pageType = interfaces.EPageType.LIST;
-    /**
-     * boolean: Save is enabled when we have 1 or more selected features
-     */
-    _saveEnabled = false;
-    /**
-     * utils/interfaces/ISelectionSet: An array of user defined selection sets
-     */
-    _selectionSets = [];
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

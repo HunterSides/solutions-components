@@ -3,12 +3,12 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { p as promiseResolve, b as bootstrapLazy } from './index-3702583a.js';
-export { s as setNonce } from './index-3702583a.js';
+import { p as promiseResolve, b as bootstrapLazy } from './index-df5db8e9.js';
+export { s as setNonce } from './index-df5db8e9.js';
 import { g as globalScripts } from './app-globals-7cccfb46.js';
 
 /*
- Stencil Client Patch Browser v4.25.1 | MIT Licensed | https://stenciljs.com
+ Stencil Client Patch Browser v4.23.0 | MIT Licensed | https://stenciljs.com
  */
 var patchBrowser = () => {
   const importMeta = import.meta.url;

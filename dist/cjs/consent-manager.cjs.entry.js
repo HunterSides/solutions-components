@@ -7,8 +7,8 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index$1 = require('./index-2c21082d.js');
-const locale$1 = require('./locale-c09e93fb.js');
+const index$1 = require('./index-af14245a.js');
+const locale$1 = require('./locale-1c60be9c.js');
 const _commonjsHelpers = require('./_commonjsHelpers-baf43783.js');
 const asyncToGenerator = require('./asyncToGenerator-c7fc3ee4.js');
 const _typeof$1 = require('./typeof-2a7e2dec.js');
@@ -8491,60 +8491,18 @@ const ConsentManager = class {
     constructor(hostRef) {
         index$1.registerInstance(this, hostRef);
         this.consentGranted = index$1.createEvent(this, "consentGranted", 7);
+        this.amazonAppId = undefined;
+        this.amazonAppName = undefined;
+        this.amazonUserPoolID = undefined;
+        this.amazonVersion = undefined;
+        this.firstUseVar = undefined;
+        this.locale = undefined;
+        this.measurementIds = undefined;
+        this.portal = undefined;
+        this._open = undefined;
+        this._translations = undefined;
     }
     get el() { return index$1.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: The app id for the amazon tracking instance
-     */
-    amazonAppId;
-    /**
-     * string: The app name for the amazon tracking instance
-     */
-    amazonAppName;
-    /**
-     * string: The user pool id for the amazon tracking instance
-     */
-    amazonUserPoolID;
-    /**
-     * string: The version for the amazon tracking instance
-     */
-    amazonVersion;
-    /**
-     * string: The name to use for the variable stored in the browsers local storge that
-     * will keep track of the users choice for consent
-     */
-    firstUseVar;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * string[]: Any ids for the analytics configured to receive events from the telemety instance
-     */
-    measurementIds;
-    /**
-     * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
-     */
-    portal;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the alert should be opened
-     */
-    _open;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

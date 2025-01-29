@@ -16,63 +16,19 @@ const DeleteButton = /*@__PURE__*/ proxyCustomElement(class DeleteButton extends
         this.__registerHost();
         this.__attachShadow();
         this.editsComplete = createEvent(this, "editsComplete", 7);
+        this.deleteDialog = undefined;
+        this.buttonType = "button";
+        this.disabled = false;
+        this.icon = undefined;
+        this.ids = [];
+        this.layer = undefined;
+        this.locale = undefined;
+        this._confirmDelete = false;
+        this._deleteEndabled = false;
+        this._supportsDelete = undefined;
+        this._translations = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * calcite-dialog: Use this prop when using the button within a parent like a dropdown that would constrain the dialog and that is not desired
-     */
-    deleteDialog;
-    /**
-     * ButtonType (button | action): Support usage as action or button
-     */
-    buttonType = "button";
-    /**
-     * boolean: This overrides internal enable/disable logic that is based on checks if the layer supports delete
-     */
-    disabled = false;
-    /**
-     * string: The icon to display in the component
-     */
-    icon;
-    /**
-     * number[]: The ids that would be deleted
-     */
-    ids = [];
-    /**
-     * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    layer;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the user will be asked to confirm the delete operation
-     */
-    _confirmDelete = false;
-    /**
-     * boolean: When true the user can delete the current features
-     */
-    _deleteEndabled = false;
-    /**
-     * boolean: When true the layer supports delete and a button will be returned
-     */
-    _supportsDelete;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

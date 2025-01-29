@@ -20,123 +20,33 @@ const MapTools = /*@__PURE__*/ proxyCustomElement(class MapTools extends HTMLEle
         super();
         this.__registerHost();
         this.__attachShadow();
+        this.basemapConfig = undefined;
+        this.enableLegend = undefined;
+        this.enableFloorFilter = undefined;
+        this.enableFullscreen = undefined;
+        this.enableSearch = undefined;
+        this.enableBasemap = undefined;
+        this.enableHome = undefined;
+        this.enableSingleExpand = undefined;
+        this.homeZoomToolsSize = "m";
+        this.layout = "vertical";
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.mapWidgetsSize = "m";
+        this.position = "top-right";
+        this.searchConfiguration = undefined;
+        this.stackTools = true;
+        this.toolOrder = undefined;
+        this._hasFloorInfo = false;
+        this._translations = undefined;
+        this._showTools = true;
+        this._showBasemapWidget = false;
+        this._showFloorFilter = false;
+        this._showFullscreen = false;
+        this._showLegendWidget = false;
+        this._showSearchWidget = false;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-     */
-    basemapConfig;
-    /**
-     * boolean: when true the legend widget will be available
-     */
-    enableLegend;
-    /**
-     * boolean: when true the floor filter widget will be available
-     */
-    enableFloorFilter;
-    /**
-     * boolean: when true the fullscreen widget will be available
-     */
-    enableFullscreen;
-    /**
-     * boolean: when true the search widget will be available
-     */
-    enableSearch;
-    /**
-     * boolean: when true the basemap widget will be available
-     */
-    enableBasemap;
-    /**
-     * boolean: when true the home widget will be available
-     */
-    enableHome;
-    /**
-     * boolean: when true map tools will be displayed within a single expand/collapse widget
-     * when false widgets will be loaded individually into expand widgets
-     */
-    enableSingleExpand;
-    /**
-     * "s" | "m" | "l": Used for Zoom and Home tools
-     */
-    homeZoomToolsSize = "m";
-    /**
-     * "horizontal" | "vertical": used to control the orientation of the tools
-     */
-    layout = "vertical";
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * "s" | "m" | "l": Used for optional map tool widget
-     */
-    mapWidgetsSize = "m";
-    /**
-     * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition
-     * The position details for the tools
-     */
-    position = "top-right";
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    searchConfiguration;
-    /**
-     * boolean: When true the map widget tools will have no margin between them.
-     * When false the map widget tools will have a margin between them.
-     */
-    stackTools = true;
-    /**
-     *
-     * Valid tools: "legend", "search", "fullscreen", "basemap", "floorfilter"
-     */
-    toolOrder;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * When true the map supports floor awareness
-     */
-    _hasFloorInfo = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * When true the tool action bar will be displayed
-     */
-    _showTools = true;
-    /**
-     * When true the basemap picker will be displayed
-     */
-    _showBasemapWidget = false;
-    /**
-     * When true the floor filter widget will be displayed
-     */
-    _showFloorFilter = false;
-    /**
-     * When true the map will be displayed in fullscreen mode
-     */
-    _showFullscreen = false;
-    /**
-     * When true the legend widget will be displayed
-     */
-    _showLegendWidget = false;
-    /**
-     * When true the search widget will be displayed
-     */
-    _showSearchWidget = false;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

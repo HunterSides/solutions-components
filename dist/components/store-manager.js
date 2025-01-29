@@ -12,26 +12,11 @@ const StoreManager$1 = /*@__PURE__*/ proxyCustomElement(class StoreManager exten
         super();
         this.__registerHost();
         this.stateLoaded = createEvent(this, "stateLoaded", 7);
+        this.value = "";
+        this.templates = [];
+        this.authentication = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains source json as a string
-     *
-     */
-    value = "";
-    /**
-     * Templates for the current solution
-     */
-    templates = [];
-    /**
-     * Credentials for requests
-     */
-    authentication;
     //--------------------------------------------------------------------------
     //
     //  Lifecycle

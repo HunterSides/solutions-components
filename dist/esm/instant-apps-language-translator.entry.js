@@ -3,12 +3,12 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, h, H as Host, F as Fragment, g as getElement } from './index-3702583a.js';
-import { i as initExternalCKEditorStyles, g as getMessages, a as generateUIData, s as store, E as EIcons, b as getLocales, l as languageTranslatorState, c as getUIDataKeys, u as updateLastSave } from './utils-68015f9d.js';
+import { r as registerInstance, c as createEvent, h, H as Host, F as Fragment, g as getElement } from './index-df5db8e9.js';
+import { i as initExternalCKEditorStyles, g as getMessages, a as generateUIData, s as store, E as EIcons, b as getLocales, l as languageTranslatorState, c as getUIDataKeys, u as updateLastSave } from './utils-6fe5b5fa.js';
 import { l as loadModules } from './loadModules-947ccfd4.js';
-import { c as getComponentClosestLanguage } from './locale-b0016f8e.js';
+import { c as getComponentClosestLanguage } from './locale-e02b0e14.js';
 import { g as getPortalItemResource, f as fetchResourceData } from './languageSwitcher-49bad3f4.js';
-import './index-6de7c296.js';
+import './index-c247b62b.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 import './languageUtil-2b6e191a.js';

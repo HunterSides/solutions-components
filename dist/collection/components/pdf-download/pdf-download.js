@@ -24,39 +24,18 @@ import { loadModules } from "../../utils/loadModules";
 import { Host, h } from "@stencil/core";
 import { getLocaleComponentStrings } from "../../utils/locale";
 export class PdfDownload {
+    constructor() {
+        this.defaultNumLabelsPerPage = undefined;
+        this.disabled = false;
+        this.locale = undefined;
+        this._translations = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * number: The default number of labels per page to export
-     */
-    defaultNumLabelsPerPage;
-    /**
-     * boolean: Controls the enabled/disabled state of download
-     */
-    disabled = false;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

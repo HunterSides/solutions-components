@@ -23,97 +23,32 @@ import { getLocaleComponentStrings } from "../../utils/locale";
 import { loadModules } from "../../utils/loadModules";
 import { PopupUtils } from "../../utils/popupUtils";
 export class InfoCard {
+    constructor() {
+        this.enableEditGeometry = false;
+        this.graphics = undefined;
+        this.isLoading = false;
+        this.isMobile = undefined;
+        this.mapView = undefined;
+        this.allowEditing = true;
+        this.highlightEnabled = true;
+        this.locale = undefined;
+        this.paginationEnabled = true;
+        this.position = 'absolute';
+        this.showCloseBtn = false;
+        this._alertOpen = false;
+        this._count = "";
+        this._editRecordOpen = false;
+        this._mobileTitle = "";
+        this._showListView = false;
+        this._translations = undefined;
+        this._navigatedToRelatedFeature = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * When true the geometry of the current feature will be editable
-     */
-    enableEditGeometry = false;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    graphics;
-    /**
-     * boolean: when true a loading indicator will be shown
-     */
-    isLoading = false;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    isMobile;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: If true will show edit button
-     */
-    allowEditing = true;
-    /**
-     * boolean: If true will highlights the features on map using Features Widget
-     */
-    highlightEnabled = true;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: If true will show the pagination for multiple features
-     */
-    paginationEnabled = true;
-    /**
-     * string: Set the position of the feature info
-     */
-    position = 'absolute';
-    /**
-     * boolean: If true show close button on the feature info
-     */
-    showCloseBtn = false;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true a alert will be shown to indicate a problem or confirm the current action
-     */
-    _alertOpen = false;
-    /**
-     * string: Current index of total string
-     * This value is not displayed but will force a render if it changes
-     */
-    _count = "";
-    /**
-     * When true the add record modal will be displayed
-     */
-    _editRecordOpen = false;
-    /**
-     * When isMobile is true we will handle the display of the title so
-     * we can display beside a custom back button
-     */
-    _mobileTitle = "";
-    /**
-     * When true the features list view will be displayed
-     */
-    _showListView = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * boolean: When true user has been navigated to related feature
-     */
-    _navigatedToRelatedFeature;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

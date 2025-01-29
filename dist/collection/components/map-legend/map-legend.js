@@ -21,27 +21,16 @@
 import { Host, h } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
 export class MapLegend {
+    constructor() {
+        this.mapView = undefined;
+        this.legendWidget = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * esri/widgets/Legend: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend.html
-     *
-     * Legend instance
-     */
-    legendWidget;
     //--------------------------------------------------------------------------
     //
     //  State (internal)

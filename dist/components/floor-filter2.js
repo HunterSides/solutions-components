@@ -17,27 +17,11 @@ const FloorFilter = /*@__PURE__*/ proxyCustomElement(class FloorFilter extends H
         this.facilityChanged = createEvent(this, "facilityChanged", 7);
         this.levelChanged = createEvent(this, "levelChanged", 7);
         this.siteChanged = createEvent(this, "siteChanged", 7);
+        this.enabled = undefined;
+        this.floorFilterWidget = undefined;
+        this.mapView = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: when true the Floor Filter widget will be available
-     */
-    enabled;
-    /**
-     * esri/widgets/FloorFilter: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FloorFilter.html
-     *
-     * FloorFilter instance
-     */
-    floorFilterWidget;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
     //--------------------------------------------------------------------------
     //
     //  State (internal)

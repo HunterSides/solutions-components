@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h, H as Host } from './index-3702583a.js';
-import { g as getLocaleComponentStrings } from './locale-aa656a2c.js';
+import { r as registerInstance, c as createEvent, g as getElement, h, H as Host } from './index-df5db8e9.js';
+import { g as getLocaleComponentStrings } from './locale-7874c756.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 
@@ -16,43 +16,14 @@ const DeleteDialog = class {
         registerInstance(this, hostRef);
         this.editsComplete = createEvent(this, "editsComplete", 7);
         this.deleteDialogClose = createEvent(this, "deleteDialogClose", 7);
+        this.ids = [];
+        this.layer = undefined;
+        this.locale = undefined;
+        this.open = false;
+        this._isDeleting = false;
+        this._translations = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * number[]: The ids that would be deleted
-     */
-    ids = [];
-    /**
-     * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    layer;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: When true the delete dialog will be displayed
-     */
-    open = false;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true a loading indicator will be shown in the delete button
-     */
-    _isDeleting = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

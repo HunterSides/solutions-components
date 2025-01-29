@@ -21,31 +21,17 @@
 import { Host, h } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
 export class FloorFilter {
+    constructor() {
+        this.enabled = undefined;
+        this.floorFilterWidget = undefined;
+        this.mapView = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: when true the Floor Filter widget will be available
-     */
-    enabled;
-    /**
-     * esri/widgets/FloorFilter: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FloorFilter.html
-     *
-     * FloorFilter instance
-     */
-    floorFilterWidget;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
     //--------------------------------------------------------------------------
     //
     //  State (internal)

@@ -16,21 +16,12 @@ const SolutionItemSharing = /*@__PURE__*/ proxyCustomElement(class SolutionItemS
         super();
         this.__registerHost();
         this.__attachShadow();
+        this.groupId = "";
+        this.locale = undefined;
+        this._translations = undefined;
+        this.sharing = [];
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * A template's groupId.
-     */
-    groupId = "";
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -65,20 +56,6 @@ const SolutionItemSharing = /*@__PURE__*/ proxyCustomElement(class SolutionItemS
     render() {
         return (h(Host, { key: '1c7dbee68fbf0eabf736fb783f173ade2f408122' }, h("div", { key: '3c3d88ab122d4a8bc69363224a2754c4a4b092ba', class: "container-border" }, h("calcite-label", { key: '137bb704b258a3cd1e5e5b7a18c53aca331d7f91' }, this._translations.groupInfo), this._renderItems(this.sharing))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * Contains the public sharing for this component.
-     */
-    sharing = [];
     //--------------------------------------------------------------------------
     //
     //  Event Listeners

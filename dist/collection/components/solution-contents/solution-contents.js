@@ -20,25 +20,16 @@
  */
 import { Host, h } from "@stencil/core";
 export class SolutionContents {
+    constructor() {
+        this.selectedItemId = undefined;
+        this.templateHierarchy = [];
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the current item that is selected.
-     */
-    selectedItemId;
-    /**
-     * Contains the public value for this component.
-     */
-    templateHierarchy = [];
     valueWatchHandler(v, oldV) {
         if (v && v !== oldV && Array.isArray(v) && v.length > 0) {
             this._treeItemSelected(v[0].id);

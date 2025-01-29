@@ -3,15 +3,15 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { g as getElement, r as registerInstance, h, H as Host } from './index-3702583a.js';
+import { g as getElement, r as registerInstance, h, H as Host } from './index-df5db8e9.js';
 import { g as getSolutionVariables, a as getOrganizationVariables, b as getInventoryItems } from './templates-60f33938.js';
-import { s as state } from './solution-store-2493275a.js';
+import { s as state } from './solution-store-4c39c654.js';
 import './solution-resource-30a29505.js';
-import { g as getLocaleComponentStrings } from './locale-aa656a2c.js';
+import { g as getLocaleComponentStrings } from './locale-7874c756.js';
 import { r as request, N as NODEJS_DEFAULT_REFERER_HEADER, c as cleanUrl, e as encodeQueryString, A as ArcGISAuthError } from './update-ad0b88fa.js';
 import './interfaces-659e3836.js';
 import './restHelpersGet-a7fda344.js';
-import './index-6de7c296.js';
+import './index-c247b62b.js';
 import './_commonjsHelpers-089957fe.js';
 import './esri-loader-c6842c6b.js';
 
@@ -1104,34 +1104,12 @@ const SolutionConfigurationStyle0 = solutionConfigurationCss;
 
 const SolutionConfiguration = class {
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Credentials for requests, which can be a serialized UserSession
-     */
-    authentication = new UserSession({});
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    serializedAuthentication = "";
     async serializedAuthenticationWatchHandler() {
         this.authentication = this.serializedAuthentication ? UserSession.deserialize(this.serializedAuthentication) : new UserSession({});
     }
-    /**
-     * Contains the current solution item id
-     */
-    solutionItemId = "";
     async valueWatchHandler() {
         await this._loadSolution(this.solutionItemId);
     }
-    /**
-    * Used to show/hide loading indicator
-    */
-    showLoading = false;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -1152,6 +1130,19 @@ const SolutionConfiguration = class {
     //--------------------------------------------------------------------------
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this.authentication = new UserSession({});
+        this.locale = undefined;
+        this.serializedAuthentication = "";
+        this.solutionItemId = "";
+        this.showLoading = false;
+        this._currentEditItemId = "";
+        this._organizationVariables = "";
+        this._solutionContentsComponent = undefined;
+        this._solutionIsLoaded = false;
+        this._solutionVariables = "";
+        this._templateHierarchy = [];
+        this._translations = undefined;
+        this._treeOpen = true;
         if (this.serializedAuthentication) {
             this.authentication = UserSession.deserialize(this.serializedAuthentication);
         }
@@ -1191,32 +1182,6 @@ const SolutionConfiguration = class {
             ? h("calcite-tab", { class: "config-tab" }, h("div", { class: "config-solution" }, h("solution-spatial-ref", { enableDefault: !!spatialReferenceInfo.default, enabled: spatialReferenceInfo?.enabled, featureServices: state.getStoreInfo("featureServices").map(fs => fs.name), id: "configure-solution-spatial-ref", key: `${this.solutionItemId}-spatial-ref`, locale: this.locale })))
             : null)))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the current item we are working with
-     */
-    _currentEditItemId = "";
-    _organizationVariables = "";
-    _solutionContentsComponent;
-    _solutionIsLoaded = false;
-    _solutionVariables = "";
-    /**
-     * Contains the hierarchy of template items for the current solution.
-     */
-    _templateHierarchy = [];
-    /**
-     * Contains the _translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * Used to show/hide the content tree
-     */
-    _treeOpen = true;
     _solutionStoreHasChanges = false;
     _solutionEditorHasChanges = false;
     _solutionEditorHasErrors = false;

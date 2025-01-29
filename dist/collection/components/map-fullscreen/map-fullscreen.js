@@ -21,24 +21,10 @@
 import { Host, h } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
 export class MapFullscreen {
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * esri/widgets/Fullscreen: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Fullscreen.html
-     */
-    fullscreenWidget;
+    constructor() {
+        this.mapView = undefined;
+        this.fullscreenWidget = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  State (internal)

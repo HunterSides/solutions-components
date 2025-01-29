@@ -21,31 +21,17 @@
 import { Host, h } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
 export class BasemapGallery {
+    constructor() {
+        this.mapView = undefined;
+        this.basemapConfig = undefined;
+        this.basemapWidget = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-     */
-    basemapConfig;
-    /**
-     * esri/widgets/BasemapGallery: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery.html
-     *
-     * BasemapGallery instance
-     */
-    basemapWidget;
     //--------------------------------------------------------------------------
     //
     //  State (internal)

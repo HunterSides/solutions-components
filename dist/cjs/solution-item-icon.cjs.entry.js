@@ -7,7 +7,7 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
+const index = require('./index-af14245a.js');
 
 const solutionItemIconCss = ".item-type-icon{pointer-events:none;display:block;height:1rem;margin-top:0.15em !important;min-width:16px;fill:currentColor;transform:rotate(360deg)}.item-type-icon-margin{margin-inline-end:0.375rem}";
 const SolutionItemIconStyle0 = solutionItemIconCss;
@@ -15,25 +15,11 @@ const SolutionItemIconStyle0 = solutionItemIconCss;
 const SolutionItemIcon = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
+        this.isPortal = false;
+        this.type = "";
+        this.typeKeywords = [];
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Indicate if this is portal
-     */
-    isPortal = false;
-    /**
-     * The type for the item
-     */
-    type = "";
-    /**
-     * The typeKeywords for the item
-     */
-    typeKeywords = [];
     //--------------------------------------------------------------------------
     //
     //  Lifecycle

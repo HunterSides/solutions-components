@@ -1110,34 +1110,12 @@ const SolutionConfigurationStyle0 = solutionConfigurationCss;
 
 const SolutionConfiguration$1 = /*@__PURE__*/ proxyCustomElement(class SolutionConfiguration extends HTMLElement {
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Credentials for requests, which can be a serialized UserSession
-     */
-    authentication = new UserSession({});
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    serializedAuthentication = "";
     async serializedAuthenticationWatchHandler() {
         this.authentication = this.serializedAuthentication ? UserSession.deserialize(this.serializedAuthentication) : new UserSession({});
     }
-    /**
-     * Contains the current solution item id
-     */
-    solutionItemId = "";
     async valueWatchHandler() {
         await this._loadSolution(this.solutionItemId);
     }
-    /**
-    * Used to show/hide loading indicator
-    */
-    showLoading = false;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -1159,6 +1137,19 @@ const SolutionConfiguration$1 = /*@__PURE__*/ proxyCustomElement(class SolutionC
     constructor() {
         super();
         this.__registerHost();
+        this.authentication = new UserSession({});
+        this.locale = undefined;
+        this.serializedAuthentication = "";
+        this.solutionItemId = "";
+        this.showLoading = false;
+        this._currentEditItemId = "";
+        this._organizationVariables = "";
+        this._solutionContentsComponent = undefined;
+        this._solutionIsLoaded = false;
+        this._solutionVariables = "";
+        this._templateHierarchy = [];
+        this._translations = undefined;
+        this._treeOpen = true;
         if (this.serializedAuthentication) {
             this.authentication = UserSession.deserialize(this.serializedAuthentication);
         }
@@ -1198,32 +1189,6 @@ const SolutionConfiguration$1 = /*@__PURE__*/ proxyCustomElement(class SolutionC
             ? h("calcite-tab", { class: "config-tab" }, h("div", { class: "config-solution" }, h("solution-spatial-ref", { enableDefault: !!spatialReferenceInfo.default, enabled: spatialReferenceInfo?.enabled, featureServices: state.getStoreInfo("featureServices").map(fs => fs.name), id: "configure-solution-spatial-ref", key: `${this.solutionItemId}-spatial-ref`, locale: this.locale })))
             : null)))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the current item we are working with
-     */
-    _currentEditItemId = "";
-    _organizationVariables = "";
-    _solutionContentsComponent;
-    _solutionIsLoaded = false;
-    _solutionVariables = "";
-    /**
-     * Contains the hierarchy of template items for the current solution.
-     */
-    _templateHierarchy = [];
-    /**
-     * Contains the _translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * Used to show/hide the content tree
-     */
-    _treeOpen = true;
     _solutionStoreHasChanges = false;
     _solutionEditorHasChanges = false;
     _solutionEditorHasErrors = false;

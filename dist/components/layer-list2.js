@@ -16,58 +16,18 @@ const LayerList = /*@__PURE__*/ proxyCustomElement(class LayerList extends HTMLE
         this.__registerHost();
         this.layerSelect = createEvent(this, "layerSelect", 7);
         this.layersListLoaded = createEvent(this, "layersListLoaded", 7);
+        this.mapView = undefined;
+        this.layers = undefined;
+        this.locale = undefined;
+        this.showFeatureCount = true;
+        this.showNextIcon = false;
+        this.applyLayerViewFilter = false;
+        this._noLayersToDisplay = false;
+        this._mapLayerIds = [];
+        this._isLoading = false;
+        this._translations = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * string[]: If passed will show only these layers in the list if they are present in map and are editable
-     */
-    layers;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: if true display's feature count for each layer
-     */
-    showFeatureCount = true;
-    /**
-     * boolean: If true display's arrow icon on each layer item
-     */
-    showNextIcon = false;
-    /**
-     * boolean: If true will consider the FeatureFilter applied on the layerview
-     */
-    applyLayerViewFilter = false;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true will display message no layers found
-     */
-    _noLayersToDisplay = false;
-    /**
-     * string[]: list of layer ids from the map which will be listed
-     */
-    _mapLayerIds = [];
-    /**
-     * boolean: When true display the loading indicator
-     */
-    _isLoading = false;
-    /**
-     * Contains the translations for this component.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

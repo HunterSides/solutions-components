@@ -3,7 +3,7 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, g as getElement, h, a as getAssetPath } from './index-3702583a.js';
+import { r as registerInstance, g as getElement, h, a as getAssetPath } from './index-df5db8e9.js';
 
 const solutionItemIconCss = ".item-type-icon{pointer-events:none;display:block;height:1rem;margin-top:0.15em !important;min-width:16px;fill:currentColor;transform:rotate(360deg)}.item-type-icon-margin{margin-inline-end:0.375rem}";
 const SolutionItemIconStyle0 = solutionItemIconCss;
@@ -11,25 +11,11 @@ const SolutionItemIconStyle0 = solutionItemIconCss;
 const SolutionItemIcon = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this.isPortal = false;
+        this.type = "";
+        this.typeKeywords = [];
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Indicate if this is portal
-     */
-    isPortal = false;
-    /**
-     * The type for the item
-     */
-    type = "";
-    /**
-     * The typeKeywords for the item
-     */
-    typeKeywords = [];
     //--------------------------------------------------------------------------
     //
     //  Lifecycle

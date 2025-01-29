@@ -22,64 +22,25 @@ import { Host, h } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
 import { getLocaleComponentStrings } from "../../utils/locale";
 export class BufferTools {
+    constructor() {
+        this.appearance = "text";
+        this.distance = 0;
+        this.geometries = [];
+        this.locale = undefined;
+        this.max = undefined;
+        this.min = 0;
+        this.sliderTicks = 10;
+        this.unionResults = true;
+        this.unit = "meters";
+        this.disabled = false;
+        this._translations = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: The appearance of display. Can be a "slider" or "text" inputs for distance/value
-     */
-    appearance = "text";
-    /**
-     * number: The distance used for buffer
-     */
-    distance = 0;
-    /**
-     * esri/geometry/Geometry: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Geometry.html
-     */
-    geometries = [];
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * number: The component's maximum selectable value.
-     */
-    max;
-    /**
-     * number: The component's minimum selectable value.
-     */
-    min = 0;
-    /**
-     * number: Displays tick marks on the number line at a specified interval.
-     */
-    sliderTicks = 10;
-    /**
-     * boolean: option to control if buffer results should be unioned
-     */
-    unionResults = true;
-    /**
-     * DistanceUnit: "feet"|"meters"|"miles"|"kilometers"
-     */
-    unit = "meters";
-    disabled = false;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

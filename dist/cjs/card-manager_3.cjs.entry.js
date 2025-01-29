@@ -7,10 +7,10 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
-const locale = require('./locale-c09e93fb.js');
+const index = require('./index-af14245a.js');
+const locale = require('./locale-1c60be9c.js');
 const mapViewUtils = require('./mapViewUtils-c0d40108.js');
-const downloadUtils = require('./downloadUtils-9d1eb36f.js');
+const downloadUtils = require('./downloadUtils-7f7866a9.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./interfaces-09c4c40e.js');
@@ -29,79 +29,23 @@ const CardManager = class {
         this.createWorkFlowStarted = index.createEvent(this, "createWorkFlowStarted", 7);
         this.backFromCreateWorkFlow = index.createEvent(this, "backFromCreateWorkFlow", 7);
         this.featureOrRecordSubmitted = index.createEvent(this, "featureOrRecordSubmitted", 7);
+        this.customInfoText = undefined;
+        this.enableEditGeometry = false;
+        this.isMobile = undefined;
+        this.layer = undefined;
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.zoomAndScrollToSelected = undefined;
+        this.selectedFeaturesIds = undefined;
+        this.enableCreateFeatures = true;
+        this.selectingFeatureFromMap = undefined;
+        this._cardLoading = false;
+        this._graphics = undefined;
+        this._showCreateFeatureComponent = false;
+        this._showSubmitBtn = false;
+        this._translations = undefined;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: custom notice text to display
-     */
-    customInfoText;
-    /**
-     * When true the geometry of the current feature will be editable
-     */
-    enableEditGeometry = false;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    isMobile;
-    /**
-     * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    layer;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
-     */
-    zoomAndScrollToSelected;
-    /**
-     * A list of ids that are currently selected
-     */
-    selectedFeaturesIds;
-    /**
-     * boolean: when true the users can have the option to create features
-     */
-    enableCreateFeatures = true;
-    /**
-     * boolean: When select feature from map message will shown
-     */
-    selectingFeatureFromMap;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * When true a loading indicator will be shown in the current card
-     */
-    _cardLoading = false;
-    /**
-     * The current selected graphics
-     */
-    _graphics;
-    /**
-     * When true feature component is shown
-     */
-    _showCreateFeatureComponent = false;
-    /**
-     * boolean: When true show the create button
-     */
-    _showSubmitBtn = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     /**
      * boolean: Flag to maintain if recently any feature has been created
      */
@@ -284,179 +228,47 @@ const LayerTable = class {
         this.featureSelectionChange = index.createEvent(this, "featureSelectionChange", 7);
         this.toggleFilter = index.createEvent(this, "toggleFilter", 7);
         this.showDelete = index.createEvent(this, "showDelete", 7);
+        this.appLayout = undefined;
+        this.defaultGlobalId = undefined;
+        this.defaultLayerId = undefined;
+        this.defaultOid = undefined;
+        this.enableAutoRefresh = undefined;
+        this.enableColumnReorder = true;
+        this.enableCSV = undefined;
+        this.enableInlineEdit = undefined;
+        this.enableShare = undefined;
+        this.honorMapFieldSettings = undefined;
+        this.isMobile = undefined;
+        this.locale = undefined;
+        this.mapHidden = undefined;
+        this.mapInfo = undefined;
+        this.mapView = undefined;
+        this.showUpdatableLayersOnly = undefined;
+        this.selectedIds = [];
+        this.shareIncludeEmbed = undefined;
+        this.shareIncludeSocial = undefined;
+        this.showNewestFirst = undefined;
+        this.zoomAndScrollToSelected = undefined;
+        this.zoomToScale = undefined;
+        this.createFilterModal = true;
+        this._allIds = [];
+        this._controlsThatFit = undefined;
+        this._csvExporting = false;
+        this._fetchingData = false;
+        this._filterActive = false;
+        this._filterOpen = false;
+        this._layer = undefined;
+        this._selectAllActive = false;
+        this._showHideOpen = false;
+        this._showOnlySelected = false;
+        this._toolInfos = undefined;
+        this._translations = undefined;
+        this._fullTextSearchInfo = undefined;
+        this._searchPlaceHolder = '';
+        this._size = 0;
+        this._queryingData = false;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * AppLayout: the current app layout
-     */
-    appLayout;
-    /**
-     * string: Global ID of the feature to select
-     */
-    defaultGlobalId;
-    /**
-     * string: when provided this layer ID will be used when the app loads
-     */
-    defaultLayerId;
-    /**
-     * number: when provided this will be used to select a feature in the table by default
-     */
-    defaultOid;
-    /**
-     * boolean: when true the layer table will auto refresh the data
-     */
-    enableAutoRefresh;
-    /**
-     * boolean: when true the layer table will support drag/drop of columns to adjust order
-     */
-    enableColumnReorder = true;
-    /**
-     * boolean: when true the export to csv button will be available
-     */
-    enableCSV;
-    /**
-     * boolean: when true edits can be applied directly within the table
-     */
-    enableInlineEdit;
-    /**
-     * boolean: when true the share widget will be available
-     */
-    enableShare;
-    /**
-     * boolean: when true we will honor field order and visibility that may have been defined
-     * in the map viewer if no field order is defined in the mapInfo.
-     *
-     * Field order defined in the mapInfo as would be the case for Instant App configurations
-     * will always override this map level setting.
-     */
-    honorMapFieldSettings;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    isMobile;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: when true the map is hidden and map specific controls should be hidden
-     */
-    mapHidden;
-    /**
-     * IMapInfo: key configuration details about the current map
-     */
-    mapInfo;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: When true only editable layers that support the update capability will be available
-     */
-    showUpdatableLayersOnly;
-    /**
-     * number[]: A list of ids that are currently selected
-     */
-    selectedIds = [];
-    /**
-     * boolean: When true the share options will include embed option
-     */
-    shareIncludeEmbed;
-    /**
-     * boolean: When true the share options will include social media sharing
-     */
-    shareIncludeSocial;
-    /**
-     * boolean: when true the table will be sorted by objectid in descending order by default
-     */
-    showNewestFirst;
-    /**
-     * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
-     */
-    zoomAndScrollToSelected;
-    /**
-     * number: default scale to zoom to when zooming to a single point feature
-     */
-    zoomToScale;
-    /**
-     * boolean: create filter modal optional (default true) boolean value to create filter modal in layer table
-     */
-    createFilterModal = true;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * number[]: A list of all IDs for the current layer
-     */
-    _allIds = [];
-    /**
-     * IToolSizeInfo[]: The controls that currently fit based on toolbar size
-     */
-    _controlsThatFit;
-    /**
-     * boolean: When true a loading indicator will be shown beside the button text
-     */
-    _csvExporting = false;
-    /**
-     * boolean: When true a loading indicator will be shown in place of the layer table
-     */
-    _fetchingData = false;
-    /**
-     * boolean: When true an indicator will be shown on the action
-     */
-    _filterActive = false;
-    /**
-     * boolean: When true the filter component will be displayed
-     */
-    _filterOpen = false;
-    /**
-     * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    _layer;
-    /**
-     * boolean: When true the select all will be displayed in an active state
-     */
-    _selectAllActive = false;
-    /**
-     * boolean: When true the show/hide fields list is forced open
-     */
-    _showHideOpen = false;
-    /**
-     * boolean: When true only selected records will be shown in the table
-     */
-    _showOnlySelected = false;
-    /**
-     * IToolInfo[]: Key details used for creating the tools
-     */
-    _toolInfos;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * any[] Contains full text search info object
-     */
-    _fullTextSearchInfo;
-    /**
-    * string Placeholder string to show fields included in full text search
-    */
-    _searchPlaceHolder = '';
-    /**
-     * number Total number of records currently displayed in the table. This takes into account all active filters.
-     */
-    _size = 0;
-    /**
-     * boolean: When true a loading indicator will be shown in place of the layer table
-     */
-    _queryingData = false;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -2523,190 +2335,49 @@ const MapCard = class {
         this.beforeMapChanged = index.createEvent(this, "beforeMapChanged", 7);
         this.toggleFilter = index.createEvent(this, "toggleFilter", 7);
         this.clearSelection = index.createEvent(this, "clearSelection", 7);
+        this.appLayout = undefined;
+        this.appProxies = undefined;
+        this.defaultWebmapId = "";
+        this.defaultLayerId = undefined;
+        this.enableHome = undefined;
+        this.enableLegend = undefined;
+        this.enableFloorFilter = undefined;
+        this.enableFullscreen = undefined;
+        this.enableShare = false;
+        this.enableSingleExpand = true;
+        this.enableSearch = undefined;
+        this.enableBasemap = undefined;
+        this.basemapConfig = undefined;
+        this.hidden = undefined;
+        this.homeZoomIndex = 3;
+        this.homeZoomPosition = "top-left";
+        this.homeZoomToolsSize = "m";
+        this.locale = undefined;
+        this.mapInfos = [];
+        this.mapWidgetsIndex = 0;
+        this.mapWidgetsPosition = "top-right";
+        this.mapWidgetsSize = "m";
+        this.mapView = undefined;
+        this.stackTools = true;
+        this.theme = undefined;
+        this.toolOrder = undefined;
+        this.isMapLayout = undefined;
+        this.shareIncludeEmbed = undefined;
+        this.shareIncludeSocial = undefined;
+        this.selectedFeaturesIds = undefined;
+        this.selectedLayer = undefined;
+        this.zoomToScale = undefined;
+        this.showUpdatableLayersOnly = undefined;
+        this.isMobile = undefined;
+        this.mapInfo = undefined;
+        this._translations = undefined;
+        this._searchConfiguration = undefined;
+        this._webMapInfo = undefined;
+        this._showHideOpen = false;
+        this._toolInfos = undefined;
+        this._controlsThatFit = undefined;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * AppLayout: the current app layout
-     */
-    appLayout;
-    /**
-     * Array of objects containing proxy information for premium platform services.
-     */
-    appProxies;
-    /**
-     * string: Item ID of the web map that should be selected by default when the app loads
-     */
-    defaultWebmapId = "";
-    /**
-     * string: when provided this layer ID will be used when the app loads
-     */
-    defaultLayerId;
-    /**
-     * boolean: when true the home widget will be available
-     */
-    enableHome;
-    /**
-     * boolean: when true the legend widget will be available
-     */
-    enableLegend;
-    /**
-     * boolean: when true the floor filter widget will be available
-     */
-    enableFloorFilter;
-    /**
-     * boolean: when true the fullscreen widget will be available
-     */
-    enableFullscreen;
-    /**
-     * boolean: when true the share widget will be available
-     */
-    enableShare = false;
-    /**
-     * boolean: when true map tools will be displayed within a single expand/collapse widget
-     * when false widgets will be loaded individually into expand widgets
-     */
-    enableSingleExpand = true;
-    /**
-     * boolean: when true the search widget will be available
-     */
-    enableSearch;
-    /**
-     * boolean: when true the basemap widget will be available
-     */
-    enableBasemap;
-    /**
-     * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-     */
-    basemapConfig;
-    /**
-     * boolean: When true the map display will be hidden
-     */
-    hidden;
-    /**
-     * number: The placement index of the home and zoom components. This index shows where to place the component relative to other components.
-     * For example a value of 0 would place it topmost when position is top-*, leftmost for bottom-left and right most for bottom-right.
-     */
-    homeZoomIndex = 3;
-    /**
-     * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition
-     * The position details for the Home and Zoom tools
-     */
-    homeZoomPosition = "top-left";
-    /**
-     * "s" | "m" | "l": Used for Zoom and Home tools
-     */
-    homeZoomToolsSize = "m";
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * IMapInfo[]: array of map infos (name and id)
-     */
-    mapInfos = [];
-    /**
-     * number: The placement index of the map widgets (legend, basemap, fullscreen etc). This index shows where to place the component relative to other components.
-     * For example a value of 0 would place it topmost when position is top-*, leftmost for bottom-left and right most for bottom-right.
-     */
-    mapWidgetsIndex = 0;
-    /**
-     * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition
-     * The position details for the Home and Zoom tools
-     */
-    mapWidgetsPosition = "top-right";
-    /**
-     * "s" | "m" | "l": Used for optional map tool widget
-     */
-    mapWidgetsSize = "m";
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: When true the map widget tools will have no margin between them.
-     * When false the map widget tools will have a margin between them.
-     */
-    stackTools = true;
-    /**
-     * theme: "light" | "dark" theme to be used
-     */
-    theme;
-    /**
-     *
-     * Valid tools: "legend", "search", "fullscreen", "basemap", "floorfilter"
-     */
-    toolOrder;
-    /**
-     * boolean: When true map will shown is full screen
-     */
-    isMapLayout;
-    /**
-     * boolean: When true the share options will include embed option
-     */
-    shareIncludeEmbed;
-    /**
-     * boolean: When true the share options will include social media sharing
-     */
-    shareIncludeSocial;
-    /**
-     * number[]: A list of ids that are currently selected
-     */
-    selectedFeaturesIds;
-    /**
-     * __esri.FeatureLayer: Selected layer
-     */
-    selectedLayer;
-    /**
-     * number: default scale to zoom to when zooming to a single point feature
-     */
-    zoomToScale;
-    /**
-     * boolean: When true only editable layers that support the update capability will be available
-     */
-    showUpdatableLayersOnly;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    isMobile;
-    /**
-     * IMapInfo: key configuration details about the current map
-     */
-    mapInfo;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    _searchConfiguration;
-    /**
-     * IMapInfo: id and name of the map to display
-     */
-    _webMapInfo;
-    /**
-     * boolean: When true the show/hide fields list is forced open
-     */
-    _showHideOpen = false;
-    /**
-     * IToolInfo[]: Key details used for creating the tools
-     */
-    _toolInfos;
-    /**
-     * IToolSizeInfo[]: The controls that currently fit based on toolbar size
-     */
-    _controlsThatFit;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h, F as Fragment } from './index-3702583a.js';
-import { l as loadModules, g as getLocaleComponentStrings, f as formatNumber } from './locale-aa656a2c.js';
+import { r as registerInstance, c as createEvent, g as getElement, h, F as Fragment } from './index-df5db8e9.js';
+import { l as loadModules, g as getLocaleComponentStrings, f as formatNumber } from './locale-7874c756.js';
 import { b as getAllTables, d as getMapLayerHash, a as getAllLayers, c as getFeatureLayerView } from './mapViewUtils-ce7c3662.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
@@ -20,52 +20,16 @@ const CreateRelatedFeature = class {
         this.fail = createEvent(this, "fail", 7);
         this.isActionPending = createEvent(this, "isActionPending", 7);
         this.formReady = createEvent(this, "formReady", 7);
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.table = undefined;
+        this.selectedFeature = undefined;
+        this.customizeSubmit = false;
+        this.showGuidingMsg = true;
+        this._editorLoading = false;
+        this._translations = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-   *  __esri.FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-   */
-    table;
-    /**
-   *  __esri.Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-   */
-    selectedFeature;
-    /**
-     * boolean: Set this to true when have a custom submit button in the app.
-     * This will hide the header and footer elements of the editor and user needs to execute the submit method manually.
-     */
-    customizeSubmit = false;
-    /**
-     * boolean: When true the notice message should be shown
-     */
-    showGuidingMsg = true;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true a loading indicator will be shown while the editor loads
-     */
-    _editorLoading = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -405,82 +369,24 @@ const FeatureDetails = class {
         this.addComment = createEvent(this, "addComment", 7);
         this.likeOrDislikeClicked = createEvent(this, "likeOrDislikeClicked", 7);
         this.featureSelectionChange = createEvent(this, "featureSelectionChange", 7);
+        this.mapView = undefined;
+        this.graphics = undefined;
+        this.reportingOptions = undefined;
+        this.layerItemsHash = undefined;
+        this.locale = undefined;
+        this.showUserImageInCommentsList = false;
+        this.showFullCommentTitle = true;
+        this._likeFieldAvailable = false;
+        this._likeCount = 0;
+        this._disLikeCount = 0;
+        this._dislikeFieldAvailable = false;
+        this._commentsAvailable = false;
+        this._isLikeBtnClicked = false;
+        this._isDislikeBtnClicked = false;
+        this._relatedFeaturesOIDs = undefined;
+        this._updating = false;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    graphics;
-    /**
-     * IReportingOptions: Key options for reporting
-     */
-    reportingOptions;
-    /**
-     * ILayerItemsHash: LayerDetailsHash for each layer in the map
-     */
-    layerItemsHash;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: When true the profile image of the comment creator will be shown in the comments list
-     */
-    showUserImageInCommentsList = false;
-    /**
-     * boolean: When false comment will shown in single line in the comments list
-     */
-    showFullCommentTitle = true;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true configured like field is available in selected layer
-     */
-    _likeFieldAvailable = false;
-    /**
-     * number: Increment the liked count for feature when like button is clicked
-     */
-    _likeCount = 0;
-    /**
-     * number: Decrement the disliked count for feature when dislike button is clicked
-     */
-    _disLikeCount = 0;
-    /**
-     * boolean: When true configured dislike field is available in selected layer
-     */
-    _dislikeFieldAvailable = false;
-    /**
-     * boolean: When true comments are configured and its table is available in selected layer
-     */
-    _commentsAvailable = false;
-    /**
-     * boolean: When true button will get brand color
-     */
-    _isLikeBtnClicked = false;
-    /**
-     * boolean: When true button will get brand color
-     */
-    _isDislikeBtnClicked = false;
-    /**
-     * string[]: objects ids of the related features (comments)
-     */
-    _relatedFeaturesOIDs;
-    /**
-     * boolean: When performing any operations set this to true (This will be used to show loading on like/dislike buttons)
-     */
-    _updating = false;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -905,58 +811,18 @@ const LayerList = class {
         registerInstance(this, hostRef);
         this.layerSelect = createEvent(this, "layerSelect", 7);
         this.layersListLoaded = createEvent(this, "layersListLoaded", 7);
+        this.mapView = undefined;
+        this.layers = undefined;
+        this.locale = undefined;
+        this.showFeatureCount = true;
+        this.showNextIcon = false;
+        this.applyLayerViewFilter = false;
+        this._noLayersToDisplay = false;
+        this._mapLayerIds = [];
+        this._isLoading = false;
+        this._translations = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * string[]: If passed will show only these layers in the list if they are present in map and are editable
-     */
-    layers;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: if true display's feature count for each layer
-     */
-    showFeatureCount = true;
-    /**
-     * boolean: If true display's arrow icon on each layer item
-     */
-    showNextIcon = false;
-    /**
-     * boolean: If true will consider the FeatureFilter applied on the layerview
-     */
-    applyLayerViewFilter = false;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true will display message no layers found
-     */
-    _noLayersToDisplay = false;
-    /**
-     * string[]: list of layer ids from the map which will be listed
-     */
-    _mapLayerIds = [];
-    /**
-     * boolean: When true display the loading indicator
-     */
-    _isLoading = false;
-    /**
-     * Contains the translations for this component.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

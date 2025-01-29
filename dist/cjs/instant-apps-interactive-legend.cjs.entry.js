@@ -7,15 +7,15 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
+const index = require('./index-af14245a.js');
 const loadModules = require('./loadModules-e9d8977c.js');
-const locale = require('./locale-0a273172.js');
-const helpers = require('./helpers-a65cb83a.js');
+const locale = require('./locale-da41a06f.js');
+const helpers = require('./helpers-8d452256.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./languageUtil-a3e1eafd.js');
 require('./effects-3607d1ba.js');
-require('./index-90ef3c01.js');
+require('./index-ffd12cb0.js');
 
 const instantAppsInteractiveLegendCss = ".sc-instant-apps-interactive-legend-h{display:block;height:100%}.sc-instant-apps-interactive-legend-h .esri-legend.sc-instant-apps-interactive-legend{height:100%;background-color:var(--calcite-color-foreground-1);color:var(--calcite-color-text-1)}.sc-instant-apps-interactive-legend-h .esri-legend.esri-component.esri-widget.esri-widget--panel.sc-instant-apps-interactive-legend{margin:0}";
 const InstantAppsInteractiveLegendStyle0 = instantAppsInteractiveLegendCss;

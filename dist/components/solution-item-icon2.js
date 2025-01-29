@@ -12,25 +12,11 @@ const SolutionItemIcon = /*@__PURE__*/ proxyCustomElement(class SolutionItemIcon
     constructor() {
         super();
         this.__registerHost();
+        this.isPortal = false;
+        this.type = "";
+        this.typeKeywords = [];
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Indicate if this is portal
-     */
-    isPortal = false;
-    /**
-     * The type for the item
-     */
-    type = "";
-    /**
-     * The typeKeywords for the item
-     */
-    typeKeywords = [];
     //--------------------------------------------------------------------------
     //
     //  Lifecycle

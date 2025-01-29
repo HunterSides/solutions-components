@@ -14,22 +14,9 @@ const PciCalculator$1 = /*@__PURE__*/ proxyCustomElement(class PciCalculator ext
         super();
         this.__registerHost();
         this.__attachShadow();
+        this.showAddDeduct = false;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Boolean: Show/Hide the calculate deduct value UI
-     */
-    showAddDeduct = false;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

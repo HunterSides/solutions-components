@@ -7,10 +7,10 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
-const solutionStore = require('./solution-store-6208ce28.js');
+const index = require('./index-af14245a.js');
+const solutionStore = require('./solution-store-3cf25b71.js');
 const templates = require('./templates-1e84847a.js');
-require('./index-90ef3c01.js');
+require('./index-ffd12cb0.js');
 require('./interfaces-09c4c40e.js');
 require('./solution-resource-d0a2f7fe.js');
 require('./_commonjsHelpers-baf43783.js');
@@ -21,26 +21,11 @@ const StoreManager = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
         this.stateLoaded = index.createEvent(this, "stateLoaded", 7);
+        this.value = "";
+        this.templates = [];
+        this.authentication = undefined;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains source json as a string
-     *
-     */
-    value = "";
-    /**
-     * Templates for the current solution
-     */
-    templates = [];
-    /**
-     * Credentials for requests
-     */
-    authentication;
     //--------------------------------------------------------------------------
     //
     //  Lifecycle

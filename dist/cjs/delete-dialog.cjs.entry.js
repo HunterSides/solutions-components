@@ -7,8 +7,8 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
-const locale = require('./locale-c09e93fb.js');
+const index = require('./index-af14245a.js');
+const locale = require('./locale-1c60be9c.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
 
@@ -20,43 +20,14 @@ const DeleteDialog = class {
         index.registerInstance(this, hostRef);
         this.editsComplete = index.createEvent(this, "editsComplete", 7);
         this.deleteDialogClose = index.createEvent(this, "deleteDialogClose", 7);
+        this.ids = [];
+        this.layer = undefined;
+        this.locale = undefined;
+        this.open = false;
+        this._isDeleting = false;
+        this._translations = undefined;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * number[]: The ids that would be deleted
-     */
-    ids = [];
-    /**
-     * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    layer;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: When true the delete dialog will be displayed
-     */
-    open = false;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true a loading indicator will be shown in the delete button
-     */
-    _isDeleting = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

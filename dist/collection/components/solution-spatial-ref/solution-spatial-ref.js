@@ -28,39 +28,25 @@ import { CSpatialRefCustomizingPrefix, CSpatialRefCustomizingSuffix, } from "../
 */
 const cDefaultWkid = "3857";
 export class SolutionSpatialRef {
+    constructor() {
+        this.enabled = false;
+        this.enableDefault = false;
+        this.featureServices = [];
+        this.locale = undefined;
+        this._translations = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-    * When true, all but the main switch are disabled to prevent interaction.
-    */
-    enabled = false;
     enabledChanged() {
         this._handleSpatialRefParamChange();
     }
-    /**
-    * When true, a default value is used for feature services.
-    */
-    enableDefault = false;
     enableDefaultChanged() {
         this._handleDefaultSpatialRefParamChange();
     }
-    /**
-    * List of services the spatial reference should apply to
-    */
-    featureServices = [];
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -90,16 +76,6 @@ export class SolutionSpatialRef {
         this._updateUIFromStore();
         return (h(Host, { key: '7f273e4ac344e1ee0caf40e7d1b7f939ecabda20' }, h("label", { key: '06de012379cbfc355a9ace954b1dffffa9ce8c83', class: "switch-label" }, h("calcite-switch", { key: '81660a69b2ac46824e2b929e13362f5ab9260c54', checked: this.enabled, class: "spatial-ref-switch", onCalciteSwitchChange: (event) => this.enabled = event.target.checked, scale: "m" }), this._translations.enableSpatialReference), h("br", { key: '361d2d822ddad721842b806e4ee1e04ff313a19b' }), h("div", { key: 'a211f2f6f55191a9ae9b4e94eae7a998b7bc8e35', class: "spatial-ref-component", id: "spatialRefDefn" }, this._renderFeatureServicesList(this.featureServices)), h("label", { key: '9fc52be401af098888688636168b6742e92ce939', class: "switch-label spatial-ref-component" }, h("calcite-switch", { key: '138644a57bd5c159e9f7f219f8956f0ed1af5bf1', checked: this.enableDefault, class: "spatial-ref-switch", disabled: !this.enabled, onCalciteSwitchChange: (event) => this.enableDefault = event.target.checked, scale: "m" }), this._translations.enableDefaultSpatialReference)));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners

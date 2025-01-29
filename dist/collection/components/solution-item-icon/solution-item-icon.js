@@ -20,29 +20,17 @@
  */
 import { getAssetPath, h } from "@stencil/core";
 export class SolutionItemIcon {
+    constructor() {
+        this.isPortal = false;
+        this.type = "";
+        this.typeKeywords = [];
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Indicate if this is portal
-     */
-    isPortal = false;
-    /**
-     * The type for the item
-     */
-    type = "";
-    /**
-     * The typeKeywords for the item
-     */
-    typeKeywords = [];
     //--------------------------------------------------------------------------
     //
     //  Lifecycle

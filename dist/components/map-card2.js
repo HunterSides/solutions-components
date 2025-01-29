@@ -67,190 +67,49 @@ const MapCard = /*@__PURE__*/ proxyCustomElement(class MapCard extends HTMLEleme
         this.beforeMapChanged = createEvent(this, "beforeMapChanged", 7);
         this.toggleFilter = createEvent(this, "toggleFilter", 7);
         this.clearSelection = createEvent(this, "clearSelection", 7);
+        this.appLayout = undefined;
+        this.appProxies = undefined;
+        this.defaultWebmapId = "";
+        this.defaultLayerId = undefined;
+        this.enableHome = undefined;
+        this.enableLegend = undefined;
+        this.enableFloorFilter = undefined;
+        this.enableFullscreen = undefined;
+        this.enableShare = false;
+        this.enableSingleExpand = true;
+        this.enableSearch = undefined;
+        this.enableBasemap = undefined;
+        this.basemapConfig = undefined;
+        this.hidden = undefined;
+        this.homeZoomIndex = 3;
+        this.homeZoomPosition = "top-left";
+        this.homeZoomToolsSize = "m";
+        this.locale = undefined;
+        this.mapInfos = [];
+        this.mapWidgetsIndex = 0;
+        this.mapWidgetsPosition = "top-right";
+        this.mapWidgetsSize = "m";
+        this.mapView = undefined;
+        this.stackTools = true;
+        this.theme = undefined;
+        this.toolOrder = undefined;
+        this.isMapLayout = undefined;
+        this.shareIncludeEmbed = undefined;
+        this.shareIncludeSocial = undefined;
+        this.selectedFeaturesIds = undefined;
+        this.selectedLayer = undefined;
+        this.zoomToScale = undefined;
+        this.showUpdatableLayersOnly = undefined;
+        this.isMobile = undefined;
+        this.mapInfo = undefined;
+        this._translations = undefined;
+        this._searchConfiguration = undefined;
+        this._webMapInfo = undefined;
+        this._showHideOpen = false;
+        this._toolInfos = undefined;
+        this._controlsThatFit = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * AppLayout: the current app layout
-     */
-    appLayout;
-    /**
-     * Array of objects containing proxy information for premium platform services.
-     */
-    appProxies;
-    /**
-     * string: Item ID of the web map that should be selected by default when the app loads
-     */
-    defaultWebmapId = "";
-    /**
-     * string: when provided this layer ID will be used when the app loads
-     */
-    defaultLayerId;
-    /**
-     * boolean: when true the home widget will be available
-     */
-    enableHome;
-    /**
-     * boolean: when true the legend widget will be available
-     */
-    enableLegend;
-    /**
-     * boolean: when true the floor filter widget will be available
-     */
-    enableFloorFilter;
-    /**
-     * boolean: when true the fullscreen widget will be available
-     */
-    enableFullscreen;
-    /**
-     * boolean: when true the share widget will be available
-     */
-    enableShare = false;
-    /**
-     * boolean: when true map tools will be displayed within a single expand/collapse widget
-     * when false widgets will be loaded individually into expand widgets
-     */
-    enableSingleExpand = true;
-    /**
-     * boolean: when true the search widget will be available
-     */
-    enableSearch;
-    /**
-     * boolean: when true the basemap widget will be available
-     */
-    enableBasemap;
-    /**
-     * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-     */
-    basemapConfig;
-    /**
-     * boolean: When true the map display will be hidden
-     */
-    hidden;
-    /**
-     * number: The placement index of the home and zoom components. This index shows where to place the component relative to other components.
-     * For example a value of 0 would place it topmost when position is top-*, leftmost for bottom-left and right most for bottom-right.
-     */
-    homeZoomIndex = 3;
-    /**
-     * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition
-     * The position details for the Home and Zoom tools
-     */
-    homeZoomPosition = "top-left";
-    /**
-     * "s" | "m" | "l": Used for Zoom and Home tools
-     */
-    homeZoomToolsSize = "m";
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * IMapInfo[]: array of map infos (name and id)
-     */
-    mapInfos = [];
-    /**
-     * number: The placement index of the map widgets (legend, basemap, fullscreen etc). This index shows where to place the component relative to other components.
-     * For example a value of 0 would place it topmost when position is top-*, leftmost for bottom-left and right most for bottom-right.
-     */
-    mapWidgetsIndex = 0;
-    /**
-     * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition
-     * The position details for the Home and Zoom tools
-     */
-    mapWidgetsPosition = "top-right";
-    /**
-     * "s" | "m" | "l": Used for optional map tool widget
-     */
-    mapWidgetsSize = "m";
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: When true the map widget tools will have no margin between them.
-     * When false the map widget tools will have a margin between them.
-     */
-    stackTools = true;
-    /**
-     * theme: "light" | "dark" theme to be used
-     */
-    theme;
-    /**
-     *
-     * Valid tools: "legend", "search", "fullscreen", "basemap", "floorfilter"
-     */
-    toolOrder;
-    /**
-     * boolean: When true map will shown is full screen
-     */
-    isMapLayout;
-    /**
-     * boolean: When true the share options will include embed option
-     */
-    shareIncludeEmbed;
-    /**
-     * boolean: When true the share options will include social media sharing
-     */
-    shareIncludeSocial;
-    /**
-     * number[]: A list of ids that are currently selected
-     */
-    selectedFeaturesIds;
-    /**
-     * __esri.FeatureLayer: Selected layer
-     */
-    selectedLayer;
-    /**
-     * number: default scale to zoom to when zooming to a single point feature
-     */
-    zoomToScale;
-    /**
-     * boolean: When true only editable layers that support the update capability will be available
-     */
-    showUpdatableLayersOnly;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    isMobile;
-    /**
-     * IMapInfo: key configuration details about the current map
-     */
-    mapInfo;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    _searchConfiguration;
-    /**
-     * IMapInfo: id and name of the map to display
-     */
-    _webMapInfo;
-    /**
-     * boolean: When true the show/hide fields list is forced open
-     */
-    _showHideOpen = false;
-    /**
-     * IToolInfo[]: Key details used for creating the tools
-     */
-    _toolInfos;
-    /**
-     * IToolSizeInfo[]: The controls that currently fit based on toolbar size
-     */
-    _controlsThatFit;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

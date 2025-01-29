@@ -213,35 +213,12 @@ const PdfDownload = /*@__PURE__*/ proxyCustomElement(class PdfDownload extends H
         super();
         this.__registerHost();
         this.__attachShadow();
+        this.defaultNumLabelsPerPage = undefined;
+        this.disabled = false;
+        this.locale = undefined;
+        this._translations = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * number: The default number of labels per page to export
-     */
-    defaultNumLabelsPerPage;
-    /**
-     * boolean: Controls the enabled/disabled state of download
-     */
-    disabled = false;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

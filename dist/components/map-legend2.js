@@ -14,23 +14,10 @@ const MapLegend = /*@__PURE__*/ proxyCustomElement(class MapLegend extends HTMLE
         super();
         this.__registerHost();
         this.__attachShadow();
+        this.mapView = undefined;
+        this.legendWidget = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * esri/widgets/Legend: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend.html
-     *
-     * Legend instance
-     */
-    legendWidget;
     //--------------------------------------------------------------------------
     //
     //  State (internal)

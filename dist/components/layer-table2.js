@@ -23,179 +23,47 @@ const LayerTable = /*@__PURE__*/ proxyCustomElement(class LayerTable extends HTM
         this.featureSelectionChange = createEvent(this, "featureSelectionChange", 7);
         this.toggleFilter = createEvent(this, "toggleFilter", 7);
         this.showDelete = createEvent(this, "showDelete", 7);
+        this.appLayout = undefined;
+        this.defaultGlobalId = undefined;
+        this.defaultLayerId = undefined;
+        this.defaultOid = undefined;
+        this.enableAutoRefresh = undefined;
+        this.enableColumnReorder = true;
+        this.enableCSV = undefined;
+        this.enableInlineEdit = undefined;
+        this.enableShare = undefined;
+        this.honorMapFieldSettings = undefined;
+        this.isMobile = undefined;
+        this.locale = undefined;
+        this.mapHidden = undefined;
+        this.mapInfo = undefined;
+        this.mapView = undefined;
+        this.showUpdatableLayersOnly = undefined;
+        this.selectedIds = [];
+        this.shareIncludeEmbed = undefined;
+        this.shareIncludeSocial = undefined;
+        this.showNewestFirst = undefined;
+        this.zoomAndScrollToSelected = undefined;
+        this.zoomToScale = undefined;
+        this.createFilterModal = true;
+        this._allIds = [];
+        this._controlsThatFit = undefined;
+        this._csvExporting = false;
+        this._fetchingData = false;
+        this._filterActive = false;
+        this._filterOpen = false;
+        this._layer = undefined;
+        this._selectAllActive = false;
+        this._showHideOpen = false;
+        this._showOnlySelected = false;
+        this._toolInfos = undefined;
+        this._translations = undefined;
+        this._fullTextSearchInfo = undefined;
+        this._searchPlaceHolder = '';
+        this._size = 0;
+        this._queryingData = false;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * AppLayout: the current app layout
-     */
-    appLayout;
-    /**
-     * string: Global ID of the feature to select
-     */
-    defaultGlobalId;
-    /**
-     * string: when provided this layer ID will be used when the app loads
-     */
-    defaultLayerId;
-    /**
-     * number: when provided this will be used to select a feature in the table by default
-     */
-    defaultOid;
-    /**
-     * boolean: when true the layer table will auto refresh the data
-     */
-    enableAutoRefresh;
-    /**
-     * boolean: when true the layer table will support drag/drop of columns to adjust order
-     */
-    enableColumnReorder = true;
-    /**
-     * boolean: when true the export to csv button will be available
-     */
-    enableCSV;
-    /**
-     * boolean: when true edits can be applied directly within the table
-     */
-    enableInlineEdit;
-    /**
-     * boolean: when true the share widget will be available
-     */
-    enableShare;
-    /**
-     * boolean: when true we will honor field order and visibility that may have been defined
-     * in the map viewer if no field order is defined in the mapInfo.
-     *
-     * Field order defined in the mapInfo as would be the case for Instant App configurations
-     * will always override this map level setting.
-     */
-    honorMapFieldSettings;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    isMobile;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: when true the map is hidden and map specific controls should be hidden
-     */
-    mapHidden;
-    /**
-     * IMapInfo: key configuration details about the current map
-     */
-    mapInfo;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: When true only editable layers that support the update capability will be available
-     */
-    showUpdatableLayersOnly;
-    /**
-     * number[]: A list of ids that are currently selected
-     */
-    selectedIds = [];
-    /**
-     * boolean: When true the share options will include embed option
-     */
-    shareIncludeEmbed;
-    /**
-     * boolean: When true the share options will include social media sharing
-     */
-    shareIncludeSocial;
-    /**
-     * boolean: when true the table will be sorted by objectid in descending order by default
-     */
-    showNewestFirst;
-    /**
-     * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
-     */
-    zoomAndScrollToSelected;
-    /**
-     * number: default scale to zoom to when zooming to a single point feature
-     */
-    zoomToScale;
-    /**
-     * boolean: create filter modal optional (default true) boolean value to create filter modal in layer table
-     */
-    createFilterModal = true;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * number[]: A list of all IDs for the current layer
-     */
-    _allIds = [];
-    /**
-     * IToolSizeInfo[]: The controls that currently fit based on toolbar size
-     */
-    _controlsThatFit;
-    /**
-     * boolean: When true a loading indicator will be shown beside the button text
-     */
-    _csvExporting = false;
-    /**
-     * boolean: When true a loading indicator will be shown in place of the layer table
-     */
-    _fetchingData = false;
-    /**
-     * boolean: When true an indicator will be shown on the action
-     */
-    _filterActive = false;
-    /**
-     * boolean: When true the filter component will be displayed
-     */
-    _filterOpen = false;
-    /**
-     * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    _layer;
-    /**
-     * boolean: When true the select all will be displayed in an active state
-     */
-    _selectAllActive = false;
-    /**
-     * boolean: When true the show/hide fields list is forced open
-     */
-    _showHideOpen = false;
-    /**
-     * boolean: When true only selected records will be shown in the table
-     */
-    _showOnlySelected = false;
-    /**
-     * IToolInfo[]: Key details used for creating the tools
-     */
-    _toolInfos;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * any[] Contains full text search info object
-     */
-    _fullTextSearchInfo;
-    /**
-    * string Placeholder string to show fields included in full text search
-    */
-    _searchPlaceHolder = '';
-    /**
-     * number Total number of records currently displayed in the table. This takes into account all active filters.
-     */
-    _size = 0;
-    /**
-     * boolean: When true a loading indicator will be shown in place of the layer table
-     */
-    _queryingData = false;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

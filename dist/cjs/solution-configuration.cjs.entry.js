@@ -7,15 +7,15 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
+const index = require('./index-af14245a.js');
 const templates = require('./templates-1e84847a.js');
-const solutionStore = require('./solution-store-6208ce28.js');
+const solutionStore = require('./solution-store-3cf25b71.js');
 require('./solution-resource-d0a2f7fe.js');
-const locale = require('./locale-c09e93fb.js');
+const locale = require('./locale-1c60be9c.js');
 const update = require('./update-243ea407.js');
 require('./interfaces-09c4c40e.js');
 require('./restHelpersGet-e4639890.js');
-require('./index-90ef3c01.js');
+require('./index-ffd12cb0.js');
 require('./_commonjsHelpers-baf43783.js');
 require('./esri-loader-08dc41bd.js');
 
@@ -1108,34 +1108,12 @@ const SolutionConfigurationStyle0 = solutionConfigurationCss;
 
 const SolutionConfiguration = class {
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Credentials for requests, which can be a serialized UserSession
-     */
-    authentication = new UserSession({});
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    serializedAuthentication = "";
     async serializedAuthenticationWatchHandler() {
         this.authentication = this.serializedAuthentication ? UserSession.deserialize(this.serializedAuthentication) : new UserSession({});
     }
-    /**
-     * Contains the current solution item id
-     */
-    solutionItemId = "";
     async valueWatchHandler() {
         await this._loadSolution(this.solutionItemId);
     }
-    /**
-    * Used to show/hide loading indicator
-    */
-    showLoading = false;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -1156,6 +1134,19 @@ const SolutionConfiguration = class {
     //--------------------------------------------------------------------------
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
+        this.authentication = new UserSession({});
+        this.locale = undefined;
+        this.serializedAuthentication = "";
+        this.solutionItemId = "";
+        this.showLoading = false;
+        this._currentEditItemId = "";
+        this._organizationVariables = "";
+        this._solutionContentsComponent = undefined;
+        this._solutionIsLoaded = false;
+        this._solutionVariables = "";
+        this._templateHierarchy = [];
+        this._translations = undefined;
+        this._treeOpen = true;
         if (this.serializedAuthentication) {
             this.authentication = UserSession.deserialize(this.serializedAuthentication);
         }
@@ -1195,32 +1186,6 @@ const SolutionConfiguration = class {
             ? index.h("calcite-tab", { class: "config-tab" }, index.h("div", { class: "config-solution" }, index.h("solution-spatial-ref", { enableDefault: !!spatialReferenceInfo.default, enabled: spatialReferenceInfo?.enabled, featureServices: solutionStore.state.getStoreInfo("featureServices").map(fs => fs.name), id: "configure-solution-spatial-ref", key: `${this.solutionItemId}-spatial-ref`, locale: this.locale })))
             : null)))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the current item we are working with
-     */
-    _currentEditItemId = "";
-    _organizationVariables = "";
-    _solutionContentsComponent;
-    _solutionIsLoaded = false;
-    _solutionVariables = "";
-    /**
-     * Contains the hierarchy of template items for the current solution.
-     */
-    _templateHierarchy = [];
-    /**
-     * Contains the _translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * Used to show/hide the content tree
-     */
-    _treeOpen = true;
     _solutionStoreHasChanges = false;
     _solutionEditorHasChanges = false;
     _solutionEditorHasErrors = false;

@@ -24,64 +24,24 @@ import { Telemetry } from "@esri/telemetry";
 import { GoogleAnalytics } from "@esri/telemetry-google-analytics";
 import { Amazon } from "@esri/telemetry-amazon";
 export class ConsentManager {
+    constructor() {
+        this.amazonAppId = undefined;
+        this.amazonAppName = undefined;
+        this.amazonUserPoolID = undefined;
+        this.amazonVersion = undefined;
+        this.firstUseVar = undefined;
+        this.locale = undefined;
+        this.measurementIds = undefined;
+        this.portal = undefined;
+        this._open = undefined;
+        this._translations = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: The app id for the amazon tracking instance
-     */
-    amazonAppId;
-    /**
-     * string: The app name for the amazon tracking instance
-     */
-    amazonAppName;
-    /**
-     * string: The user pool id for the amazon tracking instance
-     */
-    amazonUserPoolID;
-    /**
-     * string: The version for the amazon tracking instance
-     */
-    amazonVersion;
-    /**
-     * string: The name to use for the variable stored in the browsers local storge that
-     * will keep track of the users choice for consent
-     */
-    firstUseVar;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * string[]: Any ids for the analytics configured to receive events from the telemety instance
-     */
-    measurementIds;
-    /**
-     * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
-     */
-    portal;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the alert should be opened
-     */
-    _open;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

@@ -21,47 +21,20 @@
 import { Host, h } from "@stencil/core";
 import { getLocaleComponentStrings } from "../../utils/locale";
 export class MapPicker {
+    constructor() {
+        this.locale = undefined;
+        this.mapInfos = [];
+        this.isMapLayout = undefined;
+        this._mapListExpanded = false;
+        this._translations = undefined;
+        this._webMapInfo = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * IMapInfo[]: array of map infos (name and id)
-     */
-    mapInfos = [];
-    /**
-     * boolean: when true map list will shown in half width.
-     */
-    isMapLayout;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: controls the state of the map list
-     */
-    _mapListExpanded = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * IMapInfo: id and name of the map to display
-     */
-    _webMapInfo;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

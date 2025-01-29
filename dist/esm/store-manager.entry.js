@@ -3,10 +3,10 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement } from './index-3702583a.js';
-import { s as state } from './solution-store-2493275a.js';
+import { r as registerInstance, c as createEvent, g as getElement } from './index-df5db8e9.js';
+import { s as state } from './solution-store-4c39c654.js';
 import { c as getFeatureServices, d as getSpatialReferenceInfo } from './templates-60f33938.js';
-import './index-6de7c296.js';
+import './index-c247b62b.js';
 import './interfaces-659e3836.js';
 import './solution-resource-30a29505.js';
 import './_commonjsHelpers-089957fe.js';
@@ -17,26 +17,11 @@ const StoreManager = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.stateLoaded = createEvent(this, "stateLoaded", 7);
+        this.value = "";
+        this.templates = [];
+        this.authentication = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains source json as a string
-     *
-     */
-    value = "";
-    /**
-     * Templates for the current solution
-     */
-    templates = [];
-    /**
-     * Credentials for requests
-     */
-    authentication;
     //--------------------------------------------------------------------------
     //
     //  Lifecycle

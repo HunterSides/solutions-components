@@ -22,86 +22,30 @@ import { h } from "@stencil/core";
 import { loadModules } from "../../utils/loadModules";
 import { getAllTables } from "../../utils/mapViewUtils";
 export class FeatureDetails {
+    constructor() {
+        this.mapView = undefined;
+        this.graphics = undefined;
+        this.reportingOptions = undefined;
+        this.layerItemsHash = undefined;
+        this.locale = undefined;
+        this.showUserImageInCommentsList = false;
+        this.showFullCommentTitle = true;
+        this._likeFieldAvailable = false;
+        this._likeCount = 0;
+        this._disLikeCount = 0;
+        this._dislikeFieldAvailable = false;
+        this._commentsAvailable = false;
+        this._isLikeBtnClicked = false;
+        this._isDislikeBtnClicked = false;
+        this._relatedFeaturesOIDs = undefined;
+        this._updating = false;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    graphics;
-    /**
-     * IReportingOptions: Key options for reporting
-     */
-    reportingOptions;
-    /**
-     * ILayerItemsHash: LayerDetailsHash for each layer in the map
-     */
-    layerItemsHash;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: When true the profile image of the comment creator will be shown in the comments list
-     */
-    showUserImageInCommentsList = false;
-    /**
-     * boolean: When false comment will shown in single line in the comments list
-     */
-    showFullCommentTitle = true;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true configured like field is available in selected layer
-     */
-    _likeFieldAvailable = false;
-    /**
-     * number: Increment the liked count for feature when like button is clicked
-     */
-    _likeCount = 0;
-    /**
-     * number: Decrement the disliked count for feature when dislike button is clicked
-     */
-    _disLikeCount = 0;
-    /**
-     * boolean: When true configured dislike field is available in selected layer
-     */
-    _dislikeFieldAvailable = false;
-    /**
-     * boolean: When true comments are configured and its table is available in selected layer
-     */
-    _commentsAvailable = false;
-    /**
-     * boolean: When true button will get brand color
-     */
-    _isLikeBtnClicked = false;
-    /**
-     * boolean: When true button will get brand color
-     */
-    _isDislikeBtnClicked = false;
-    /**
-     * string[]: objects ids of the related features (comments)
-     */
-    _relatedFeaturesOIDs;
-    /**
-     * boolean: When performing any operations set this to true (This will be used to show loading on like/dislike buttons)
-     */
-    _updating = false;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

@@ -7,13 +7,13 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
-const locale = require('./locale-c09e93fb.js');
+const index = require('./index-af14245a.js');
+const locale = require('./locale-1c60be9c.js');
 const interfaces = require('./interfaces-09c4c40e.js');
-const publicNotificationStore = require('./publicNotificationStore-ee00411f.js');
+const publicNotificationStore = require('./publicNotificationStore-beb782de.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
-require('./index-90ef3c01.js');
+require('./index-ffd12cb0.js');
 
 const bufferToolsCss = ":host{display:block}.c-container{display:inline-flex}.flex-1{flex:\"1\"}.padding-end-1{padding-inline-end:1rem}.w-50{width:50%}";
 const BufferToolsStyle0 = bufferToolsCss;
@@ -24,60 +24,19 @@ const BufferTools = class {
         this.bufferComplete = index.createEvent(this, "bufferComplete", 7);
         this.distanceChanged = index.createEvent(this, "distanceChanged", 7);
         this.unitChanged = index.createEvent(this, "unitChanged", 7);
+        this.appearance = "text";
+        this.distance = 0;
+        this.geometries = [];
+        this.locale = undefined;
+        this.max = undefined;
+        this.min = 0;
+        this.sliderTicks = 10;
+        this.unionResults = true;
+        this.unit = "meters";
+        this.disabled = false;
+        this._translations = undefined;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: The appearance of display. Can be a "slider" or "text" inputs for distance/value
-     */
-    appearance = "text";
-    /**
-     * number: The distance used for buffer
-     */
-    distance = 0;
-    /**
-     * esri/geometry/Geometry: https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Geometry.html
-     */
-    geometries = [];
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * number: The component's maximum selectable value.
-     */
-    max;
-    /**
-     * number: The component's minimum selectable value.
-     */
-    min = 0;
-    /**
-     * number: Displays tick marks on the number line at a specified interval.
-     */
-    sliderTicks = 10;
-    /**
-     * boolean: option to control if buffer results should be unioned
-     */
-    unionResults = true;
-    /**
-     * DistanceUnit: "feet"|"meters"|"miles"|"kilometers"
-     */
-    unit = "meters";
-    disabled = false;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -355,74 +314,21 @@ const MapDrawTools = class {
         this.sketchGraphicsChange = index.createEvent(this, "sketchGraphicsChange", 7);
         this.drawUndo = index.createEvent(this, "drawUndo", 7);
         this.drawRedo = index.createEvent(this, "drawRedo", 7);
+        this.active = false;
+        this.drawMode = interfaces.EDrawMode.SKETCH;
+        this.editGraphicsEnabled = true;
+        this.graphics = undefined;
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.pointSymbol = undefined;
+        this.polylineSymbol = undefined;
+        this.polygonSymbol = undefined;
+        this.redoEnabled = false;
+        this.undoEnabled = false;
+        this._translations = undefined;
+        this._selectionMode = undefined;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: sketch is used by multiple components...need a way to know who should respond...
-     */
-    active = false;
-    /**
-     * utils/interfaces: Controls how the draw tools are rendered
-     *
-     * SKETCH mode supports snapping
-     * REFINE mode supports undo/redo
-     */
-    drawMode = interfaces.EDrawMode.SKETCH;
-    /**
-     * boolean: when true you will be able to make additional modifications to the sketched geometry
-     */
-    editGraphicsEnabled = true;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    graphics;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * esri/symbols/SimpleMarkerSymbol: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleMarkerSymbol.html
-     */
-    pointSymbol;
-    /**
-     * esri/symbols/SimpleLineSymbol: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleLineSymbol.html
-     */
-    polylineSymbol;
-    /**
-     * esri/symbols/SimpleFillSymbol: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleFillSymbol.html
-     */
-    polygonSymbol;
-    /**
-     * boolean: when eanbled the user can redo the previous operation
-     */
-    redoEnabled = false;
-    /**
-     * boolean: when eanbled the user can undo the previous operation
-     */
-    undoEnabled = false;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * utils/interfaces/ESelectionType: POINT, LINE, POLY, RECT
-     */
-    _selectionMode;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

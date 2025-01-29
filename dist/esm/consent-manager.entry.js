@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h as h$1, H as Host } from './index-3702583a.js';
-import { g as getLocaleComponentStrings } from './locale-aa656a2c.js';
+import { r as registerInstance, c as createEvent, g as getElement, h as h$1, H as Host } from './index-df5db8e9.js';
+import { g as getLocaleComponentStrings } from './locale-7874c756.js';
 import { g as getDefaultExportFromCjs, c as commonjsGlobal } from './_commonjsHelpers-089957fe.js';
 import { d as defineProperty, _ as _asyncToGenerator$1, a as _defineProperty$2 } from './asyncToGenerator-96b2368d.js';
 import { _ as _typeof$1, t as t$2 } from './typeof-ef2a007d.js';
@@ -8487,60 +8487,18 @@ const ConsentManager = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.consentGranted = createEvent(this, "consentGranted", 7);
+        this.amazonAppId = undefined;
+        this.amazonAppName = undefined;
+        this.amazonUserPoolID = undefined;
+        this.amazonVersion = undefined;
+        this.firstUseVar = undefined;
+        this.locale = undefined;
+        this.measurementIds = undefined;
+        this.portal = undefined;
+        this._open = undefined;
+        this._translations = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: The app id for the amazon tracking instance
-     */
-    amazonAppId;
-    /**
-     * string: The app name for the amazon tracking instance
-     */
-    amazonAppName;
-    /**
-     * string: The user pool id for the amazon tracking instance
-     */
-    amazonUserPoolID;
-    /**
-     * string: The version for the amazon tracking instance
-     */
-    amazonVersion;
-    /**
-     * string: The name to use for the variable stored in the browsers local storge that
-     * will keep track of the users choice for consent
-     */
-    firstUseVar;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * string[]: Any ids for the analytics configured to receive events from the telemety instance
-     */
-    measurementIds;
-    /**
-     * esri/portal/Portal: https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html
-     */
-    portal;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the alert should be opened
-     */
-    _open;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

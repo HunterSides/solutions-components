@@ -7,13 +7,13 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
-const locale = require('./locale-c09e93fb.js');
-const popupUtils = require('./popupUtils-c594e143.js');
+const index = require('./index-af14245a.js');
+const locale = require('./locale-1c60be9c.js');
+const popupUtils = require('./popupUtils-c1400521.js');
 const mapViewUtils = require('./mapViewUtils-c0d40108.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
-require('./downloadUtils-9d1eb36f.js');
+require('./downloadUtils-7f7866a9.js');
 require('./typeof-2a7e2dec.js');
 require('./index-5d8d6ae2.js');
 require('./solution-resource-d0a2f7fe.js');
@@ -28,111 +28,31 @@ const FeatureList = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
         this.featureSelect = index.createEvent(this, "featureSelect", 7);
+        this.selectedLayerId = undefined;
+        this.mapView = undefined;
+        this.noFeaturesFoundMsg = undefined;
+        this.pageSize = 100;
+        this.highlightOnMap = false;
+        this.highlightOnHover = false;
+        this.locale = undefined;
+        this.sortingInfo = undefined;
+        this.whereClause = undefined;
+        this.textSize = "large";
+        this.showInitialLoading = true;
+        this.showErrorWhenNoFeatures = true;
+        this.showUserImageInList = false;
+        this.showFeatureSymbol = false;
+        this.applyLayerViewFilter = false;
+        this.reportingOptions = undefined;
+        this.showFullTitle = true;
+        this._featureItems = [];
+        this._featuresCount = 0;
+        this._isLoading = false;
+        this._searchPlaceHolder = '';
+        this._fullTextSearchInfo = undefined;
+        this._translations = undefined;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: Layer id of the feature layer to show the list
-     */
-    selectedLayerId;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * string: Message to be displayed when features are not found
-     */
-    noFeaturesFoundMsg;
-    /**
-     * number: Number features to be fetched per page, by default 100 features will be fetched
-     */
-    pageSize = 100;
-    /**
-     * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight and zoom to the extent of the feature geometry
-     */
-    highlightOnMap = false;
-    /**
-     * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight when hover on Feature in list
-     */
-    highlightOnHover = false;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * ISortingInfo: Sorting field and order using which features list will be sorted
-     */
-    sortingInfo;
-    /**
-     * string: where clause to filter the features list
-     */
-    whereClause;
-    /**
-     * string(small/large): Controls the font size of the title
-     */
-    textSize = "large";
-    /**
-     * boolean: Show initial loading indicator when creating list
-     */
-    showInitialLoading = true;
-    /**
-     * boolean: If true will show error msg when features are not present
-     */
-    showErrorWhenNoFeatures = true;
-    /**
-     * boolean: If true display's profile img on each feature item
-     */
-    showUserImageInList = false;
-    /**
-     * boolean: If true display's feature symbol on each feature item
-     */
-    showFeatureSymbol = false;
-    /**
-     * boolean: If true will consider the FeatureFilter applied on the layerview
-     */
-    applyLayerViewFilter = false;
-    /**
-     * IReportingOptions: Key options for reporting
-     */
-    reportingOptions;
-    /**
-     * boolean: When false popup title will shown in single line
-     */
-    showFullTitle = true;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * calcite-list-item list of features with popup titles
-     */
-    _featureItems = [];
-    /**
-     * number: Total number of feature count
-     */
-    _featuresCount = 0;
-    /**
-     * boolean: Check if selected layer's features fetching process is completed
-     */
-    _isLoading = false;
-    /**
-     * string: Placeholder string to show fields included in full text search
-     */
-    _searchPlaceHolder = '';
-    /**
-     * any[]: Contains full text search info object
-     */
-    _fullTextSearchInfo;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

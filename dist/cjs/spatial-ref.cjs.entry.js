@@ -7,8 +7,8 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
-const locale = require('./locale-c09e93fb.js');
+const index = require('./index-af14245a.js');
+const locale = require('./locale-1c60be9c.js');
 const common = require('./common-10d11a29.js');
 require('./esri-loader-08dc41bd.js');
 require('./_commonjsHelpers-baf43783.js');
@@ -21064,27 +21064,6 @@ const SpatialRef = class {
     get el() { return index.getElement(this); }
     //--------------------------------------------------------------------------
     //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-    * The wkid that will be used as the default when no user selection has been made.
-    */
-    defaultWkid = 102100;
-    /**
-    * When true, all are disabled to prevent interaction.
-    */
-    disabled = false;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * Contains the public value for this component, which is a wkid or a wkt.
-     */
-    value = this.defaultWkid.toString();
-    //--------------------------------------------------------------------------
-    //
     //  Watch handlers
     //
     //--------------------------------------------------------------------------
@@ -21119,6 +21098,14 @@ const SpatialRef = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
         this.spatialReferenceChange = index.createEvent(this, "spatialReferenceChange", 7);
+        this.defaultWkid = 102100;
+        this.disabled = false;
+        this.locale = undefined;
+        this.value = this.defaultWkid.toString();
+        this._cachedValue = this.defaultWkid.toString();
+        this._spatialRef = undefined;
+        this._srSearchText = undefined;
+        this._translations = undefined;
         this._spatialRef = this._createSpatialRefDisplay(this.value);
     }
     /**
@@ -21133,28 +21120,6 @@ const SpatialRef = class {
     render() {
         return (index.h(index.Host, { key: 'e930b1eb003c8ae7710acecd0f92b6eb3461f32f' }, index.h("div", { key: '384c508cfc167a91c36b7341085114f78b68c5bb' }, index.h("calcite-input", { key: '4952f3f53985df9f6ee92c339ad8c3c77bcb1cdf', disabled: this.disabled, id: "calcite-sr-search", onKeyUp: (evt) => this._searchInputKeyDown(evt), placeholder: this._translations.spatialReferencePlaceholder }), index.h("calcite-tree", { key: '5369ae084bba9ba35bdf41afdeb48d7b4105d395', id: "calcite-sr-tree", slot: "children" }, this._getTreeContent()))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Holds a pre-change value of the wkid so that an event can be posted with the cached and new values.
-     */
-    _cachedValue = this.defaultWkid.toString();
-    /**
-     * Internal representation of component's value for display purposes.
-     */
-    _spatialRef;
-    /**
-     * Current text that is being used to filter the list of spatial references.
-     */
-    _srSearchText;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     _lastHighlightedSref;
     //--------------------------------------------------------------------------
     //

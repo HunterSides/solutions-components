@@ -3,12 +3,12 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h, H as Host } from './index-3702583a.js';
-import { s as state } from './solution-store-2493275a.js';
-import { g as getLocaleComponentStrings } from './locale-aa656a2c.js';
+import { r as registerInstance, c as createEvent, g as getElement, h, H as Host } from './index-df5db8e9.js';
+import { s as state } from './solution-store-4c39c654.js';
+import { g as getLocaleComponentStrings } from './locale-7874c756.js';
 import { n as nodeListToArray } from './common-c8dc0e85.js';
 import { C as CSpatialRefCustomizingPrefix, g as CSpatialRefCustomizingSuffix } from './interfaces-659e3836.js';
-import './index-6de7c296.js';
+import './index-c247b62b.js';
 import './solution-resource-30a29505.js';
 import './_commonjsHelpers-089957fe.js';
 import './restHelpersGet-a7fda344.js';
@@ -22,21 +22,10 @@ const SolutionContents = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.solutionItemSelected = createEvent(this, "solutionItemSelected", 7);
+        this.selectedItemId = undefined;
+        this.templateHierarchy = [];
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the current item that is selected.
-     */
-    selectedItemId;
-    /**
-     * Contains the public value for this component.
-     */
-    templateHierarchy = [];
     valueWatchHandler(v, oldV) {
         if (v && v !== oldV && Array.isArray(v) && v.length > 0) {
             this._treeItemSelected(v[0].id);
@@ -124,37 +113,19 @@ const SolutionItemStyle0 = solutionItemCss;
 const SolutionItem = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this.authentication = undefined;
+        this.itemId = "";
+        this.locale = undefined;
+        this.solutionVariables = "";
+        this.organizationVariables = "";
+        this.itemType = undefined;
+        this._translations = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Credentials for requests
-     */
-    authentication;
-    /**
-     * A template's itemId.
-     */
-    itemId = "";
     itemIdWatchHandler() {
         const itemEdit = state.getItemInfo(this.itemId);
         this.itemType = itemEdit.type;
     }
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * Contains the solution based variables
-     */
-    solutionVariables = "";
-    /**
-     * Contains the organization based variables
-     */
-    organizationVariables = "";
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -185,17 +156,6 @@ const SolutionItem = class {
     render() {
         return (h(Host, { key: '8213c164dbfc2f9d897bcd2dbb732d1029e7bc9a' }, h("div", { key: '252091fa803626400a22295d6a9d148d207c84e6', class: "configuration-container" }, h("div", { key: 'b30bcfd2bec082f8248584749e6d98a2c9331bdf', class: "configuration" }, this._showGroupTabs(this.itemType === "Group"), this._showItemTabs(this.itemType !== "Group")))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    itemType;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners
@@ -261,35 +221,19 @@ const SolutionSpatialRef = class {
         this.featureServiceSpatialReferenceChange = createEvent(this, "featureServiceSpatialReferenceChange", 7);
         this.enableDefaultSpatialReferenceChange = createEvent(this, "enableDefaultSpatialReferenceChange", 7);
         this.enabledSpatialReferenceChange = createEvent(this, "enabledSpatialReferenceChange", 7);
+        this.enabled = false;
+        this.enableDefault = false;
+        this.featureServices = [];
+        this.locale = undefined;
+        this._translations = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-    * When true, all but the main switch are disabled to prevent interaction.
-    */
-    enabled = false;
     enabledChanged() {
         this._handleSpatialRefParamChange();
     }
-    /**
-    * When true, a default value is used for feature services.
-    */
-    enableDefault = false;
     enableDefaultChanged() {
         this._handleDefaultSpatialRefParamChange();
     }
-    /**
-    * List of services the spatial reference should apply to
-    */
-    featureServices = [];
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -319,16 +263,6 @@ const SolutionSpatialRef = class {
         this._updateUIFromStore();
         return (h(Host, { key: '7f273e4ac344e1ee0caf40e7d1b7f939ecabda20' }, h("label", { key: '06de012379cbfc355a9ace954b1dffffa9ce8c83', class: "switch-label" }, h("calcite-switch", { key: '81660a69b2ac46824e2b929e13362f5ab9260c54', checked: this.enabled, class: "spatial-ref-switch", onCalciteSwitchChange: (event) => this.enabled = event.target.checked, scale: "m" }), this._translations.enableSpatialReference), h("br", { key: '361d2d822ddad721842b806e4ee1e04ff313a19b' }), h("div", { key: 'a211f2f6f55191a9ae9b4e94eae7a998b7bc8e35', class: "spatial-ref-component", id: "spatialRefDefn" }, this._renderFeatureServicesList(this.featureServices)), h("label", { key: '9fc52be401af098888688636168b6742e92ce939', class: "switch-label spatial-ref-component" }, h("calcite-switch", { key: '138644a57bd5c159e9f7f219f8956f0ed1af5bf1', checked: this.enableDefault, class: "spatial-ref-switch", disabled: !this.enabled, onCalciteSwitchChange: (event) => this.enableDefault = event.target.checked, scale: "m" }), this._translations.enableDefaultSpatialReference)));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners

@@ -25,71 +25,25 @@ import { queryFeaturesByGeometry } from "../../utils/queryUtils";
 import state from "../../utils/publicNotificationStore";
 import { getLocaleComponentStrings } from "../../utils/locale";
 export class RefineSelection {
+    constructor() {
+        this.addresseeLayer = undefined;
+        this.enabledLayerIds = [];
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.selectionSets = [];
+        this.sketchLineSymbol = undefined;
+        this.sketchPointSymbol = undefined;
+        this.sketchPolygonSymbol = undefined;
+        this._translations = undefined;
+        this._selectionMode = ESelectionMode.ADD;
+        this._refineLayer = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/layers/FeatureLayerView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-FeatureLayerView.html
-     */
-    addresseeLayer;
-    /**
-     * string[]: Optional list of enabled layer ids
-     *  If empty all layers will be available
-     */
-    enabledLayerIds = [];
-    /**
-     * string: The current user locale.
-     */
-    locale;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * utils/interfaces/ISelectionSet: An array of user defined selection sets
-     */
-    selectionSets = [];
-    /**
-     * esri/symbols/SimpleLineSymbol | JSON representation : https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleLineSymbol.html
-     *
-     */
-    sketchLineSymbol;
-    /**
-     * esri/symbols/SimpleMarkerSymbol | JSON representation: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleMarkerSymbol.html
-     *
-     */
-    sketchPointSymbol;
-    /**
-     * esri/symbols/SimpleFillSymbol | JSON representation: https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-SimpleFillSymbol.html
-     *
-     */
-    sketchPolygonSymbol;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * The current selection mode ADD or REMOVE
-     */
-    _selectionMode = ESelectionMode.ADD;
-    /**
-     * The current layer to refine
-     */
-    _refineLayer;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

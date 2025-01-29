@@ -7,7 +7,7 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-const index = require('./index-2c21082d.js');
+const index = require('./index-af14245a.js');
 const pciUtils = require('./pciUtils-f1adcf64.js');
 
 const pciCalculatorCss = ":host{display:block;--calcite-label-margin-bottom:0}.label-display{display:block;padding-bottom:1rem}.display-flex{display:flex}.display-grid{display:grid}.display-table{display:table}.display-inline-table{display:inline-table}.display-none{display:none}.display-inherit{display:inherit}.padding-top-1{padding-top:1rem}.main-input{width:300px;padding-inline-end:1rem}.float-end{float:inline-end}.position-relative{position:relative}.position-right{position:absolute;right:0px}";
@@ -16,22 +16,9 @@ const PciCalculatorStyle0 = pciCalculatorCss;
 const PciCalculator = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
+        this.showAddDeduct = false;
     }
     get el() { return index.getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Boolean: Show/Hide the calculate deduct value UI
-     */
-    showAddDeduct = false;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

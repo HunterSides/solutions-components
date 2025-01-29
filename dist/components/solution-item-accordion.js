@@ -18,43 +18,13 @@ const SolutionItemAccordion$1 = /*@__PURE__*/ proxyCustomElement(class SolutionI
         this.solutionItemHover = createEvent(this, "solutionItemHover", 7);
         this.solutionItemSelect = createEvent(this, "solutionItemSelect", 7);
         this.solutionTypeHover = createEvent(this, "solutionTypeHover", 7);
+        this.locale = undefined;
+        this.listSelectionMode = "none";
+        this.templateInfos = [];
+        this._sortedTemplateInfos = [];
+        this._translations = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * Specifies the selection mode of the item-type lists used in the component, where:
-     *   "multiple" allows any number of selections,
-     *   "single" allows only one selection,
-     *   "single-persist" allows one selection and prevents de-selection, and
-     *   "none" does not allow any selections (default)
-     */
-    listSelectionMode = "none";
-    /**
-     * ITemplateInfo[]: Collection of template infos
-     */
-    templateInfos = [];
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * ITemplateInfo[]: Collection of sorted template infos
-     */
-    _sortedTemplateInfos = [];
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

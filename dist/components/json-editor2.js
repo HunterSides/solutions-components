@@ -13,36 +13,13 @@ const JsonEditor = /*@__PURE__*/ proxyCustomElement(class JsonEditor extends HTM
     constructor() {
         super();
         this.__registerHost();
+        this.hasChanges = false;
+        this.hasErrors = false;
+        this.instanceid = "";
+        this.locale = undefined;
+        this.value = "";
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains a public value to indicate if the model has any changes.
-     */
-    hasChanges = false;
-    /**
-     * Contains a public value to indicate if the model has any errors
-     * that would prevent saving it.
-     */
-    hasErrors = false;
-    /**
-     * Contains a unique identifier for when we have multiple instances of the editor.
-     * For example when we want to show an item's data as well as an item's properties.
-     */
-    instanceid = "";
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * Contains the public value for this component; it is not changed by the editor.
-     * When changed, the change overwrites the contents of the editor.
-     */
-    value = "";
     //--------------------------------------------------------------------------
     //
     //  Watch handlers

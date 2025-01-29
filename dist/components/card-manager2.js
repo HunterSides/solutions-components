@@ -23,79 +23,23 @@ const CardManager = /*@__PURE__*/ proxyCustomElement(class CardManager extends H
         this.createWorkFlowStarted = createEvent(this, "createWorkFlowStarted", 7);
         this.backFromCreateWorkFlow = createEvent(this, "backFromCreateWorkFlow", 7);
         this.featureOrRecordSubmitted = createEvent(this, "featureOrRecordSubmitted", 7);
+        this.customInfoText = undefined;
+        this.enableEditGeometry = false;
+        this.isMobile = undefined;
+        this.layer = undefined;
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.zoomAndScrollToSelected = undefined;
+        this.selectedFeaturesIds = undefined;
+        this.enableCreateFeatures = true;
+        this.selectingFeatureFromMap = undefined;
+        this._cardLoading = false;
+        this._graphics = undefined;
+        this._showCreateFeatureComponent = false;
+        this._showSubmitBtn = false;
+        this._translations = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: custom notice text to display
-     */
-    customInfoText;
-    /**
-     * When true the geometry of the current feature will be editable
-     */
-    enableEditGeometry = false;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    isMobile;
-    /**
-     * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    layer;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
-     */
-    zoomAndScrollToSelected;
-    /**
-     * A list of ids that are currently selected
-     */
-    selectedFeaturesIds;
-    /**
-     * boolean: when true the users can have the option to create features
-     */
-    enableCreateFeatures = true;
-    /**
-     * boolean: When select feature from map message will shown
-     */
-    selectingFeatureFromMap;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * When true a loading indicator will be shown in the current card
-     */
-    _cardLoading = false;
-    /**
-     * The current selected graphics
-     */
-    _graphics;
-    /**
-     * When true feature component is shown
-     */
-    _showCreateFeatureComponent = false;
-    /**
-     * boolean: When true show the create button
-     */
-    _showSubmitBtn = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     /**
      * boolean: Flag to maintain if recently any feature has been created
      */

@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h, H as Host, F as Fragment } from './index-3702583a.js';
-import { g as getLocaleComponentStrings } from './locale-aa656a2c.js';
+import { r as registerInstance, c as createEvent, g as getElement, h, H as Host, F as Fragment } from './index-df5db8e9.js';
+import { g as getLocaleComponentStrings } from './locale-7874c756.js';
 import { E as ELayoutMode } from './interfaces-659e3836.js';
 import { g as getLayerOrTable } from './mapViewUtils-ce7c3662.js';
 import './esri-loader-c6842c6b.js';
@@ -18,257 +18,65 @@ const CrowdsourceManager = class {
         registerInstance(this, hostRef);
         this.showIntroductionWindow = createEvent(this, "showIntroductionWindow", 7);
         this.showCoverPage = createEvent(this, "showCoverPage", 7);
+        this.appLayout = undefined;
+        this.appProxies = undefined;
+        this.basemapConfig = undefined;
+        this.coverPageEnabled = undefined;
+        this.customInfoText = undefined;
+        this.defaultAppLayout = undefined;
+        this.defaultCenter = "";
+        this.defaultGlobalId = "";
+        this.defaultLayer = "";
+        this.defaultLevel = "";
+        this.defaultOid = "";
+        this.defaultWebmap = "";
+        this.honorMapFieldSettings = false;
+        this.introductionWindowEnabled = false;
+        this.enableAutoRefresh = false;
+        this.enableBasemap = true;
+        this.enableColumnReorder = true;
+        this.enableCSV = true;
+        this.enableFloorFilter = true;
+        this.enableFullscreen = true;
+        this.enableHome = true;
+        this.enableLegend = true;
+        this.enableSearch = true;
+        this.enableShare = false;
+        this.enableZoom = true;
+        this.locale = undefined;
+        this.mapInfos = [];
+        this.showUpdatableLayersOnly = true;
+        this.popupHeaderColor = undefined;
+        this.popupHeaderHoverColor = undefined;
+        this.popupHeaderHoverTextColor = undefined;
+        this.popupHeaderTextColor = undefined;
+        this.searchConfiguration = undefined;
+        this.shareIncludeEmbed = undefined;
+        this.shareIncludeSocial = undefined;
+        this.showNewestFirst = true;
+        this.theme = "light";
+        this.zoomAndScrollToSelected = false;
+        this.zoomToScale = undefined;
+        this._deleteDialogOpen = false;
+        this._enableCreateFeatures = true;
+        this._hideFooter = false;
+        this._hideTable = false;
+        this._isMobile = false;
+        this._isPortraitMobile = false;
+        this._translations = undefined;
+        this._layer = undefined;
+        this._layoutMode = ELayoutMode.GRID;
+        this._mapInfo = undefined;
+        this._mapView = undefined;
+        this._panelOpen = true;
+        this._numSelected = 0;
+        this._filterOpen = false;
+        this._showInformationHeader = true;
+        this._layerIds = undefined;
+        this._isLoading = true;
+        this._mapExtentFilterChecked = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * AppLayout: The type of layout the application should use.
-     * Valid values: "mapView" or "tableView" or "splitView"
-     */
-    appLayout;
-    /**
-     * Array of objects containing proxy information for premium platform services.
-     */
-    appProxies;
-    /**
-     * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-     */
-    basemapConfig;
-    /**
-     * boolean: When true a cover page has been enabled in the consuming application.
-     * Also when true a floating button will be shown in the lower right of the window that
-     * will emit an event when clicked that the consuming application can respond to that will open the cover page.
-     */
-    coverPageEnabled;
-    /**
-     * string: custom notification text to display in the card manager
-     */
-    customInfoText;
-    /**
-     * string: default layout the application should use
-     */
-    defaultAppLayout;
-    /**
-     * string: default center point values for the map
-     * ; delimited x;y pair
-     */
-    defaultCenter = "";
-    /**
-     * string: Global ID of the feature to select
-     */
-    defaultGlobalId = "";
-    /**
-     * string: when provided this layer ID will be used when the app loads
-     */
-    defaultLayer = "";
-    /**
-     * string: default zoom level
-     */
-    defaultLevel = "";
-    /**
-     * string: Object ID of feature to select
-     */
-    defaultOid = "";
-    /**
-     * string: Item ID of the web map that should be selected by default
-     */
-    defaultWebmap = "";
-    /**
-     * boolean: when true we will honor field order and visibility that may have been defined
-     * in the map viewer if no field order is defined in the mapInfo.
-     *
-     * Field order defined in the mapInfo as would be the case for Instant App configurations
-     * will always override this map level setting.
-     */
-    honorMapFieldSettings = false;
-    /**
-     * boolean: When true a introduction window has been enabled in the consuming application.
-     * Also when true a floating button will be shown in the lower right of the window that
-     * will emit an event when clicked that the consuming application can respond to that will open the introduction window.
-     */
-    introductionWindowEnabled = false;
-    /**
-     * boolean: when true the layer table will auto refresh the data
-     */
-    enableAutoRefresh = false;
-    /**
-     * boolean: when true the basemap widget will be available
-     */
-    enableBasemap = true;
-    /**
-     * boolean: when true the layer table will support drag/drop of columns to adjust order
-     */
-    enableColumnReorder = true;
-    /**
-     * boolean: when true the export to csv button will be available
-     */
-    enableCSV = true;
-    /**
-     * boolean: when true the fullscreen widget will be available
-     */
-    enableFloorFilter = true;
-    /**
-     * boolean: when true the fullscreen widget will be available
-     */
-    enableFullscreen = true;
-    /**
-     * boolean: when true the home widget will be available
-     */
-    enableHome = true;
-    /**
-     * boolean: when true the legend widget will be available
-     */
-    enableLegend = true;
-    /**
-     * boolean: when true the search widget will be available
-     */
-    enableSearch = true;
-    /**
-     * boolean: when true the share widget will be available
-     */
-    enableShare = false;
-    /**
-     * boolean: when true the zoom widget will be available
-     */
-    enableZoom = true;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * IMapInfo[]: array of map infos (name and id)
-     */
-    mapInfos = [];
-    /**
-     * boolean: When true only editable layers that support the update capability will be available
-     */
-    showUpdatableLayersOnly = true;
-    /**
-     * string: The background color to apply to the popup header
-     */
-    popupHeaderColor;
-    /**
-     * string: The color that will be displayed on hover when expanding the popup header
-     */
-    popupHeaderHoverColor;
-    /**
-     * string: The font color that will be displayed on hover when expanding the popup header
-     */
-    popupHeaderHoverTextColor;
-    /**
-     * string: The font color to apply to the popup header
-     */
-    popupHeaderTextColor;
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    searchConfiguration;
-    /**
-     * boolean: When true the share options will include embed option
-     */
-    shareIncludeEmbed;
-    /**
-     * boolean: When true the share options will include social media sharing
-     */
-    shareIncludeSocial;
-    /**
-     * boolean: when true the table will be sorted by objectid in descending order by default
-     */
-    showNewestFirst = true;
-    /**
-     * theme: "light" | "dark" theme to be used
-     */
-    theme = "light";
-    /**
-     * boolean: When true the selected feature will zoomed to in the map and the row will be scrolled to within the table
-     */
-    zoomAndScrollToSelected = false;
-    /**
-     * number: default scale to zoom to when zooming to a single point feature
-     */
-    zoomToScale;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the delete dialog will be shown
-     */
-    _deleteDialogOpen = false;
-    /**
-     * boolean: when true the users can have the option to create features
-     */
-    _enableCreateFeatures = true;
-    /**
-     * When true the mobile footer will be hidden
-     */
-    _hideFooter = false;
-    /**
-     * When true the table will be hidden
-     */
-    _hideTable = false;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    _isMobile = false;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    _isPortraitMobile = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    _layer;
-    /**
-     * Controls the layout of the application
-     */
-    _layoutMode = ELayoutMode.GRID;
-    /**
-     * IMapInfo: The current map info stores configuration details
-     */
-    _mapInfo;
-    /**
-     * Stores the current map view
-     */
-    _mapView;
-    /**
-     * Controls the layout of the application
-     */
-    _panelOpen = true;
-    /**
-     * Number of selected features in the table
-     */
-    _numSelected = 0;
-    /**
-     * boolean: When true the filter component will be displayed
-     */
-    _filterOpen = false;
-    /**
-     * boolean: When true information header will be displayed
-     */
-    _showInformationHeader = true;
-    /**
-     * boolean: list of layer ids
-     */
-    _layerIds;
-    /**
-     * boolean: if true panel will be in loading state
-     */
-    _isLoading = true;
-    /**
-     * boolean: if true map extent filter is applied
-     */
-    _mapExtentFilterChecked;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

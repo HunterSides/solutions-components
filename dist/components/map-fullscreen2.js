@@ -15,25 +15,9 @@ const MapFullscreen = /*@__PURE__*/ proxyCustomElement(class MapFullscreen exten
         this.__registerHost();
         this.__attachShadow();
         this.fullscreenStateChange = createEvent(this, "fullscreenStateChange", 7);
+        this.mapView = undefined;
+        this.fullscreenWidget = undefined;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * esri/widgets/Fullscreen: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Fullscreen.html
-     */
-    fullscreenWidget;
     //--------------------------------------------------------------------------
     //
     //  State (internal)

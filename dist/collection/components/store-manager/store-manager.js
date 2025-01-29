@@ -1,30 +1,17 @@
 import state from "../../utils/solution-store";
 import { getFeatureServices, /*getModels,*/ getSpatialReferenceInfo } from "../../utils/templates";
 export class StoreManager {
+    constructor() {
+        this.value = "";
+        this.templates = [];
+        this.authentication = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains source json as a string
-     *
-     */
-    value = "";
-    /**
-     * Templates for the current solution
-     */
-    templates = [];
-    /**
-     * Credentials for requests
-     */
-    authentication;
     //--------------------------------------------------------------------------
     //
     //  Lifecycle

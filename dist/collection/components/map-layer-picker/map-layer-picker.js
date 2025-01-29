@@ -23,120 +23,37 @@ import { getLocaleComponentStrings } from "../../utils/locale";
 import { getLayerOrTable, getMapLayerHash, getMapTableHash } from "../../utils/mapViewUtils";
 import state from "../../utils/publicNotificationStore";
 export class MapLayerPicker {
+    constructor() {
+        this.appearance = "transparent";
+        this.defaultLayerId = "";
+        this.display = "inline-block";
+        this.enabledLayerIds = [];
+        this.enabledTableIds = [];
+        this.height = undefined;
+        this.isMobile = undefined;
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.showUpdatableLayersOnly = undefined;
+        this.placeholderIcon = "";
+        this.selectedIds = [];
+        this.scale = "m";
+        this.showTables = undefined;
+        this.showTablesDisabled = undefined;
+        this.showSingleLayerAsLabel = false;
+        this.type = "select";
+        this._hasMultipleLayers = true;
+        this._hasValidLayers = true;
+        this._isDropdownOpen = undefined;
+        this.ids = [];
+        this.selectedName = "";
+        this._translations = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * "transparent" | "solid": controls the button appearance when using the "dropdown" type
-     */
-    appearance = "transparent";
-    /**
-     * string: when provided this layer ID will be used when the app loads
-     */
-    defaultLayerId = "";
-    /**
-     * "inline-flex" | "inline-block": controls the display style of the dropdown
-     */
-    display = "inline-block";
-    /**
-     * string[]: Optional list of enabled layer ids
-     *  If empty all layers will be available
-     */
-    enabledLayerIds = [];
-    /**
-     * string[]: Optional list of enabled table ids
-     *  If empty all tables will be available
-     */
-    enabledTableIds = [];
-    /**
-     * number: optional fixed height value for the control.
-     * Specified as pixel height.
-     */
-    height;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    isMobile;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: When true only editable layers that support the update capability will be available
-     */
-    showUpdatableLayersOnly;
-    /**
-     * string: optional placeholder icon used with "combobox" type
-     */
-    placeholderIcon = "";
-    /**
-     * string[]: list of layer ids that have been selected by the end user
-     */
-    selectedIds = [];
-    /**
-     * "s" | "m" | "l": scale to render the component
-     */
-    scale = "m";
-    /**
-     * boolean: when true standalone tables will also be available
-     */
-    showTables;
-    /**
-     * boolean: when true table will shown as disabled
-     */
-    showTablesDisabled;
-    /**
-     * boolean: when true a map with a single layer will show a label rather than a dropdown
-     * Used in conjunction with _hasMultipleLayers
-     */
-    showSingleLayerAsLabel = false;
-    /**
-     * "select" | "combobox" | "dropdown": type of component to leverage
-     */
-    type = "select";
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: when true the map contains more than one valid layers
-     * Used in conjunction with showSingleLayerAsLabel
-     */
-    _hasMultipleLayers = true;
-    /**
-     * boolean: when true the map contains valid layers and all expected tools will be enabled
-     */
-    _hasValidLayers = true;
-    /**
-     * boolean: when true the layer dropdown is open
-     */
-    _isDropdownOpen;
-    /**
-     * string[]: list of layer and table (if showTables is true) ids from the map
-     */
-    ids = [];
-    /**
-     * string: current layer name to display when using "dropdown" type
-     */
-    selectedName = "";
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

@@ -22,25 +22,18 @@ import { h, Host } from "@stencil/core";
 import state from "../../utils/solution-store";
 import { getLocaleComponentStrings } from "../../utils/locale";
 export class SolutionItemSharing {
+    constructor() {
+        this.groupId = "";
+        this.locale = undefined;
+        this._translations = undefined;
+        this.sharing = [];
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * A template's groupId.
-     */
-    groupId = "";
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -75,20 +68,6 @@ export class SolutionItemSharing {
     render() {
         return (h(Host, { key: '1c7dbee68fbf0eabf736fb783f173ade2f408122' }, h("div", { key: '3c3d88ab122d4a8bc69363224a2754c4a4b092ba', class: "container-border" }, h("calcite-label", { key: '137bb704b258a3cd1e5e5b7a18c53aca331d7f91' }, this._translations.groupInfo), this._renderItems(this.sharing))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * Contains the public sharing for this component.
-     */
-    sharing = [];
     //--------------------------------------------------------------------------
     //
     //  Event Listeners

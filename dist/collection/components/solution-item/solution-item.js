@@ -22,41 +22,25 @@ import { h, Host } from "@stencil/core";
 import state from "../../utils/solution-store";
 import { getLocaleComponentStrings } from "../../utils/locale";
 export class SolutionItem {
+    constructor() {
+        this.authentication = undefined;
+        this.itemId = "";
+        this.locale = undefined;
+        this.solutionVariables = "";
+        this.organizationVariables = "";
+        this.itemType = undefined;
+        this._translations = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * Credentials for requests
-     */
-    authentication;
-    /**
-     * A template's itemId.
-     */
-    itemId = "";
     itemIdWatchHandler() {
         const itemEdit = state.getItemInfo(this.itemId);
         this.itemType = itemEdit.type;
     }
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * Contains the solution based variables
-     */
-    solutionVariables = "";
-    /**
-     * Contains the organization based variables
-     */
-    organizationVariables = "";
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -87,17 +71,6 @@ export class SolutionItem {
     render() {
         return (h(Host, { key: '8213c164dbfc2f9d897bcd2dbb732d1029e7bc9a' }, h("div", { key: '252091fa803626400a22295d6a9d148d207c84e6', class: "configuration-container" }, h("div", { key: 'b30bcfd2bec082f8248584749e6d98a2c9331bdf', class: "configuration" }, this._showGroupTabs(this.itemType === "Group"), this._showItemTabs(this.itemType !== "Group")))));
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (protected)
-    //
-    //--------------------------------------------------------------------------
-    itemType;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners

@@ -16,43 +16,14 @@ const MapPicker = /*@__PURE__*/ proxyCustomElement(class MapPicker extends HTMLE
         this.__attachShadow();
         this.beforeMapInfoChange = createEvent(this, "beforeMapInfoChange", 7);
         this.mapInfoChange = createEvent(this, "mapInfoChange", 7);
+        this.locale = undefined;
+        this.mapInfos = [];
+        this.isMapLayout = undefined;
+        this._mapListExpanded = false;
+        this._translations = undefined;
+        this._webMapInfo = undefined;
     }
     get el() { return this; }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * IMapInfo[]: array of map infos (name and id)
-     */
-    mapInfos = [];
-    /**
-     * boolean: when true map list will shown in half width.
-     */
-    isMapLayout;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: controls the state of the map list
-     */
-    _mapListExpanded = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * IMapInfo: id and name of the map to display
-     */
-    _webMapInfo;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

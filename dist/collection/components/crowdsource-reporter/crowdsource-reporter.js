@@ -24,227 +24,65 @@ import { loadModules } from "../../utils/loadModules";
 import { getAllLayers, getAllTables, getFeatureLayerView, getLayerOrTable, getMapLayerHash, highlightFeatures } from "../../utils/mapViewUtils";
 import { queryFeaturesByID } from "../../utils/queryUtils";
 export class CrowdsourceReporter {
+    constructor() {
+        this.center = undefined;
+        this.commentButtonText = undefined;
+        this.commentSubmittedMessage = undefined;
+        this.defaultWebmap = "";
+        this.description = undefined;
+        this.enableAnonymousAccess = undefined;
+        this.enableAnonymousComments = undefined;
+        this.enableComments = undefined;
+        this.enableHome = true;
+        this.enableLogin = undefined;
+        this.enableNewReports = undefined;
+        this.enableSearch = true;
+        this.enableZoom = true;
+        this.isMobile = undefined;
+        this.layerExpressions = [];
+        this.layerId = undefined;
+        this.level = undefined;
+        this.locale = undefined;
+        this.loginTitle = undefined;
+        this.mapInfos = [];
+        this.mapView = undefined;
+        this.objectId = undefined;
+        this.reportButtonText = undefined;
+        this.reportingOptions = undefined;
+        this.reportsHeader = undefined;
+        this.reportSubmittedMessage = undefined;
+        this.searchConfiguration = undefined;
+        this.showComments = undefined;
+        this.showUserImageInCommentsList = false;
+        this.showFeatureSymbol = false;
+        this.showMyReportsOnly = false;
+        this.theme = "light";
+        this.zoomToScale = undefined;
+        this.floorLevel = undefined;
+        this.showFullCommentTitle = true;
+        this._featureCreationFailedErrorMsg = undefined;
+        this._filterActive = false;
+        this._flowItems = [];
+        this._hasValidLayers = false;
+        this._mapInfo = undefined;
+        this._reportSubmitted = false;
+        this._selectedLayerName = undefined;
+        this._showSubmitCancelButton = false;
+        this._showLoadingIndicator = false;
+        this._sidePanelCollapsed = false;
+        this._translations = undefined;
+        this._updatedProgressBarStatus = 25;
+        this._updatedSorting = undefined;
+        this._updatedSortOption = "sortNewest";
+        this._commentSubmitted = false;
+        this._addingCommentFailed = false;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: Semicolon delimited numbers that will be used as the maps center point from URL params
-     */
-    center;
-    /**
-     * string: User configurable text to display for the comment button
-     */
-    commentButtonText;
-    /**
-     * string: User configurable nessage to display when a comment is submitted
-     */
-    commentSubmittedMessage;
-    /**
-     * string: Item ID of the web map that should be selected by default
-     */
-    defaultWebmap = "";
-    /**
-     * string: The text that will display under the title on the landing page
-     */
-    description;
-    /**
-     * boolean: When true the anonymous users will be allowed to submit reports and comments
-     */
-    enableAnonymousAccess;
-    /**
-     * boolean: When true the anonymous users will be allowed to submit comments
-     */
-    enableAnonymousComments;
-    /**
-     * boolean: When true the user will be allowed to submit comments
-     */
-    enableComments;
-    /**
-     * boolean: when true the home widget will be available
-     */
-    enableHome = true;
-    /**
-     * boolean: When true the user will be provided a login page
-     */
-    enableLogin;
-    /**
-     * boolean: When true the user will be allowed to submit new reports
-     */
-    enableNewReports;
-    /**
-     * boolean: when true the search widget will be available
-     */
-    enableSearch = true;
-    /**
-     * boolean: when true the zoom widget will be available
-     */
-    enableZoom = true;
-    /**
-     * boolean: When true the application will be in mobile mode, controls the mobile or desktop view
-     */
-    isMobile;
-    /**
-     * ILayerExpression[]: Array of layer expressions for layers (filter configuration)
-     */
-    layerExpressions = [];
-    /**
-     * string: Layer id of the feature from URL params
-     */
-    layerId;
-    /**
-     * string: Id of the zoom level from URL params
-     */
-    level;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * string: The text that will display at the top of the landing page
-     */
-    loginTitle;
-    /**
-     * IMapInfo[]: array of map infos (name and id)
-     */
-    mapInfos = [];
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * string: Object id of the feature from URL params
-     */
-    objectId;
-    /**
-     * string: The word(s) to display in the reports submit button
-     */
-    reportButtonText;
-    /**
-     * IReportingOptions: Key options for reporting
-     */
-    reportingOptions;
-    /**
-     * string: The word(s) to display in the reports header
-     */
-    reportsHeader;
-    /**
-     * string: The message to display when the report has been submitted
-     */
-    reportSubmittedMessage;
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    searchConfiguration;
-    /**
-     * boolean: When true the comments from all users will be visible
-     */
-    showComments;
-    /**
-     * boolean: When true the profile image of the comment creator will be shown in the comments list
-     */
-    showUserImageInCommentsList = false;
-    /**
-     * boolean: When true the feature symbology of the feature will shown in the features list
-     */
-    showFeatureSymbol = false;
-    /**
-     * boolean: To show only those features which are created by the logged in user
-     */
-    showMyReportsOnly = false;
-    /**
-     * theme: "light" | "dark" theme to be used
-     */
-    theme = "light";
-    /**
-     * number: default scale to zoom to when zooming to a single point feature
-     */
-    zoomToScale;
-    /**
-     * string: selected floor level
-     */
-    floorLevel;
-    /**
-     * boolean: When false comment will shown in single line in the comments list
-     */
-    showFullCommentTitle = true;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: Error message when feature creation fails
-     */
-    _featureCreationFailedErrorMsg;
-    /**
-     * boolean: When true an indicator will be shown on the action
-     */
-    _filterActive = false;
-    /**
-     * string[]: Reporter flow items list
-     */
-    _flowItems = [];
-    /**
-     * boolean: Will be true when has valid reporting layers (This will be used to show the create report button on layer list)
-     */
-    _hasValidLayers = false;
-    /**
-     * IMapInfo: The current map info stores configuration details
-     */
-    _mapInfo;
-    /**
-     * boolean: When true show the success message in the panel
-     */
-    _reportSubmitted = false;
-    /**
-    * string: The selected feature layer's name from the layer's list
-    */
-    _selectedLayerName;
-    /**
-     * boolean: When true show the submit and cancel button
-     */
-    _showSubmitCancelButton = false;
-    /**
-     * boolean: show loading indicator in the reporter component
-     */
-    _showLoadingIndicator = false;
-    /**
-     * boolean: Controls the state for panel in mobile view
-     */
-    _sidePanelCollapsed = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * number: Show the updated progress bar status
-     */
-    _updatedProgressBarStatus = 25;
-    /**
-     * ISortingInfo: Sort the feature list depending on the sort field and order
-     */
-    _updatedSorting;
-    /**
-     * string: Selected sort option
-     */
-    _updatedSortOption = "sortNewest";
-    /**
-     * boolean: When true show the success message in the panel
-     */
-    _commentSubmitted = false;
-    /**
-     * string: Error message when feature creation fails
-     */
-    _addingCommentFailed = false;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

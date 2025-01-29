@@ -3,14 +3,14 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, c as createEvent, g as getElement, h, F as Fragment, H as Host } from './index-3702583a.js';
-import { l as loadModules, g as getLocaleComponentStrings } from './locale-aa656a2c.js';
+import { r as registerInstance, c as createEvent, g as getElement, h, F as Fragment, H as Host } from './index-df5db8e9.js';
+import { l as loadModules, g as getLocaleComponentStrings } from './locale-7874c756.js';
 import { a as getAllLayers, g as getLayerOrTable } from './mapViewUtils-ce7c3662.js';
-import { P as PopupUtils } from './popupUtils-89c38f36.js';
+import { P as PopupUtils } from './popupUtils-f6d60e81.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 import './interfaces-659e3836.js';
-import './downloadUtils-763b22cd.js';
+import './downloadUtils-1d9d8398.js';
 import './typeof-ef2a007d.js';
 import './index-d88c3eb6.js';
 import './solution-resource-30a29505.js';
@@ -29,76 +29,22 @@ const CreateFeature = class {
         this.editingAttachment = createEvent(this, "editingAttachment", 7);
         this.progressStatus = createEvent(this, "progressStatus", 7);
         this.modeChanged = createEvent(this, "modeChanged", 7);
+        this.mapView = undefined;
+        this.selectedLayerId = undefined;
+        this.customizeSubmit = false;
+        this.locale = undefined;
+        this.searchConfiguration = undefined;
+        this.isMobile = undefined;
+        this.floorLevel = undefined;
+        this.formElements = undefined;
+        this.enableSearch = false;
+        this.showGuidingMsg = true;
+        this.showGuidingMsgWhileDrawing = true;
+        this._editorLoading = false;
+        this._currentPage = "templatePicker";
+        this._translations = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * string: Layer id of the feature layer in which the new feature is to be created
-     */
-    selectedLayerId;
-    /**
-     * boolean: Set this to true when have a custom submit button in the app.
-     * This will hide the header and footer elements of the editor and user needs to execute the submit method manually.
-     */
-    customizeSubmit = false;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    searchConfiguration;
-    /**
-     * boolean: When true the application will be in mobile mode, controls the mobile or desktop view
-     */
-    isMobile;
-    /**
-     * string: selected floor level
-     */
-    floorLevel;
-    /**
-     * string: selected floor level
-     */
-    formElements;
-    /**
-     * boolean: When true the Search box will be displayed
-     */
-    enableSearch = false;
-    /**
-     * boolean: When true the notice message with the current state should be shown
-     */
-    showGuidingMsg = true;
-    /**
-     * boolean: When false the notice message at drawing page will be hidden
-     */
-    showGuidingMsgWhileDrawing = true;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true a loading indicator will be shown while the editor loads
-     */
-    _editorLoading = false;
-    /**
-     * ICurrentPage: specifies the current page
-     */
-    _currentPage = "templatePicker";
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -764,63 +710,19 @@ const DeleteButton = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.editsComplete = createEvent(this, "editsComplete", 7);
+        this.deleteDialog = undefined;
+        this.buttonType = "button";
+        this.disabled = false;
+        this.icon = undefined;
+        this.ids = [];
+        this.layer = undefined;
+        this.locale = undefined;
+        this._confirmDelete = false;
+        this._deleteEndabled = false;
+        this._supportsDelete = undefined;
+        this._translations = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * calcite-dialog: Use this prop when using the button within a parent like a dropdown that would constrain the dialog and that is not desired
-     */
-    deleteDialog;
-    /**
-     * ButtonType (button | action): Support usage as action or button
-     */
-    buttonType = "button";
-    /**
-     * boolean: This overrides internal enable/disable logic that is based on checks if the layer supports delete
-     */
-    disabled = false;
-    /**
-     * string: The icon to display in the component
-     */
-    icon;
-    /**
-     * number[]: The ids that would be deleted
-     */
-    ids = [];
-    /**
-     * esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
-     */
-    layer;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true the user will be asked to confirm the delete operation
-     */
-    _confirmDelete = false;
-    /**
-     * boolean: When true the user can delete the current features
-     */
-    _deleteEndabled = false;
-    /**
-     * boolean: When true the layer supports delete and a button will be returned
-     */
-    _supportsDelete;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -946,51 +848,16 @@ const EditCard = class {
         this.editorInitialized = createEvent(this, "editorInitialized", 7);
         this.editsComplete = createEvent(this, "editsComplete", 7);
         this.refreshGraphics = createEvent(this, "refreshGraphics", 7);
+        this.enableEditGeometry = false;
+        this.graphics = undefined;
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.open = false;
+        this.graphicIndex = 0;
+        this._editorLoading = false;
+        this._translations = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * When true the geometry of the current feature will be editable
-     */
-    enableEditGeometry = false;
-    /**
-     * esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    graphics;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * When true the component is displayed
-     */
-    open = false;
-    /**
-     * The index of the current graphic
-     */
-    graphicIndex = 0;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true a loading indicator will be shown while the editor loads
-     */
-    _editorLoading = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -1284,93 +1151,26 @@ const InfoCard = class {
         this.popupClosed = createEvent(this, "popupClosed", 7);
         this.clearSelection = createEvent(this, "clearSelection", 7);
         this.selectionChanged = createEvent(this, "selectionChanged", 7);
+        this.enableEditGeometry = false;
+        this.graphics = undefined;
+        this.isLoading = false;
+        this.isMobile = undefined;
+        this.mapView = undefined;
+        this.allowEditing = true;
+        this.highlightEnabled = true;
+        this.locale = undefined;
+        this.paginationEnabled = true;
+        this.position = 'absolute';
+        this.showCloseBtn = false;
+        this._alertOpen = false;
+        this._count = "";
+        this._editRecordOpen = false;
+        this._mobileTitle = "";
+        this._showListView = false;
+        this._translations = undefined;
+        this._navigatedToRelatedFeature = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * When true the geometry of the current feature will be editable
-     */
-    enableEditGeometry = false;
-    /**
-     * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
-     */
-    graphics;
-    /**
-     * boolean: when true a loading indicator will be shown
-     */
-    isLoading = false;
-    /**
-     * When true the component will render an optimized view for mobile devices
-     */
-    isMobile;
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: If true will show edit button
-     */
-    allowEditing = true;
-    /**
-     * boolean: If true will highlights the features on map using Features Widget
-     */
-    highlightEnabled = true;
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * boolean: If true will show the pagination for multiple features
-     */
-    paginationEnabled = true;
-    /**
-     * string: Set the position of the feature info
-     */
-    position = 'absolute';
-    /**
-     * boolean: If true show close button on the feature info
-     */
-    showCloseBtn = false;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: When true a alert will be shown to indicate a problem or confirm the current action
-     */
-    _alertOpen = false;
-    /**
-     * string: Current index of total string
-     * This value is not displayed but will force a render if it changes
-     */
-    _count = "";
-    /**
-     * When true the add record modal will be displayed
-     */
-    _editRecordOpen = false;
-    /**
-     * When isMobile is true we will handle the display of the title so
-     * we can display beside a custom back button
-     */
-    _mobileTitle = "";
-    /**
-     * When true the features list view will be displayed
-     */
-    _showListView = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * boolean: When true user has been navigated to related feature
-     */
-    _navigatedToRelatedFeature;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)

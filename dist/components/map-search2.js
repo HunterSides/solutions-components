@@ -14,42 +14,13 @@ const MapSearch = /*@__PURE__*/ proxyCustomElement(class MapSearch extends HTMLE
         super();
         this.__registerHost();
         this.__attachShadow();
+        this.mapView = undefined;
+        this.popupEnabled = false;
+        this.resultGraphicEnabled = false;
+        this.searchConfiguration = undefined;
+        this.searchTerm = undefined;
+        this.searchWidget = undefined;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: When true the selected feature popup will be shown when serach result is found
-     */
-    popupEnabled = false;
-    /**
-     * boolean: When true a graphic will be added for the search result
-     */
-    resultGraphicEnabled = false;
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    searchConfiguration;
-    /**
-     * string: Text entered by the end user.
-     * Used to search against the locator.
-     */
-    searchTerm;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     */
-    searchWidget;
     //--------------------------------------------------------------------------
     //
     //  State (internal)

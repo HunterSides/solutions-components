@@ -22,25 +22,28 @@ import { h, Host } from "@stencil/core";
 import state from "../../utils/solution-store";
 import { getLocaleComponentStrings } from "../../utils/locale";
 export class SolutionItemDetails {
+    constructor() {
+        this.itemId = "";
+        this.locale = undefined;
+        this.itemDetails = {
+            accessInformation: "",
+            description: "",
+            licenseInfo: "",
+            snippet: "",
+            tags: [],
+            title: ""
+        };
+        this.itemEdit = undefined;
+        this._translations = undefined;
+        this.thumbnail = undefined;
+        this.thumbnailContainer = undefined;
+    }
     //--------------------------------------------------------------------------
     //
     //  Host element access
     //
     //--------------------------------------------------------------------------
     el;
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * A template's itemId.
-     */
-    itemId = "";
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
     //--------------------------------------------------------------------------
     //
     //  Watch handlers
@@ -91,33 +94,11 @@ export class SolutionItemDetails {
      * Handle to the element for browsing for a file.
      */
     browseForThumbnail;
-    itemDetails = {
-        accessInformation: "",
-        description: "",
-        licenseInfo: "",
-        snippet: "",
-        tags: [],
-        title: ""
-    };
-    itemEdit;
     itemType;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
     /**
      * Handle to the snippet character-count feedback.
      */
     itemSnippetCount;
-    /**
-     * Handle to the thumbnail image display.
-     */
-    thumbnail;
-    /**
-     * Handle to the thumbnail image container.
-     */
-    thumbnailContainer;
     //--------------------------------------------------------------------------
     //
     //  Event Listeners

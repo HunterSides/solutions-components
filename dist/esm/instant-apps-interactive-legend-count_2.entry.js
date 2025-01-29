@@ -3,13 +3,13 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, f as forceUpdate, h, g as getElement, c as createEvent } from './index-3702583a.js';
+import { r as registerInstance, f as forceUpdate, h, g as getElement, c as createEvent } from './index-df5db8e9.js';
 import { l as loadModules } from './loadModules-947ccfd4.js';
-import { s as store, g as getTheme, i as interactiveLegendState, q as getCategoriesArray, r as checkNestedUniqueSymbol, t as calculateTotalFeatureCountForNestedSymbols, n as checkRelationshipRamp, w as calculateTotalCount, x as getNestedInfoData, l as getIntLegendLayerData, v as validateInteractivity } from './helpers-77bdd30e.js';
+import { s as store, g as getTheme, i as interactiveLegendState, q as getCategoriesArray, r as checkNestedUniqueSymbol, t as calculateTotalFeatureCountForNestedSymbols, n as checkRelationshipRamp, w as calculateTotalCount, x as getNestedInfoData, l as getIntLegendLayerData, v as validateInteractivity } from './helpers-15d5cd56.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 import './effects-38bc1195.js';
-import './index-6de7c296.js';
+import './index-c247b62b.js';
 
 const instantAppsInteractiveLegendCountCss = ".sc-instant-apps-interactive-legend-count-h{display:flex;align-items:center}.instant-apps-interactive-legend__total-feature-count.sc-instant-apps-interactive-legend-count{font-weight:var(--calcite-font-weight-medium);font-size:var(--calcite-font-size-0)}.instant-apps-interactive-legend__info-count-text.sc-instant-apps-interactive-legend-count{font-size:var(--instant-apps-interactive-legend-info-font-size);color:var(--instant-apps-interactive-legend-secondary-color)}.calcite-mode-dark.instant-apps-interactive-legend__info-count-text.instant-apps-interactive-legend__info-count-text--selected.sc-instant-apps-interactive-legend-count{color:var(--calcite-color-text-inverse)}.instant-apps-interactive-legend-count--compact.sc-instant-apps-interactive-legend-count .instant-apps-interactive-legend__total-feature-count.sc-instant-apps-interactive-legend-count{font-size:0.75rem}html[dir=rtl] .sc-instant-apps-interactive-legend-count-h{margin-left:0;margin-right:auto}";
 const InstantAppsInteractiveLegendCountStyle0 = instantAppsInteractiveLegendCountCss;

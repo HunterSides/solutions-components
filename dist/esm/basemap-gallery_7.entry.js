@@ -3,8 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  * http://www.apache.org/licenses/LICENSE-2.0
  */
-import { r as registerInstance, g as getElement, h, H as Host, c as createEvent } from './index-3702583a.js';
-import { l as loadModules, g as getLocaleComponentStrings } from './locale-aa656a2c.js';
+import { r as registerInstance, g as getElement, h, H as Host, c as createEvent } from './index-df5db8e9.js';
+import { l as loadModules, g as getLocaleComponentStrings } from './locale-7874c756.js';
 import './esri-loader-c6842c6b.js';
 import './_commonjsHelpers-089957fe.js';
 
@@ -14,27 +14,11 @@ const BasemapGalleryStyle0 = basemapGalleryCss;
 const BasemapGallery = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this.mapView = undefined;
+        this.basemapConfig = undefined;
+        this.basemapWidget = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-     */
-    basemapConfig;
-    /**
-     * esri/widgets/BasemapGallery: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery.html
-     *
-     * BasemapGallery instance
-     */
-    basemapWidget;
     //--------------------------------------------------------------------------
     //
     //  State (internal)
@@ -173,27 +157,11 @@ const FloorFilter = class {
         this.facilityChanged = createEvent(this, "facilityChanged", 7);
         this.levelChanged = createEvent(this, "levelChanged", 7);
         this.siteChanged = createEvent(this, "siteChanged", 7);
+        this.enabled = undefined;
+        this.floorFilterWidget = undefined;
+        this.mapView = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: when true the Floor Filter widget will be available
-     */
-    enabled;
-    /**
-     * esri/widgets/FloorFilter: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FloorFilter.html
-     *
-     * FloorFilter instance
-     */
-    floorFilterWidget;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
     //--------------------------------------------------------------------------
     //
     //  State (internal)
@@ -383,25 +351,9 @@ const MapFullscreen = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
         this.fullscreenStateChange = createEvent(this, "fullscreenStateChange", 7);
+        this.mapView = undefined;
+        this.fullscreenWidget = undefined;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * esri/widgets/Fullscreen: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Fullscreen.html
-     */
-    fullscreenWidget;
     //--------------------------------------------------------------------------
     //
     //  State (internal)
@@ -540,23 +492,10 @@ const MapLegendStyle0 = mapLegendCss;
 const MapLegend = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this.mapView = undefined;
+        this.legendWidget = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * esri/widgets/Legend: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend.html
-     *
-     * Legend instance
-     */
-    legendWidget;
     //--------------------------------------------------------------------------
     //
     //  State (internal)
@@ -671,43 +610,14 @@ const MapPicker = class {
         registerInstance(this, hostRef);
         this.beforeMapInfoChange = createEvent(this, "beforeMapInfoChange", 7);
         this.mapInfoChange = createEvent(this, "mapInfoChange", 7);
+        this.locale = undefined;
+        this.mapInfos = [];
+        this.isMapLayout = undefined;
+        this._mapListExpanded = false;
+        this._translations = undefined;
+        this._webMapInfo = undefined;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * IMapInfo[]: array of map infos (name and id)
-     */
-    mapInfos = [];
-    /**
-     * boolean: when true map list will shown in half width.
-     */
-    isMapLayout;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * boolean: controls the state of the map list
-     */
-    _mapListExpanded = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * IMapInfo: id and name of the map to display
-     */
-    _webMapInfo;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
@@ -924,42 +834,13 @@ const MapSearchStyle0 = mapSearchCss;
 const MapSearch = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this.mapView = undefined;
+        this.popupEnabled = false;
+        this.resultGraphicEnabled = false;
+        this.searchConfiguration = undefined;
+        this.searchTerm = undefined;
+        this.searchWidget = undefined;
     }
-    //--------------------------------------------------------------------------
-    //
-    //  Host element access
-    //
-    //--------------------------------------------------------------------------
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * boolean: When true the selected feature popup will be shown when serach result is found
-     */
-    popupEnabled = false;
-    /**
-     * boolean: When true a graphic will be added for the search result
-     */
-    resultGraphicEnabled = false;
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    searchConfiguration;
-    /**
-     * string: Text entered by the end user.
-     * Used to search against the locator.
-     */
-    searchTerm;
-    /**
-     * esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html
-     */
-    searchWidget;
     //--------------------------------------------------------------------------
     //
     //  State (internal)
@@ -1153,123 +1034,33 @@ const MapToolsStyle0 = mapToolsCss;
 const MapTools = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
+        this.basemapConfig = undefined;
+        this.enableLegend = undefined;
+        this.enableFloorFilter = undefined;
+        this.enableFullscreen = undefined;
+        this.enableSearch = undefined;
+        this.enableBasemap = undefined;
+        this.enableHome = undefined;
+        this.enableSingleExpand = undefined;
+        this.homeZoomToolsSize = "m";
+        this.layout = "vertical";
+        this.locale = undefined;
+        this.mapView = undefined;
+        this.mapWidgetsSize = "m";
+        this.position = "top-right";
+        this.searchConfiguration = undefined;
+        this.stackTools = true;
+        this.toolOrder = undefined;
+        this._hasFloorInfo = false;
+        this._translations = undefined;
+        this._showTools = true;
+        this._showBasemapWidget = false;
+        this._showFloorFilter = false;
+        this._showFullscreen = false;
+        this._showLegendWidget = false;
+        this._showSearchWidget = false;
     }
     get el() { return getElement(this); }
-    //--------------------------------------------------------------------------
-    //
-    //  Properties (public)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * IBasemapConfig: List of any basemaps to filter out from the basemap widget
-     */
-    basemapConfig;
-    /**
-     * boolean: when true the legend widget will be available
-     */
-    enableLegend;
-    /**
-     * boolean: when true the floor filter widget will be available
-     */
-    enableFloorFilter;
-    /**
-     * boolean: when true the fullscreen widget will be available
-     */
-    enableFullscreen;
-    /**
-     * boolean: when true the search widget will be available
-     */
-    enableSearch;
-    /**
-     * boolean: when true the basemap widget will be available
-     */
-    enableBasemap;
-    /**
-     * boolean: when true the home widget will be available
-     */
-    enableHome;
-    /**
-     * boolean: when true map tools will be displayed within a single expand/collapse widget
-     * when false widgets will be loaded individually into expand widgets
-     */
-    enableSingleExpand;
-    /**
-     * "s" | "m" | "l": Used for Zoom and Home tools
-     */
-    homeZoomToolsSize = "m";
-    /**
-     * "horizontal" | "vertical": used to control the orientation of the tools
-     */
-    layout = "vertical";
-    /**
-     * string: Locale to use for translation of stings in the UI
-     */
-    locale;
-    /**
-     * esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
-     */
-    mapView;
-    /**
-     * "s" | "m" | "l": Used for optional map tool widget
-     */
-    mapWidgetsSize = "m";
-    /**
-     * __esri.UIPosition: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-ui-UI.html#UIPosition
-     * The position details for the tools
-     */
-    position = "top-right";
-    /**
-     * ISearchConfiguration: Configuration details for the Search widget
-     */
-    searchConfiguration;
-    /**
-     * boolean: When true the map widget tools will have no margin between them.
-     * When false the map widget tools will have a margin between them.
-     */
-    stackTools = true;
-    /**
-     *
-     * Valid tools: "legend", "search", "fullscreen", "basemap", "floorfilter"
-     */
-    toolOrder;
-    //--------------------------------------------------------------------------
-    //
-    //  State (internal)
-    //
-    //--------------------------------------------------------------------------
-    /**
-     * When true the map supports floor awareness
-     */
-    _hasFloorInfo = false;
-    /**
-     * Contains the translations for this component.
-     * All UI strings should be defined here.
-     */
-    _translations;
-    /**
-     * When true the tool action bar will be displayed
-     */
-    _showTools = true;
-    /**
-     * When true the basemap picker will be displayed
-     */
-    _showBasemapWidget = false;
-    /**
-     * When true the floor filter widget will be displayed
-     */
-    _showFloorFilter = false;
-    /**
-     * When true the map will be displayed in fullscreen mode
-     */
-    _showFullscreen = false;
-    /**
-     * When true the legend widget will be displayed
-     */
-    _showLegendWidget = false;
-    /**
-     * When true the search widget will be displayed
-     */
-    _showSearchWidget = false;
     //--------------------------------------------------------------------------
     //
     //  Properties (protected)
