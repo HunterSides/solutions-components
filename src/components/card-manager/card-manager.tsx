@@ -271,7 +271,7 @@ export class CardManager {
           </calcite-shell>
 
           <calcite-shell class={"position-relative " + createFeatureClass}>
-            <calcite-flow-item>
+            <calcite-flow-item selected>
               <calcite-panel
                 heading={heading}>
                 <calcite-action
@@ -319,6 +319,7 @@ export class CardManager {
           onSuccess={this._featureCreated.bind(this)}
           ref={el => this._createFeature = el}
           selectedLayerId={this.layer?.id}
+          showGuidingMsg={false}
           showGuidingMsgWhileDrawing={false}
         />}
       </div>

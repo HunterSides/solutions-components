@@ -544,7 +544,7 @@ export class CreateFeature {
         snappingControls: false,
         createFeaturesSection: true,
         editFeaturesSection: false,
-        flow: true
+        flow: false
       },
       container: this._container
     });
