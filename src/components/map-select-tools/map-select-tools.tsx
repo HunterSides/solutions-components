@@ -570,6 +570,7 @@ export class MapSelectTools {
           <calcite-popover
             closable={true}
             label=""
+            overlayPositioning="fixed"
             referenceElement="search-distance-icon"
           >
             <span class="tooltip-message">{this._translations.useSearchDistanceTootip}</span>
@@ -624,6 +625,7 @@ export class MapSelectTools {
           <calcite-popover
             closable={true}
             label=""
+            overlayPositioning="fixed"
             referenceElement="use-layer-features-icon"
           >
             <span class="tooltip-message">{this._translations.useLayerFeaturesTooltip}</span>
