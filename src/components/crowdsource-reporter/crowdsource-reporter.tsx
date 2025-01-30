@@ -316,6 +316,11 @@ export class CrowdsourceReporter {
    */
   @State() _addingCommentFailed = false;
 
+  /**
+   * boolean: When true the filter modal will be displayed
+   */
+  @State() _filterOpen = false;
+
   //--------------------------------------------------------------------------
   //
   //  Properties (protected)
@@ -508,8 +513,16 @@ export class CrowdsourceReporter {
    * Called each time the mapView prop is changed.
    */
   @Watch("isMobile")
-  async isMobileWatchHandler(): Promise<void> {
+  async isMobileWatchHandler(isMobile: boolean): Promise<void> {
     this.updatePanelState(false, this._showFullPanel);
+    if (isMobile && this._flowItems[this._flowItems.length - 1] === "filter-panel") {
+      // while switching always first take back from filter panel to store currentLayerExpressions to restore the filter applied
+      await this.backFromFilterPanel();
+      this._filterOpen = true;
+    } else if (!isMobile && this._filterOpen) {
+      await this._closeFilter();
+      this._flowItems = [...this._flowItems, "filter-panel"];
+    }
   }
 
   /**
@@ -660,7 +673,7 @@ export class CrowdsourceReporter {
    * Update the filter list's initial definition expressions when the filter list component is available
    */
    componentWillRender(): void {
-    if (this._flowItems.includes('filter-panel')) {
+    if (this._flowItems.includes('filter-panel') || this._filterOpen) {
       void this._filterList?.updateInitDefExpressions({ initDefExpressions: this._initDefExpressions });
     }
   }
@@ -723,6 +736,7 @@ export class CrowdsourceReporter {
             {this._getReporter()}
           </calcite-shell>
         </div>
+        {this.isMobile && this.filterModal()}
       </Host>
     );
   }
@@ -1428,7 +1442,7 @@ export class CrowdsourceReporter {
       <calcite-flow-item
         collapsed={this.isMobile && this._sidePanelCollapsed}
         heading={layerName}
-        loading={this._showLoadingIndicator}
+        loading={!this.isMobile && this._showLoadingIndicator}
         onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}
         selected={this._flowItems[this._flowItems.length - 1] === "feature-list"}>
         {this._toggleSort()}
@@ -1441,7 +1455,7 @@ export class CrowdsourceReporter {
         {showFilterIcon && <calcite-action
           icon="filter"
           indicator={this._filterActive}
-          onClick={() => { this._flowItems = [...this._flowItems, "filter-panel"] }}
+          onClick={() => { this.isMobile ? this._toggleFilter() : this._flowItems = [...this._flowItems, "filter-panel"] }}
           slot={"header-actions-end"}
           text={this._translations.filter}
           title={this._translations.filter} />}
