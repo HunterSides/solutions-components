@@ -27,5 +27,6 @@
   "sortLowestVoted": "Menys votat",
   "resetFilter": "Restableix el filtre",
   "close": "Tanca",
-  "submitNewReports": "ó_Submit new reports below_________________________à"
+  "submitBelow": "ó_Submit new reports below_________________________à",
+  "noResultsMsg": "ó_No results within the current map view____________________à"
 }

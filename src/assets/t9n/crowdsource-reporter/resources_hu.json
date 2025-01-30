@@ -27,5 +27,6 @@
   "sortLowestVoted": "Legalacsonyabbra értékelt",
   "resetFilter": "Szűrő alaphelyzetbe állítása",
   "close": "Bezárás",
-  "submitNewReports": "í_Submit new reports below_________________________ő"
+  "submitBelow": "í_Submit new reports below_________________________ő",
+  "noResultsMsg": "í_No results within the current map view____________________ő"
 }

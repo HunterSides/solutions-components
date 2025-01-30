@@ -27,5 +27,6 @@
   "sortLowestVoted": "Mažiausiai balsų",
   "resetFilter": "Iš naujo nustatyti filtrą",
   "close": "Uždaryti",
-  "submitNewReports": "Į_Submit new reports below_________________________š"
+  "submitBelow": "Į_Submit new reports below_________________________š",
+  "noResultsMsg": "Į_No results within the current map view____________________š"
 }

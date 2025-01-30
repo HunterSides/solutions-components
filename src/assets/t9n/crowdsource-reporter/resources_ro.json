@@ -27,5 +27,6 @@
   "sortLowestVoted": "Ce mai puțin votat",
   "resetFilter": "Resetați filtrul",
   "close": "Închidere",
-  "submitNewReports": "Ă_Submit new reports below_________________________ș"
+  "submitBelow": "Ă_Submit new reports below_________________________ș",
+  "noResultsMsg": "Ă_No results within the current map view____________________ș"
 }

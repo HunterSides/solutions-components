@@ -27,5 +27,6 @@
   "sortLowestVoted": "Najmanj glasov",
   "resetFilter": "Ponastavi filter",
   "close": "Zapri",
-  "submitNewReports": "Š_Submit new reports below_________________________č"
+  "submitBelow": "Š_Submit new reports below_________________________č",
+  "noResultsMsg": "Š_No results within the current map view____________________č"
 }

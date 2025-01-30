@@ -27,5 +27,6 @@
   "sortLowestVoted": "Väikseima häälte arvuga",
   "resetFilter": "Lähtesta filter",
   "close": "Sule",
-  "submitNewReports": "Š_Submit new reports below_________________________ä"
+  "submitBelow": "Š_Submit new reports below_________________________ä",
+  "noResultsMsg": "Š_No results within the current map view____________________ä"
 }

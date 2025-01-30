@@ -27,5 +27,6 @@
   "sortLowestVoted": "Bình chọn thấp nhất",
   "resetFilter": "Thiết lập lại bộ lọc",
   "close": "Đóng",
-  "submitNewReports": "Đ_Submit new reports below_________________________ớ"
+  "submitBelow": "Đ_Submit new reports below_________________________ớ",
+  "noResultsMsg": "Đ_No results within the current map view____________________ớ"
 }

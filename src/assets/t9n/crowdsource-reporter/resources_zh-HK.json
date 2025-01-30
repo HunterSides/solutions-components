@@ -27,5 +27,6 @@
   "sortLowestVoted": "得票最低的",
   "resetFilter": "重設篩選器",
   "close": "關閉",
-  "submitNewReports": "試_Submit new reports below_________________________驗"
+  "submitBelow": "試_Submit new reports below_________________________驗",
+  "noResultsMsg": "試_No results within the current map view____________________驗"
 }
