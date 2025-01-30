@@ -856,8 +856,9 @@ export class FeatureList {
           const width = Number(imgOrSvgElm.getAttribute('width'));
           if (width > 30) {
             imgOrSvgElm.setAttribute('width', '30');
-          } else if (width < 19) {
-            imgOrSvgElm.setAttribute('width', '20')
+          }
+          if (height > 30) {
+            imgOrSvgElm.setAttribute('height', '30');
           }
           imgOrSvgElm.setAttribute('viewBox', `0 0 ${width} ${height}`);
         }
