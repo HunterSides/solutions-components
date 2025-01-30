@@ -8,5 +8,8 @@
   "splitView": "Podeljeni prikaz",
   "tableView": "Tabelarni prikaz",
   "mapView": "Prikaz mape",
-  "filter": "Filter: {{title}}"
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "Č_Reset Filter_____________ž",
+  "filterByExtentMsg": "Č_Only show records in visible map extent_____________________ž",
+  "filterByExtentTooltipMsg": "Č_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ž"
 }

@@ -8,5 +8,8 @@
   "splitView": "Разделенный вид",
   "tableView": "Вид таблицы",
   "mapView": "Вид карты",
-  "filter": "Фильтр: {{title}}"
+  "filter": "Фильтр: {{title}}",
+  "Resetfilter": "Ж_Reset Filter_____________Я",
+  "filterByExtentMsg": "Ж_Only show records in visible map extent_____________________Я",
+  "filterByExtentTooltipMsg": "Ж_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________Я"
 }

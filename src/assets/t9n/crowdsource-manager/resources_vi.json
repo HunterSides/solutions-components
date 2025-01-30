@@ -8,5 +8,8 @@
   "splitView": "Chế độ xem phân tách",
   "tableView": "Xem bảng",
   "mapView": "Xem bản đồ",
-  "filter": "Bộ lọc: {{title}}"
+  "filter": "Bộ lọc: {{title}}",
+  "Resetfilter": "Đ_Reset Filter_____________ớ",
+  "filterByExtentMsg": "Đ_Only show records in visible map extent_____________________ớ",
+  "filterByExtentTooltipMsg": "Đ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ớ"
 }
