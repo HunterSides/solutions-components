@@ -18,7 +18,8 @@ import { Component, Element, Prop, VNode, h, State, Fragment, Event, EventEmitte
 import { getAllLayers, getFeatureLayerView, getMapLayerHash } from "../../utils/mapViewUtils";
 import LayerList_T9n from "../../assets/t9n/layer-list/resources.json";
 import { getLocaleComponentStrings } from "../../utils/locale";
-import { formatNumber } from "../../utils/languageUtil"
+import { formatNumber } from "../../utils/languageUtil";
+import { loadModules } from "esri-loader";
 
 export interface ILayerItemsHash {
   [key: string]: ILayerDetailsHash;
@@ -81,6 +82,11 @@ export class LayerList {
    */
   @Prop() applyLayerViewFilter?: boolean = false;
 
+  /**
+   * boolean: when true the features count from map view extent will shown
+   */
+  @Prop() filterByMapExtent = false;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -118,6 +124,16 @@ export class LayerList {
    */
   protected _layerItemsHash: ILayerItemsHash;
 
+  /**
+   * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
+   */
+  protected reactiveUtils: typeof import("esri/core/reactiveUtils");
+
+  /**
+   * __esri.Handle: Handle for filter by map extent
+   */
+  protected _filterByMapExtentHandle: __esri.Handle;
+
   //--------------------------------------------------------------------------
   //
   //  Watch handlers
@@ -132,6 +148,18 @@ export class LayerList {
     // to support url param and language switcher
     this.el.lang = this.locale;
     await this._getTranslations();
+  }
+
+  /**
+   * Watch for filterByMapExtent change and update the layer list
+   */
+  @Watch("filterByMapExtent")
+  filterByMapExtentWatchHandler(enabled: boolean): void {
+    if (enabled) {
+      this.initializeMapExtentFilter();
+    } else if (this._filterByMapExtentHandle) {
+      this._filterByMapExtentHandle.remove();
+    }
   }
 
   //--------------------------------------------------------------------------
@@ -177,7 +205,11 @@ export class LayerList {
    * @returns Promise when complete
    */
   async componentWillLoad(): Promise<void> {
+    await this.initModules();
     await this._getTranslations();
+    if (this.filterByMapExtent) {
+      this.initializeMapExtentFilter();
+    }
   }
 
   /**
@@ -221,6 +253,34 @@ export class LayerList {
   //--------------------------------------------------------------------------
 
   /**
+   * Load esri javascript api modules
+   * @returns Promise resolving when function is done
+   * @protected
+   */
+  protected async initModules(): Promise<void> {
+    const [reactiveUtils] = await loadModules([
+      "esri/core/reactiveUtils"
+    ]);
+    this.reactiveUtils = reactiveUtils;
+  }
+
+  /**
+   * Updates the layer list based on map view extent
+   * @protected
+   */
+  protected initializeMapExtentFilter(): void {
+    this._filterByMapExtentHandle = this.reactiveUtils.when(
+      () => this.mapView.stationary,
+      () => {
+        void this.setLayers();
+      },
+      {
+        initial: true
+      }
+    );
+  }
+
+  /**
    * Fetch the ids of the layers from the map
    * @returns Promise when the operation has completed
    * @protected
@@ -257,6 +317,7 @@ export class LayerList {
               q.where = q.where ? q.where + ' AND ' + featureLayerView.filter.where : featureLayerView.filter.where;
             }
           }
+          q.geometry = this.filterByMapExtent ? this.mapView.extent : null;
           const result = eachLayer.queryFeatureCount(q);
           def.push(result);
           void result.then(async (resCount) => {
