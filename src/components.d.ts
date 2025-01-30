@@ -538,6 +538,10 @@ export namespace Components {
          */
         "submitNewReportsMessage": string;
         /**
+          * string: sorting option to show the feature list
+         */
+        "sortOption": string;
+        /**
           * theme: "light" | "dark" theme to be used
          */
         "theme": theme;
@@ -3428,6 +3432,10 @@ declare namespace LocalJSX {
           * string: Text to be displayed that will allow user to know they can submit new reports
          */
         "submitNewReportsMessage"?: string;
+        /**
+          * string: sorting option to show the feature list
+         */
+        "sortOption"?: string;
         /**
           * theme: "light" | "dark" theme to be used
          */

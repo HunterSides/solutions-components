@@ -223,6 +223,12 @@ export class CrowdsourceReporter {
    */
   @Prop() showFullCommentTitle: boolean = true;
 
+
+  /**
+   * string: sorting option to show the feature list
+   */
+  @Prop() sortOption: string = "newest";
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -298,7 +304,7 @@ export class CrowdsourceReporter {
   /**
    * string: Selected sort option
    */
-  @State() _updatedSortOption = "sortNewest"
+  @State() _updatedSortOption = "newest"
 
   /**
    * boolean: When true show the success message in the panel
@@ -853,29 +859,29 @@ export class CrowdsourceReporter {
         placement={this.isMobile ? "leading-start" : "bottom-start"}
         pointerDisabled
         referenceElement="sort-popover">
-        <calcite-list label="" selection-mode="single">
+        <calcite-list label="" selection-mode="single-persist">
           <calcite-list-item
             label={this._translations.sortNewest}
-            onCalciteListItemSelect={() => { void this.sortOptionClick(this._selectedLayer.objectIdField, "desc", "sortNewest") }}
-            selected={this._updatedSortOption === "sortNewest"}
-            value="sortNewest" />
+            onCalciteListItemSelect={() => { void this.sortOptionClick(this._selectedLayer.objectIdField, "desc", "newest") }}
+            selected={this._updatedSortOption === "newest"}
+            value="newest" />
           <calcite-list-item
             label={this._translations.sortOldest}
-            onCalciteListItemSelect={() => { void this.sortOptionClick(this._selectedLayer.objectIdField, "asc", "sortOldest") }}
-            selected={this._updatedSortOption === "sortOldest"}
-            value="sortOldest" />
+            onCalciteListItemSelect={() => { void this.sortOptionClick(this._selectedLayer.objectIdField, "asc", "oldest") }}
+            selected={this._updatedSortOption === "oldest"}
+            value="oldest" />
           {canSortByVotes &&
             <Fragment>
               <calcite-list-item
                 label={this._translations.sortHighestVoted}
-                onCalciteListItemSelect={() => { void this.sortOptionClick(this.reportingOptions[this._selectedLayerId].likeField, "desc", "sortHighestVoted") }}
-                selected={this._updatedSortOption === "sortHighestVoted"}
-                value="sortHighestVoted" />
+                onCalciteListItemSelect={() => { void this.sortOptionClick(this.reportingOptions[this._selectedLayerId].likeField, "desc", "highestVoted") }}
+                selected={this._updatedSortOption === "highestVoted"}
+                value="highestVoted" />
               <calcite-list-item
                 label={this._translations.sortLowestVoted}
-                onCalciteListItemSelect={() => { void this.sortOptionClick(this.reportingOptions[this._selectedLayerId].likeField, "asc", "sortLowestVoted") }}
-                selected={this._updatedSortOption === "sortLowestVoted"}
-                value="sortLowestVoted" />
+                onCalciteListItemSelect={() => { void this.sortOptionClick(this.reportingOptions[this._selectedLayerId].likeField, "asc", "lowestVoted") }}
+                selected={this._updatedSortOption === "lowestVoted"}
+                value="lowestVoted" />
             </Fragment>
           }
         </calcite-list>
@@ -1257,16 +1263,28 @@ export class CrowdsourceReporter {
    * @protected
    */
   protected async displayFeaturesList(evt: CustomEvent): Promise<void> {
-    this._updatedSorting = {
-      field: '',
-      order: 'desc'
-    };
-    this._updatedSortOption = "sortNewest";
     await this.setSelectedLayer(evt.detail.layerId, evt.detail.layerName);
+    void this.updateSortingOptions();
     void this.handleSelectedLayersFilter();
     this._flowItems = [...this._flowItems, "feature-list"];
     this._prevSelectedLayerId = this._selectedLayerId;
   }
+
+  /**
+   * Updates the sorting options based on the selected sort preference.
+   * @protected
+   */
+  protected updateSortingOptions(): void {
+    const sortingOption = this.sortOption === "" ? "newest" : this.sortOption;
+    const sortOrder = sortingOption === "oldest" || sortingOption === "lowestVoted" ? "asc" : "desc";
+    const likeField = this.reportingOptions?.[this._selectedLayerId]?.like ? this.reportingOptions?.[this._selectedLayerId]?.likeField : "";
+    const sortField = (sortingOption === "newest" || sortingOption === "oldest") ? this._selectedLayer.objectIdField : likeField;
+    this._updatedSorting = {
+      field: sortField,
+      order: sortOrder
+    };
+    this._updatedSortOption = !likeField && (sortingOption === "highestVoted" || sortingOption === "lowestVoted") ? "newest" : sortingOption;
+  } 
 
   /**
    * On back from filter panel get the filter's init state
@@ -2014,6 +2032,7 @@ export class CrowdsourceReporter {
     } as CustomEvent
     await this.layerListLoaded(evt);
     await this.setSelectedLayer(this._validLayers[0].id, this._validLayers[0].title);
+    void this.updateSortingOptions();
     void this.handleSelectedLayersFilter();
   }
 
