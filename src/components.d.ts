@@ -454,6 +454,10 @@ export namespace Components {
          */
         "enableZoom": boolean;
         /**
+          * boolean: When true the features from extent will be shown
+         */
+        "filterByMapExtent": boolean;
+        /**
           * string: selected floor level
          */
         "floorLevel": string;
@@ -683,6 +687,10 @@ export namespace Components {
          */
         "applyLayerViewFilter"?: boolean;
         /**
+          * boolean: when true the feature from map view extent will shown
+         */
+        "filterByMapExtent": boolean;
+        /**
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight when hover on Feature in list
          */
         "highlightOnHover"?: boolean;
@@ -886,6 +894,10 @@ export namespace Components {
           * boolean: If true will consider the FeatureFilter applied on the layerview
          */
         "applyLayerViewFilter"?: boolean;
+        /**
+          * boolean: when true the features count from map view extent will shown
+         */
+        "filterByMapExtent": boolean;
         /**
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */
@@ -3345,6 +3357,10 @@ declare namespace LocalJSX {
          */
         "enableZoom"?: boolean;
         /**
+          * boolean: When true the features from extent will be shown
+         */
+        "filterByMapExtent"?: boolean;
+        /**
           * string: selected floor level
          */
         "floorLevel"?: string;
@@ -3609,6 +3625,10 @@ declare namespace LocalJSX {
          */
         "applyLayerViewFilter"?: boolean;
         /**
+          * boolean: when true the feature from map view extent will shown
+         */
+        "filterByMapExtent"?: boolean;
+        /**
           * boolean: Highlight feature on map optional (default false) boolean to indicate if we should highlight when hover on Feature in list
          */
         "highlightOnHover"?: boolean;
@@ -3788,6 +3808,10 @@ declare namespace LocalJSX {
           * boolean: If true will consider the FeatureFilter applied on the layerview
          */
         "applyLayerViewFilter"?: boolean;
+        /**
+          * boolean: when true the features count from map view extent will shown
+         */
+        "filterByMapExtent"?: boolean;
         /**
           * string[]: If passed will show only these layers in the list if they are present in map and are editable
          */

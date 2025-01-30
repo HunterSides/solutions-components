@@ -225,6 +225,11 @@ export class CrowdsourceReporter {
 
 
   /**
+   * boolean: When true only the features from current extent will be shown
+   */
+  @Prop() filterByMapExtent: boolean = false;
+
+  /**
    * string: sorting option to show the feature list
    */
   @Prop() sortOption: string = "newest";
@@ -580,16 +585,16 @@ export class CrowdsourceReporter {
   async showMyReportsOnlyWatchHandler(): Promise<void> {
     if (this._editableLayerIds) {
       await this._updateFeatures();
-      setTimeout(() => {
-        // refresh layer list when user is on layer list panel
-        if (this._flowItems[this._flowItems.length - 1] === "layer-list" && this._layerList) {
-          void this._layerList.refresh();
-        }
-        if (this._featureList) {
-          void this._featureList.refresh();
-        }
-      }, 50);
+      this.refreshLists();
     }
+  }
+
+  /**
+   * Called each time the filterByMapExtent prop is changed
+   */
+  @Watch("filterByMapExtent")
+  filterByMapExtentChangeWatchHandler(): void {
+    this.refreshLists();
   }
 
   /**
@@ -841,6 +846,72 @@ export class CrowdsourceReporter {
   }
 
   /**
+   * Show filter component in modal
+   * @returns node to interact with any configured filters for the current layer
+   */
+  protected filterModal(): VNode {
+    //get layer expression for current selected layer
+    const currentLayersExpressions = this.layerExpressions ? this.layerExpressions.filter(
+      (exp) => exp.id === this._selectedLayerId) : [];
+    return (currentLayersExpressions.length > 0 &&
+      <calcite-modal
+        aria-labelledby="modal-title"
+        class="modal"
+        kind="brand"
+        onCalciteModalClose={() => void this._closeFilter()}
+        open={this._filterOpen}
+        widthScale="s"
+      >
+        <div
+          class="display-flex align-center"
+          id="modal-title"
+          slot="header"
+        >
+          {this._translations?.filterLayerTitle?.replace("{{title}}", this._selectedLayerName)}
+        </div>
+        <div slot="content">
+          <instant-apps-filter-list
+            autoUpdateUrl={false}
+            closeBtn={true}
+            closeBtnOnClick={() => void this._closeFilter()}
+            comboboxOverlayPositioning="fixed"
+            layerExpressions={this._currentLayerExpressions}
+            onFilterListReset={() => {
+              this._filterActive = false;
+              void this._featureList.refresh();
+            }}
+            onFilterUpdate={() => this._handleFilterUpdate(this._filterList?.filterCount > 0)}
+            ref={(el) => this._filterList = el}
+            resetBtn={true}
+            resetFiltersOnDisconnect={false}
+            view={this.mapView}
+            zoomBtn={false}
+          />
+        </div>
+      </calcite-modal>
+    );
+ }
+
+  /**
+   * When true the filter modal will be displayed
+   * @protected
+   */
+  protected _toggleFilter(): void {
+    this._filterOpen = !this._filterOpen;
+  }
+
+  /**
+   * Close the filter modal
+   * @protected
+   */
+  protected async _closeFilter(): Promise<void> {
+    this._filterOpen = false;
+    if (this._filterList != null) {
+      this._currentLayerExpressions = await this._filterList.getCurrentLayerExpressions();
+    }
+  }
+
+  /** 
    * On sort option click update the sort field and sort order
    * @param sortField sort field
    * @param sortOrder sort order
@@ -951,6 +1022,7 @@ export class CrowdsourceReporter {
           <layer-list
             applyLayerViewFilter={this.showMyReportsOnly}
             class="height-full"
+            filterByMapExtent={this.filterByMapExtent}
             layers={this._editableLayerIds?.length > 0 ? this._editableLayerIds : this._layers}
             locale={this.locale}
             mapView={this.mapView}
@@ -1242,32 +1314,36 @@ export class CrowdsourceReporter {
    * @protected
    */
   protected async layerListLoaded(evt: CustomEvent): Promise<void> {
-    const layersListed = evt.detail;
-    //consider only the layers listed in the layer-list component
-    const allMapLayers = await getAllLayers(this.mapView);
-    const reportingEnabledLayerIds = [];
-    this._validLayers = [];
-    this._nonVisibleValidLayers = [];
-    allMapLayers.forEach((eachLayer: __esri.FeatureLayer) => {
-      if (layersListed.includes(eachLayer.id)) {
-        this._validLayers.push(eachLayer);
-        if (!eachLayer.visible) {
-          this._nonVisibleValidLayers.push(eachLayer);
+    // Check if user is present on the layer panel or if first component is feature list then only allow to store the non-reporting valid layers to avoid the feature visbility issue on map 
+    const presentOnLayerListPanel = this._layerList && this._flowItems[this._flowItems.length - 1] === "layer-list" || this._flowItems[0] === "feature-list";
+    if (presentOnLayerListPanel) {
+      const layersListed = evt.detail;
+      //consider only the layers listed in the layer-list component
+      const allMapLayers = await getAllLayers(this.mapView);
+      const reportingEnabledLayerIds = [];
+      this._validLayers = [];
+      this._nonVisibleValidLayers = [];
+      allMapLayers.forEach((eachLayer: __esri.FeatureLayer) => {
+        if (layersListed.includes(eachLayer.id)) {
+          this._validLayers.push(eachLayer);
+          if (!eachLayer.visible) {
+            this._nonVisibleValidLayers.push(eachLayer);
+          }
+          //create list of reporting enabled layers
+          if (this._getLayersConfig(eachLayer.id)?.reporting && this._layerItemsHash[eachLayer.id] && this._layerItemsHash[eachLayer.id].supportsAdd) {
+            reportingEnabledLayerIds.push(eachLayer.id);
+          }
         }
-        //create list of reporting enabled layers
-        if (this._getLayersConfig(eachLayer.id)?.reporting && this._layerItemsHash[eachLayer.id] && this._layerItemsHash[eachLayer.id].supportsAdd) {
-          reportingEnabledLayerIds.push(eachLayer.id);
-        }
+      })
+      //handleMap click on layer list loaded
+      this.handleMapClick();
+      //When we have any reporting layer then only show the create report button on layerList
+      this._hasValidLayers = reportingEnabledLayerIds.length > 0;
+      //navigate to the feature details if URL params found
+      if (!this._urlParamsLoaded) {
+        this._urlParamsLoaded = true;
+        await this.loadFeatureFromURLParams();
       }
-    })
-    //handleMap click on layer list loaded
-    this.handleMapClick();
-    //When we have any reporting layer then only show the create report button on layerList
-    this._hasValidLayers = reportingEnabledLayerIds.length > 0;
-    //navigate to the feature details if URL params found
-    if (!this._urlParamsLoaded) {
-      this._urlParamsLoaded = true;
-      await this.loadFeatureFromURLParams();
     }
   }
 
@@ -1472,6 +1548,7 @@ export class CrowdsourceReporter {
           {<feature-list
             applyLayerViewFilter={this.showMyReportsOnly}
             class="height-full"
+            filterByMapExtent={this.filterByMapExtent}
             highlightOnHover
             locale={this.locale}
             mapView={this.mapView}
@@ -1530,7 +1607,7 @@ export class CrowdsourceReporter {
             comboboxOverlayPositioning="fixed"
             layerExpressions={this._currentLayerExpressions}
             onFilterListReset={() => void this._handleFilterListReset()}
-            onFilterUpdate={() => void this._handleFilterUpdate(this._filterList.filterCount > 0)}
+            onFilterUpdate={() => void this._handleFilterUpdate(this._filterList?.filterCount > 0)}
             ref={(el) => this._filterList = el}
             resetBtn={false}
             resetFiltersOnDisconnect={false}
@@ -1981,6 +2058,23 @@ export class CrowdsourceReporter {
       }
       return prev;
     }, []);
+  }
+
+  /**
+   * Refreshes the layer and feature list
+   * @protected
+   */
+  protected refreshLists(): void {
+    // added setTimeout for when the value of prop is updated then refresh the lists
+    setTimeout(() => {
+      // refresh layer list when user is on layer list panel
+      if (this._layerList && this._flowItems[this._flowItems.length - 1] === "layer-list") {
+        void this._layerList.refresh();
+      }
+      if (this._featureList) {
+        void this._featureList.refresh();
+      }
+    }, 50);
   }
 
   /**

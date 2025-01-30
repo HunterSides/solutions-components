@@ -127,6 +127,11 @@ export class FeatureList {
    */
   @Prop() showFullTitle: boolean = true;
 
+  /**
+   * boolean: when true the feature from map view extent will shown
+   */
+  @Prop() filterByMapExtent = false;
+
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -189,6 +194,11 @@ export class FeatureList {
   protected symbolUtils: typeof import("esri/symbols/support/symbolUtils");
 
   /**
+   * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
+   */
+  protected reactiveUtils: typeof import("esri/core/reactiveUtils");
+
+  /**
    * IPopupUtils: To fetch the list label using popup titles
    */
   protected _popupUtils: IPopupUtils;
@@ -202,6 +212,11 @@ export class FeatureList {
    * __esri.Handle: Highlight handle of the selections
    */
   protected _highlightHandle: __esri.Handle;
+
+  /**
+   * __esri.Handle: Handle for filter by map extent
+   */
+  protected _filterByMapExtentHandle: __esri.Handle;
 
   /**
    * __esri.Collection: Highlight options for the selected layer
@@ -278,6 +293,18 @@ export class FeatureList {
   async whereClauseHandler(): Promise<void> {
     await this.initializeFeatureItems();
   }
+  
+  /**
+   * Watch for filterByMapExtent change and update the features list
+   */
+  @Watch("filterByMapExtent")
+  async filterByMapExtentHandler(enabled: boolean): Promise<void> {
+    if (enabled) {
+      this.initializeMapExtentFilter();
+    } else if (this._filterByMapExtentHandle) {
+      this._filterByMapExtentHandle.remove();
+    }
+  }
 
   //--------------------------------------------------------------------------
   //
@@ -337,6 +364,9 @@ export class FeatureList {
       this._selectedLayer = await getLayerOrTable(this.mapView, this.selectedLayerId);
       this._getFullTextSearchInfo();
     }
+    if (this.filterByMapExtent) {
+      this.initializeMapExtentFilter();
+    }
   }
 
   /**
@@ -372,7 +402,7 @@ export class FeatureList {
             kind="info"
             open>
             <div slot="message">
-              {this.noFeaturesFoundMsg ? this.noFeaturesFoundMsg : this._translations.featureErrorMsg}
+              {this.filterByMapExtent ? this._translations.featureErrorMsgInCurrentMapView : this.noFeaturesFoundMsg ? this.noFeaturesFoundMsg : this._translations.featureErrorMsg}
             </div>
           </calcite-notice>}
         <calcite-list
@@ -412,14 +442,16 @@ export class FeatureList {
    * @protected
    */
   protected async initModules(): Promise<void> {
-    const [Color, esriConfig, symbolUtils] = await loadModules([
+    const [Color, esriConfig, symbolUtils, reactiveUtils] = await loadModules([
       "esri/Color",
       "esri/config",
-      "esri/symbols/support/symbolUtils"
+      "esri/symbols/support/symbolUtils",
+      "esri/core/reactiveUtils"
     ]);
     this.Color = Color;
     this.esriConfig = esriConfig;
     this.symbolUtils = symbolUtils;
+    this.reactiveUtils = reactiveUtils;
   }
 
   /**
@@ -458,11 +490,27 @@ export class FeatureList {
       this._featureItems = await this.queryPage(0);
       const whereCondition = await this.getWhereCondition();
       const query: any = {
-        where: whereCondition
+        where: whereCondition,
+        geometry: this.filterByMapExtent ? this.mapView.extent : null
       };
       this._featuresCount = await this._selectedLayer.queryFeatureCount(query);
       this._isLoading = false;
     }
+  }
+
+  /**
+   * Updates the feature list based on map view extent
+   */
+  protected initializeMapExtentFilter(): void {
+    this._filterByMapExtentHandle = this.reactiveUtils.when(
+      () => this.mapView.stationary,
+      () => {
+        void this.initializeFeatureItems();
+      },
+      {
+        initial: true
+      }
+    );
   }
 
   /**
@@ -673,7 +721,8 @@ export class FeatureList {
       outFields: ["*"],
       returnGeometry: true,
       where: whereCondition,
-      outSpatialReference: this.mapView.spatialReference.toJSON()
+      outSpatialReference: this.mapView.spatialReference.toJSON(),
+      geometry: this.filterByMapExtent ? this.mapView.extent : null
     };
     //sort only when sort field and order is valid
     if (sortField && sortOrder) {
