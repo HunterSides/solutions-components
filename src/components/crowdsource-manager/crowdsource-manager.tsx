@@ -948,8 +948,10 @@ export class CrowdsourceManager {
     const containerClass = this._isPortraitMobile && this._hideTable ? "position-absolute-0 width-full height-full" : this._isPortraitMobile ? "display-none height-0" : "";
     const tableViewClass = this.mapInfos?.length > 1 && this.appLayout === "tableView" ? "position-relative top-51" : "";
     // position-sticky added to avoid an issue where this dialog would overlap the delete message modal in some small screens
+    // position-sticky not set when in tableView as it will cause the map-picker to not be visible
+    const stickyClass = this.appLayout !== "tableView" ? "position-sticky" : "";
     return (
-      <div class={`${headerTheme} ${popupNodeClass} ${containerClass} ${tableViewClass} position-sticky`}
+      <div class={`${headerTheme} ${popupNodeClass} ${containerClass} ${tableViewClass} ${stickyClass}`}
         style={{
           '--calcite-color-foreground-1': this.popupHeaderColor, /* background color that will be displayed on the popup header */
           '--calcite-color-foreground-2': this.popupHeaderHoverColor, /* background color that will be displayed on button when hovered */
