@@ -236,6 +236,7 @@ export class RefineSelection {
             <calcite-popover
               closable={true}
               label=""
+              overlayPositioning="fixed"
               referenceElement="refine-input-layer"
             >
               <span class="tooltip-message">{this._translations.inputLayerTip}</span>

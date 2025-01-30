@@ -1070,6 +1070,7 @@ export class PublicNotification {
                   <calcite-popover
                     closable={true}
                     label=""
+                    overlayPositioning="fixed"
                     referenceElement="remove-duplicates-icon"
                   >
                     <span class="tooltip-message">{this._translations.duplicatesTip}</span>
@@ -1233,6 +1234,7 @@ export class PublicNotification {
           <calcite-popover
             closable={true}
             label=""
+            overlayPositioning="fixed"
             referenceElement="list-graphics-icon"
           >
             <span class="tooltip-message">{this._translations.listGraphicsTip}</span>

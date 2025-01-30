@@ -549,7 +549,7 @@ export class MapLayerPicker {
    */
   _getItemTypeIcon(): string {
     let itemTypeIcon = "layers";
-    if (this.selectedIds.length > 0) {
+    if (this.selectedIds.length > 0 && this._layerNameHash) {
       const id = this.selectedIds[0];
       itemTypeIcon = Object.keys(this._layerNameHash).indexOf(id) > -1 ? "layers" : "table";
     }

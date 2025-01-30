@@ -463,7 +463,7 @@ export class LayerTable {
   protected _outOFExtentOids: number[] = [];
 
   /**
-   * boolean: When true allow table to update the records 
+   * boolean: When true allow table to update the records
    */
   protected _shouldUpdateTableOnExtentChange: boolean = true;
 
@@ -1087,16 +1087,14 @@ export class LayerTable {
       this._clearSearchDefinitionExpression();
     }
     let searchedIds = [];
-    if (this._fullTextSearchInfo.length) {
-      if (this._fullTextSearchInfo[0].searchTerm) {
-        const searchQueryParams = this._layer.createQuery();
-        (searchQueryParams as any).fullText = this._fullTextSearchInfo;
-        searchedIds = await this._layer.queryObjectIds(searchQueryParams);
-        if (showSelected && selectedIds?.length) {
-          searchedIds = searchedIds.filter((id) => selectedIds.includes(id));
-        }
-        await this._updateSearchDefinitionExpression(searchedIds?.length ? searchedIds : [-1]);
+    if (this._fullTextSearchInfo?.length && this._fullTextSearchInfo[0].searchTerm) {
+      const searchQueryParams = this._layer.createQuery();
+      (searchQueryParams as any).fullText = this._fullTextSearchInfo;
+      searchedIds = await this._layer.queryObjectIds(searchQueryParams);
+      if (showSelected && selectedIds?.length) {
+        searchedIds = searchedIds.filter((id) => selectedIds.includes(id));
       }
+      await this._updateSearchDefinitionExpression(searchedIds?.length ? searchedIds : [-1]);
     }
     // highlight the feature only when selected feature is present in applied filter
     if (showSelected && searchedIds?.length) {
