@@ -27,5 +27,6 @@
   "sortLowestVoted": "Laagste aantal stemmen",
   "resetFilter": "Filter opnieuw instellen",
   "close": "Sluiten",
-  "submitNewReports": "Ĳ_Submit new reports below_________________________ä"
+  "submitBelow": "Ĳ_Submit new reports below_________________________ä",
+  "noResultsMsg": "Ĳ_No results within the current map view____________________ä"
 }

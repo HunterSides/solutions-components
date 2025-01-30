@@ -27,5 +27,6 @@
   "sortLowestVoted": "Najnižšie hodnotené",
   "resetFilter": "Resetovať filter",
   "close": "Zatvoriť",
-  "submitNewReports": "ĺ_Submit new reports below_________________________ľ"
+  "submitBelow": "ĺ_Submit new reports below_________________________ľ",
+  "noResultsMsg": "ĺ_No results within the current map view____________________ľ"
 }

@@ -8,5 +8,8 @@
   "splitView": "Padalytas rodinys",
   "tableView": "Lentelės vaizdas",
   "mapView": "Žemėlapio vaizdas",
-  "filter": "Filtruoti: {{title}}"
+  "filter": "Filtruoti: {{title}}",
+  "Resetfilter": "Į_Reset Filter_____________š",
+  "filterByExtentMsg": "Į_Only show records in visible map extent_____________________š",
+  "filterByExtentTooltipMsg": "Į_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________š"
 }

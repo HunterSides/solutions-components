@@ -8,5 +8,8 @@
   "splitView": "Osztott nézet",
   "tableView": "Táblanézet",
   "mapView": "Térképnézet",
-  "filter": "Szűrő: {{title}}"
+  "filter": "Szűrő: {{title}}",
+  "Resetfilter": "í_Reset Filter_____________ő",
+  "filterByExtentMsg": "í_Only show records in visible map extent_____________________ő",
+  "filterByExtentTooltipMsg": "í_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ő"
 }

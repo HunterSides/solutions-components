@@ -8,5 +8,8 @@
   "splitView": "Vizualizare împărțită",
   "tableView": "Vizualizare tabel",
   "mapView": "Vizualizare hartă",
-  "filter": "Filtru: {{title}}"
+  "filter": "Filtru: {{title}}",
+  "Resetfilter": "Ă_Reset Filter_____________ș",
+  "filterByExtentMsg": "Ă_Only show records in visible map extent_____________________ș",
+  "filterByExtentTooltipMsg": "Ă_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ș"
 }

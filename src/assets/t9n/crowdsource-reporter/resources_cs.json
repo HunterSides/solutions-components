@@ -27,5 +27,6 @@
   "sortLowestVoted": "S nejnižším počtem hlasů",
   "resetFilter": "Obnovit filtr",
   "close": "Zavřít",
-  "submitNewReports": "Ř_Submit new reports below_________________________ů"
+  "submitBelow": "Ř_Submit new reports below_________________________ů",
+  "noResultsMsg": "Ř_No results within the current map view____________________ů"
 }

@@ -27,5 +27,6 @@
   "sortLowestVoted": "Najmniejsza liczba głosów",
   "resetFilter": "Resetuj filtr",
   "close": "Zamknij",
-  "submitNewReports": "ł_Submit new reports below_________________________ą"
+  "submitBelow": "ł_Submit new reports below_________________________ą",
+  "noResultsMsg": "ł_No results within the current map view____________________ą"
 }

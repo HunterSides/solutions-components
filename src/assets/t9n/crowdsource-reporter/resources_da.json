@@ -27,5 +27,6 @@
   "sortLowestVoted": "Med færrest stemmer",
   "resetFilter": "Nulstil filter",
   "close": "Luk",
-  "submitNewReports": "ø_Submit new reports below_________________________å"
+  "submitBelow": "ø_Submit new reports below_________________________å",
+  "noResultsMsg": "ø_No results within the current map view____________________å"
 }
