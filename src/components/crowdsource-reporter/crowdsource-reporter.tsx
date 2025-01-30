@@ -222,8 +222,7 @@ export class CrowdsourceReporter {
    * boolean: When false comment will shown in single line in the comments list
    */
   @Prop() showFullCommentTitle: boolean = true;
-
-
+  
   /**
    * boolean: When true only the features from current extent will be shown
    */
