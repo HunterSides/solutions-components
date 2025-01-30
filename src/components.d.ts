@@ -454,7 +454,7 @@ export namespace Components {
          */
         "enableZoom": boolean;
         /**
-          * boolean: When true the features from extent will be shown
+          * boolean: When true only the features from current extent will be shown
          */
         "filterByMapExtent": boolean;
         /**
@@ -538,13 +538,13 @@ export namespace Components {
          */
         "showUserImageInCommentsList": boolean;
         /**
-          * string: Text to be displayed that will allow user to know they can submit new reports
-         */
-        "submitNewReportsMessage": string;
-        /**
           * string: sorting option to show the feature list
          */
         "sortOption": string;
+        /**
+          * string: Text to be displayed that will allow user to know they can submit new reports
+         */
+        "submitNewReportsMessage": string;
         /**
           * theme: "light" | "dark" theme to be used
          */
@@ -3357,7 +3357,7 @@ declare namespace LocalJSX {
          */
         "enableZoom"?: boolean;
         /**
-          * boolean: When true the features from extent will be shown
+          * boolean: When true only the features from current extent will be shown
          */
         "filterByMapExtent"?: boolean;
         /**
@@ -3445,13 +3445,13 @@ declare namespace LocalJSX {
          */
         "showUserImageInCommentsList"?: boolean;
         /**
-          * string: Text to be displayed that will allow user to know they can submit new reports
-         */
-        "submitNewReportsMessage"?: string;
-        /**
           * string: sorting option to show the feature list
          */
         "sortOption"?: string;
+        /**
+          * string: Text to be displayed that will allow user to know they can submit new reports
+         */
+        "submitNewReportsMessage"?: string;
         /**
           * theme: "light" | "dark" theme to be used
          */

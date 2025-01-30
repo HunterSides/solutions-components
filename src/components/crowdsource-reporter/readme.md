@@ -22,6 +22,7 @@
 | `enableNewReports`            | `enable-new-reports`               | boolean: When true the user will be allowed to submit new reports                                         | `boolean`              | `undefined` |
 | `enableSearch`                | `enable-search`                    | boolean: when true the search widget will be available                                                    | `boolean`              | `true`      |
 | `enableZoom`                  | `enable-zoom`                      | boolean: when true the zoom widget will be available                                                      | `boolean`              | `true`      |
+| `filterByMapExtent`           | `filter-by-map-extent`             | boolean: When true only the features from current extent will be shown                                    | `boolean`              | `false`     |
 | `floorLevel`                  | `floor-level`                      | string: selected floor level                                                                              | `string`               | `undefined` |
 | `isMobile`                    | `is-mobile`                        | boolean: When true the application will be in mobile mode, controls the mobile or desktop view            | `boolean`              | `undefined` |
 | `layerExpressions`            | --                                 | ILayerExpression[]: Array of layer expressions for layers (filter configuration)                          | `ILayerExpression[]`   | `[]`        |
@@ -42,6 +43,7 @@
 | `showFullCommentTitle`        | `show-full-comment-title`          | boolean: When false comment will shown in single line in the comments list                                | `boolean`              | `true`      |
 | `showMyReportsOnly`           | `show-my-reports-only`             | boolean: To show only those features which are created by the logged in user                              | `boolean`              | `false`     |
 | `showUserImageInCommentsList` | `show-user-image-in-comments-list` | boolean: When true the profile image of the comment creator will be shown in the comments list            | `boolean`              | `false`     |
+| `sortOption`                  | `sort-option`                      | string: sorting option to show the feature list                                                           | `string`               | `"newest"`  |
 | `submitNewReportsMessage`     | `submit-new-reports-message`       | string: Text to be displayed that will allow user to know they can submit new reports                     | `string`               | `undefined` |
 | `theme`                       | `theme`                            | theme: "light" \| "dark" theme to be used                                                                 | `"dark" \| "light"`    | `"light"`   |
 | `zoomToScale`                 | `zoom-to-scale`                    | number: default scale to zoom to when zooming to a single point feature                                   | `number`               | `undefined` |
@@ -77,10 +79,10 @@ Type: `Promise<void>`
 
 ### Depends on
 
+- instant-apps-filter-list
 - [layer-list](../layer-list)
 - [create-feature](../create-feature)
 - [feature-list](../feature-list)
-- instant-apps-filter-list
 - instant-apps-social-share
 - [feature-details](../feature-details)
 - [info-card](../info-card)
@@ -89,10 +91,10 @@ Type: `Promise<void>`
 ### Graph
 ```mermaid
 graph TD;
+  crowdsource-reporter --> instant-apps-filter-list
   crowdsource-reporter --> layer-list
   crowdsource-reporter --> create-feature
   crowdsource-reporter --> feature-list
-  crowdsource-reporter --> instant-apps-filter-list
   crowdsource-reporter --> instant-apps-social-share
   crowdsource-reporter --> feature-details
   crowdsource-reporter --> info-card

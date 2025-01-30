@@ -10,6 +10,7 @@
 | Property               | Attribute                 | Description                                                                                             | Type       | Default     |
 | ---------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------- | ---------- | ----------- |
 | `applyLayerViewFilter` | `apply-layer-view-filter` | boolean: If true will consider the FeatureFilter applied on the layerview                               | `boolean`  | `false`     |
+| `filterByMapExtent`    | `filter-by-map-extent`    | boolean: when true the features count from map view extent will shown                                   | `boolean`  | `false`     |
 | `layers`               | --                        | string[]: If passed will show only these layers in the list if they are present in map and are editable | `string[]` | `undefined` |
 | `locale`               | `locale`                  | string: Locale to use for translation of stings in the UI                                               | `string`   | `undefined` |
 | `mapView`              | --                        | esri/views/View: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html  | `MapView`  | `undefined` |
