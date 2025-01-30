@@ -222,6 +222,16 @@ export class CrowdsourceReporter {
    * boolean: When false comment will shown in single line in the comments list
    */
   @Prop() showFullCommentTitle: boolean = true;
+  
+  /**
+   * boolean: When true only the features from current extent will be shown
+   */
+  @Prop() filterByMapExtent: boolean = false;
+
+  /**
+   * string: sorting option to show the feature list
+   */
+  @Prop() sortOption: string = "newest";
 
   //--------------------------------------------------------------------------
   //
@@ -298,7 +308,7 @@ export class CrowdsourceReporter {
   /**
    * string: Selected sort option
    */
-  @State() _updatedSortOption = "sortNewest"
+  @State() _updatedSortOption = "newest"
 
   /**
    * boolean: When true show the success message in the panel
@@ -309,6 +319,11 @@ export class CrowdsourceReporter {
    * string: Error message when feature creation fails
    */
   @State() _addingCommentFailed = false;
+
+  /**
+   * boolean: When true the filter modal will be displayed
+   */
+  @State() _filterOpen = false;
 
   //--------------------------------------------------------------------------
   //
@@ -502,8 +517,16 @@ export class CrowdsourceReporter {
    * Called each time the mapView prop is changed.
    */
   @Watch("isMobile")
-  async isMobileWatchHandler(): Promise<void> {
+  async isMobileWatchHandler(isMobile: boolean): Promise<void> {
     this.updatePanelState(false, this._showFullPanel);
+    if (isMobile && this._flowItems[this._flowItems.length - 1] === "filter-panel") {
+      // while switching always first take back from filter panel to store currentLayerExpressions to restore the filter applied
+      await this.backFromFilterPanel();
+      this._filterOpen = true;
+    } else if (!isMobile && this._filterOpen) {
+      await this._closeFilter();
+      this._flowItems = [...this._flowItems, "filter-panel"];
+    }
   }
 
   /**
@@ -561,16 +584,16 @@ export class CrowdsourceReporter {
   async showMyReportsOnlyWatchHandler(): Promise<void> {
     if (this._editableLayerIds) {
       await this._updateFeatures();
-      setTimeout(() => {
-        // refresh layer list when user is on layer list panel
-        if (this._flowItems[this._flowItems.length - 1] === "layer-list" && this._layerList) {
-          void this._layerList.refresh();
-        }
-        if (this._featureList) {
-          void this._featureList.refresh();
-        }
-      }, 50);
+      this.refreshLists();
     }
+  }
+
+  /**
+   * Called each time the filterByMapExtent prop is changed
+   */
+  @Watch("filterByMapExtent")
+  filterByMapExtentChangeWatchHandler(): void {
+    this.refreshLists();
   }
 
   /**
@@ -654,7 +677,7 @@ export class CrowdsourceReporter {
    * Update the filter list's initial definition expressions when the filter list component is available
    */
    componentWillRender(): void {
-    if (this._flowItems.includes('filter-panel')) {
+    if (this._flowItems.includes('filter-panel') || this._filterOpen) {
       void this._filterList?.updateInitDefExpressions({ initDefExpressions: this._initDefExpressions });
     }
   }
@@ -717,6 +740,7 @@ export class CrowdsourceReporter {
             {this._getReporter()}
           </calcite-shell>
         </div>
+        {this.isMobile && this.filterModal()}
       </Host>
     );
   }
@@ -821,6 +845,72 @@ export class CrowdsourceReporter {
   }
 
   /**
+   * Show filter component in modal
+   * @returns node to interact with any configured filters for the current layer
+   */
+  protected filterModal(): VNode {
+    //get layer expression for current selected layer
+    const currentLayersExpressions = this.layerExpressions ? this.layerExpressions.filter(
+      (exp) => exp.id === this._selectedLayerId) : [];
+    return (currentLayersExpressions.length > 0 &&
+      <calcite-modal
+        aria-labelledby="modal-title"
+        class="modal"
+        kind="brand"
+        onCalciteModalClose={() => void this._closeFilter()}
+        open={this._filterOpen}
+        widthScale="s"
+      >
+        <div
+          class="display-flex align-center"
+          id="modal-title"
+          slot="header"
+        >
+          {this._translations?.filterLayerTitle?.replace("{{title}}", this._selectedLayerName)}
+        </div>
+        <div slot="content">
+          <instant-apps-filter-list
+            autoUpdateUrl={false}
+            closeBtn={true}
+            closeBtnOnClick={() => void this._closeFilter()}
+            comboboxOverlayPositioning="fixed"
+            layerExpressions={this._currentLayerExpressions}
+            onFilterListReset={() => {
+              this._filterActive = false;
+              void this._featureList.refresh();
+            }}
+            onFilterUpdate={() => this._handleFilterUpdate(this._filterList?.filterCount > 0)}
+            ref={(el) => this._filterList = el}
+            resetBtn={true}
+            resetFiltersOnDisconnect={false}
+            view={this.mapView}
+            zoomBtn={false}
+          />
+        </div>
+      </calcite-modal>
+    );
+ }
+
+  /**
+   * When true the filter modal will be displayed
+   * @protected
+   */
+  protected _toggleFilter(): void {
+    this._filterOpen = !this._filterOpen;
+  }
+
+  /**
+   * Close the filter modal
+   * @protected
+   */
+  protected async _closeFilter(): Promise<void> {
+    this._filterOpen = false;
+    if (this._filterList != null) {
+      this._currentLayerExpressions = await this._filterList.getCurrentLayerExpressions();
+    }
+  }
+
+  /** 
    * On sort option click update the sort field and sort order
    * @param sortField sort field
    * @param sortOrder sort order
@@ -853,29 +943,29 @@ export class CrowdsourceReporter {
         placement={this.isMobile ? "leading-start" : "bottom-start"}
         pointerDisabled
         referenceElement="sort-popover">
-        <calcite-list label="" selection-mode="single">
+        <calcite-list label="" selection-mode="single-persist">
           <calcite-list-item
             label={this._translations.sortNewest}
-            onCalciteListItemSelect={() => { void this.sortOptionClick(this._selectedLayer.objectIdField, "desc", "sortNewest") }}
-            selected={this._updatedSortOption === "sortNewest"}
-            value="sortNewest" />
+            onCalciteListItemSelect={() => { void this.sortOptionClick(this._selectedLayer.objectIdField, "desc", "newest") }}
+            selected={this._updatedSortOption === "newest"}
+            value="newest" />
           <calcite-list-item
             label={this._translations.sortOldest}
-            onCalciteListItemSelect={() => { void this.sortOptionClick(this._selectedLayer.objectIdField, "asc", "sortOldest") }}
-            selected={this._updatedSortOption === "sortOldest"}
-            value="sortOldest" />
+            onCalciteListItemSelect={() => { void this.sortOptionClick(this._selectedLayer.objectIdField, "asc", "oldest") }}
+            selected={this._updatedSortOption === "oldest"}
+            value="oldest" />
           {canSortByVotes &&
             <Fragment>
               <calcite-list-item
                 label={this._translations.sortHighestVoted}
-                onCalciteListItemSelect={() => { void this.sortOptionClick(this.reportingOptions[this._selectedLayerId].likeField, "desc", "sortHighestVoted") }}
-                selected={this._updatedSortOption === "sortHighestVoted"}
-                value="sortHighestVoted" />
+                onCalciteListItemSelect={() => { void this.sortOptionClick(this.reportingOptions[this._selectedLayerId].likeField, "desc", "highestVoted") }}
+                selected={this._updatedSortOption === "highestVoted"}
+                value="highestVoted" />
               <calcite-list-item
                 label={this._translations.sortLowestVoted}
-                onCalciteListItemSelect={() => { void this.sortOptionClick(this.reportingOptions[this._selectedLayerId].likeField, "asc", "sortLowestVoted") }}
-                selected={this._updatedSortOption === "sortLowestVoted"}
-                value="sortLowestVoted" />
+                onCalciteListItemSelect={() => { void this.sortOptionClick(this.reportingOptions[this._selectedLayerId].likeField, "asc", "lowestVoted") }}
+                selected={this._updatedSortOption === "lowestVoted"}
+                value="lowestVoted" />
             </Fragment>
           }
         </calcite-list>
@@ -931,6 +1021,7 @@ export class CrowdsourceReporter {
           <layer-list
             applyLayerViewFilter={this.showMyReportsOnly}
             class="height-full"
+            filterByMapExtent={this.filterByMapExtent}
             layers={this._editableLayerIds?.length > 0 ? this._editableLayerIds : this._layers}
             locale={this.locale}
             mapView={this.mapView}
@@ -1222,32 +1313,36 @@ export class CrowdsourceReporter {
    * @protected
    */
   protected async layerListLoaded(evt: CustomEvent): Promise<void> {
-    const layersListed = evt.detail;
-    //consider only the layers listed in the layer-list component
-    const allMapLayers = await getAllLayers(this.mapView);
-    const reportingEnabledLayerIds = [];
-    this._validLayers = [];
-    this._nonVisibleValidLayers = [];
-    allMapLayers.forEach((eachLayer: __esri.FeatureLayer) => {
-      if (layersListed.includes(eachLayer.id)) {
-        this._validLayers.push(eachLayer);
-        if (!eachLayer.visible) {
-          this._nonVisibleValidLayers.push(eachLayer);
+    // Check if user is present on the layer panel or if first component is feature list then only allow to store the non-reporting valid layers to avoid the feature visbility issue on map 
+    const presentOnLayerListPanel = this._layerList && this._flowItems[this._flowItems.length - 1] === "layer-list" || this._flowItems[0] === "feature-list";
+    if (presentOnLayerListPanel) {
+      const layersListed = evt.detail;
+      //consider only the layers listed in the layer-list component
+      const allMapLayers = await getAllLayers(this.mapView);
+      const reportingEnabledLayerIds = [];
+      this._validLayers = [];
+      this._nonVisibleValidLayers = [];
+      allMapLayers.forEach((eachLayer: __esri.FeatureLayer) => {
+        if (layersListed.includes(eachLayer.id)) {
+          this._validLayers.push(eachLayer);
+          if (!eachLayer.visible) {
+            this._nonVisibleValidLayers.push(eachLayer);
+          }
+          //create list of reporting enabled layers
+          if (this._getLayersConfig(eachLayer.id)?.reporting && this._layerItemsHash[eachLayer.id] && this._layerItemsHash[eachLayer.id].supportsAdd) {
+            reportingEnabledLayerIds.push(eachLayer.id);
+          }
         }
-        //create list of reporting enabled layers
-        if (this._getLayersConfig(eachLayer.id)?.reporting && this._layerItemsHash[eachLayer.id] && this._layerItemsHash[eachLayer.id].supportsAdd) {
-          reportingEnabledLayerIds.push(eachLayer.id);
-        }
+      })
+      //handleMap click on layer list loaded
+      this.handleMapClick();
+      //When we have any reporting layer then only show the create report button on layerList
+      this._hasValidLayers = reportingEnabledLayerIds.length > 0;
+      //navigate to the feature details if URL params found
+      if (!this._urlParamsLoaded) {
+        this._urlParamsLoaded = true;
+        await this.loadFeatureFromURLParams();
       }
-    })
-    //handleMap click on layer list loaded
-    this.handleMapClick();
-    //When we have any reporting layer then only show the create report button on layerList
-    this._hasValidLayers = reportingEnabledLayerIds.length > 0;
-    //navigate to the feature details if URL params found
-    if (!this._urlParamsLoaded) {
-      this._urlParamsLoaded = true;
-      await this.loadFeatureFromURLParams();
     }
   }
 
@@ -1257,16 +1352,28 @@ export class CrowdsourceReporter {
    * @protected
    */
   protected async displayFeaturesList(evt: CustomEvent): Promise<void> {
-    this._updatedSorting = {
-      field: '',
-      order: 'desc'
-    };
-    this._updatedSortOption = "sortNewest";
     await this.setSelectedLayer(evt.detail.layerId, evt.detail.layerName);
+    void this.updateSortingOptions();
     void this.handleSelectedLayersFilter();
     this._flowItems = [...this._flowItems, "feature-list"];
     this._prevSelectedLayerId = this._selectedLayerId;
   }
+
+  /**
+   * Updates the sorting options based on the selected sort preference.
+   * @protected
+   */
+  protected updateSortingOptions(): void {
+    const sortingOption = this.sortOption === "" ? "newest" : this.sortOption;
+    const sortOrder = sortingOption === "oldest" || sortingOption === "lowestVoted" ? "asc" : "desc";
+    const likeField = this.reportingOptions?.[this._selectedLayerId]?.like ? this.reportingOptions?.[this._selectedLayerId]?.likeField : "";
+    const sortField = (sortingOption === "newest" || sortingOption === "oldest") ? this._selectedLayer.objectIdField : likeField;
+    this._updatedSorting = {
+      field: sortField,
+      order: sortOrder
+    };
+    this._updatedSortOption = !likeField && (sortingOption === "highestVoted" || sortingOption === "lowestVoted") ? "newest" : sortingOption;
+  } 
 
   /**
    * On back from filter panel get the filter's init state
@@ -1410,7 +1517,7 @@ export class CrowdsourceReporter {
       <calcite-flow-item
         collapsed={this.isMobile && this._sidePanelCollapsed}
         heading={layerName}
-        loading={this._showLoadingIndicator}
+        loading={!this.isMobile && this._showLoadingIndicator}
         onCalciteFlowItemBack={this.backFromSelectedPanel.bind(this)}
         selected={this._flowItems[this._flowItems.length - 1] === "feature-list"}>
         {this._toggleSort()}
@@ -1423,7 +1530,7 @@ export class CrowdsourceReporter {
         {showFilterIcon && <calcite-action
           icon="filter"
           indicator={this._filterActive}
-          onClick={() => { this._flowItems = [...this._flowItems, "filter-panel"] }}
+          onClick={() => { this.isMobile ? this._toggleFilter() : this._flowItems = [...this._flowItems, "filter-panel"] }}
           slot={"header-actions-end"}
           text={this._translations.filter}
           title={this._translations.filter} />}
@@ -1440,6 +1547,7 @@ export class CrowdsourceReporter {
           {<feature-list
             applyLayerViewFilter={this.showMyReportsOnly}
             class="height-full"
+            filterByMapExtent={this.filterByMapExtent}
             highlightOnHover
             locale={this.locale}
             mapView={this.mapView}
@@ -1498,7 +1606,7 @@ export class CrowdsourceReporter {
             comboboxOverlayPositioning="fixed"
             layerExpressions={this._currentLayerExpressions}
             onFilterListReset={() => void this._handleFilterListReset()}
-            onFilterUpdate={() => void this._handleFilterUpdate(this._filterList.filterCount > 0)}
+            onFilterUpdate={() => void this._handleFilterUpdate(this._filterList?.filterCount > 0)}
             ref={(el) => this._filterList = el}
             resetBtn={false}
             resetFiltersOnDisconnect={false}
@@ -1952,6 +2060,23 @@ export class CrowdsourceReporter {
   }
 
   /**
+   * Refreshes the layer and feature list
+   * @protected
+   */
+  protected refreshLists(): void {
+    // added setTimeout for when the value of prop is updated then refresh the lists
+    setTimeout(() => {
+      // refresh layer list when user is on layer list panel
+      if (this._layerList && this._flowItems[this._flowItems.length - 1] === "layer-list") {
+        void this._layerList.refresh();
+      }
+      if (this._featureList) {
+        void this._featureList.refresh();
+      }
+    }, 50);
+  }
+
+  /**
    * updates the features for layer/feature list
    * @protected
    */
@@ -2014,6 +2139,7 @@ export class CrowdsourceReporter {
     } as CustomEvent
     await this.layerListLoaded(evt);
     await this.setSelectedLayer(this._validLayers[0].id, this._validLayers[0].title);
+    void this.updateSortingOptions();
     void this.handleSelectedLayersFilter();
   }
 
