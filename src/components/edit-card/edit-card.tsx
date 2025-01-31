@@ -45,6 +45,16 @@ export class EditCard {
   @Prop() enableEditGeometry = false;
 
   /**
+   * When true the snapping options will be exposed
+   */
+  @Prop() enableSnapping = false;
+
+  /**
+   * The index of the current graphic
+   */
+  @Prop() graphicIndex = 0;
+
+  /**
    * esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
    */
   @Prop({ mutable: true }) graphics: __esri.Graphic[];
@@ -63,11 +73,6 @@ export class EditCard {
    * When true the component is displayed
    */
   @Prop({ mutable: true }) open = false;
-
-  /**
-   * The index of the current graphic
-   */
-  @Prop() graphicIndex = 0;
 
   //--------------------------------------------------------------------------
   //
@@ -367,7 +372,8 @@ export class EditCard {
         layerInfos,
         visibleElements: {
           flow: true,
-          snappingControls: false
+          settingsMenu: this.enableSnapping,
+          snappingControls: this.enableSnapping,
         },
         container
       });
@@ -400,6 +406,10 @@ export class EditCard {
           }
         }
       );
+
+      if (!this.enableSnapping) {
+        container.classList.add("hide-editor-toolbar");
+      }
 
       // had issues with destroy before adding like this
       this._editContainer.appendChild(container);

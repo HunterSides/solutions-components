@@ -10,6 +10,7 @@
 | Property             | Attribute              | Description                                                                                               | Type        | Default     |
 | -------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------- | ----------- | ----------- |
 | `enableEditGeometry` | `enable-edit-geometry` | When true the geometry of the current feature will be editable                                            | `boolean`   | `false`     |
+| `enableSnapping`     | `enable-snapping`      | When true the snapping options will be exposed                                                            | `boolean`   | `false`     |
 | `graphicIndex`       | `graphic-index`        | The index of the current graphic                                                                          | `number`    | `0`         |
 | `graphics`           | --                     | esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html           | `Graphic[]` | `undefined` |
 | `locale`             | `locale`               | string: Locale to use for translation of stings in the UI                                                 | `string`    | `undefined` |

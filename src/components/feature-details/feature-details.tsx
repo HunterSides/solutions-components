@@ -41,6 +41,11 @@ export class FeatureDetails {
   //--------------------------------------------------------------------------
 
   /**
+   * When true the snapping options will be exposed
+   */
+  @Prop() enableSnapping = false;
+
+  /**
    * esri/views/MapView: https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html
    */
   @Prop() mapView: __esri.MapView;
@@ -294,6 +299,7 @@ export class FeatureDetails {
       <calcite-panel full-height>
         <info-card
           allowEditing={false}
+          enableSnapping={this.enableSnapping}
           graphics={this.graphics}
           highlightEnabled={false}
           isLoading={false}

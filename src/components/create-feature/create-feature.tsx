@@ -55,6 +55,11 @@ export class CreateFeature {
   @Prop() enableSearch?: boolean = false;
 
   /**
+   * When true the snapping options will be exposed
+   */
+  @Prop() enableSnapping = false;
+
+  /**
    * string: selected floor level
    */
   @Prop() floorLevel: string;
@@ -521,6 +526,10 @@ export class CreateFeature {
     const layerInfos = []
     this._container = document.createElement("div");
     this._container?.classList.add("display-none");
+
+    if (!this.enableSnapping) {
+      this._container.classList.add("hide-editor-toolbar");
+    }
     const allMapLayers = await getAllLayers(this._updatedMapView);
     this._selectedLayer = await getLayerOrTable(this.mapView, this.selectedLayerId);
     // if layer is selected then only use the layerInfos while initializing the editor widget
@@ -541,7 +550,8 @@ export class CreateFeature {
       view: this._updatedMapView,
       layerInfos: layerInfos,
       visibleElements: {
-        snappingControls: false,
+        settingsMenu: this.enableSnapping,
+        snappingControls: this.enableSnapping,
         createFeaturesSection: true,
         editFeaturesSection: false,
         flow: false
