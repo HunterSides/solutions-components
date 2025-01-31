@@ -988,7 +988,7 @@ export class LayerTable {
             </div>
             {
               !this.isMobile ? (
-                <div class="bottom-left text-color height-19">
+                <div class="bottom-left text-color height-19" id="solutions-selected-count-div">
                   {
                     this._translations.recordsSelected
                       .replace("{{total}}", total)
@@ -2610,7 +2610,10 @@ export class LayerTable {
     }
     const fields = this._table.columns.toArray().reduce((prev, cur) => {
       if (!(cur as any).hidden) {
-        prev.push((cur as any).name.toLocaleLowerCase());
+        const name = (cur as any)?.name || (cur as any)?.fieldName;
+        if (name) {
+          prev.push(name.toLocaleLowerCase());
+        }
       }
       return prev;
     }, []);
