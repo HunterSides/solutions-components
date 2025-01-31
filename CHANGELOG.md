@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.23] - Jan 31st 2025
+* Add snapping support
+* Export CSV issue
+
 ## [0.11.22] - Jan 30th 2025
 * Delivery for Reporter AGOL-2025.R01 (Sprint 2)
 * updates for popovers
@@ -1015,4 +1019,5 @@ Recover from test releases
 [0.11.20]: https://github.com/Esri/solution.js/compare/v0.11.19...v0.11.20 "v0.11.20"
 [0.11.21]: https://github.com/Esri/solution.js/compare/v0.11.20...v0.11.21 "v0.11.21"
 [0.11.22]: https://github.com/Esri/solution.js/compare/v0.11.21...v0.11.22 "v0.11.22"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.22...HEAD "Unreleased Changes"
+[0.11.23]: https://github.com/Esri/solution.js/compare/v0.11.22...v0.11.23 "v0.11.23"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.23...HEAD "Unreleased Changes"
