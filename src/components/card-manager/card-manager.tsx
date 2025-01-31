@@ -50,6 +50,11 @@ export class CardManager {
   @Prop() enableEditGeometry = false;
 
   /**
+   * When true the snapping options will be exposed
+   */
+  @Prop() enableSnapping = false;
+
+  /**
    * When true the component will render an optimized view for mobile devices
    */
   @Prop() isMobile: boolean;
@@ -244,6 +249,7 @@ export class CardManager {
             <div class="position-static z-index-500">
               <info-card
                 enableEditGeometry={this.enableEditGeometry}
+                enableSnapping={this.enableSnapping}
                 graphics={this._graphics}
                 isLoading={this._cardLoading}
                 isMobile={this.isMobile}
@@ -307,6 +313,7 @@ export class CardManager {
       <div>
         {this._showCreateFeatureComponent && <create-feature
           customizeSubmit
+          enableSnapping={this.enableSnapping}
           locale={this.locale}
           mapView={this.mapView}
           onDrawComplete={() => { this._showSubmitBtn = true }}

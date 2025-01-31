@@ -56,7 +56,7 @@
   background-color: var(--calcite-color-foreground-1) !important;
 }
 
-.esri-editor__panel-toolbar {
+.hide-editor-toolbar .esri-editor__panel-toolbar {
   display: none !important;
 }
 

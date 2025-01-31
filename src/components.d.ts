@@ -86,6 +86,10 @@ export namespace Components {
          */
         "enableEditGeometry": boolean;
         /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping": boolean;
+        /**
           * When true the component will render an optimized view for mobile devices
          */
         "isMobile": boolean;
@@ -162,6 +166,10 @@ export namespace Components {
          */
         "enableSearch"?: boolean;
         /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping": boolean;
+        /**
           * string: selected floor level
          */
         "floorLevel": string;
@@ -217,6 +225,10 @@ export namespace Components {
           * boolean: Set this to true when have a custom submit button in the app. This will hide the header and footer elements of the editor and user needs to execute the submit method manually.
          */
         "customizeSubmit"?: boolean;
+        /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping": boolean;
         /**
           * string: Locale to use for translation of stings in the UI
          */
@@ -331,6 +343,10 @@ export namespace Components {
           * boolean: when true the share widget will be available
          */
         "enableShare": boolean;
+        /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping": boolean;
         /**
           * boolean: when true the zoom widget will be available
          */
@@ -449,6 +465,10 @@ export namespace Components {
           * boolean: when true the search widget will be available
          */
         "enableSearch": boolean;
+        /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping": boolean;
         /**
           * boolean: when true the zoom widget will be available
          */
@@ -614,6 +634,10 @@ export namespace Components {
          */
         "enableEditGeometry": boolean;
         /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping": boolean;
+        /**
           * The index of the current graphic
          */
         "graphicIndex": number;
@@ -639,6 +663,10 @@ export namespace Components {
           * Go to the previous feature in the features widget
          */
         "back": () => Promise<void>;
+        /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping": boolean;
         /**
           * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
          */
@@ -788,6 +816,10 @@ export namespace Components {
           * When true the geometry of the current feature will be editable
          */
         "enableEditGeometry": boolean;
+        /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping": boolean;
         /**
           * Get the current selected feature from the Features widget
           * @returns Promise resolving with the current feature
@@ -2943,6 +2975,10 @@ declare namespace LocalJSX {
          */
         "enableEditGeometry"?: boolean;
         /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping"?: boolean;
+        /**
           * When true the component will render an optimized view for mobile devices
          */
         "isMobile"?: boolean;
@@ -3031,6 +3067,10 @@ declare namespace LocalJSX {
          */
         "enableSearch"?: boolean;
         /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping"?: boolean;
+        /**
           * string: selected floor level
          */
         "floorLevel"?: string;
@@ -3100,6 +3140,10 @@ declare namespace LocalJSX {
           * boolean: Set this to true when have a custom submit button in the app. This will hide the header and footer elements of the editor and user needs to execute the submit method manually.
          */
         "customizeSubmit"?: boolean;
+        /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping"?: boolean;
         /**
           * string: Locale to use for translation of stings in the UI
          */
@@ -3227,6 +3271,10 @@ declare namespace LocalJSX {
          */
         "enableShare"?: boolean;
         /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping"?: boolean;
+        /**
           * boolean: when true the zoom widget will be available
          */
         "enableZoom"?: boolean;
@@ -3352,6 +3400,10 @@ declare namespace LocalJSX {
           * boolean: when true the search widget will be available
          */
         "enableSearch"?: boolean;
+        /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping"?: boolean;
         /**
           * boolean: when true the zoom widget will be available
          */
@@ -3533,6 +3585,10 @@ declare namespace LocalJSX {
          */
         "enableEditGeometry"?: boolean;
         /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping"?: boolean;
+        /**
           * The index of the current graphic
          */
         "graphicIndex"?: number;
@@ -3570,6 +3626,10 @@ declare namespace LocalJSX {
         "open"?: boolean;
     }
     interface FeatureDetails {
+        /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping"?: boolean;
         /**
           * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
          */
@@ -3732,6 +3792,10 @@ declare namespace LocalJSX {
           * When true the geometry of the current feature will be editable
          */
         "enableEditGeometry"?: boolean;
+        /**
+          * When true the snapping options will be exposed
+         */
+        "enableSnapping"?: boolean;
         /**
           * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
          */

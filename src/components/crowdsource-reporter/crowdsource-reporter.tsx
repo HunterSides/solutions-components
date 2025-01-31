@@ -104,6 +104,11 @@ export class CrowdsourceReporter {
   @Prop() enableSearch = true;
 
   /**
+   * When true the snapping options will be exposed
+   */
+  @Prop() enableSnapping = false;
+
+  /**
    * boolean: when true the zoom widget will be available
    */
   @Prop() enableZoom = true;
@@ -222,7 +227,7 @@ export class CrowdsourceReporter {
    * boolean: When false comment will shown in single line in the comments list
    */
   @Prop() showFullCommentTitle: boolean = true;
-  
+
   /**
    * boolean: When true only the features from current extent will be shown
    */
@@ -910,7 +915,7 @@ export class CrowdsourceReporter {
     }
   }
 
-  /** 
+  /**
    * On sort option click update the sort field and sort order
    * @param sortField sort field
    * @param sortOrder sort order
@@ -1112,6 +1117,7 @@ export class CrowdsourceReporter {
           <create-feature
             customizeSubmit
             enableSearch
+            enableSnapping={this.enableSnapping}
             floorLevel={this.floorLevel}
             formElements={this._formElements.find(elm => elm.id === this._selectedLayerId)}
             isMobile={this.isMobile}
@@ -1313,7 +1319,7 @@ export class CrowdsourceReporter {
    * @protected
    */
   protected async layerListLoaded(evt: CustomEvent): Promise<void> {
-    // Check if user is present on the layer panel or if first component is feature list then only allow to store the non-reporting valid layers to avoid the feature visbility issue on map 
+    // Check if user is present on the layer panel or if first component is feature list then only allow to store the non-reporting valid layers to avoid the feature visbility issue on map
     const presentOnLayerListPanel = this._layerList && this._flowItems[this._flowItems.length - 1] === "layer-list" || this._flowItems[0] === "feature-list";
     if (presentOnLayerListPanel) {
       const layersListed = evt.detail;
@@ -1373,7 +1379,7 @@ export class CrowdsourceReporter {
       order: sortOrder
     };
     this._updatedSortOption = !likeField && (sortingOption === "highestVoted" || sortingOption === "lowestVoted") ? "newest" : sortingOption;
-  } 
+  }
 
   /**
    * On back from filter panel get the filter's init state
@@ -1650,6 +1656,7 @@ export class CrowdsourceReporter {
         <calcite-panel>
           <feature-details
             class={'full-height'}
+            enableSnapping={this.enableSnapping}
             graphics={this._selectedFeature}
             layerItemsHash={this._layerItemsHash}
             locale={this.locale}
@@ -1739,6 +1746,7 @@ export class CrowdsourceReporter {
         <calcite-panel full-height>
           <info-card
             allowEditing={false}
+            enableSnapping={this.enableSnapping}
             graphics={this._selectedRelatedFeature}
             highlightEnabled={false}
             isLoading={false}
@@ -1787,6 +1795,7 @@ export class CrowdsourceReporter {
         <calcite-panel>
           <create-related-feature
             customizeSubmit
+            enableSnapping={this.enableSnapping}
             locale={this.locale}
             mapView={this.mapView}
             onFail={this.addCommentFailed.bind(this)}

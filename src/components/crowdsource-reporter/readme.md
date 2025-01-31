@@ -21,6 +21,7 @@
 | `enableLogin`                 | `enable-login`                     | boolean: When true the user will be provided a login page                                                 | `boolean`              | `undefined` |
 | `enableNewReports`            | `enable-new-reports`               | boolean: When true the user will be allowed to submit new reports                                         | `boolean`              | `undefined` |
 | `enableSearch`                | `enable-search`                    | boolean: when true the search widget will be available                                                    | `boolean`              | `true`      |
+| `enableSnapping`              | `enable-snapping`                  | When true the snapping options will be exposed                                                            | `boolean`              | `false`     |
 | `enableZoom`                  | `enable-zoom`                      | boolean: when true the zoom widget will be available                                                      | `boolean`              | `true`      |
 | `filterByMapExtent`           | `filter-by-map-extent`             | boolean: When true only the features from current extent will be shown                                    | `boolean`              | `false`     |
 | `floorLevel`                  | `floor-level`                      | string: selected floor level                                                                              | `string`               | `undefined` |

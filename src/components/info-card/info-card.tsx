@@ -47,6 +47,11 @@ export class InfoCard {
   @Prop() enableEditGeometry = false;
 
   /**
+   * When true the snapping options will be exposed
+   */
+  @Prop() enableSnapping = false;
+
+  /**
    * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
    */
   @Prop() graphics: __esri.Graphic[];
@@ -502,6 +507,7 @@ export class InfoCard {
           <edit-card
             class={editClass}
             enableEditGeometry={this.enableEditGeometry}
+            enableSnapping={this.enableSnapping}
             graphicIndex={selectedFeatureIndex}
             graphics={graphics}
             locale={this.locale}

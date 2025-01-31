@@ -9,6 +9,7 @@
 
 | Property                      | Attribute                          | Description                                                                                               | Type                | Default     |
 | ----------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------- | ----------- |
+| `enableSnapping`              | `enable-snapping`                  | When true the snapping options will be exposed                                                            | `boolean`           | `false`     |
 | `graphics`                    | --                                 | esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html             | `Graphic[]`         | `undefined` |
 | `layerItemsHash`              | --                                 | ILayerItemsHash: LayerDetailsHash for each layer in the map                                               | `ILayerItemsHash`   | `undefined` |
 | `locale`                      | `locale`                           | string: Locale to use for translation of stings in the UI                                                 | `string`            | `undefined` |

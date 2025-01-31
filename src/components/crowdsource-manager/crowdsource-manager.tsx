@@ -171,6 +171,11 @@ export class CrowdsourceManager {
   @Prop() enableShare = false;
 
   /**
+   * When true the snapping options will be exposed
+   */
+  @Prop() enableSnapping = true;
+
+  /**
    * boolean: when true the zoom widget will be available
    */
   @Prop() enableZoom = true;
@@ -996,6 +1001,7 @@ export class CrowdsourceManager {
           customInfoText={this.customInfoText}
           enableCreateFeatures={this._enableCreateFeatures && !this._isMobile}
           enableEditGeometry={this?._mapInfo?.enableEditGeometry}
+          enableSnapping={this.enableSnapping}
           isMobile={this._isPortraitMobile}
           layer={this._layer}
           locale={this.locale}

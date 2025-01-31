@@ -41,6 +41,17 @@ export class CreateRelatedFeature {
   //--------------------------------------------------------------------------
 
   /**
+   * boolean: Set this to true when have a custom submit button in the app.
+   * This will hide the header and footer elements of the editor and user needs to execute the submit method manually.
+   */
+  @Prop() customizeSubmit?: boolean = false;
+
+  /**
+   * When true the snapping options will be exposed
+   */
+  @Prop() enableSnapping = false;
+
+  /**
    * string: Locale to use for translation of stings in the UI
    */
   @Prop() locale: string;
@@ -51,25 +62,19 @@ export class CreateRelatedFeature {
   @Prop() mapView: __esri.MapView;
 
   /**
- *  __esri.FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
- */
-  @Prop() table: __esri.FeatureLayer;
-
-  /**
- *  __esri.Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
- */
-  @Prop() selectedFeature: __esri.Graphic;
-
-  /**
-   * boolean: Set this to true when have a custom submit button in the app.
-   * This will hide the header and footer elements of the editor and user needs to execute the submit method manually.
+   *  __esri.Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
    */
-  @Prop() customizeSubmit?: boolean = false;
+  @Prop() selectedFeature: __esri.Graphic;
 
   /**
    * boolean: When true the notice message should be shown
    */
   @Prop() showGuidingMsg?: boolean = true;
+
+  /**
+   *  __esri.FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html
+   */
+  @Prop() table: __esri.FeatureLayer;
 
   //--------------------------------------------------------------------------
   //
@@ -101,15 +106,14 @@ export class CreateRelatedFeature {
   protected Editor: typeof import("esri/widgets/Editor");
 
   /**
- * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
- * The Editor instance
- */
-  protected _editor: __esri.Editor;
-
-  /**
    * esri/core/reactiveUtils: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-reactiveUtils.html
    */
   protected reactiveUtils: typeof import("esri/core/reactiveUtils");
+
+  /**
+   * boolean: Flag to maintain the add attachment
+   */
+  protected _addingAttachment: boolean;
 
   /**
    * HTMLDivElement: The node the editor will be added to
@@ -117,9 +121,10 @@ export class CreateRelatedFeature {
   protected _container: HTMLDivElement;
 
   /**
-   * boolean: Flag to maintain the add attachment
-   */
-  protected _addingAttachment: boolean;
+ * esri/widgets/Editor: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html
+ * The Editor instance
+ */
+  protected _editor: __esri.Editor;
 
   /**
    * boolean: Flag to maintain form submission using submit button
@@ -292,11 +297,16 @@ export class CreateRelatedFeature {
     this._container = document.createElement("div");
     this._container?.classList.add("display-none");
 
+    if (!this.enableSnapping) {
+      this._container.classList.add("hide-editor-toolbar");
+    }
+
     this._editor = new this.Editor({
       view: this.mapView,
       visibleElements: {
         flow: true,
-        snappingControls: false
+        settingsMenu: this.enableSnapping,
+        snappingControls: this.enableSnapping,
       },
       container: this._container
     });
