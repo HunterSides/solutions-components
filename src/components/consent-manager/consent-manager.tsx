@@ -186,7 +186,9 @@ export class ConsentManager {
   render() {
     return (
       <Host>
-        <calcite-alert
+        {/* Not using for now...will just rely on the orgs euei setting. */}
+        {/* Retaining this code for future use though. */}
+        {/* <calcite-alert
           kind="brand"
           label={this._translations.trackingAlertLabel}
           onCalciteAlertClose={() => this._alertClosed()}
@@ -207,7 +209,7 @@ export class ConsentManager {
           >
             {this._translations.accept}
           </calcite-button>
-        </calcite-alert>
+        </calcite-alert> */}
       </Host>
     );
   }
