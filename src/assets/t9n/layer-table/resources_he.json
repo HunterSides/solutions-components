@@ -18,5 +18,8 @@
   "recordsSelected": "(סה\"כ: {{total}} | בחירה: {{selected}})",
   "moreOptions": "אפשרויות טבלה נוספות",
   "showHideColumns": "הצג/הסתר עמודות",
-  "searchPlaceholder": "חיפוש טקסט בשדה {{fields}}"
+  "searchPlaceholder": "חיפוש טקסט בשדה {{fields}}",
+  "photosAndFiles": "כן_Photos and files_________________ש",
+  "attachments": "כן_Attachments____________ש",
+  "relatedRecords": "כן_Related records________________ש"
 }

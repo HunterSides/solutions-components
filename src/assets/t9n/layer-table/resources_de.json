@@ -18,5 +18,8 @@
   "recordsSelected": "Gesamt: {{total}} | Auswahl: {{selected}}",
   "moreOptions": "Weitere Tabellenoptionen",
   "showHideColumns": "Spalten ein-/ausblenden",
-  "searchPlaceholder": "Suchtext im Feld {{fields}}"
+  "searchPlaceholder": "Suchtext im Feld {{fields}}",
+  "photosAndFiles": "ä_Photos and files_________________Ü",
+  "attachments": "ä_Attachments____________Ü",
+  "relatedRecords": "ä_Related records________________Ü"
 }

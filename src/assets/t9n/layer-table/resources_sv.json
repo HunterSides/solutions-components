@@ -18,5 +18,8 @@
   "recordsSelected": "Totalt: {{total}} | Urval: {{selected}}",
   "moreOptions": "Fler tabellalternativ",
   "showHideColumns": "Visa/dölj kolumner",
-  "searchPlaceholder": "Söktext i fältet {{fields}}"
+  "searchPlaceholder": "Söktext i fältet {{fields}}",
+  "photosAndFiles": "Å_Photos and files_________________ö",
+  "attachments": "Å_Attachments____________ö",
+  "relatedRecords": "Å_Related records________________ö"
 }

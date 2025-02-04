@@ -18,5 +18,8 @@
   "recordsSelected": "Toplam: {{total}} | Seçim: {{selected}}",
   "moreOptions": "Daha fazla tablo seçeneği",
   "showHideColumns": "Sütunları göster/gizle",
-  "searchPlaceholder": "{{fields}} alanında metin ara"
+  "searchPlaceholder": "{{fields}} alanında metin ara",
+  "photosAndFiles": "ı_Photos and files_________________İ",
+  "attachments": "ı_Attachments____________İ",
+  "relatedRecords": "ı_Related records________________İ"
 }

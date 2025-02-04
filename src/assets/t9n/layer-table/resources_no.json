@@ -18,5 +18,8 @@
   "recordsSelected": "Totalt: {{total}} | Utvalg: {{selected}}",
   "moreOptions": "Flere tabellalternativer",
   "showHideColumns": "Vis/skjul kolonner",
-  "searchPlaceholder": "Søk etter tekst i {{fields}} felt"
+  "searchPlaceholder": "Søk etter tekst i {{fields}} felt",
+  "photosAndFiles": "å_Photos and files_________________ø",
+  "attachments": "å_Attachments____________ø",
+  "relatedRecords": "å_Related records________________ø"
 }

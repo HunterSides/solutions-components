@@ -18,5 +18,8 @@
   "recordsSelected": "Ukupno: {{total}} | Odabir: {{selected}}",
   "moreOptions": "Više opcija za tabelu",
   "showHideColumns": "Prikaži/sakrij kolone",
-  "searchPlaceholder": "Pretraži tekst u polju {{fields}}"
+  "searchPlaceholder": "Pretraži tekst u polju {{fields}}",
+  "photosAndFiles": "Č_Photos and files_________________ž",
+  "attachments": "Č_Attachments____________ž",
+  "relatedRecords": "Č_Related records________________ž"
 }

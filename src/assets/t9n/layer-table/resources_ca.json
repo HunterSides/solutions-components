@@ -18,5 +18,8 @@
   "recordsSelected": "Total: {{total}} | Selecció: {{selected}}",
   "moreOptions": "Més opcions de taula",
   "showHideColumns": "Mostra o amaga columnes",
-  "searchPlaceholder": "Cerca text al camp {{fields}}"
+  "searchPlaceholder": "Cerca text al camp {{fields}}",
+  "photosAndFiles": "ó_Photos and files_________________à",
+  "attachments": "ó_Attachments____________à",
+  "relatedRecords": "ó_Related records________________à"
 }

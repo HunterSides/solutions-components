@@ -18,5 +18,8 @@
   "recordsSelected": "Kokku: {{total}} | Valik: {{selected}}",
   "moreOptions": "Rohkem tabelivalikuid",
   "showHideColumns": "Kuva/peida veerud",
-  "searchPlaceholder": "Otsige teksti väljal {{fields}}"
+  "searchPlaceholder": "Otsige teksti väljal {{fields}}",
+  "photosAndFiles": "Š_Photos and files_________________ä",
+  "attachments": "Š_Attachments____________ä",
+  "relatedRecords": "Š_Related records________________ä"
 }

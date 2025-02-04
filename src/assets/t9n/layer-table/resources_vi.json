@@ -18,5 +18,8 @@
   "recordsSelected": "Tổng: {{total}} | Lựa chọn: {{selected}}",
   "moreOptions": "Các tùy chọn bảng khác",
   "showHideColumns": "Hiển thị/ẩn cột",
-  "searchPlaceholder": "Tìm kiếm văn bản trong trường {{fields}}"
+  "searchPlaceholder": "Tìm kiếm văn bản trong trường {{fields}}",
+  "photosAndFiles": "Đ_Photos and files_________________ớ",
+  "attachments": "Đ_Attachments____________ớ",
+  "relatedRecords": "Đ_Related records________________ớ"
 }
