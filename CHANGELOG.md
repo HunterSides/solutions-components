@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.25] - Feb 4th 2025
+* Esri/CT-Reporter-AGOL-2025.R01
+* package and translations update
+* show borders on map draw tools
+
 ## [0.11.24] - Jan 31st 2025
 * Add some strings
 * Don't show alert in consent-manager
@@ -1024,4 +1029,6 @@ Recover from test releases
 [0.11.21]: https://github.com/Esri/solution.js/compare/v0.11.20...v0.11.21 "v0.11.21"
 [0.11.22]: https://github.com/Esri/solution.js/compare/v0.11.21...v0.11.22 "v0.11.22"
 [0.11.23]: https://github.com/Esri/solution.js/compare/v0.11.22...v0.11.23 "v0.11.23"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.23...HEAD "Unreleased Changes"
+[0.11.24]: https://github.com/Esri/solution.js/compare/v0.11.23...v0.11.24 "v0.11.24"
+[0.11.25]: https://github.com/Esri/solution.js/compare/v0.11.24...v0.11.25 "v0.11.25"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.25...HEAD "Unreleased Changes"
