@@ -18,5 +18,8 @@
   "recordsSelected": "Iš viso: {{total}} | Pasirinkta: {{selected}}",
   "moreOptions": "Daugiau lentelės parinkčių",
   "showHideColumns": "Rodyti / slėpti stulpelius",
-  "searchPlaceholder": "Ieškoti teksto lauke {{fields}}"
+  "searchPlaceholder": "Ieškoti teksto lauke {{fields}}",
+  "photosAndFiles": "Į_Photos and files_________________š",
+  "attachments": "Į_Attachments____________š",
+  "relatedRecords": "Į_Related records________________š"
 }

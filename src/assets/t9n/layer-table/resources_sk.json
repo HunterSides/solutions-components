@@ -18,5 +18,8 @@
   "recordsSelected": "Celkový počet: {{total}} | Výber: {{selected}}",
   "moreOptions": "Viac možností tabuľky",
   "showHideColumns": "Zobraziť/skryť stĺpce",
-  "searchPlaceholder": "Vyhľadať text v poli {{fields}}"
+  "searchPlaceholder": "Vyhľadať text v poli {{fields}}",
+  "photosAndFiles": "ĺ_Photos and files_________________ľ",
+  "attachments": "ĺ_Attachments____________ľ",
+  "relatedRecords": "ĺ_Related records________________ľ"
 }

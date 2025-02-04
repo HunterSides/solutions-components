@@ -18,5 +18,8 @@
   "recordsSelected": "Kopā: {{total}} | Izvēle: {{selected}}",
   "moreOptions": "Citas tabulas opcijas",
   "showHideColumns": "Rādīt/paslēpt kolonnas",
-  "searchPlaceholder": "Meklēt tekstu {{fields}} laukā"
+  "searchPlaceholder": "Meklēt tekstu {{fields}} laukā",
+  "photosAndFiles": "ķ_Photos and files_________________ū",
+  "attachments": "ķ_Attachments____________ū",
+  "relatedRecords": "ķ_Related records________________ū"
 }

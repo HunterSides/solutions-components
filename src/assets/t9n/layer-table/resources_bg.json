@@ -18,5 +18,8 @@
   "recordsSelected": "Общо: {{total}} | Избор: {{selected}}",
   "moreOptions": "Още опции за таблица",
   "showHideColumns": "Показване/скриване на колони",
-  "searchPlaceholder": "Търсене на текст в поле {{fields}}"
+  "searchPlaceholder": "Търсене на текст в поле {{fields}}",
+  "photosAndFiles": "й_Photos and files_________________й",
+  "attachments": "й_Attachments____________й",
+  "relatedRecords": "й_Related records________________й"
 }

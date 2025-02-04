@@ -18,5 +18,8 @@
   "recordsSelected": "總計: {{total}} | 選擇: {{selected}}",
   "moreOptions": "更多表格選項",
   "showHideColumns": "顯示/隱藏欄",
-  "searchPlaceholder": "在 {{fields}} 欄位中搜尋文字"
+  "searchPlaceholder": "在 {{fields}} 欄位中搜尋文字",
+  "photosAndFiles": "試_Photos and files_________________驗",
+  "attachments": "試_Attachments____________驗",
+  "relatedRecords": "試_Related records________________驗"
 }
