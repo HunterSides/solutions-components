@@ -84,3 +84,7 @@ html[dir="rtl"] .main-label {
   padding: 0 7px;
   margin: 6px 0;
 }
+
+.esri-responsive-toolbar__bar--horizontal {
+  --calcite-action-group-border-color: var(--calcite-color-border-3) !important;
+}
