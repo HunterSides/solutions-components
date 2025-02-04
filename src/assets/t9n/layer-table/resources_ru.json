@@ -18,5 +18,8 @@
   "recordsSelected": "Всего: {{total}} | Выборка: {{selected}}",
   "moreOptions": "Дополнительные опции таблицы",
   "showHideColumns": "Показать/скрыть столбцы",
-  "searchPlaceholder": "Поиск текста в поле {{fields}}"
+  "searchPlaceholder": "Поиск текста в поле {{fields}}",
+  "photosAndFiles": "Ж_Photos and files_________________Я",
+  "attachments": "Ж_Attachments____________Я",
+  "relatedRecords": "Ж_Related records________________Я"
 }

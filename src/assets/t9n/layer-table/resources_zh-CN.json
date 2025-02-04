@@ -18,5 +18,8 @@
   "recordsSelected": "总数：{{total}} | 选择：{{selected}}",
   "moreOptions": "更多表选项",
   "showHideColumns": "显示/隐藏列",
-  "searchPlaceholder": "在 {{fields}} 字段中搜索文本"
+  "searchPlaceholder": "在 {{fields}} 字段中搜索文本",
+  "photosAndFiles": "试_Photos and files_________________验",
+  "attachments": "试_Attachments____________验",
+  "relatedRecords": "试_Related records________________验"
 }

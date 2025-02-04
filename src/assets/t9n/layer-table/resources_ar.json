@@ -18,5 +18,8 @@
   "recordsSelected": "الإجمالي: {{total}} | التحديد: {{selected}}",
   "moreOptions": "المزيد من خيارات الجدول",
   "showHideColumns": "إظهار/إخفاء الأعمدة",
-  "searchPlaceholder": "نص البحث في الحقل {{fields}}"
+  "searchPlaceholder": "نص البحث في الحقل {{fields}}",
+  "photosAndFiles": "بيت_Photos and files_________________لاحقة",
+  "attachments": "بيت_Attachments____________لاحقة",
+  "relatedRecords": "بيت_Related records________________لاحقة"
 }
