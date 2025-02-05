@@ -554,8 +554,9 @@ export class CreateFeature {
         snappingControls: this.enableSnapping,
         createFeaturesSection: true,
         editFeaturesSection: false,
-        flow: false
-      },
+        flow: true,
+        sketch: false
+      } as any,
       container: this._container
     });
     if (this._mapViewContainer) {
