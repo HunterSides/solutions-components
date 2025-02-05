@@ -21,7 +21,7 @@ import { AppLayout, IBasemapConfig, IMapChange, IMapInfo, ISearchConfiguration, 
 import { joinAppProxies } from "templates-common-library-esm/functionality/proxy";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { getFeatureLayerView, goToSelection } from "../../utils/mapViewUtils";
-import "@esri/instant-apps-components/dist/components/instant-apps-social-share";
+import "@arcgis/instant-apps-components/dist/components/instant-apps-social-share";
 
 // TODO navigation and accessability isn't right for the map list
 //   tab does not go into the list when it's open

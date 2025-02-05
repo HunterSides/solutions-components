@@ -128,15 +128,11 @@ Type: `Promise<void>`
 ### Depends on
 
 - [map-layer-picker](../map-layer-picker)
-- instant-apps-social-share
-- instant-apps-filter-list
 
 ### Graph
 ```mermaid
 graph TD;
   layer-table --> map-layer-picker
-  layer-table --> instant-apps-social-share
-  layer-table --> instant-apps-filter-list
   crowdsource-manager --> layer-table
   style layer-table fill:#f9f,stroke:#333,stroke-width:4px
 ```
