@@ -578,20 +578,6 @@ export class LayerTable {
   }
 
   /**
-   * watch for changes in map info and update the toolbar
-   */
-  @Watch("mapInfo")
-  async mapInfoWatchHandler(): Promise<void> {
-    this._resetColumnTemplates();
-    if (this.createFilterModal) {
-      this._initLayerExpressions();
-    }
-    this._initToolInfos();
-    this._updateToolbar();
-    await this._sortTable()
-  }
-
-  /**
    * watch for changes in map view and get the first layer
    */
   @Watch("mapView")
@@ -964,7 +950,7 @@ export class LayerTable {
             <div class={`width-full ${tableHeightClass}`}>
               <calcite-panel class="height-full width-full">
                 {showSearch &&
-                  <div class={"search-container"}>
+                  <div class={"search-container border-bottom"}>
                     <calcite-input
                       class={"search"}
                       clearable
@@ -1601,7 +1587,7 @@ export class LayerTable {
             this._setControlsThatFit(controlsThatFit, skipControls);
           }
         }
-      }, 250);
+      }, 100);
     }
   }
 
@@ -2192,9 +2178,13 @@ export class LayerTable {
    * Reset _allIds when the layers data has changed and refresh the selection ids and table
    */
   protected async _updateAllIds(): Promise<void> {
-    this._allIds = await this.queryAllIds();
-    this.selectedIds = this.selectedIds.filter(id => this._allIds.indexOf(id) > -1)
-    await this._refresh();
+    const allIds = await this.queryAllIds();
+    const selectedIds = this.selectedIds.filter(id => this._allIds.indexOf(id) > -1);
+    if (JSON.stringify(allIds) !== JSON.stringify(this._allIds) || JSON.stringify(this.selectedIds) !== JSON.stringify(selectedIds)) {
+      this._allIds = allIds;
+      this.selectedIds = selectedIds;
+      await this._refresh();
+    }
   }
 
   /**

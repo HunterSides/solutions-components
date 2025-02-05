@@ -189,7 +189,9 @@ export async function queryFeaturesByID(
     q.outSpatialReference = outSpatialReference;
   }
   if (fields) {
-    q.outFields = fields;
+    // only allow fields that are in the layer and skip fields like an attachment field
+    const layerFields = layer.fields.map(f => f.name.toLowerCase());
+    q.outFields = fields.filter(f => layerFields.indexOf(f.toLowerCase()) > -1);
   }
 
   const result = await layer.queryFeatures(q);

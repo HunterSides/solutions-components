@@ -306,8 +306,9 @@ export class CreateRelatedFeature {
       visibleElements: {
         flow: true,
         settingsMenu: this.enableSnapping,
+        sketch: false,
         snappingControls: this.enableSnapping,
-      },
+      } as any,
       container: this._container
     });
     this.el.appendChild(this._container);

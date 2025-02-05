@@ -373,8 +373,9 @@ export class EditCard {
         visibleElements: {
           flow: true,
           settingsMenu: this.enableSnapping,
+          sketch: false,
           snappingControls: this.enableSnapping,
-        },
+        } as any,
         container
       });
 
