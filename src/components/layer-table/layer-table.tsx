@@ -950,7 +950,7 @@ export class LayerTable {
             <div class={`width-full ${tableHeightClass}`}>
               <calcite-panel class="height-full width-full">
                 {showSearch &&
-                  <div class={"search-container"}>
+                  <div class={"search-container border-bottom"}>
                     <calcite-input
                       class={"search"}
                       clearable
