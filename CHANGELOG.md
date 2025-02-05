@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.26] - Feb 5th 2025
+* #1162 #1161 #1160 #1145
+
 ## [0.11.25] - Feb 4th 2025
 * Esri/CT-Reporter-AGOL-2025.R01
 * package and translations update
@@ -1031,4 +1034,5 @@ Recover from test releases
 [0.11.23]: https://github.com/Esri/solution.js/compare/v0.11.22...v0.11.23 "v0.11.23"
 [0.11.24]: https://github.com/Esri/solution.js/compare/v0.11.23...v0.11.24 "v0.11.24"
 [0.11.25]: https://github.com/Esri/solution.js/compare/v0.11.24...v0.11.25 "v0.11.25"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.25...HEAD "Unreleased Changes"
+[0.11.26]: https://github.com/Esri/solution.js/compare/v0.11.25...v0.11.26 "v0.11.26"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.26...HEAD "Unreleased Changes"
