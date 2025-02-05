@@ -1601,7 +1601,7 @@ export class LayerTable {
             this._setControlsThatFit(controlsThatFit, skipControls);
           }
         }
-      }, 250);
+      }, 100);
     }
   }
 
