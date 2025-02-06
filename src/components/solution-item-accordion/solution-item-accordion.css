@@ -33,3 +33,31 @@
 .align-center {
   align-items: center;
 }
+
+/* .font-size-override .label {
+  --calcite-font-size--2: var(--calcite-font-size--1) !important;
+  color: red;
+}
+
+.font-size-override .interaction-container .wrapper .container .content-container .content .label {
+  --calcite-font-size--2: var(--calcite-font-size--1) !important;
+  color: red;
+} */
+
+.font-size-override, .label {
+  --calcite-font-size--2: var(--calcite-font-size--1) !important;
+}
+/*
+.font-size-override, .label {
+  --calcite-font-size--2: var(--calcite-font-size--1) !important;
+  color: red;
+}
+
+.font-size-override .description {
+    --calcite-font-size--2: var(--calcite-font-size--3) !important;
+} */
+
+.font-size-override, .description {
+    --calcite-font-size--2: var(--calcite-font-size--3) !important;
+}
+
