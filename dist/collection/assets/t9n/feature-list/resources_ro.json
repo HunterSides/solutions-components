@@ -1,0 +1,8 @@
+{
+  "error": "Eroare",
+  "featureErrorMsg": "Nu s-au găsit înregistrări.",
+  "featureErrorMsgInCurrentMapView": "Ă_No results within the current map view____________________ș",
+  "thousandsAbbreviation": "{{abbreviated_value}} k",
+  "millionsAbbreviation": "{{abbreviated_value}} M",
+  "searchPlaceholder": "Ă_Search text in {{fields}} field_________________ș"
+}

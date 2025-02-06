@@ -1,0 +1,15 @@
+{
+  "open": "Buka",
+  "close": "Tutup",
+  "information": "Informasi",
+  "expandPopup": "Perluas pop-up",
+  "collapsePopup": "Perkecil pop-up",
+  "view": "Lihat: ({{n}})",
+  "splitView": "Tampilan terpisah",
+  "tableView": "Tampilan tabel",
+  "mapView": "Tampilan peta",
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "ng_Reset Filter_____________ny",
+  "filterByExtentMsg": "ng_Only show records in visible map extent_____________________ny",
+  "filterByExtentTooltipMsg": "ng_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ny"
+}

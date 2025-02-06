@@ -1,0 +1,15 @@
+{
+  "open": "開啟",
+  "close": "關閉",
+  "information": "資訊",
+  "expandPopup": "展開快顯視窗",
+  "collapsePopup": "折疊快顯視窗",
+  "view": "檢視 ({{n}})",
+  "splitView": "分割視圖",
+  "tableView": "表格視圖",
+  "mapView": "地圖視圖",
+  "filter": "篩選器: {{title}}",
+  "Resetfilter": "試_Reset Filter_____________驗",
+  "filterByExtentMsg": "試_Only show records in visible map extent_____________________驗",
+  "filterByExtentTooltipMsg": "試_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________驗"
+}
