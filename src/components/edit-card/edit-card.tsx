@@ -282,7 +282,10 @@ export class EditCard {
       const layer = this._layer.type === "subtype-sublayer" ? this._layer.parent : this._layer;
 
       this._layerEditHandle = (layer as any).on("edits", () => {
-        this.editsComplete.emit();
+        // added timeout to update the editor state 
+        setTimeout(() => {
+          this.editsComplete.emit();
+        }, 50)
       });
     }
   }
