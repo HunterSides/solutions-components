@@ -282,7 +282,10 @@ export class EditCard {
       const layer = this._layer.type === "subtype-sublayer" ? this._layer.parent : this._layer;
 
       this._layerEditHandle = (layer as any).on("edits", () => {
-        this.editsComplete.emit();
+        // added timeout to update the editor state 
+        setTimeout(() => {
+          this.editsComplete.emit();
+        }, 50)
       });
     }
   }
@@ -361,6 +364,7 @@ export class EditCard {
       }
       const container = document.createElement("div");
       const layers = await getAllLayers(this.mapView)
+      const showSnappingTools = this.enableSnapping && this.enableEditGeometry;
       const layerInfos = layers.map(layer => {
         return {
           layer,
@@ -372,9 +376,9 @@ export class EditCard {
         layerInfos,
         visibleElements: {
           flow: true,
-          settingsMenu: this.enableSnapping,
+          settingsMenu: showSnappingTools,
           sketch: false,
-          snappingControls: this.enableSnapping,
+          snappingControls: showSnappingTools,
         } as any,
         container
       });
@@ -437,7 +441,10 @@ export class EditCard {
         this.refreshGraphics.emit(this.graphics);
       }
     }
-
+    // While closing edit card clear the grid from map if enabled from snapping tools 
+    if (this.enableSnapping) {
+      (this.mapView.ui.view as any).grid = null;
+    }
     this._shouldClose = false;
     this.closeEdit.emit();
   }

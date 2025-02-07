@@ -2427,6 +2427,9 @@ export class LayerTable {
             const outOids = this.selectedIds.filter(id => !objectIdsInExtent.includes(id));
             const restoreOids = this._outOFExtentOids.filter(id => objectIdsInExtent.includes(id));
             if (outOids.length > 0) {
+              if (this._table && (this._table?.viewModel as any)?.attachmentsViewOptions?.objectId) {
+                this._table.viewModel.hideAttachmentsView();
+              }
               this._table.highlightIds.removeMany(outOids);
               this._outOFExtentOids = [...this._outOFExtentOids, ...outOids];
             }
@@ -2533,6 +2536,9 @@ export class LayerTable {
   protected _clearSelection(): void {
     this.selectedIds = [];
     this._outOFExtentOids = [];
+    if (this._table && (this._table?.viewModel as any)?.attachmentsViewOptions?.objectId) {
+      this._table.viewModel.hideAttachmentsView();
+    }
     this._table?.highlightIds.removeAll();
     (this._table as any)?.rowHighlightIds.removeAll();
     this._finishOnChange();
@@ -2684,6 +2690,9 @@ export class LayerTable {
       this._fetchingData = true;
       const layer = await getLayerOrTable(this.mapView, id);
       layer && await layer.when(() => {
+        if (this._table && (this._table?.viewModel as any)?.attachmentsViewOptions?.objectId) {
+          this._table.viewModel.hideAttachmentsView()
+        }
         this._shouldUpdateTableOnExtentChange = true;
         this._layer = layer;
         this._getFullTextSearchInfo();
@@ -2725,11 +2734,13 @@ export class LayerTable {
     if (fieldInfos) {
       columnTemplates = fieldInfos.reduce((prev, cur) => {
         const template = {
+          icon: "information",
+          iconText: cur.description,
           type: "field",
           fieldName: cur.name,
           label: cur.alias,
           menuConfig: this._getMenuConfig(cur.name)
-        } as __esri.FieldColumnTemplate;
+        } as any;
         if (layerOption && layerOption?.fields) {
           if (layerOption.fields.indexOf(cur.name) > -1) {
             prev.push(template);

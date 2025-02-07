@@ -399,7 +399,15 @@ export class CreateFeature {
    */
   disconnectedCallback(): void {
     if (this._editor) {
+      // destroy the sketchViewmodel when create feature disconnect
+      if (this._editor.viewModel.sketchViewModel) {
+        this._editor.viewModel.sketchViewModel?.destroy();
+      }
       this._editor.destroy();
+      // clear the grid from map if enabled from snapping tools 
+      if (this.enableSnapping) {
+        (this.mapView.ui.view as any).grid = null;
+      }
     }
   }
 
