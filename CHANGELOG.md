@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.27] - Feb 7th 2025
+* #1167 from Esri/CT-Manager-AGOL-2025.R01
+* t9n cleanup
+* solution-item-accordion label update
+
 ## [0.11.26] - Feb 5th 2025
 * #1162 #1161 #1160 #1145
 
@@ -1035,4 +1040,5 @@ Recover from test releases
 [0.11.24]: https://github.com/Esri/solution.js/compare/v0.11.23...v0.11.24 "v0.11.24"
 [0.11.25]: https://github.com/Esri/solution.js/compare/v0.11.24...v0.11.25 "v0.11.25"
 [0.11.26]: https://github.com/Esri/solution.js/compare/v0.11.25...v0.11.26 "v0.11.26"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.26...HEAD "Unreleased Changes"
+[0.11.27]: https://github.com/Esri/solution.js/compare/v0.11.26...v0.11.27 "v0.11.27"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.27...HEAD "Unreleased Changes"
