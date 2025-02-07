@@ -6,7 +6,7 @@ import tailwindcss from 'tailwindcss';
 import tailwindConfig from './tailwind.config';
 import { generatePreactTypes } from './support/preact';
 import resolvePkg from 'resolve-pkg';
-import { makeArcgisExternal, makeCalciteExternal } from './src/utils/makeExternal';
+import { arcgisOutputTarget, makeArcgisExternal, makeCalciteExternal } from '@arcgis/components-plugins';
 
 export const config: Config = {
   namespace: 'solutions-components',
@@ -15,6 +15,7 @@ export const config: Config = {
   minifyCss: true,
   sourceMap: false,
   outputTargets: [
+    arcgisOutputTarget(),
     {
       type: 'dist',
       copy: [
