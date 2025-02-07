@@ -313,7 +313,7 @@ export class CardManager {
       <div>
         {this._showCreateFeatureComponent && <create-feature
           customizeSubmit
-          enableSnapping={this.enableSnapping}
+          enableSnapping={this.enableSnapping && this.enableCreateFeatures}
           locale={this.locale}
           mapView={this.mapView}
           onDrawComplete={() => { this._showSubmitBtn = true }}

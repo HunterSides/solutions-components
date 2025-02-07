@@ -1266,20 +1266,20 @@ export class CrowdsourceManager {
         modal={true}
         onCalciteDialogClose={() => void this._closeFilter()}
         open={this._filterOpen}
-        widthScale="s"
+        width="s"
       >
         {this._mapExtentFilter()}
         {showFilterModal && <instant-apps-filter-list
           autoUpdateUrl={false}
           closeBtn={true}
-          closeBtnOnClick={async () => this._closeFilter()}
+          closeBtnOnClick={() => void this._closeFilter()}
           comboboxOverlayPositioning="fixed"
           layerExpressions={this._layerExpressions}
           onFilterListReset={this._handleFilterListReset.bind(this)}
-          onFilterUpdate={async () => {
+          onFilterUpdate={() => {
             const active = this._filterList.filterCount > 0 || this._mapExtentFilterChecked;
-            await this._layerTable?.filterUpdate(active);
-            await this._mapCard.updateFilterState(active);
+            void this._layerTable?.filterUpdate(active);
+            void this._mapCard.updateFilterState(active);
           }}
           ref={(el) => this._filterList = el}
           view={this._mapView}
