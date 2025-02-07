@@ -348,10 +348,7 @@ export class SolutionItemAccordion {
   ): VNode {
     return (
       <calcite-list-item
-        class="font-size-override"
-        description={templateInfo.snippet}
         id={templateInfo.id}
-        label={templateInfo.title}
         onCalciteListItemSelect={
           () => {
             this._deselectOthers(templateInfo.id);
@@ -362,6 +359,14 @@ export class SolutionItemAccordion {
         onMouseLeave={() => this.solutionItemHover.emit({ itemId: templateInfo.id, entering: false })}
         value={templateInfo.id}
       >
+        <div class="solution-list-item-content" slot="content" >
+          <div class="solution-list-item-label">
+            {templateInfo.title}
+          </div>
+          <div class="solution-list-item-description">
+            {templateInfo.snippet}
+          </div>
+        </div>
         { templateInfo.url
           ? <div slot="actions-end">
               <calcite-action

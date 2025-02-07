@@ -1,7 +1,7 @@
-Built Thu 02/06/2025 16:04:19.93 
+Built Fri 02/07/2025  8:04:05.92 
 font-size-test
-commit 877c021d8715fe6b68e5751f68f9255a201cf7a2
+commit cdb820bbf728a7f7ca24d9490d04db53f75de70c
 Author: John Hauck <jhauck@esri.com>
-Date:   Wed Feb 5 14:59:23 2025 -0700
+Date:   Thu Feb 6 16:15:12 2025 -0700
 
-    update version
+    add dist

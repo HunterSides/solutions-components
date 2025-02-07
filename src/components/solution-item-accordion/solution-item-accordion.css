@@ -34,30 +34,30 @@
   align-items: center;
 }
 
-/* .font-size-override .label {
-  --calcite-font-size--2: var(--calcite-font-size--1) !important;
-  color: red;
+.solution-list-item-label {
+  color: var(--calcite-color-text-1);
+  font-size: var(--calcite-font-size--1);
+  color: var(--calcite-list-label-text-color, var(--calcite-color-text-1));
 }
 
-.font-size-override .interaction-container .wrapper .container .content-container .content .label {
-  --calcite-font-size--2: var(--calcite-font-size--1) !important;
-  color: red;
-} */
-
-.font-size-override, .label {
-  --calcite-font-size--2: var(--calcite-font-size--1) !important;
-}
-/*
-.font-size-override, .label {
-  --calcite-font-size--2: var(--calcite-font-size--1) !important;
-  color: red;
+.solution-list-item-label, .solution-list-item-description {
+  font-family: var(--calcite-font-family);
+  font-weight: var(--calcite-font-weight-normal);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
-.font-size-override .description {
-    --calcite-font-size--2: var(--calcite-font-size--3) !important;
-} */
-
-.font-size-override, .description {
-    --calcite-font-size--2: var(--calcite-font-size--3) !important;
+.solution-list-item-description {
+  font-size: var(--calcite-font-size--2);
+  margin-block-start: 0.125rem;
+  color: var(--calcite-color-text-3);
+  color: var(--calcite-list-description-text-color, var(--calcite-color-text-3));
 }
 
+.solution-list-item-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.375;
+}
