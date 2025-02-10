@@ -80,11 +80,9 @@ Type: `Promise<void>`
 
 ### Depends on
 
-- instant-apps-filter-list
 - [layer-list](../layer-list)
 - [create-feature](../create-feature)
 - [feature-list](../feature-list)
-- instant-apps-social-share
 - [feature-details](../feature-details)
 - [info-card](../info-card)
 - [create-related-feature](../create-related-feature)
@@ -92,11 +90,9 @@ Type: `Promise<void>`
 ### Graph
 ```mermaid
 graph TD;
-  crowdsource-reporter --> instant-apps-filter-list
   crowdsource-reporter --> layer-list
   crowdsource-reporter --> create-feature
   crowdsource-reporter --> feature-list
-  crowdsource-reporter --> instant-apps-social-share
   crowdsource-reporter --> feature-details
   crowdsource-reporter --> info-card
   crowdsource-reporter --> create-related-feature

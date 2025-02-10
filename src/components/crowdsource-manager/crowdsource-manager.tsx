@@ -19,7 +19,8 @@ import CrowdsourceManager_T9n from "../../assets/t9n/crowdsource-manager/resourc
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { AppLayout, ELayoutMode, IBasemapConfig, IMapChange, IMapInfo, ISearchConfiguration, theme } from "../../utils/interfaces";
 import { getLayerOrTable } from "../../utils/mapViewUtils";
-import { LayerExpression } from "@esri/instant-apps-components";
+import { LayerExpression } from "@arcgis/instant-apps-components";
+
 
 @Component({
   tag: "crowdsource-manager",
@@ -1276,17 +1277,24 @@ export class CrowdsourceManager {
           comboboxOverlayPositioning="fixed"
           layerExpressions={this._layerExpressions}
           onFilterListReset={this._handleFilterListReset.bind(this)}
-          onFilterUpdate={() => {
-            const active = this._filterList.filterCount > 0 || this._mapExtentFilterChecked;
-            void this._layerTable?.filterUpdate(active);
-            void this._mapCard.updateFilterState(active);
-          }}
+          onFilterUpdate={() => void this._updateFilter()}
           ref={(el) => this._filterList = el}
           view={this._mapView}
           zoomBtn={false}
         />}
       </calcite-dialog>
     );
+  }
+
+  /**
+   * Update the filter state
+   *
+   * @protected
+   */
+  protected async _updateFilter(): Promise<void> {
+    const active = this._filterList.filterCount > 0 || this._mapExtentFilterChecked;
+    await this._layerTable?.filterUpdate(active);
+    await this._mapCard.updateFilterState(active);
   }
 
   /**
