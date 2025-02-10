@@ -1801,6 +1801,7 @@ export class LayerTable {
           autoUpdateShareUrl={false}
           class="instant-app-share"
           embed={this.shareIncludeEmbed}
+          flipRtl={true}
           popoverButtonIconScale="s"
           ref={el => this._shareNode = el}
           scale="m"

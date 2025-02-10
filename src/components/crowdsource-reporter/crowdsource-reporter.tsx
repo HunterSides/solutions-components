@@ -1642,6 +1642,7 @@ export class CrowdsourceReporter {
           autoUpdateShareUrl={false}
           class={"share-node"}
           embed={false}
+          flipRtl={true}
           popoverButtonIconScale="s"
           ref={el => this._shareNode = el}
           removePopoverOffset={true}
