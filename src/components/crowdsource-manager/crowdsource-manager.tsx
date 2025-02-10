@@ -21,7 +21,6 @@ import { AppLayout, ELayoutMode, IBasemapConfig, IMapChange, IMapInfo, ISearchCo
 import { getLayerOrTable } from "../../utils/mapViewUtils";
 import { LayerExpression } from "@arcgis/instant-apps-components";
 
-
 @Component({
   tag: "crowdsource-manager",
   styleUrl: "crowdsource-manager.css",
