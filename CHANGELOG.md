@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.28] - Feb 9th 2025
+* revert removal of *_en.json files
+
 ## [0.11.27] - Feb 7th 2025
 * #1167 from Esri/CT-Manager-AGOL-2025.R01
 * t9n cleanup
@@ -1041,4 +1044,5 @@ Recover from test releases
 [0.11.25]: https://github.com/Esri/solution.js/compare/v0.11.24...v0.11.25 "v0.11.25"
 [0.11.26]: https://github.com/Esri/solution.js/compare/v0.11.25...v0.11.26 "v0.11.26"
 [0.11.27]: https://github.com/Esri/solution.js/compare/v0.11.26...v0.11.27 "v0.11.27"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.27...HEAD "Unreleased Changes"
+[0.11.28]: https://github.com/Esri/solution.js/compare/v0.11.27...v0.11.28 "v0.11.28"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.28...HEAD "Unreleased Changes"
