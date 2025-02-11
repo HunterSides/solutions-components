@@ -147,6 +147,17 @@ export class SolutionItemAccordion {
   //--------------------------------------------------------------------------
 
   /**
+   * Collapses all items in the accordion.
+   */
+  @Method()
+  async collapseAll(): Promise<void> {
+    const items = this.el.shadowRoot.querySelectorAll("calcite-accordion-item");
+    items.forEach(item => {
+      item.expanded = false;
+    });
+  }
+
+  /**
    * Deselects all items in the accordion and closes the accordion item containing it.
    * Only applies when selectionMode is "single" or "single-persist".
    */
