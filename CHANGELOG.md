@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.29] - Feb 11th 2025
+* set calcite to ^3.0.0
+* accordion update
+
 ## [0.11.28] - Feb 9th 2025
 * revert removal of *_en.json files
 
@@ -1045,4 +1049,5 @@ Recover from test releases
 [0.11.26]: https://github.com/Esri/solution.js/compare/v0.11.25...v0.11.26 "v0.11.26"
 [0.11.27]: https://github.com/Esri/solution.js/compare/v0.11.26...v0.11.27 "v0.11.27"
 [0.11.28]: https://github.com/Esri/solution.js/compare/v0.11.27...v0.11.28 "v0.11.28"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.28...HEAD "Unreleased Changes"
+[0.11.29]: https://github.com/Esri/solution.js/compare/v0.11.28...v0.11.29 "v0.11.29"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.29...HEAD "Unreleased Changes"
