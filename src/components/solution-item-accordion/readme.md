@@ -25,6 +25,16 @@
 
 ## Methods
 
+### `collapseAll() => Promise<void>`
+
+Collapses all items in the accordion.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
 ### `deselectAll() => Promise<void>`
 
 Deselects all items in the accordion and closes the accordion item containing it.
