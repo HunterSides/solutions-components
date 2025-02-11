@@ -540,7 +540,8 @@ export function _getFeatureServiceRelatedRecords(
   url: string,
   layerId: number,
   relationshipId?: number,
-  objectIds?: number[]
+  objectIds?: number[],
+  token?: string
 ): Promise<IRelatedRecordGroup[]> {
   // See if the URL points to a service rather than a layer
   const endOfUrl = url.substring(url.lastIndexOf("/") + 1);
@@ -555,6 +556,10 @@ export function _getFeatureServiceRelatedRecords(
     outFields: "*",
     relationshipId,
     url
+  }
+
+  if (token) {
+    options.params = { token };
   }
 
   return _getFeatureServiceRelatedRecordsTranche(options);
@@ -573,11 +578,14 @@ export function _getFeatureServiceRelatedRecordsTranche(
   relationships: IRelatedRecordGroup[] = [],
   resultOffset = 0
 ): Promise<IRelatedRecordGroup[]> {
+  const params = {
+    ...options.params,
+    resultOffset
+  };
+
   return queryRelated({
     ...options,
-    params: {
-      resultOffset
-    }
+    params
   } as IQueryRelatedOptionsOffset)
     .then(
       (response: IQueryRelatedResponseOffset) => {
@@ -893,6 +901,8 @@ export async function _prepareLabels(
   useFieldAliasNames = false,
   filterFields = false
 ): Promise<string[][]> {
+  const token = (webmap as any)?.portalItem?.portal?.credential?.token;
+
   // Get the label formatting, if any
   const labelFormatProps: ILabelFormatProps = await _getLabelFormat(webmap, layer, formatUsingLayerPopup);
 
@@ -904,7 +914,7 @@ export async function _prepareLabels(
   if (typeof (labelFormatProps.relationshipId) !== "undefined") {
     // Get the related items for each id; we're asking for the full item
     const relatedRecordGroups = await _getFeatureServiceRelatedRecords(
-      layer.url, layer.layerId, labelFormatProps.relationshipId, ids);
+      layer.url, layer.layerId, labelFormatProps.relationshipId, ids, token);
 
     // Extract the attributes from the results and merge them into a single list. relatedRecordGroups has the form
     //    [{
