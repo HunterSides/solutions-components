@@ -2618,7 +2618,7 @@ export class LayerTable {
     this._csvExporting = true;
 
     await downloadUtils.downloadCSV(
-      null,//???
+      this.mapView.map,
       exportInfos,
       false, // formatUsingLayerPopup
       false, // removeDuplicates
