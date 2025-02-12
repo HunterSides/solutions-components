@@ -884,7 +884,7 @@ export class CrowdsourceReporter {
               this._filterActive = false;
               void this._featureList.refresh();
             }}
-            onFilterUpdate={() => this._handleFilterUpdate(this._filterList?.filterCount > 0)}
+            onFilterUpdate={() => void this._handleFilterUpdate(this._filterList?.filterCount > 0)}
             ref={(el) => this._filterList = el}
             resetBtn={true}
             resetFiltersOnDisconnect={false}
@@ -1642,6 +1642,7 @@ export class CrowdsourceReporter {
           autoUpdateShareUrl={false}
           class={"share-node"}
           embed={false}
+          flipRtl={true}
           popoverButtonIconScale="s"
           ref={el => this._shareNode = el}
           removePopoverOffset={true}

@@ -106,7 +106,6 @@ Type: `Promise<void>`
 - [map-tools](../map-tools)
 - [map-picker](../map-picker)
 - [map-layer-picker](../map-layer-picker)
-- instant-apps-social-share
 
 ### Graph
 ```mermaid
@@ -114,7 +113,6 @@ graph TD;
   map-card --> map-tools
   map-card --> map-picker
   map-card --> map-layer-picker
-  map-card --> instant-apps-social-share
   map-tools --> basemap-gallery
   map-tools --> map-search
   map-tools --> map-legend

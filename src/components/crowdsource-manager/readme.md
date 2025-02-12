@@ -68,7 +68,6 @@
 - [card-manager](../card-manager)
 - [layer-table](../layer-table)
 - [delete-dialog](../delete-dialog)
-- instant-apps-filter-list
 
 ### Graph
 ```mermaid
@@ -78,12 +77,10 @@ graph TD;
   crowdsource-manager --> card-manager
   crowdsource-manager --> layer-table
   crowdsource-manager --> delete-dialog
-  crowdsource-manager --> instant-apps-filter-list
   delete-button --> delete-dialog
   map-card --> map-tools
   map-card --> map-picker
   map-card --> map-layer-picker
-  map-card --> instant-apps-social-share
   map-tools --> basemap-gallery
   map-tools --> map-search
   map-tools --> map-legend
@@ -94,8 +91,6 @@ graph TD;
   info-card --> delete-button
   info-card --> edit-card
   layer-table --> map-layer-picker
-  layer-table --> instant-apps-social-share
-  layer-table --> instant-apps-filter-list
   style crowdsource-manager fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

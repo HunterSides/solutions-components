@@ -22,8 +22,7 @@ import { getFeatureLayerView, getLayerOrTable, goToSelection } from "../../utils
 import { queryFeaturesByGlobalID } from "../../utils/queryUtils";
 import * as downloadUtils from "../../utils/downloadUtils";
 import { AppLayout, EditType, IColumnsInfo, IDeleteIds, IExportInfos, ILayerDef, IMapClick, IMapInfo, IToolInfo, IToolSizeInfo, TooltipPlacement } from "../../utils/interfaces";
-import "@esri/instant-apps-components/dist/components/instant-apps-social-share";
-import { LayerExpression } from "@esri/instant-apps-components";
+import { LayerExpression } from "@arcgis/instant-apps-components";
 
 @Component({
   tag: "layer-table",
@@ -1802,6 +1801,7 @@ export class LayerTable {
           autoUpdateShareUrl={false}
           class="instant-app-share"
           embed={this.shareIncludeEmbed}
+          flipRtl={true}
           popoverButtonIconScale="s"
           ref={el => this._shareNode = el}
           scale="m"
