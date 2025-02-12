@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.31] - Feb 12th 2025
+* IAC from mono repo
+* share icon flipRtl
+
 ## [0.11.30] - Feb 11th 2025
 * public notification search issue
 * share css update
@@ -1055,4 +1059,5 @@ Recover from test releases
 [0.11.28]: https://github.com/Esri/solution.js/compare/v0.11.27...v0.11.28 "v0.11.28"
 [0.11.29]: https://github.com/Esri/solution.js/compare/v0.11.28...v0.11.29 "v0.11.29"
 [0.11.30]: https://github.com/Esri/solution.js/compare/v0.11.29...v0.11.30 "v0.11.30"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.30...HEAD "Unreleased Changes"
+[0.11.31]: https://github.com/Esri/solution.js/compare/v0.11.30...v0.11.31 "v0.11.31"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.31...HEAD "Unreleased Changes"
