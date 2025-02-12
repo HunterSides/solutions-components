@@ -108,10 +108,12 @@ vaadin-grid-cell-content {
 .share-action {
   position: absolute;
   right: 0;
+  left: unset;
 }
 
 html[dir="rtl"] .share-action {
   left: 0;
+  right: unset;
 }
 
 .disabled {
