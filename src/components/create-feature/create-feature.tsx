@@ -100,11 +100,6 @@ export class CreateFeature {
   @Prop() showGuidingMsg?: boolean = true;
 
   /**
-   * boolean: When false the notice message at drawing page will be hidden
-   */
-  @Prop() showGuidingMsgWhileDrawing?: boolean = true;
-
-  /**
    * string: Text to be displayed that will allow user to know they can submit new reports
    */
   @Prop() submitNewReportsMessage: string;
@@ -419,8 +414,8 @@ export class CreateFeature {
     const loaderClass = this._editorLoading ? "" : "display-none";
     const featureFormClass = this._editorLoading ? "display-none" : "";
     const mobileMapClass = this.isMobile ? "show-map" : "display-none";
-    // hide guiding msg for drawing page when showGuidingMsgWhileDrawing is false
-    const showGuidingMsg = this.showGuidingMsg && (this.showGuidingMsgWhileDrawing || this._currentPage !== "drawing");
+    // hide guiding msg for template picker page
+    const showGuidingMsg = this.showGuidingMsg && (this._currentPage !== "templatePicker");
     let guidingMsg = this._translations.chooseCategoryMsg;
     if (this._currentPage === 'drawing') {
       guidingMsg = this._translations.provideLocationMsg;

@@ -327,7 +327,6 @@ export class CardManager {
           ref={el => this._createFeature = el}
           selectedLayerId={this.layer?.id}
           showGuidingMsg={false}
-          showGuidingMsgWhileDrawing={false}
         />}
       </div>
     )

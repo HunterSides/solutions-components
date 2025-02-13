@@ -207,10 +207,6 @@ export namespace Components {
          */
         "showGuidingMsg"?: boolean;
         /**
-          * boolean: When false the notice message at drawing page will be hidden
-         */
-        "showGuidingMsgWhileDrawing"?: boolean;
-        /**
           * Submit the created feature
           * @returns Promise that resolves when the operation is complete
          */
@@ -3130,10 +3126,6 @@ declare namespace LocalJSX {
           * boolean: When true the notice message with the current state should be shown
          */
         "showGuidingMsg"?: boolean;
-        /**
-          * boolean: When false the notice message at drawing page will be hidden
-         */
-        "showGuidingMsgWhileDrawing"?: boolean;
         /**
           * string: Text to be displayed that will allow user to know they can submit new reports
          */
