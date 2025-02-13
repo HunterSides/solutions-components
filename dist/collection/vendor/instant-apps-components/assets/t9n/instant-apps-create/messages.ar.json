@@ -1,0 +1,16 @@
+{
+  "create": "إنشاء",
+  "createSubheading": "إنشاء تطبيق باستخدام خريطتك",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "استكشف البيانات وتحويلها إلى خرائط ويب تفاعلية ومؤثرة.",
+  "mapViewerDesc_archive": "تطبيق رسم خرائط ويب تفاعلي لإنشاء خرائط ويب واستكشافها وحفظها.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "خرائط القصة",
+  "storyMapsDesc": "اسرد قصة بدمج الخرائط مع نص سردي ووسائط.",
+  "instantApps": "التطبيقات الفورية \"Instant Apps\"",
+  "instantAppsDesc": "اختر تطبيقًا لتقديم تجربة مركزة باستخدام خريطتك.",
+  "dashboards": "لوحات المعلومات",
+  "dashboardsDesc": "أنشئ لوحة معلومات مع تصوّر البيانات التي توفر الرؤى الأساسية.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "استخدم قالبًا أو ابدأ من البداية لإنشاء تجربة ويب دقيقة كما تحب."
+}

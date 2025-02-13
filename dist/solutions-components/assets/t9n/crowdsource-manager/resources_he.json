@@ -1,0 +1,15 @@
+{
+  "open": "פתוח",
+  "close": "סגירה",
+  "information": "מידע",
+  "expandPopup": "הרחב חלון קופץ",
+  "collapsePopup": "כווץ חלון קופץ",
+  "view": "תצוגה ({{n}})",
+  "splitView": "תצוגה מפוצלת",
+  "tableView": "תצוגת טבלה",
+  "mapView": "תצוגת מפה",
+  "filter": "מסנן: {{title}}",
+  "Resetfilter": "כן_Reset Filter_____________ש",
+  "filterByExtentMsg": "כן_Only show records in visible map extent_____________________ש",
+  "filterByExtentTooltipMsg": "כן_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ש"
+}

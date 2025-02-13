@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "共有"
+  },
+  "embed": {
+    "label": "埋め込み",
+    "copy": "コピー",
+    "width": "幅",
+    "height": "高さ"
+  },
+  "info": {
+    "label": "ご存じですか？",
+    "tooltip": "アプリに表示されたものを共有できます。すべての共有オプションに、現在のマップ ビュー、表示可能なレイヤー、開いているポップアップが保持されます。"
+  },
+  "success": {
+    "label": "成功です。",
+    "url": "アプリ URL がクリップボードにコピーされました。",
+    "embed": "埋め込みコードがクリップボードにコピーされました。"
+  },
+  "options": {
+    "link": {
+      "label": "リンクのコピー",
+      "tooltip": "クリックすると、クリップボードにリンクをコピーします"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "クリックすると、Facebook アカウントに共有します"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "クリックすると、X アカウントに共有します"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "クリックすると、LinkedIn アカウントに共有します"
+    },
+    "blueSky": {
+      "label": "須_Bluesky_______________鷗",
+      "tooltip": "須_Click to share to your Bluesky account____________________鷗"
+    }
+  }
+}

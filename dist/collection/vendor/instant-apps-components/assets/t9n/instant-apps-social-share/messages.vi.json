@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Chia sẻ"
+  },
+  "embed": {
+    "label": "Nhúng",
+    "copy": "Sao chép",
+    "width": "Chiều rộng",
+    "height": "Chiều cao"
+  },
+  "info": {
+    "label": "Bạn có biết?",
+    "tooltip": "Bạn có thể chia sẻ những thông tin bạn thấy trong ứng dụng. Tất cả tùy chọn chia sẻ sẽ giữ nguyên chế độ xem bản đồ hiện tại, các lớp hiển thị và cửa sổ pop-up đang mở."
+  },
+  "success": {
+    "label": "Thành công!",
+    "url": "URL ứng dụng đã được sao chép vào clipboard.",
+    "embed": "Mã nhúng đã được sao chép vào clipboard."
+  },
+  "options": {
+    "link": {
+      "label": "Sao chép Liên kết",
+      "tooltip": "Nhấp để sao chép liên kết vào clipboard"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Nhấp để chia sẻ với tài khoản Facebook của bạn"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Nhấp để chia sẻ với tài khoản X của bạn"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Nhấp để chia sẻ với tài khoản LinkedIn của bạn"
+    },
+    "blueSky": {
+      "label": "Đ_Bluesky_______________ớ",
+      "tooltip": "Đ_Click to share to your Bluesky account____________________ớ"
+    }
+  }
+}

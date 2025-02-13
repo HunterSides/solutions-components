@@ -1,0 +1,15 @@
+{
+  "open": "Aç",
+  "close": "Kapat",
+  "information": "Bilgi",
+  "expandPopup": "Açılır pencereyi genişlet",
+  "collapsePopup": "Açılır pencereyi daralt",
+  "view": "Görüntü ({{n}})",
+  "splitView": "Bölünmüş görünüm",
+  "tableView": "Tablo görünümü",
+  "mapView": "Harita görünümü",
+  "filter": "Filtrele: {{title}}",
+  "Resetfilter": "ı_Reset Filter_____________İ",
+  "filterByExtentMsg": "ı_Only show records in visible map extent_____________________İ",
+  "filterByExtentTooltipMsg": "ı_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________İ"
+}

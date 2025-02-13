@@ -1,0 +1,15 @@
+{
+  "open": "Otvoriť",
+  "close": "Zatvoriť",
+  "information": "Informácie",
+  "expandPopup": "Rozbaliť kontextové okno",
+  "collapsePopup": "Zbaliť kontextové okno",
+  "view": "Zobraziť ({{n}})",
+  "splitView": "Rozdelené zobrazenie",
+  "tableView": "Tabuľkové zobrazenie",
+  "mapView": "Mapové zobrazenie",
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "ĺ_Reset Filter_____________ľ",
+  "filterByExtentMsg": "ĺ_Only show records in visible map extent_____________________ľ",
+  "filterByExtentTooltipMsg": "ĺ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ľ"
+}

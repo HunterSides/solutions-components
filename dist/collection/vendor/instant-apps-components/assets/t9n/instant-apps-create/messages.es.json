@@ -1,0 +1,16 @@
+{
+  "create": "Crear",
+  "createSubheading": "Crear una aplicación con su mapa",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "Explore y transforme datos en mapas web interactivos e impactantes.",
+  "mapViewerDesc_archive": "Una aplicación interactiva de representación cartográfica en la red para crear, explorar y guardar mapas web.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Maps",
+  "storyMapsDesc": "Narre una historia combinando mapas con texto narrativo y contenido multimedia.",
+  "instantApps": "Aplicaciones instantáneas",
+  "instantAppsDesc": "Elija una aplicación para ofrecer una experiencia centrada en el uso de su mapa.",
+  "dashboards": "Cuadros de mando",
+  "dashboardsDesc": "Cree un cuadro de mando con visualizaciones de datos que ofrezcan percepciones clave.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Utilice una plantilla o empiece desde cero para crear justo la experiencia web que desee."
+}

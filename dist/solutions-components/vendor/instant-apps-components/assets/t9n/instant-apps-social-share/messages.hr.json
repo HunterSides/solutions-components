@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Podijeli"
+  },
+  "embed": {
+    "label": "Umetni",
+    "copy": "Kopiraj",
+    "width": "Širina",
+    "height": "Visina"
+  },
+  "info": {
+    "label": "Jeste li znali?",
+    "tooltip": "Možete podijeliti što vidite u aplikaciji. Sve dijeljene opcije zadržat će trenutni prikaz karte, vidljive slojeve i otvorene skočne prozore."
+  },
+  "success": {
+    "label": "Uspjeh!",
+    "url": "URL aplikacije kopiran u međuspremnik.",
+    "embed": "Kod za umetanje kopiran u međuspremnik."
+  },
+  "options": {
+    "link": {
+      "label": "Kopiraj poveznicu",
+      "tooltip": "Kliknite za kopiranje poveznice u međuspremnik"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Kliknite za dijeljenje na svom Facebook računu"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Kliknite i podijelite na svom X računu"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Kliknite za dijeljenje na svom LinkedIn računu"
+    },
+    "blueSky": {
+      "label": "Č_Bluesky_______________ž",
+      "tooltip": "Č_Click to share to your Bluesky account____________________ž"
+    }
+  }
+}

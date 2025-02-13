@@ -1,0 +1,16 @@
+{
+  "create": "Luo",
+  "createSubheading": "Luo sovellus karttasi avulla",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "Tutki ja muunna aineistoja interaktiivisiksi ja vaikuttaviksi web-kartoiksi.",
+  "mapViewerDesc_archive": "Interaktiivinen web-kartoitussovellus web-karttojen luomiseen, tutkimiseen ja tallentamiseen.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Maps",
+  "storyMapsDesc": "Kerro tarina yhdistämällä kartat tekstiin ja mediaan.",
+  "instantApps": "Instant Apps -sovellukset",
+  "instantAppsDesc": "Valitse sovellus, jonka avulla voit keskittyä tiettyyn ominaisuuksiin kartassa.",
+  "dashboards": "Koontinäytöt",
+  "dashboardsDesc": "Luo koontinäyttö, jossa on tärkeimmät tiedot esittäviä aineiston visualisointeja.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Luo juuri sellainen web-kokemus kuin haluat käyttämällä mallia tai aloittamalla tyhjästä."
+}

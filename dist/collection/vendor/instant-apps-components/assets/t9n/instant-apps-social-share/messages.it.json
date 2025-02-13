@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Condividi"
+  },
+  "embed": {
+    "label": "Incorpora",
+    "copy": "Copia",
+    "width": "Larghezza",
+    "height": "Altezza"
+  },
+  "info": {
+    "label": "Lo sapevi?",
+    "tooltip": "È possibile condividere ciò che è visualizzato nell'app. Tutte le opzioni di condivisione conserveranno la vista corrente della mappa, i layer visibili e i popup aperti."
+  },
+  "success": {
+    "label": "Successo!",
+    "url": "URL dell'app copiato negli appunti.",
+    "embed": "Codice incorpora copiato negli appunti."
+  },
+  "options": {
+    "link": {
+      "label": "Copia link",
+      "tooltip": "Clicca per copiare il link negli appunti"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Clicca per condividere sul tuo account Facebook"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Clicca per condividere sul tuo account X"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Clicca per condividere sul tuo account LinkedIn"
+    },
+    "blueSky": {
+      "label": "é_Bluesky_______________È",
+      "tooltip": "é_Click to share to your Bluesky account____________________È"
+    }
+  }
+}

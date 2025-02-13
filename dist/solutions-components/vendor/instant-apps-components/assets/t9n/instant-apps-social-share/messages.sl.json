@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Deli"
+  },
+  "embed": {
+    "label": "Vdelaj",
+    "copy": "Kopiraj",
+    "width": "Širina",
+    "height": "Višina"
+  },
+  "info": {
+    "label": "Ali ste vedeli?",
+    "tooltip": "Lahko delite, kar vidite v aplikaciji. Vse možnosti deljenja bodo ohranile trenutni kartni pogled, vidne sloje in odprta pojavna okna."
+  },
+  "success": {
+    "label": "Uspešno!",
+    "url": "URL aplikacije je kopiran v odložišče.",
+    "embed": "Vdelana koda je kopirana v odložišče."
+  },
+  "options": {
+    "link": {
+      "label": "Kopiraj povezavo",
+      "tooltip": "Kliknite za kopiranje povezave v odložišče"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Kliknite za deljenje na vašem računu Facebook"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Kliknite za deljenje na vašem računu X"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Kliknite za deljenje na vašem računu LinkedIn"
+    },
+    "blueSky": {
+      "label": "Š_Bluesky_______________č",
+      "tooltip": "Š_Click to share to your Bluesky account____________________č"
+    }
+  }
+}

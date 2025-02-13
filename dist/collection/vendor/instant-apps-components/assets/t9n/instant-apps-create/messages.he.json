@@ -1,0 +1,16 @@
+{
+  "create": "צור",
+  "createSubheading": "צור יישום עם המפה שלך",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "חקור נתונים והפוך אותם למפות ווב אינטראקטיביות ובעלות השפעה.",
+  "mapViewerDesc_archive": "יישום מיפוי ווב אינטראקטיבי ליצירה, גילוי ושמירה של מפות ווב.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Maps",
+  "storyMapsDesc": "ספר סיפור על ידי שילוב מפות עם טקסט ומדיה סיפוריים.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "בחר יישום כדי לספק חוויה ממוקדת בעת שימוש במפה שלך.",
+  "dashboards": "לוחות מחוונים",
+  "dashboardsDesc": "צור לוח מחוונים עם הצגות חזותיות של נתונים אשר מספקות תובנות מרכזיות.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "השתמש בתבנית כדי להתחיל מהתחלה ליצור את חוויית האינטרנט הרצויה."
+}

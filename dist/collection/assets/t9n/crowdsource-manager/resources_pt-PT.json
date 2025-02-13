@@ -1,0 +1,15 @@
+{
+  "open": "Abrir",
+  "close": "Fechar",
+  "information": "Informações",
+  "expandPopup": "Expandir pop-up",
+  "collapsePopup": "Fechar pop-up",
+  "view": "Ver ({{n}})",
+  "splitView": "Vista dividida",
+  "tableView": "Vista de tabela",
+  "mapView": "Vista de mapa",
+  "filter": "Filtro: {{title}}",
+  "Resetfilter": "ã_Reset Filter_____________Ç",
+  "filterByExtentMsg": "ã_Only show records in visible map extent_____________________Ç",
+  "filterByExtentTooltipMsg": "ã_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________Ç"
+}

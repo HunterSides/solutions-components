@@ -1,0 +1,16 @@
+{
+  "create": "Sukurti",
+  "createSubheading": "Sukurkite programėlę naudodami savo žemėlapį",
+  "mapViewer": "Žemėlapio peržiūrą",
+  "mapViewerDesc": "Naršykite ir paverskite duomenis interaktyviais ir įspūdingais internetiniais žemėlapiais.",
+  "mapViewerDesc_archive": "Interaktyvi internetinių žemėlapių sudarymo programėlė, skirta kurti, tyrinėti ir išsaugoti internetinius žemėlapius.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Žemėlapių pasakojimai",
+  "storyMapsDesc": "Papasakokite istoriją derindami žemėlapius, pasakojamąjį tekstą ir mediją.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "Pasirinkite programą, kuri suteiktų tikslingą patirtį naudojantis jūsų žemėlapiu.",
+  "dashboards": "Švieslentės",
+  "dashboardsDesc": "Sukurkite švieslentę, kurioje vizualizuojant duomenis pateikiamos pagrindinės įžvalgos.",
+  "experienceBuilder": "Patirties kūrimo priemonė",
+  "experienceBuilderDesc": "Norėdami sukurti reikiamą tinklo patirtį, naudokite šabloną arba kurkite nuo pradžių patys."
+}

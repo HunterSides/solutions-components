@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Partajare"
+  },
+  "embed": {
+    "label": "Încorporat",
+    "copy": "Copiere",
+    "width": "Lăţime",
+    "height": "Înălţime"
+  },
+  "info": {
+    "label": "Știați?",
+    "tooltip": "Puteți distribui ceea ce vedeți în aplicație. Toate opțiunile de partajare vor păstra vizualizarea hărții curente, straturile tematice vizibile și pop-upurile deschise."
+  },
+  "success": {
+    "label": "Succes!",
+    "url": "URL-ul aplicației a fost copiat pe clipboard.",
+    "embed": "Codul încorporat a fost copiat pe clipboard."
+  },
+  "options": {
+    "link": {
+      "label": "Copiere link",
+      "tooltip": "Faceți clic pentru a copia linkul pe clipboard"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Faceți clic pentru a partaja contul dvs. de Facebook"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Faceți clic pentru a distribui pe contul dvs. X"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Faceți clic pentru a partaja contul dvs. de LinkedIn"
+    },
+    "blueSky": {
+      "label": "Ă_Bluesky_______________ș",
+      "tooltip": "Ă_Click to share to your Bluesky account____________________ș"
+    }
+  }
+}

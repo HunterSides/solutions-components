@@ -1,0 +1,15 @@
+{
+  "open": "Öppna",
+  "close": "Stäng",
+  "information": "Information",
+  "expandPopup": "Expandera popup-fönster",
+  "collapsePopup": "Dölj popup-fönster",
+  "view": "Vy ({{n}})",
+  "splitView": "Delad vy",
+  "tableView": "Tabellvy",
+  "mapView": "Kartvy",
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "Å_Reset Filter_____________ö",
+  "filterByExtentMsg": "Å_Only show records in visible map extent_____________________ö",
+  "filterByExtentTooltipMsg": "Å_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ö"
+}

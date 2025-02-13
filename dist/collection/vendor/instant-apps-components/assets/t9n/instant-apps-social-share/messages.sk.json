@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Zdieľať"
+  },
+  "embed": {
+    "label": "Vložiť",
+    "copy": "Kópia",
+    "width": "Šírka",
+    "height": "Výška"
+  },
+  "info": {
+    "label": "Vedeli ste?",
+    "tooltip": "Môžete zdieľať to, čo vidíte v aplikácii. Všetky možnosti zdieľania zachovajú aktuálne zobrazenie mapy, viditeľné vrstvy a otvorené vyskakovacie okná."
+  },
+  "success": {
+    "label": "Úspešné!",
+    "url": "URL aplikácie skopírovaná do schránky.",
+    "embed": "Kód na vloženie skopírovaný do schránky."
+  },
+  "options": {
+    "link": {
+      "label": "Kopírovať odkaz",
+      "tooltip": "Kliknite pre kopírovanie odkazu do schránky"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Kliknite pre zdieľanie na účte Facebook"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Kliknutím zdieľajte na váš účet X"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Kliknite pre zdieľanie na účte LinkedIn"
+    },
+    "blueSky": {
+      "label": "ĺ_Bluesky_______________ľ",
+      "tooltip": "ĺ_Click to share to your Bluesky account____________________ľ"
+    }
+  }
+}

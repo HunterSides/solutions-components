@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Megosztás"
+  },
+  "embed": {
+    "label": "Beágyazás",
+    "copy": "Másolás",
+    "width": "Szélesség",
+    "height": "Magasság"
+  },
+  "info": {
+    "label": "Tudta Ön?",
+    "tooltip": "Megoszthatja, hogy mit lát az alkalmazásban. Minden megosztási opció megőrzi az aktuális térképnézetet, a látható rétegeket és a megnyitott felugró ablakokat."
+  },
+  "success": {
+    "label": "Sikerült!",
+    "url": "Alkalmazás URL-je a vágólapra másolva.",
+    "embed": "A beágyazott kód a vágólapra másolva."
+  },
+  "options": {
+    "link": {
+      "label": "Hivatkozás másolása",
+      "tooltip": "Kattintson a hivatkozás vágólapra másolásához"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Facebook-fiókjában történő megosztáshoz kattintson"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "X-fiókjában történő megosztáshoz kattintson"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "LinkedIn-fiókjában történő megosztáshoz kattintson"
+    },
+    "blueSky": {
+      "label": "í_Bluesky_______________ő",
+      "tooltip": "í_Click to share to your Bluesky account____________________ő"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Jagamine"
+  },
+  "embed": {
+    "label": "Manusta",
+    "copy": "Kopeeri",
+    "width": "Laius",
+    "height": "Kõrgus"
+  },
+  "info": {
+    "label": "Kas teadsite?",
+    "tooltip": "Saate jagada seda, mida rakenduses näete. Kõik jagamisvõimalused säilitavad praeguse kaardivaate, nähtavad kihid ja avatud hüpikaknad."
+  },
+  "success": {
+    "label": "Tehtud!",
+    "url": "Rakenduse URL kopeeriti lõikelauale.",
+    "embed": "Manustatud kood kopeeriti lõikelauale."
+  },
+  "options": {
+    "link": {
+      "label": "Kopeeri link",
+      "tooltip": "Klõpsake lingi kopeerimiseks lõikelauale"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Klõpsake oma Facebooki kontoga jagamiseks"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Klõpsake oma X-i kontoga jagamiseks"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Klõpsake oma LinkedIni kontoga jagamiseks"
+    },
+    "blueSky": {
+      "label": "Š_Bluesky_______________ä",
+      "tooltip": "Š_Click to share to your Bluesky account____________________ä"
+    }
+  }
+}

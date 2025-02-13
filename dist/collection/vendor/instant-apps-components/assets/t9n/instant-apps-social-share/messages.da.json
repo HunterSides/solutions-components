@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Del"
+  },
+  "embed": {
+    "label": "Integrér",
+    "copy": "Kopiér",
+    "width": "Bredde",
+    "height": "Højde"
+  },
+  "info": {
+    "label": "Vidste du det?",
+    "tooltip": "Du kan dele, hvad du ser i appen. Alle delingsindstillinger bevarer det aktuelle kort, synlige lag og åbne pop op-meddelelser."
+  },
+  "success": {
+    "label": "Færdig!",
+    "url": "App-URL er blevet kopieret til udklipsholderen.",
+    "embed": "Indlejret kode er blevet kopieret til udklipsholderen."
+  },
+  "options": {
+    "link": {
+      "label": "Kopiér link",
+      "tooltip": "Klik for at kopiere link til udklipsholder"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Klik for at dele din Facebook-konto"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Klik for at dele din X-konto"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Klik for at dele din LinkedIn-konto"
+    },
+    "blueSky": {
+      "label": "ø_Bluesky_______________å",
+      "tooltip": "ø_Click to share to your Bluesky account____________________å"
+    }
+  }
+}

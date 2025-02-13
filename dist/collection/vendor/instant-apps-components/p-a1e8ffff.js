@@ -1,0 +1,2 @@
+const t="calcite-mode-light";const r="calcite-mode-dark";function c(c){const e=c?.closest(`.${r}, .${t}`);if(e==null){const t=window.matchMedia("(prefers-color-scheme: dark)").matches;return t?"dark":"light"}return e?.classList.contains(r)?"dark":"light"}export{c as g};
+//# sourceMappingURL=p-a1e8ffff.js.map

@@ -1,0 +1,16 @@
+{
+  "create": "Vytvoriť",
+  "createSubheading": "Vytvoriť aplikáciu s mapou",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "Preskúmajte a transformujte dáta do interaktívnych a pôsobivých webových máp.",
+  "mapViewerDesc_archive": "Interaktívna webová mapová aplikácia na vytváranie, skúmanie a ukladanie webových máp.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Maps",
+  "storyMapsDesc": "Rozprávajte príbeh kombináciou máp s naratívnym textom a médiami.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "Vyberte si aplikáciu, ktorá vám poskytne cielený zážitok pri používaní mapy.",
+  "dashboards": "Dashboardy",
+  "dashboardsDesc": "Vytvorte dashboard s vizualizáciami dát, ktoré poskytujú kľúčové informácie.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Použite šablónu alebo začnite od začiatku a vytvorte webový zážitok podľa vašich predstáv."
+}

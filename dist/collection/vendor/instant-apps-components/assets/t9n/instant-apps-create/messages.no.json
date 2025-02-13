@@ -1,0 +1,16 @@
+{
+  "create": "Opprette",
+  "createSubheading": "Opprett en app med kartet ditt",
+  "mapViewer": "Kartviser",
+  "mapViewerDesc": "Utforsk og omdann data til interaktive og virkningsfulle webkart.",
+  "mapViewerDesc_archive": "En interaktiv webkartapp for å opprette, utforske og lagre webkart.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Fortellingskart",
+  "storyMapsDesc": "Fortell en historie ved å kombinere kart med fortellende tekst og medier.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "Velg en app for å gi en fokusert opplevelse med kartet ditt.",
+  "dashboards": "Dashbord",
+  "dashboardsDesc": "Opprett et dashbord med datavisualiseringer som gir viktig innsikt.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Bruk en mal eller start fra bunnen av og opprett nøyaktig den webopplevelsen du ønsker."
+}

@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Paylaş"
+  },
+  "embed": {
+    "label": "Yerleştir",
+    "copy": "Kopyala",
+    "width": "Genişlik",
+    "height": "Yükseklik"
+  },
+  "info": {
+    "label": "Biliyor muydunuz?",
+    "tooltip": "Uygulamada gördüklerinizi paylaşabilirsiniz. Tüm paylaşma seçeneklerinde mevcut harita görünümü, görünür katmanlar ve açık açılır pencereler korunacaktır."
+  },
+  "success": {
+    "label": "Başarılı!",
+    "url": "Uygulama URL'si panonuza kopyalandı.",
+    "embed": "Yerleşik kod panoya kopyalandı."
+  },
+  "options": {
+    "link": {
+      "label": "Bağlantıyı kopyala",
+      "tooltip": "Bağlantıyı panoya kopyalamak için tıklayın"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Facebook hesabınızı paylaşmak için tıklayın"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "X hesabınızda paylaşmak için tıklayın"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "LinkedIn hesabınızı paylaşmak için tıklayın"
+    },
+    "blueSky": {
+      "label": "ı_Bluesky_______________İ",
+      "tooltip": "ı_Click to share to your Bluesky account____________________İ"
+    }
+  }
+}

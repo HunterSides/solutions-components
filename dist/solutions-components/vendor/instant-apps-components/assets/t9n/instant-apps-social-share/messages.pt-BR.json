@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Compartilhar"
+  },
+  "embed": {
+    "label": "Embutido",
+    "copy": "Copiar",
+    "width": "Largura",
+    "height": "Altura"
+  },
+  "info": {
+    "label": "Você sabia?",
+    "tooltip": "Você pode compartilhar o que vê no aplicativo. Todas as opções de compartilhamento preservarão a visualização atual do mapa, camadas visíveis e pop-ups abertos."
+  },
+  "success": {
+    "label": "Bem Sucedido!",
+    "url": "URL do aplicativo copiada para a área de transferência.",
+    "embed": "Código de incorporação copiado para a área de transferência."
+  },
+  "options": {
+    "link": {
+      "label": "Copiar Link",
+      "tooltip": "Clique para copiar o link para a área de transferência"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Clique para compartilhar em sua conta do Facebook"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Clique para compartilhar com sua conta X"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Clique para compartilhar em sua conta do LinkedIn"
+    },
+    "blueSky": {
+      "label": "ã_Bluesky_______________Ç",
+      "tooltip": "ã_Click to share to your Bluesky account____________________Ç"
+    }
+  }
+}

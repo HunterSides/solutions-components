@@ -1,0 +1,15 @@
+{
+  "open": "Openen",
+  "close": "Sluiten",
+  "information": "Informatie",
+  "expandPopup": "Pop-up uitvouwen",
+  "collapsePopup": "Pop-up samenvouwen",
+  "view": "Weergeven ({{n}})",
+  "splitView": "Gesplitste weergave",
+  "tableView": "Tabelweergave",
+  "mapView": "Kaartweergave",
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "Ĳ_Reset Filter_____________ä",
+  "filterByExtentMsg": "Ĳ_Only show records in visible map extent_____________________ä",
+  "filterByExtentTooltipMsg": "Ĳ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ä"
+}

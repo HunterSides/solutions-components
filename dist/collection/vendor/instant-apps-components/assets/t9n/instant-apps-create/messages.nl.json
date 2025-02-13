@@ -1,0 +1,16 @@
+{
+  "create": "Maken",
+  "createSubheading": "Maak een app met uw kaart",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "Verken gegevens en zet deze om in interactieve en impactvolle web maps.",
+  "mapViewerDesc_archive": "Een interactieve applicatie voor web mapping voor het maken, verkennen en opslaan van web maps.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Maps",
+  "storyMapsDesc": "Vertel een verhaal door kaarten te combineren met verhalende tekst en media.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "Kies een app om een gerichte ervaring te bieden met behulp van uw kaart.",
+  "dashboards": "Dashboards",
+  "dashboardsDesc": "Maak een dashboard met gegevensvisualisaties die belangrijke inzichten bieden.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Gebruik een sjabloon of begin helemaal opnieuw om de exacte webervaring te creëren die u wilt."
+}

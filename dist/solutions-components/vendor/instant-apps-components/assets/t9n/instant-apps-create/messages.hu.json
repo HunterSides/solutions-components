@@ -1,0 +1,16 @@
+{
+  "create": "Hozzon létre",
+  "createSubheading": "Hozzon létre alkalmazást a térképével",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "Fedezze fel az adatokat, és változtassa őket interaktív és hatásos webtérképekké.",
+  "mapViewerDesc_archive": "Interaktív térképkészítő alkalmazás webtérképek létrehozásához, felfedezéséhez és mentéséhez.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Map térképek",
+  "storyMapsDesc": "Meséljen el egy történetet térképek és magyarázó szöveg és média segítségével.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "Válasszon egy alkalmazást, ha fókuszált élményt szeretne nyújtani a térképével.",
+  "dashboards": "Irányítópultok",
+  "dashboardsDesc": "Hozzon létre irányítópultot, és jelenítsen meg fontos információkkal szolgáló adatokat.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Használjon sablont, vagy hozza létre nulláról pontosan azt a webes élményt, amelyet szeretne."
+}

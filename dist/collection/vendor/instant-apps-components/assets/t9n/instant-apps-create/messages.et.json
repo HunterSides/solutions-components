@@ -1,0 +1,16 @@
+{
+  "create": "Loo",
+  "createSubheading": "Looge oma kaardiga rakendus",
+  "mapViewer": "Kaardivaatur",
+  "mapViewerDesc": "Avastage ja teisendage andmed interaktiivseteks ning mõjuvateks veebikaartideks.",
+  "mapViewerDesc_archive": "Interaktiivne veebikaardirakendus veebikaartide loomiseks, uurimiseks ja salvestamiseks.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Maps",
+  "storyMapsDesc": "Jutustage oma lugu, kombineerides selleks sobilik(ud) kaardid teksti ja meediumisisuga.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "Valige rakendus, et esitada oma kaardi abil fookustatud kasutuskeskkond.",
+  "dashboards": "Töölauad",
+  "dashboardsDesc": "Looge töölaud andmevisualiseeringutega, mis annavad ülevaate olulisest.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Kasutage malli või looge nullist täpselt selline veebikeskkond, nagu soovite."
+}

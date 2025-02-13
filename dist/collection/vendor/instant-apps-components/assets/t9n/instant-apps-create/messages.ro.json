@@ -1,0 +1,16 @@
+{
+  "create": "Creare",
+  "createSubheading": "Creați o aplicație cu harta dvs.",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "Explorați și transformați datele în hărți web interactive și cu impact puternic.",
+  "mapViewerDesc_archive": "O aplicație de cartografiere web interactivă pentru crearea, explorarea și salvarea hărților web.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Hărţi informative",
+  "storyMapsDesc": "Relatați o poveste prin combinarea hărților cu texte narative și conținut media.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "Alegeți o aplicație pentru a oferi o experiență focalizată cu ajutorul hărții dvs.",
+  "dashboards": "Tablouri de bord",
+  "dashboardsDesc": "Creați un tablou de bord cu vizualizări ale datelor care oferă informații cheie.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Utilizați un șablon sau începeți de la zero, pentru a crea experiența de web exactă pe care o doriți."
+}

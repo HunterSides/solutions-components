@@ -1,0 +1,15 @@
+{
+  "open": "열기",
+  "close": "닫기",
+  "information": "정보",
+  "expandPopup": "팝업 확장",
+  "collapsePopup": "팝업 축소",
+  "view": "뷰({{n}})",
+  "splitView": "분할 뷰",
+  "tableView": "테이블 뷰",
+  "mapView": "맵 뷰",
+  "filter": "필터: {{title}}",
+  "Resetfilter": "한_Reset Filter_____________빠",
+  "filterByExtentMsg": "한_Only show records in visible map extent_____________________빠",
+  "filterByExtentTooltipMsg": "한_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________빠"
+}

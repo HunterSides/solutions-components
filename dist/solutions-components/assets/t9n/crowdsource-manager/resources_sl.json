@@ -1,0 +1,15 @@
+{
+  "open": "Odpri",
+  "close": "Zapri",
+  "information": "Informacije",
+  "expandPopup": "Razširi pojavno okno",
+  "collapsePopup": "Strni pojavno okno",
+  "view": "Ogled ({{n}})",
+  "splitView": "Razdeljen pogled",
+  "tableView": "Tabelarni prikaz",
+  "mapView": "Pogled karte",
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "Š_Reset Filter_____________č",
+  "filterByExtentMsg": "Š_Only show records in visible map extent_____________________č",
+  "filterByExtentTooltipMsg": "Š_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________č"
+}

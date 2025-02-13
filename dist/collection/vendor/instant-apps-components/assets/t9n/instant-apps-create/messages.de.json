@@ -1,0 +1,16 @@
+{
+  "create": "Erstellen",
+  "createSubheading": "Eine App mit der Karte erstellen",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "Erkunden Sie Daten, und transformieren Sie diese in interaktive und eindrucksvolle Webkarten.",
+  "mapViewerDesc_archive": "Eine interaktive Web Mapping-Anwendung zum Erstellen, Erkunden und Speichern von Webkarten.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Maps",
+  "storyMapsDesc": "Erzählen Sie eine Geschichte, indem Sie Karten mit Begleittext und Medien kombinieren.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "Wählen Sie eine App aus, um unter Verwendung Ihrer Karte eine fokussierte Benutzerführung zu erzielen.",
+  "dashboards": "Dashboards",
+  "dashboardsDesc": "Erstellen Sie ein Dashboard mit Datenvisualisierungen, die wichtige Einblicke vermitteln.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Sie können eine Vorlage verwenden oder eine komplett eigene App gestalten, um eine Web Experience zu erstellen, die genau Ihren Vorstellungen entspricht."
+}

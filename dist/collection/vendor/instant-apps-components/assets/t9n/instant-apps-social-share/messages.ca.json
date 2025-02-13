@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Comparteix"
+  },
+  "embed": {
+    "label": "Incrusta",
+    "copy": "Copia",
+    "width": "Amplada",
+    "height": "Altura"
+  },
+  "info": {
+    "label": "Ho sabíeu?",
+    "tooltip": "Podeu compartir el que veieu a l'aplicació. Totes les opcions d'ús compartit es mantindran a la visualització actual del mapa, les capes visibles i les finestres emergents obertes."
+  },
+  "success": {
+    "label": "Molt bé!",
+    "url": "L'URL s'ha copiat al porta-retalls.",
+    "embed": "El codi incrustat s'ha copiat al porta-retalls."
+  },
+  "options": {
+    "link": {
+      "label": "Copia l'enllaç",
+      "tooltip": "Feu clic per copiar l'enllaç al porta-retalls"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Feu clic per compartir al vostre compte del Facebook"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Feu-hi clic per compartir al vostre compte de l'X"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Feu clic per compartir al vostre compte del LinkedIn"
+    },
+    "blueSky": {
+      "label": "ó_Bluesky_______________à",
+      "tooltip": "ó_Click to share to your Bluesky account____________________à"
+    }
+  }
+}

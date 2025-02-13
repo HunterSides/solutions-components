@@ -1,0 +1,16 @@
+{
+  "create": "Skapa",
+  "createSubheading": "Skapa en app med din karta",
+  "mapViewer": "Map Viewer",
+  "mapViewerDesc": "Utforska och transformera data till interaktiva och effektfulla webbkartor.",
+  "mapViewerDesc_archive": "Ett interaktivt webbkartprogram för att skapa, utforska och spara webbkartor.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Maps",
+  "storyMapsDesc": "Berätta en historia genom att kombinera kartor med berättande text och media.",
+  "instantApps": "Snabbappar",
+  "instantAppsDesc": "Välj en app som ger en fokuserad upplevelse av kartan.",
+  "dashboards": "Dashboards",
+  "dashboardsDesc": "Skapa ett dashboard med datavisualiseringar som ger viktiga insikter.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Använd en mall eller börja från början för att skapa exakt den webbupplevelse du vill ha."
+}

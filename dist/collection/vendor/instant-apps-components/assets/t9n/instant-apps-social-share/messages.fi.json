@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Jaa"
+  },
+  "embed": {
+    "label": "Upota",
+    "copy": "Kopioi",
+    "width": "Leveys",
+    "height": "Korkeus"
+  },
+  "info": {
+    "label": "Tiesitkö?",
+    "tooltip": "Voit jakaa sovelluksessa näkemäsi sisällön. Kaikki jakovaihtoehdot säilyttävät nykyisen karttanäkymän, näkyvät karttatasot ja avoimet ponnahdusikkunat."
+  },
+  "success": {
+    "label": "Onnistui!",
+    "url": "Sovelluksen URL-osoite on kopioitu leikepöydälle.",
+    "embed": "Upotuskoodi on kopioitu leikepöydälle."
+  },
+  "options": {
+    "link": {
+      "label": "Kopioi linkki",
+      "tooltip": "Kopioi linkki leikepöydälle napsauttamalla"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "tooltip": "Napsauta, jos haluat jakaa Facebook-tilillesi"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Napsauta, jos haluat jakaa X-tilillesi"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Napsauta, jos haluat jakaa LinkedIn-tilillesi"
+    },
+    "blueSky": {
+      "label": "Å_Bluesky_______________ö",
+      "tooltip": "Å_Click to share to your Bluesky account____________________ö"
+    }
+  }
+}

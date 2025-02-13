@@ -1,0 +1,16 @@
+{
+  "create": "Kreiraj",
+  "createSubheading": "Kreirajte aplikaciju sa svojom mapom",
+  "mapViewer": "Preglednik mape",
+  "mapViewerDesc": "Istražite i transformišite podatke u interaktivne i uticajne veb mape.",
+  "mapViewerDesc_archive": "Interaktivna aplikacija za veb mapiranje za kreiranje, istraživanje i čuvanje veb mapa.",
+  "arcgisStoryMaps": "ArcGIS StoryMaps",
+  "storyMaps": "Story Maps",
+  "storyMapsDesc": "Ispričajte priču kombinovanjem narativnog teksta i medija.",
+  "instantApps": "Instant Apps",
+  "instantAppsDesc": "Izaberite aplikaciju za pružanje usredsređenog iskustva pomoću mape.",
+  "dashboards": "Kontrolne table",
+  "dashboardsDesc": "Kreiranje table sa vizuelizacijom podataka koja pruža ključne uvide.",
+  "experienceBuilder": "Experience Builder",
+  "experienceBuilderDesc": "Upotrebite šablon ili krenite ispočetka da biste kreirali novo veb iskustvo koje želite."
+}

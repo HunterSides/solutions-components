@@ -1,0 +1,42 @@
+{
+  "share": {
+    "label": "Bendrinti"
+  },
+  "embed": {
+    "label": "Įterpti",
+    "copy": "Kopijuoti",
+    "width": "Plotis",
+    "height": "Aukštis"
+  },
+  "info": {
+    "label": "Ar žinojote?",
+    "tooltip": "Galite bendrinti tai, ką matote programėlėje. Naudojant visas bendrinimo parinktis bus išlaikytas esamas žemėlapio rodinys, matomi sluoksniai ir atidaryti iškylantieji langai."
+  },
+  "success": {
+    "label": "Pavyko!",
+    "url": "Programos URL nukopijuotas į iškarpinę.",
+    "embed": "Įdėtasis kodas nukopijuotas į iškarpinę."
+  },
+  "options": {
+    "link": {
+      "label": "Kopijuoti nuorodą",
+      "tooltip": "Spustelėkite, jei norite nukopijuoti nuorodą į iškarpinę"
+    },
+    "facebook": {
+      "label": "„Facebook“",
+      "tooltip": "Spustelėkite, jei norite bendrinti savo Facebook paskyroje"
+    },
+    "twitter": {
+      "label": "X",
+      "tooltip": "Spustelėkite, jei norite bendrinti savo X paskyroje"
+    },
+    "linkedIn": {
+      "label": "LinkedIn",
+      "tooltip": "Spustelėkite, jei norite bendrinti savo LinkedIn paskyroje"
+    },
+    "blueSky": {
+      "label": "Į_Bluesky_______________š",
+      "tooltip": "Į_Click to share to your Bluesky account____________________š"
+    }
+  }
+}

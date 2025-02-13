@@ -1,0 +1,15 @@
+{
+  "open": "Atvērt",
+  "close": "Aizvērt",
+  "information": "Informācija",
+  "expandPopup": "Izvērst uznirstošo logu",
+  "collapsePopup": "Sakļaut uznirstošo logu",
+  "view": "Skats ({{n}})",
+  "splitView": "Dalīts skats",
+  "tableView": "Tabulas skats",
+  "mapView": "Kartes skats",
+  "filter": "Filtrēt: {{title}}",
+  "Resetfilter": "ķ_Reset Filter_____________ū",
+  "filterByExtentMsg": "ķ_Only show records in visible map extent_____________________ū",
+  "filterByExtentTooltipMsg": "ķ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ū"
+}
