@@ -1,7 +1,7 @@
-Built Thu 02/13/2025 11:39:06.95 
+Built Thu 02/13/2025 12:13:20.31 
 peer-deps-test
-commit 33c04305b64c891a07f0c685d5aee63a6573f899
+commit 90efc9ead06327ca654278f6ca6a60dcfa2db811
 Author: John Hauck <jhauck@esri.com>
-Date:   Thu Feb 13 11:36:25 2025 -0700
+Date:   Thu Feb 13 11:44:53 2025 -0700
 
-    update package
+    add dist

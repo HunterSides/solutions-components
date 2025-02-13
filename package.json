@@ -101,7 +101,7 @@
     "templates-common-library-esm": "npm:templates-common-library@0.0.581-esm"
   },
   "peerDependencies": {
-    "@arcgis/core": ">=4.32.0-next <4.34",
+    "@arcgis/core": ">=4.32.0-next.20250205 <4.33",
     "@esri/calcite-components": "~3.0.0",
     "@esri/calcite-design-tokens": "~3.0.0"
   },
