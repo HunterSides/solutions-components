@@ -81,14 +81,12 @@
     "workbox-build": "^7.3.0"
   },
   "dependencies": {
-    "@arcgis/core": ">=4.32.0-next.20250205 <4.33",
     "@esri/arcgis-html-sanitizer": "^4.1.0",
     "@arcgis/instant-apps-components": "^4.32.0-next.132",
     "@esri/arcgis-rest-auth": "^3.7.0",
     "@esri/arcgis-rest-feature-layer": "^3.7.0",
     "@esri/arcgis-rest-portal": "^3.7.0",
     "@esri/arcgis-rest-request": "^3.7.0",
-    "@esri/calcite-components": "^3.0.0",
     "@esri/calcite-design-tokens": "^3.0.0",
     "@esri/hub-common": "^15.26.0",
     "@esri/hub-initiatives": "^15.0.0",
@@ -101,6 +99,11 @@
     "minimist": "^1.2.8",
     "pdf-lib": "^1.17.1",
     "templates-common-library-esm": "npm:templates-common-library@0.0.581-esm"
+  },
+  "peerDependencies": {
+    "@arcgis/core": ">=4.33.0-next <4.34",
+    "@esri/calcite-components": "~3.0.0",
+    "@esri/calcite-design-tokens": "~3.0.0"
   },
   "repository": {
     "type": "git",
