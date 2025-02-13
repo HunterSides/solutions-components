@@ -184,10 +184,6 @@ export class BasemapGallery {
     view: __esri.MapView
   ): Promise<void> {
     if (this.BasemapGallery) {
-      if (this.basemapWidget) {
-        this.basemapWidget.destroy();
-      }
-
       const source = new this.PortalBasemapsSource({
         query: this.basemapConfig?.basemapGroupId ? `id:${this.basemapConfig.basemapGroupId}` : null,
         filterFunction: this.basemapConfig ? (basemap: __esri.Basemap) => {
@@ -196,11 +192,18 @@ export class BasemapGallery {
       });
       await source.refresh();
 
-      this.basemapWidget = new this.BasemapGallery({
-        container: this._basemapElement,
-        view,
-        source
-      });
+      // Don't destroy and re-create this widget as it leads to a duplication
+      // of the basemaps listed
+      if (!this.basemapWidget) {
+        this.basemapWidget = new this.BasemapGallery({
+          container: this._basemapElement,
+          view,
+          source
+        });
+      } else {
+        this.basemapWidget.view = view;
+        this.basemapWidget.source = source;
+      }
     }
   }
 }
