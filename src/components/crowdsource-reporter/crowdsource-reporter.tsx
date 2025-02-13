@@ -594,6 +594,14 @@ export class CrowdsourceReporter {
   }
 
   /**
+   * Update sorting options when the sortOption prop is changed
+   */
+  @Watch("sortOption")
+  async sortOptionWatchHandler(): Promise<void> {
+    this.updateSortingOptions();
+  }
+
+  /**
    * Called each time the filterByMapExtent prop is changed
    */
   @Watch("filterByMapExtent")
