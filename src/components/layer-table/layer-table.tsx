@@ -447,6 +447,21 @@ export class LayerTable {
   protected _skipEditCheck = false;
 
   /**
+   * __esri.Handle: highlight handle for the current feature
+   */
+  protected _currentFeatureHighlightHandle: __esri.Handle;
+
+  /**
+   * __esri.Handle: highlight handle for the default features
+   */
+  protected _defaultFeaturesHandle: __esri.Handle;
+
+  /**
+   * __esri.Handle: highlight handle for temporary / hovered feature
+  */
+  protected _temporaryFeatureHandle: __esri.Handle;
+
+  /**
    * __esri.Handle: handle for the filter by extent
    */
   protected _filterByExtentHandle: __esri.Handle;
@@ -465,6 +480,11 @@ export class LayerTable {
    * boolean: When true allow table to update the records
    */
   protected _shouldUpdateTableOnExtentChange: boolean = true;
+
+  /**
+   * any: layer view of the selected layer
+   */
+  protected _selectedLayerView: any;
 
   //--------------------------------------------------------------------------
   //
@@ -587,6 +607,19 @@ export class LayerTable {
     if (this.mapView) {
       this._floorExpression = undefined;
       this._searchExpression = undefined;
+      // highlight group for selections
+      (this.mapView as any).highlights = [
+        {
+          name: "default",
+          color: "#00FFFF"
+        }, {
+          name: "current-selection",
+          color: "#ff00ff"
+        }, {
+          name: "temporary",
+          color: "#FFFF00"
+        }
+      ];
       this._updateShareUrl();
       this._mapClickHandle = this.reactiveUtils.on(
         () => this.mapView,
@@ -790,6 +823,7 @@ export class LayerTable {
       table.rowHighlightIds.removeAll();
     }
     table.rowHighlightIds.add(oid);
+    this._highlightFeatures(oid);
     if (this.zoomAndScrollToSelected) {
       const i: number = this._table.viewModel.getObjectIdIndex(oid);
       this._table.scrollToIndex(i);
@@ -1967,7 +2001,7 @@ export class LayerTable {
           view: this.mapView,
           columnReorderingEnabled: this.enableColumnReorder,
           editingEnabled: this._editEnabled && this.enableInlineEdit,
-          highlightEnabled: true,
+          highlightEnabled: false,
           multiSortEnabled: false,
           attachmentsEnabled: true,
           visibleElements: {
@@ -1988,6 +2022,9 @@ export class LayerTable {
           void this._handleOnChange(evt);
         });
         this._table.viewModel.addHandles(changeHandle);
+        this._table.on('cell-pointerover', this.tempHighlightOnHover.bind(this));
+        this._table.on('cell-pointerout', this._removeTempHighlight.bind(this));
+        this._tableNode.addEventListener("mouseleave", this._removeTempHighlight.bind(this));
 
         //Add handle to watch size of the table and update the state to reflect the total count
         const handle = this.reactiveUtils.watch(
@@ -2015,6 +2052,7 @@ export class LayerTable {
     this._tempSelectedIds = [...this.selectedIds];
     this._finishOnChange();
     this._selectionFromMap = false;
+    this._highlightFeatures(this.selectedIds[0]);
   }
 
   /**
@@ -2078,6 +2116,51 @@ export class LayerTable {
       }
     }
     this.featureSelectionChange.emit(this.selectedIds);
+  }
+
+  /**
+   * Highlight feature when hovered over table row
+   * @param e The Feature table pointer over event
+   */
+  protected tempHighlightOnHover(e: __esri.FeatureTableCellPointeroverEvent): void {
+    this._removeTempHighlight();
+    const temporaryFeature = e.feature;
+    this._temporaryFeatureHandle = this._selectedLayerView.highlight([temporaryFeature], { name: "temporary" });
+  }
+
+  /**
+   * Clears the temporary highlight
+   */
+  protected _removeTempHighlight(): void {
+    if (this._temporaryFeatureHandle) {
+      this._temporaryFeatureHandle.remove();
+    }
+  }
+
+  /**
+   * Highlights the current and secondary features on map
+   * @param currentFeatureId selected current feature id
+   */
+  protected _highlightFeatures(currentFeatureId: number): void {
+    this._clearHighlights();
+    this._currentFeatureHighlightHandle = this._selectedLayerView.highlight([currentFeatureId], { name: "current-selection" });
+    if (this.selectedIds.length > 1) {
+      const secondaryFeatures = this.selectedIds.filter((id) => id !== currentFeatureId);
+      this._defaultFeaturesHandle = this._selectedLayerView.highlight(secondaryFeatures, { name: "default" });
+    }
+  }
+
+  /**
+   * Clears the highlights
+   */
+  protected _clearHighlights(): void {
+    this._removeTempHighlight();
+    if (this._currentFeatureHighlightHandle) {
+      this._currentFeatureHighlightHandle.remove();
+    }
+    if (this._defaultFeaturesHandle) {
+      this._defaultFeaturesHandle.remove();
+    }
   }
 
   /**
@@ -2434,7 +2517,10 @@ export class LayerTable {
               this._outOFExtentOids = [...this._outOFExtentOids, ...outOids];
             }
             if (restoreOids.length > 0) {
-              this._table.highlightIds.addMany(restoreOids);
+              // Merge this two array and then highlight the feature to maintain the current feature selection while restoring highlighted features
+              this.selectedIds = [...new Set([...this.selectedIds, ...restoreOids])];
+              this._table.highlightIds.removeAll();
+              this._table.highlightIds.addMany(this.selectedIds.reverse());
               this._outOFExtentOids = this._outOFExtentOids.filter(oid => !restoreOids.includes(oid));
             }
           }
@@ -2540,6 +2626,7 @@ export class LayerTable {
       this._table.viewModel.hideAttachmentsView();
     }
     this._table?.highlightIds.removeAll();
+    this._clearHighlights();
     (this._table as any)?.rowHighlightIds.removeAll();
     this._finishOnChange();
   }
@@ -2669,8 +2756,7 @@ export class LayerTable {
    */
   protected async _zoom(): Promise<void> {
     if (this._layer) {
-      const selectedLayerView = await getFeatureLayerView(this.mapView, this._layer.id);
-      await goToSelection(this.selectedIds, selectedLayerView, this.mapView, true, undefined, this.zoomToScale);
+      await goToSelection(this.selectedIds, this._selectedLayerView, this.mapView, true, undefined, this.zoomToScale);
     }
   }
 
@@ -2689,7 +2775,8 @@ export class LayerTable {
     if (id !== this._layer?.id || this._featuresEmpty()) {
       this._fetchingData = true;
       const layer = await getLayerOrTable(this.mapView, id);
-      layer && await layer.when(() => {
+      layer && await layer.when(async () => {
+        this._selectedLayerView = await getFeatureLayerView(this.mapView, layer.id);
         if (this._table && (this._table?.viewModel as any)?.attachmentsViewOptions?.objectId) {
           this._table.viewModel.hideAttachmentsView()
         }
@@ -2734,13 +2821,11 @@ export class LayerTable {
     if (fieldInfos) {
       columnTemplates = fieldInfos.reduce((prev, cur) => {
         const template = {
-          icon: "information",
-          iconText: cur.description,
           type: "field",
           fieldName: cur.name,
           label: cur.alias,
           menuConfig: this._getMenuConfig(cur.name)
-        } as any;
+        } as __esri.FieldColumnTemplate;
         if (layerOption && layerOption?.fields) {
           if (layerOption.fields.indexOf(cur.name) > -1) {
             prev.push(template);
