@@ -4,6 +4,7 @@ call node --version
 call npm --version
 
 call npm install
+call npm install --package-lock-only
 call npm run build
 
 echo Built %date% %time% >dist\solutions-components_commit.txt

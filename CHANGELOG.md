@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.33] - Feb 14th 2025
+* Manager update: table navigation
+
 ## [0.11.32] - Feb 13th 2025
 * Reporter updates
 
@@ -1064,4 +1067,5 @@ Recover from test releases
 [0.11.30]: https://github.com/Esri/solution.js/compare/v0.11.29...v0.11.30 "v0.11.30"
 [0.11.31]: https://github.com/Esri/solution.js/compare/v0.11.30...v0.11.31 "v0.11.31"
 [0.11.32]: https://github.com/Esri/solution.js/compare/v0.11.31...v0.11.32 "v0.11.32"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.32...HEAD "Unreleased Changes"
+[0.11.33]: https://github.com/Esri/solution.js/compare/v0.11.32...v0.11.33 "v0.11.33"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.33...HEAD "Unreleased Changes"
