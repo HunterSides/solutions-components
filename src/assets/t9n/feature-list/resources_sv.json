@@ -1,8 +1,8 @@
 {
   "error": "Fel",
   "featureErrorMsg": "Inga poster hittades.",
-  "featureErrorMsgInCurrentMapView": "Å_No results within the current map view____________________ö",
+  "featureErrorMsgInCurrentMapView": "Inga resultat inom den aktuella kartutbredningen",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
   "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Å_Search text in {{fields}} field_________________ö"
+  "searchPlaceholder": "Söktext i fältet {{fields}}"
 }

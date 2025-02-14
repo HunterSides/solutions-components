@@ -9,7 +9,7 @@
   "tableView": "มุมมองตาราง",
   "mapView": "มุมมองแผนที่",
   "filter": "ตัวกรอง: {{title}}",
-  "Resetfilter": "ก้_Reset Filter_____________ษฺ",
-  "filterByExtentMsg": "ก้_Only show records in visible map extent_____________________ษฺ",
-  "filterByExtentTooltipMsg": "ก้_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ษฺ"
+  "Resetfilter": "รีเซ็ตตัวกรอง",
+  "filterByExtentMsg": "แสดงเฉพาะบันทึกข้อมูลในขอบเขตแผนที่ที่มองเห็นได้",
+  "filterByExtentTooltipMsg": "ขณะแก้ไขฟีเจอร์ในแผนที่ จะไม่สนใจ 'กรองตามขอบเขตที่มองเห็น'"
 }

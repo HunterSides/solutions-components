@@ -1,8 +1,8 @@
 {
   "error": "エラー",
   "featureErrorMsg": "レコードが見つかりませんでした。",
-  "featureErrorMsgInCurrentMapView": "須_No results within the current map view____________________鷗",
+  "featureErrorMsgInCurrentMapView": "現在のマップ ビュー内に結果がありません",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
   "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "須_Search text in {{fields}} field_________________鷗"
+  "searchPlaceholder": "{{fields}} フィールドのテキストを検索"
 }

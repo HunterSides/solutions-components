@@ -27,6 +27,6 @@
   "sortLowestVoted": "En düşük oy alan",
   "resetFilter": "Filtreyi sıfırla",
   "close": "Kapat",
-  "submitBelow": "ı_Submit new reports below_________________________İ",
-  "noResultsMsg": "ı_No results within the current map view____________________İ"
+  "submitBelow": "Yeni raporları aşağıya gönder",
+  "noResultsMsg": "Geçerli harita görünümünde sonuç yok"
 }

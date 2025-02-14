@@ -27,6 +27,6 @@
   "sortLowestVoted": "Med lägst röster",
   "resetFilter": "Återställ filter",
   "close": "Stäng",
-  "submitBelow": "Å_Submit new reports below_________________________ö",
-  "noResultsMsg": "Å_No results within the current map view____________________ö"
+  "submitBelow": "Skicka nya rapporter nedan",
+  "noResultsMsg": "Inga resultat inom den aktuella kartutbredningen"
 }

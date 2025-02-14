@@ -9,7 +9,7 @@
   "tableView": "Widok tabeli",
   "mapView": "Widok mapy",
   "filter": "Filtr: {{title}}",
-  "Resetfilter": "ł_Reset Filter_____________ą",
-  "filterByExtentMsg": "ł_Only show records in visible map extent_____________________ą",
-  "filterByExtentTooltipMsg": "ł_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ą"
+  "Resetfilter": "Resetuj filtr",
+  "filterByExtentMsg": "Pokaż tylko rekordy w widocznym zasięgu mapy",
+  "filterByExtentTooltipMsg": "Podczas edycji obiektu na mapie narzędzie „filtruj według widocznego zasięgu” nie będzie respektowane"
 }

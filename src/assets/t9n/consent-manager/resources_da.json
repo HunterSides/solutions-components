@@ -1,5 +1,5 @@
 {
-  "accept": "ø_Accept_____________å",
-  "message": "ø_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________å.",
-  "trackingAlertLabel": "ø_Tracking alert_______________å"
+  "accept": "Accepter",
+  "message": "Ved at acceptere giver du os lov til at indsamle brugsoplysninger, herunder browseregenskaber og -interaktioner, for at forbedre vores brugeroplevelse. Alle de indsamlede oplysninger er anonyme.",
+  "trackingAlertLabel": "Sporingsalarm"
 }

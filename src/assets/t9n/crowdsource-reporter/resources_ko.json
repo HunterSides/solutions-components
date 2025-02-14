@@ -27,6 +27,6 @@
   "sortLowestVoted": "최저 투표수",
   "resetFilter": "필터 재설정",
   "close": "닫기",
-  "submitBelow": "한_Submit new reports below_________________________빠",
-  "noResultsMsg": "한_No results within the current map view____________________빠"
+  "submitBelow": "아래에 새 보고서 제출",
+  "noResultsMsg": "현재 맵 뷰 내에 결과가 없음"
 }

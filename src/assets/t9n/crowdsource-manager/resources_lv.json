@@ -9,7 +9,7 @@
   "tableView": "Tabulas skats",
   "mapView": "Kartes skats",
   "filter": "Filtrēt: {{title}}",
-  "Resetfilter": "ķ_Reset Filter_____________ū",
-  "filterByExtentMsg": "ķ_Only show records in visible map extent_____________________ū",
-  "filterByExtentTooltipMsg": "ķ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ū"
+  "Resetfilter": "Atiestatīt filtru",
+  "filterByExtentMsg": "Rādiet tikai ierakstus redzamajā kartes pārklājumā",
+  "filterByExtentTooltipMsg": "Rediģējot objektu kartē, rīks \"filtrs pēc redzamā pārklājuma\" netiks ievērots"
 }

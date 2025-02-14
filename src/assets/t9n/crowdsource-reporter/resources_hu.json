@@ -27,6 +27,6 @@
   "sortLowestVoted": "Legalacsonyabbra értékelt",
   "resetFilter": "Szűrő alaphelyzetbe állítása",
   "close": "Bezárás",
-  "submitBelow": "í_Submit new reports below_________________________ő",
-  "noResultsMsg": "í_No results within the current map view____________________ő"
+  "submitBelow": "Küldjön be új jelentéseket alább",
+  "noResultsMsg": "Nincsenek találatok az aktuális térképnézetben"
 }

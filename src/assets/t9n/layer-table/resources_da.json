@@ -19,7 +19,7 @@
   "moreOptions": "Flere tabelindstillinger",
   "showHideColumns": "Vis/skjul kolonner",
   "searchPlaceholder": "Søg efter tekst i feltet {{fields}}",
-  "photosAndFiles": "ø_Photos and files_________________å",
-  "attachments": "ø_Attachments____________å",
-  "relatedRecords": "ø_Related records________________å"
+  "photosAndFiles": "Fotos og filer",
+  "attachments": "Vedhæftninger",
+  "relatedRecords": "Relaterede poster"
 }

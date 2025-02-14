@@ -9,7 +9,7 @@
   "tableView": "Табличне подання",
   "mapView": "Подання карти",
   "filter": "Фільтр: {{title}}",
-  "Resetfilter": "ґ_Reset Filter_____________Ї",
-  "filterByExtentMsg": "ґ_Only show records in visible map extent_____________________Ї",
-  "filterByExtentTooltipMsg": "ґ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________Ї"
+  "Resetfilter": "Скинути фільтр",
+  "filterByExtentMsg": "Відображати тільки звіти у видимому екстенті карті",
+  "filterByExtentTooltipMsg": "Під час редагування обʼєкта на карті інструмент «Фільтрувати за видимим екстентом» не враховуватиметься"
 }

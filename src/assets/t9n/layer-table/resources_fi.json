@@ -19,7 +19,7 @@
   "moreOptions": "Muut taulun asetukset",
   "showHideColumns": "Näytä/piilota sarakkeet",
   "searchPlaceholder": "Hakuteksti kentässä {{fields}}",
-  "photosAndFiles": "Å_Photos and files_________________ö",
-  "attachments": "Å_Attachments____________ö",
-  "relatedRecords": "Å_Related records________________ö"
+  "photosAndFiles": "Valokuvat ja tiedostot",
+  "attachments": "Liitteet",
+  "relatedRecords": "Liittyvät tietueet"
 }

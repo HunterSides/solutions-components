@@ -9,7 +9,7 @@
   "tableView": "Vue tabulaire",
   "mapView": "Vue cartographique",
   "filter": "Filtre : {{title}}",
-  "Resetfilter": "æ_Reset Filter_____________Â",
-  "filterByExtentMsg": "æ_Only show records in visible map extent_____________________Â",
-  "filterByExtentTooltipMsg": "æ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________Â"
+  "Resetfilter": "Réinitialiser le filtre",
+  "filterByExtentMsg": "Afficher uniquement les enregistrements dans l’étendue visible de la carte",
+  "filterByExtentTooltipMsg": "L’outil 'Filtrer selon l’étendue visible' n’est pas pris en compte lors de la modification d’une entité sur la carte"
 }

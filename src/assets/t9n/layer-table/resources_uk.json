@@ -19,7 +19,7 @@
   "moreOptions": "Інші опції таблиці",
   "showHideColumns": "Показати/приховати стовпці",
   "searchPlaceholder": "Пошук тексту у полі {{fields}}",
-  "photosAndFiles": "ґ_Photos and files_________________Ї",
-  "attachments": "ґ_Attachments____________Ї",
-  "relatedRecords": "ґ_Related records________________Ї"
+  "photosAndFiles": "Фотографії та файли",
+  "attachments": "Прикріплення",
+  "relatedRecords": "Пов'язані записи"
 }

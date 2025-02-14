@@ -19,7 +19,7 @@
   "moreOptions": "Mai multe opțiuni de tabel",
   "showHideColumns": "Afişare/ascundere coloane",
   "searchPlaceholder": "Căutare text în câmpul {{fields}}",
-  "photosAndFiles": "Ă_Photos and files_________________ș",
-  "attachments": "Ă_Attachments____________ș",
-  "relatedRecords": "Ă_Related records________________ș"
+  "photosAndFiles": "Fotografii și fișiere",
+  "attachments": "Fișiere atașate",
+  "relatedRecords": "Înregistrări corelate"
 }

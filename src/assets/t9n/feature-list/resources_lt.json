@@ -1,8 +1,8 @@
 {
   "error": "Klaida",
   "featureErrorMsg": "Įrašų nerasta.",
-  "featureErrorMsgInCurrentMapView": "Į_No results within the current map view____________________š",
+  "featureErrorMsgInCurrentMapView": "Esamame žemėlapio rodinyje rezultatų nėra",
   "thousandsAbbreviation": "{{abbreviated_value}} tūkst.",
   "millionsAbbreviation": "{{abbreviated_value}} mln.",
-  "searchPlaceholder": "Į_Search text in {{fields}} field_________________š"
+  "searchPlaceholder": "Ieškoti teksto lauke {{fields}}"
 }

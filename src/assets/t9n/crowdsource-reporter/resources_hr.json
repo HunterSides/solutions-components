@@ -27,6 +27,6 @@
   "sortLowestVoted": "Najmanje glasova",
   "resetFilter": "Vrati filtar na početne postavke",
   "close": "Zatvori",
-  "submitBelow": "Č_Submit new reports below_________________________ž",
-  "noResultsMsg": "Č_No results within the current map view____________________ž"
+  "submitBelow": "Pošalji nova izvješća dolje",
+  "noResultsMsg": "Nema rezultata u sklopu trenutnog prikaza karte"
 }

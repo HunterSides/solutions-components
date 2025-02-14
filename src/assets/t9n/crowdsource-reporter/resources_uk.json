@@ -27,6 +27,6 @@
   "sortLowestVoted": "Найменше голосів",
   "resetFilter": "Скинути фільтр",
   "close": "Закрити",
-  "submitBelow": "ґ_Submit new reports below_________________________Ї",
-  "noResultsMsg": "ґ_No results within the current map view____________________Ї"
+  "submitBelow": "Надсилання нових звітів нижче",
+  "noResultsMsg": "Немає результатів у межах поточного виду карти"
 }

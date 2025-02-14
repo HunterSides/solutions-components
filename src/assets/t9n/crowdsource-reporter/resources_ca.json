@@ -27,6 +27,6 @@
   "sortLowestVoted": "Menys votat",
   "resetFilter": "Restableix el filtre",
   "close": "Tanca",
-  "submitBelow": "ó_Submit new reports below_________________________à",
-  "noResultsMsg": "ó_No results within the current map view____________________à"
+  "submitBelow": "Envieu informes nous a continuació",
+  "noResultsMsg": "No hi ha cap resultat a la visualització actual del mapa"
 }

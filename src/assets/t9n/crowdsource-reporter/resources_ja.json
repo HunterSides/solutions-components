@@ -27,6 +27,6 @@
   "sortLowestVoted": "投票数の少ない順",
   "resetFilter": "フィルターのリセット",
   "close": "閉じる",
-  "submitBelow": "須_Submit new reports below_________________________鷗",
-  "noResultsMsg": "須_No results within the current map view____________________鷗"
+  "submitBelow": "以下の新しいレポートを送信",
+  "noResultsMsg": "現在のマップ ビュー内に結果がありません"
 }

@@ -27,6 +27,6 @@
   "sortLowestVoted": "ההצבעה הנמוכה ביותר",
   "resetFilter": "איפוס מסנן",
   "close": "סגירה",
-  "submitBelow": "כן_Submit new reports below_________________________ש",
-  "noResultsMsg": "כן_No results within the current map view____________________ש"
+  "submitBelow": "שלח דוחות חדשים להלן",
+  "noResultsMsg": "אין תוצאות בתצוגת המפה הנוכחית"
 }

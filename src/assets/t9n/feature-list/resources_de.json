@@ -1,8 +1,8 @@
 {
   "error": "Fehler",
   "featureErrorMsg": "Keine Datensätze gefunden.",
-  "featureErrorMsgInCurrentMapView": "ä_No results within the current map view____________________Ü",
+  "featureErrorMsgInCurrentMapView": "Keine Ergebnisse in der aktuellen Kartenansicht",
   "thousandsAbbreviation": "{{abbreviated_value}} Tsd.",
   "millionsAbbreviation": "{{abbreviated_value}} Mio.",
-  "searchPlaceholder": "ä_Search text in {{fields}} field_________________Ü"
+  "searchPlaceholder": "Suchtext im Feld {{fields}}"
 }

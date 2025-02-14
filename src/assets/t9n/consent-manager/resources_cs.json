@@ -1,5 +1,5 @@
 {
-  "accept": "Ř_Accept_____________ů",
-  "message": "Ř_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ů.",
-  "trackingAlertLabel": "Ř_Tracking alert_______________ů"
+  "accept": "Přijmout",
+  "message": "Přijetím umožňujete shromažďovat informace o používání, včetně charakteristik prohlížeče a interakcí, což má za cíl zlepšit uživatelskou zkušenost. Všechny shromážděné informace jsou anonymní.",
+  "trackingAlertLabel": "Upozornění na sledování"
 }

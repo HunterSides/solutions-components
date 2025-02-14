@@ -1,8 +1,8 @@
 {
   "error": "Hata",
   "featureErrorMsg": "Kayıt bulunamadı.",
-  "featureErrorMsgInCurrentMapView": "ı_No results within the current map view____________________İ",
+  "featureErrorMsgInCurrentMapView": "Geçerli harita görünümünde sonuç yok",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
   "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "ı_Search text in {{fields}} field_________________İ"
+  "searchPlaceholder": "{{fields}} alanında metin ara"
 }

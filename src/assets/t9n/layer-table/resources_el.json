@@ -19,7 +19,7 @@
   "moreOptions": "Περισσότερες επιλογές πίνακα",
   "showHideColumns": "Εμφάνιση/Απόκρυψη στηλών",
   "searchPlaceholder": "Αναζήτηση κειμένου στο πεδίο {{fields}}",
-  "photosAndFiles": "Đ_Photos and files_________________ớ",
-  "attachments": "Đ_Attachments____________ớ",
-  "relatedRecords": "Đ_Related records________________ớ"
+  "photosAndFiles": "Φωτογραφίες και αρχεία",
+  "attachments": "Συνημμένα",
+  "relatedRecords": "Σχετικές εγγραφές"
 }

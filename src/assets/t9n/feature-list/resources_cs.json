@@ -1,8 +1,8 @@
 {
   "error": "Chyba",
   "featureErrorMsg": "Nebyly nalezeny žádné záznamy.",
-  "featureErrorMsgInCurrentMapView": "Ř_No results within the current map view____________________ů",
+  "featureErrorMsgInCurrentMapView": "Žádné výsledky v aktuálním zobrazení mapy",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
   "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Ř_Search text in {{fields}} field_________________ů"
+  "searchPlaceholder": "Vyhledat text v poli {{fields}}"
 }

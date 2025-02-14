@@ -9,7 +9,7 @@
   "tableView": "Vista tabella",
   "mapView": "Vista mappa",
   "filter": "Filtro: {{title}}",
-  "Resetfilter": "é_Reset Filter_____________È",
-  "filterByExtentMsg": "é_Only show records in visible map extent_____________________È",
-  "filterByExtentTooltipMsg": "é_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________È"
+  "Resetfilter": "Ripristina Filtro",
+  "filterByExtentMsg": "Mostra solo i record nell'estensione mappa visibile",
+  "filterByExtentTooltipMsg": "Durante la modifica di una feature nella mappa, lo strumento \"filtra per estensione visibile\" non sarà rispettato"
 }

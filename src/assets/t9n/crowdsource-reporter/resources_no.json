@@ -27,6 +27,6 @@
   "sortLowestVoted": "Lavest rangering",
   "resetFilter": "Tilbakestill filter",
   "close": "Lukk",
-  "submitBelow": "å_Submit new reports below_________________________ø",
-  "noResultsMsg": "å_No results within the current map view____________________ø"
+  "submitBelow": "Send inn nye rapporter nedenfor",
+  "noResultsMsg": "Ingen resultater innenfor den gjeldende kartvisningen"
 }

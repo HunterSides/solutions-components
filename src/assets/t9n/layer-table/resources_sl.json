@@ -19,7 +19,7 @@
   "moreOptions": "Več možnosti tabele",
   "showHideColumns": "Pokaži/skrij stolpce",
   "searchPlaceholder": "Išči besedilo v {{fields}} polju",
-  "photosAndFiles": "Š_Photos and files_________________č",
-  "attachments": "Š_Attachments____________č",
-  "relatedRecords": "Š_Related records________________č"
+  "photosAndFiles": "Fotografije in datoteke",
+  "attachments": "Priloge",
+  "relatedRecords": "Relacijski zapisi"
 }

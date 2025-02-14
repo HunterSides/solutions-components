@@ -19,7 +19,7 @@
   "moreOptions": "Weitere Tabellenoptionen",
   "showHideColumns": "Spalten ein-/ausblenden",
   "searchPlaceholder": "Suchtext im Feld {{fields}}",
-  "photosAndFiles": "ä_Photos and files_________________Ü",
-  "attachments": "ä_Attachments____________Ü",
-  "relatedRecords": "ä_Related records________________Ü"
+  "photosAndFiles": "Fotos und Dateien",
+  "attachments": "Anlagen",
+  "relatedRecords": "Zugehörige Datensätze"
 }
