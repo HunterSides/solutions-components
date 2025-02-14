@@ -251,6 +251,7 @@ export class CardManager {
                 enableEditGeometry={this.enableEditGeometry}
                 enableSnapping={this.enableSnapping}
                 graphics={this._graphics}
+                highlightEnabled={false}
                 isLoading={this._cardLoading}
                 isMobile={this.isMobile}
                 locale={this.locale}
