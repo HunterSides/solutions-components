@@ -2734,13 +2734,11 @@ export class LayerTable {
     if (fieldInfos) {
       columnTemplates = fieldInfos.reduce((prev, cur) => {
         const template = {
-          icon: "information",
-          iconText: cur.description,
           type: "field",
           fieldName: cur.name,
           label: cur.alias,
           menuConfig: this._getMenuConfig(cur.name)
-        } as any;
+        } as __esri.FieldColumnTemplate;
         if (layerOption && layerOption?.fields) {
           if (layerOption.fields.indexOf(cur.name) > -1) {
             prev.push(template);
