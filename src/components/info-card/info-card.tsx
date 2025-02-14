@@ -573,8 +573,8 @@ export class InfoCard {
         features: this.graphics
       });
     } else {
-      this._features.clear();
-      this._features.close();
+      this._features?.clear();
+      this._features?.close();
     }
     this._count = this._getCount();
   }

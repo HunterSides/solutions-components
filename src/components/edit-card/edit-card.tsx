@@ -285,7 +285,7 @@ export class EditCard {
         // added timeout to update the editor state 
         setTimeout(() => {
           this.editsComplete.emit();
-        }, 50)
+        }, 50);
       });
     }
   }
