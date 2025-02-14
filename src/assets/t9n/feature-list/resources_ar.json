@@ -1,8 +1,8 @@
 {
   "error": "خطأ",
   "featureErrorMsg": "لم يتم العثور على سجلات.",
-  "featureErrorMsgInCurrentMapView": "بيت_No results within the current map view____________________لاحقة",
+  "featureErrorMsgInCurrentMapView": "لا توجد نتائج ضمن عرض الخريطة الحالي",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
   "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "بيت_Search text in {{fields}} field_________________لاحقة"
+  "searchPlaceholder": "نص البحث في الحقل {{fields}}"
 }

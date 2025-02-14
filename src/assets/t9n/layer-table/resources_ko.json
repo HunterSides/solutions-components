@@ -19,7 +19,7 @@
   "moreOptions": "추가 테이블 옵션",
   "showHideColumns": "열 표시/숨기기",
   "searchPlaceholder": "{{fields}} 필드에서 텍스트 검색",
-  "photosAndFiles": "한_Photos and files_________________빠",
-  "attachments": "한_Attachments____________빠",
-  "relatedRecords": "한_Related records________________빠"
+  "photosAndFiles": "사진 및 파일",
+  "attachments": "첨부 파일",
+  "relatedRecords": "관련 레코드"
 }

@@ -19,7 +19,7 @@
   "moreOptions": "Meer tabelopties",
   "showHideColumns": "Kolommen weergeven/verbergen",
   "searchPlaceholder": "Tekst zoeken in veld {{fields}}",
-  "photosAndFiles": "Ĳ_Photos and files_________________ä",
-  "attachments": "Ĳ_Attachments____________ä",
-  "relatedRecords": "Ĳ_Related records________________ä"
+  "photosAndFiles": "Foto's en bestanden",
+  "attachments": "Bijlagen",
+  "relatedRecords": "Gerelateerde records"
 }

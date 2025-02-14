@@ -1,8 +1,8 @@
 {
   "error": "ข้อผิดพลาด",
   "featureErrorMsg": "ไม่พบบันทึกข้อมูล",
-  "featureErrorMsgInCurrentMapView": "ก้_No results within the current map view____________________ษฺ",
+  "featureErrorMsgInCurrentMapView": "ไม่พบผลลัพธ์ภายในมุมมองแผนที่",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
   "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "ก้_Search text in {{fields}} field_________________ษฺ"
+  "searchPlaceholder": "ค้นหาข้อความในฟิลด์ {{fields}}"
 }

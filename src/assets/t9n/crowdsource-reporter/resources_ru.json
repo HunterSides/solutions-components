@@ -27,6 +27,6 @@
   "sortLowestVoted": "Наименьшее количество голосов",
   "resetFilter": "Сбросить фильтр",
   "close": "Закрыть",
-  "submitBelow": "Ж_Submit new reports below_________________________Я",
-  "noResultsMsg": "Ж_No results within the current map view____________________Я"
+  "submitBelow": "Отправить новые отчеты ниже",
+  "noResultsMsg": "Нет результатов в виде текущей карты"
 }

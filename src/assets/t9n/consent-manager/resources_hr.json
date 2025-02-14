@@ -1,5 +1,5 @@
 {
-  "accept": "Č_Accept_____________ž",
-  "message": "Č_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ž.",
-  "trackingAlertLabel": "Č_Tracking alert_______________ž"
+  "accept": "Prihvati",
+  "message": "Prihvaćanjem dopuštate nam prikupiti informacije o korištenju, uključujući karakteristike preglednika i interakcije, kako bismo poboljšali svoje korisničko iskustvo. Sve prikupljene informacije su anonimne.",
+  "trackingAlertLabel": "Upozorenje o praćenju"
 }

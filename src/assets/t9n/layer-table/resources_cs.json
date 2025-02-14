@@ -19,7 +19,7 @@
   "moreOptions": "Další možnosti tabulky",
   "showHideColumns": "Zobrazit/skrýt sloupce",
   "searchPlaceholder": "Vyhledat text v poli {{fields}}",
-  "photosAndFiles": "Ř_Photos and files_________________ů",
-  "attachments": "Ř_Attachments____________ů",
-  "relatedRecords": "Ř_Related records________________ů"
+  "photosAndFiles": "Fotografie a soubory",
+  "attachments": "Přílohy",
+  "relatedRecords": "Relačně připojené záznamy"
 }

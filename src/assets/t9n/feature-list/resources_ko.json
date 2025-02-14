@@ -1,8 +1,8 @@
 {
   "error": "오류",
   "featureErrorMsg": "레코드를 찾을 수 없습니다.",
-  "featureErrorMsgInCurrentMapView": "한_No results within the current map view____________________빠",
+  "featureErrorMsgInCurrentMapView": "현재 맵 뷰 내에 결과가 없음",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
   "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "한_Search text in {{fields}} field_________________빠"
+  "searchPlaceholder": "{{fields}} 필드에서 텍스트 검색"
 }

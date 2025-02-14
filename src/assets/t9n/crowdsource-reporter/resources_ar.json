@@ -27,6 +27,6 @@
   "sortLowestVoted": "الأقل تصويتًا",
   "resetFilter": "إعادة تعيين عامل التصفية",
   "close": "إغلاق",
-  "submitBelow": "بيت_Submit new reports below_________________________لاحقة",
-  "noResultsMsg": "بيت_No results within the current map view____________________لاحقة"
+  "submitBelow": "تقديم تقارير جديدة أدناه",
+  "noResultsMsg": "لا توجد نتائج ضمن عرض الخريطة الحالي"
 }

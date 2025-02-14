@@ -1,5 +1,5 @@
 {
-  "accept": "й_Accept_____________й",
-  "message": "й_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________й.",
-  "trackingAlertLabel": "й_Tracking alert_______________й"
+  "accept": "Приемам",
+  "message": "Приемайки, Вие ни позволявате да събираме информация за използването, включително характеристики на браузъра и взаимодействия, за да подобрим изживяването на нашите потребители. Цялата събрана информация е анонимна.",
+  "trackingAlertLabel": "Аларма за проследяване"
 }

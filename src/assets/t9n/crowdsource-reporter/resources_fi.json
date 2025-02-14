@@ -27,6 +27,6 @@
   "sortLowestVoted": "Vähiten äänestetty",
   "resetFilter": "Nollaa suodatin",
   "close": "Sulje",
-  "submitBelow": "Å_Submit new reports below_________________________ö",
-  "noResultsMsg": "Å_No results within the current map view____________________ö"
+  "submitBelow": "Lähetä uudet raportit alta",
+  "noResultsMsg": "Ei tuloksia nykyisessä karttanäkymässä"
 }

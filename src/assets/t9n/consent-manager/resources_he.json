@@ -1,5 +1,5 @@
 {
-  "accept": "כן_Accept_____________ש",
-  "message": "כן_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ש.",
-  "trackingAlertLabel": "כן_Tracking alert_______________ש"
+  "accept": "קבל",
+  "message": "בכך שאתה מסכים אתה מתיר לנו לאסוף פרטי שימוש, כולל מאפייני דפדפן ואינטראקציות, כדי לשפר את חוויית המשתמש. כל המידע נאסף בעילום שם.",
+  "trackingAlertLabel": "התראת מעקב"
 }

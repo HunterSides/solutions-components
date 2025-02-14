@@ -19,7 +19,7 @@
   "moreOptions": "その他のテーブル オプション",
   "showHideColumns": "列の表示/非表示",
   "searchPlaceholder": "{{fields}} フィールドのテキストを検索",
-  "photosAndFiles": "須_Photos and files_________________鷗",
-  "attachments": "須_Attachments____________鷗",
-  "relatedRecords": "須_Related records________________鷗"
+  "photosAndFiles": "写真とファイル",
+  "attachments": "添付ファイル",
+  "relatedRecords": "関連レコード"
 }

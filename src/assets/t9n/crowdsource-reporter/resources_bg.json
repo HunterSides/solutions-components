@@ -27,6 +27,6 @@
   "sortLowestVoted": "Най-ниско оценени",
   "resetFilter": "Нулиране на филтър",
   "close": "Затваряне",
-  "submitBelow": "й_Submit new reports below_________________________й",
-  "noResultsMsg": "й_No results within the current map view____________________й"
+  "submitBelow": "Изпращане на нови отчети по-долу",
+  "noResultsMsg": "Няма резултати в прегледа на текущата карта"
 }

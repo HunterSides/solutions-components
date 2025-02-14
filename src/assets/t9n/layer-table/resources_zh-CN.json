@@ -19,7 +19,7 @@
   "moreOptions": "更多表选项",
   "showHideColumns": "显示/隐藏列",
   "searchPlaceholder": "在 {{fields}} 字段中搜索文本",
-  "photosAndFiles": "试_Photos and files_________________验",
-  "attachments": "试_Attachments____________验",
-  "relatedRecords": "试_Related records________________验"
+  "photosAndFiles": "照片及文件",
+  "attachments": "附件",
+  "relatedRecords": "相关记录"
 }

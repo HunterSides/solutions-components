@@ -19,7 +19,7 @@
   "moreOptions": "Opsi tabel lainnya",
   "showHideColumns": "Tampilkan/sembunyikan kolom",
   "searchPlaceholder": "Cari teks di kolom {{fields}}",
-  "photosAndFiles": "ng_Photos and files_________________ny",
-  "attachments": "ng_Attachments____________ny",
-  "relatedRecords": "ng_Related records________________ny"
+  "photosAndFiles": "Foto dan file",
+  "attachments": "Lampiran",
+  "relatedRecords": "Catatan terkait"
 }

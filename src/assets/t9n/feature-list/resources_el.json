@@ -1,8 +1,8 @@
 {
   "error": "Σφάλμα",
   "featureErrorMsg": "Δεν βρέθηκαν εγγραφές.",
-  "featureErrorMsgInCurrentMapView": "Đ_No results within the current map view____________________ớ",
+  "featureErrorMsgInCurrentMapView": "Δεν υπάρχουν αποτελέσματα εντός της τρέχουσας προβολής χάρτη",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
   "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Đ_Search text in {{fields}} field_________________ớ"
+  "searchPlaceholder": "Αναζήτηση κειμένου στο πεδίο {{fields}}"
 }

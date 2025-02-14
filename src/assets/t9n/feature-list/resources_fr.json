@@ -1,8 +1,8 @@
 {
   "error": "Erreur",
   "featureErrorMsg": "Aucun enregistrement trouvé.",
-  "featureErrorMsgInCurrentMapView": "æ_No results within the current map view____________________Â",
+  "featureErrorMsgInCurrentMapView": "Aucun résultat dans la vue cartographique actuelle",
   "thousandsAbbreviation": "{{abbreviated_value}}k",
   "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "æ_Search text in {{fields}} field_________________Â"
+  "searchPlaceholder": "Texte de recherche dans le champ {{fields}}"
 }

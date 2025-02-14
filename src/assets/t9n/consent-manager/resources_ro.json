@@ -1,5 +1,5 @@
 {
-  "accept": "Ă_Accept_____________ș",
-  "message": "Ă_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ș.",
-  "trackingAlertLabel": "Ă_Tracking alert_______________ș"
+  "accept": "Acceptați",
+  "message": "Acceptând, ne permiteți să colectăm informații despre utilizare, inclusiv caracteristicile și interacțiunile browserului, pentru a îmbunătăți experiența utilizatorilor noștri. Toate informațiile colectate sunt anonime.",
+  "trackingAlertLabel": "Alertă de monitorizare"
 }

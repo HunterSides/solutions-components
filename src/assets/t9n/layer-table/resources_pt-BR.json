@@ -19,7 +19,7 @@
   "moreOptions": "Mais opções da tabela",
   "showHideColumns": "Mostrar/ocultar colunas",
   "searchPlaceholder": "Procurar texto no campo {{fields}}",
-  "photosAndFiles": "ã_Photos and files_________________Ç",
-  "attachments": "ã_Attachments____________Ç",
-  "relatedRecords": "ã_Related records________________Ç"
+  "photosAndFiles": "Fotos e arquivos",
+  "attachments": "Anexos",
+  "relatedRecords": "Registros relacionados"
 }

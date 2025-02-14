@@ -27,6 +27,6 @@
   "sortLowestVoted": "คะแนนโหวตต่ำสุด",
   "resetFilter": "รีเซ็ตตัวกรอง",
   "close": "ปิด",
-  "submitBelow": "ก้_Submit new reports below_________________________ษฺ",
-  "noResultsMsg": "ก้_No results within the current map view____________________ษฺ"
+  "submitBelow": "ส่งรายงานใหม่ด้านล่าง",
+  "noResultsMsg": "ไม่พบผลลัพธ์ภายในมุมมองแผนที่"
 }

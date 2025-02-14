@@ -1,5 +1,5 @@
 {
-  "accept": "ł_Accept_____________ą",
-  "message": "ł_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ą.",
-  "trackingAlertLabel": "ł_Tracking alert_______________ą"
+  "accept": "Akceptuj",
+  "message": "Wyrażając zgodę, zezwalasz nam na zbieranie informacji o użytkowaniu, w tym charakterystyki przeglądarki i interakcji, w celu poprawy komfortu użytkowania. Wszystkie zbierane informacje są anonimowe.",
+  "trackingAlertLabel": "Powiadomienie o śledzeniu"
 }

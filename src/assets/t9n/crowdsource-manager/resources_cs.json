@@ -9,7 +9,7 @@
   "tableView": "Zobrazení tabulky",
   "mapView": "Zobrazení mapy",
   "filter": "Filtr: {{title}}",
-  "Resetfilter": "Ř_Reset Filter_____________ů",
-  "filterByExtentMsg": "Ř_Only show records in visible map extent_____________________ů",
-  "filterByExtentTooltipMsg": "Ř_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ů"
+  "Resetfilter": "Obnovit filtr",
+  "filterByExtentMsg": "Zobrazit pouze záznamy ve viditelném rozsahu mapy",
+  "filterByExtentTooltipMsg": "Při úpravě prvku na mapě nebude respektován nástroj „filtrovat podle viditelného rozsahu“."
 }

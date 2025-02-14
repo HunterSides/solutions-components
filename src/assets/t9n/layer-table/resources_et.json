@@ -19,7 +19,7 @@
   "moreOptions": "Rohkem tabelivalikuid",
   "showHideColumns": "Kuva/peida veerud",
   "searchPlaceholder": "Otsige teksti väljal {{fields}}",
-  "photosAndFiles": "Š_Photos and files_________________ä",
-  "attachments": "Š_Attachments____________ä",
-  "relatedRecords": "Š_Related records________________ä"
+  "photosAndFiles": "Fotod ja failid",
+  "attachments": "Manused",
+  "relatedRecords": "Seotud kirjed"
 }

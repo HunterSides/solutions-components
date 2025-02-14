@@ -27,6 +27,6 @@
   "sortLowestVoted": "Menos votado",
   "resetFilter": "Redefinir filtro",
   "close": "Fechar",
-  "submitBelow": "ã_Submit new reports below_________________________Ç",
-  "noResultsMsg": "ã_No results within the current map view____________________Ç"
+  "submitBelow": "Enviar novos relatórios abaixo",
+  "noResultsMsg": "Nenhum resultado na visualização do mapa atual"
 }
