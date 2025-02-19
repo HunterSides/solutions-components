@@ -2124,8 +2124,10 @@ export class LayerTable {
    */
   protected tempHighlightOnHover(e: __esri.FeatureTableCellPointeroverEvent): void {
     this._removeTempHighlight();
-    const temporaryFeature = e.feature;
-    this._temporaryFeatureHandle = this._selectedLayerView.highlight([temporaryFeature], { name: "temporary" });
+    if (this._selectedLayerView) {
+      const temporaryFeature = e.feature;
+      this._temporaryFeatureHandle = this._selectedLayerView?.highlight([temporaryFeature], { name: "temporary" });
+    }
   }
 
   /**
@@ -2143,10 +2145,12 @@ export class LayerTable {
    */
   protected _highlightFeatures(currentFeatureId: number): void {
     this._clearHighlights();
-    this._currentFeatureHighlightHandle = this._selectedLayerView.highlight([currentFeatureId], { name: "current-selection" });
-    if (this.selectedIds.length > 1) {
-      const secondaryFeatures = this.selectedIds.filter((id) => id !== currentFeatureId);
-      this._defaultFeaturesHandle = this._selectedLayerView.highlight(secondaryFeatures, { name: "default" });
+    if (this._selectedLayerView) {
+      this._currentFeatureHighlightHandle = this._selectedLayerView?.highlight([currentFeatureId], { name: "current-selection" });
+      if (this.selectedIds.length > 1) {
+        const secondaryFeatures = this.selectedIds.filter((id) => id !== currentFeatureId);
+        this._defaultFeaturesHandle = this._selectedLayerView?.highlight(secondaryFeatures, { name: "default" });
+      }
     }
   }
 
@@ -2776,7 +2780,7 @@ export class LayerTable {
       this._fetchingData = true;
       const layer = await getLayerOrTable(this.mapView, id);
       layer && await layer.when(async () => {
-        this._selectedLayerView = await getFeatureLayerView(this.mapView, layer.id);
+        this._selectedLayerView = !layer.isTable ? await getFeatureLayerView(this.mapView, layer.id) : null;
         if (this._table && (this._table?.viewModel as any)?.attachmentsViewOptions?.objectId) {
           this._table.viewModel.hideAttachmentsView()
         }
