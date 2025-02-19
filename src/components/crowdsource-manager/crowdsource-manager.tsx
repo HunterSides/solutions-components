@@ -1268,7 +1268,7 @@ export class CrowdsourceManager {
         open={this._filterOpen}
         width="s"
       >
-        {this._mapExtentFilter()}
+        {!this._layer?.isTable && this._mapExtentFilter()}
         {showFilterModal && <instant-apps-filter-list
           autoUpdateUrl={false}
           closeBtn={true}

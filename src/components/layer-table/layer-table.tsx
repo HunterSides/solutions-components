@@ -1404,10 +1404,12 @@ export class LayerTable {
     const featuresSelected = this._featuresSelected();
     // hide multiple edits for R03
     const showMultipleEdits = this.selectedIds.length > 1 && this._layer?.capabilities?.operations?.supportsUpdate && false;
+    const showZoom = !this.mapHidden && !this._layer?.isTable;
     const featuresEmpty = this._featuresEmpty();
+    const showFilterIcon = !this._layer?.isTable || this._hasFilterExpressions();
     if (this._translations) {
       this._toolInfos = [
-        !this.mapHidden ? {
+        showZoom ? {
           active: false,
           icon: "zoom-to-object",
           indicator: false,
@@ -1416,7 +1418,7 @@ export class LayerTable {
           disabled: !featuresSelected,
           isOverflow: false
         } : undefined,
-        {
+        showFilterIcon ? {
           active: false,
           icon: "filter",
           indicator: false,
@@ -1424,7 +1426,7 @@ export class LayerTable {
           func: () => this.createFilterModal ? this._toggleFilter() : this.toggleFilter.emit(),
           disabled: false,
           isOverflow: false
-        },
+        } : undefined,
         showMultipleEdits ? {
           active: false,
           icon: "pencil",
@@ -2414,7 +2416,7 @@ export class LayerTable {
     e: MouseEvent
   ): void {
     const id = (e.target as any)?.id;
-    if (id.startsWith('layer-table-')) {
+    if (id.startsWith('layer-table-') && this._moreDropdown) {
       this._moreDropdown.open = true;
     } else if (this._showHideOpen && Object.keys(this._columnsInfo).indexOf(id) < 0 && id !== "chevron-right") {
       this._closeShowHide();
