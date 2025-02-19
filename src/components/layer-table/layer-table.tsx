@@ -1404,10 +1404,12 @@ export class LayerTable {
     const featuresSelected = this._featuresSelected();
     // hide multiple edits for R03
     const showMultipleEdits = this.selectedIds.length > 1 && this._layer?.capabilities?.operations?.supportsUpdate && false;
+    const showZoom = !this.mapHidden && !this._layer?.isTable;
     const featuresEmpty = this._featuresEmpty();
+    const showFilterIcon = !this._layer?.isTable || this._hasFilterExpressions();
     if (this._translations) {
       this._toolInfos = [
-        !this.mapHidden ? {
+        showZoom ? {
           active: false,
           icon: "zoom-to-object",
           indicator: false,
@@ -1416,7 +1418,7 @@ export class LayerTable {
           disabled: !featuresSelected,
           isOverflow: false
         } : undefined,
-        {
+        showFilterIcon ? {
           active: false,
           icon: "filter",
           indicator: false,
@@ -1424,7 +1426,7 @@ export class LayerTable {
           func: () => this.createFilterModal ? this._toggleFilter() : this.toggleFilter.emit(),
           disabled: false,
           isOverflow: false
-        },
+        } : undefined,
         showMultipleEdits ? {
           active: false,
           icon: "pencil",
@@ -2124,8 +2126,10 @@ export class LayerTable {
    */
   protected tempHighlightOnHover(e: __esri.FeatureTableCellPointeroverEvent): void {
     this._removeTempHighlight();
-    const temporaryFeature = e.feature;
-    this._temporaryFeatureHandle = this._selectedLayerView.highlight([temporaryFeature], { name: "temporary" });
+    if (this._selectedLayerView) {
+      const temporaryFeature = e.feature;
+      this._temporaryFeatureHandle = this._selectedLayerView?.highlight([temporaryFeature], { name: "temporary" });
+    }
   }
 
   /**
@@ -2143,10 +2147,12 @@ export class LayerTable {
    */
   protected _highlightFeatures(currentFeatureId: number): void {
     this._clearHighlights();
-    this._currentFeatureHighlightHandle = this._selectedLayerView.highlight([currentFeatureId], { name: "current-selection" });
-    if (this.selectedIds.length > 1) {
-      const secondaryFeatures = this.selectedIds.filter((id) => id !== currentFeatureId);
-      this._defaultFeaturesHandle = this._selectedLayerView.highlight(secondaryFeatures, { name: "default" });
+    if (this._selectedLayerView) {
+      this._currentFeatureHighlightHandle = this._selectedLayerView?.highlight([currentFeatureId], { name: "current-selection" });
+      if (this.selectedIds.length > 1) {
+        const secondaryFeatures = this.selectedIds.filter((id) => id !== currentFeatureId);
+        this._defaultFeaturesHandle = this._selectedLayerView?.highlight(secondaryFeatures, { name: "default" });
+      }
     }
   }
 
@@ -2410,7 +2416,7 @@ export class LayerTable {
     e: MouseEvent
   ): void {
     const id = (e.target as any)?.id;
-    if (id.startsWith('layer-table-')) {
+    if (id.startsWith('layer-table-') && this._moreDropdown) {
       this._moreDropdown.open = true;
     } else if (this._showHideOpen && Object.keys(this._columnsInfo).indexOf(id) < 0 && id !== "chevron-right") {
       this._closeShowHide();
@@ -2776,7 +2782,7 @@ export class LayerTable {
       this._fetchingData = true;
       const layer = await getLayerOrTable(this.mapView, id);
       layer && await layer.when(async () => {
-        this._selectedLayerView = await getFeatureLayerView(this.mapView, layer.id);
+        this._selectedLayerView = !layer.isTable ? await getFeatureLayerView(this.mapView, layer.id) : null;
         if (this._table && (this._table?.viewModel as any)?.attachmentsViewOptions?.objectId) {
           this._table.viewModel.hideAttachmentsView()
         }

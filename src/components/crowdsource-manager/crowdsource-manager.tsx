@@ -1225,6 +1225,7 @@ export class CrowdsourceManager {
                 onCalciteSwitchChange={(e) => {
                   const active = e.target.checked || this._filterList?.filterCount > 0;
                   void this._layerTable.filterUpdate(active, e.target.checked);
+                  void this._mapCard.updateFilterState(active);
                   this._mapExtentFilterChecked = e.target.checked;
                 }}
                 scale="m" />
@@ -1268,7 +1269,7 @@ export class CrowdsourceManager {
         open={this._filterOpen}
         width="s"
       >
-        {this._mapExtentFilter()}
+        {!this._layer?.isTable && this._mapExtentFilter()}
         {showFilterModal && <instant-apps-filter-list
           autoUpdateUrl={false}
           closeBtn={true}

@@ -1085,7 +1085,6 @@ export class MapCard {
    */
   protected _initToolInfos(): void {
     const featuresSelected = this.selectedFeaturesIds?.length > 0;
-    const hasFilterExpressions = this._hasFilterExpressions();
     // hide multiple edits for R03
     const showMultipleEdits = this.selectedFeaturesIds?.length > 1 && false;
     if (this._translations) {
@@ -1099,7 +1098,7 @@ export class MapCard {
           disabled: !featuresSelected,
           isOverflow: false
         },
-        hasFilterExpressions ? {
+        {
           active: false,
           icon: "filter",
           indicator: false,
@@ -1107,7 +1106,7 @@ export class MapCard {
           func: () => this._toggleFilter(),
           disabled: false,
           isOverflow: false
-        } : undefined,
+        },
         showMultipleEdits ? {
           active: false,
           icon: "pencil",
