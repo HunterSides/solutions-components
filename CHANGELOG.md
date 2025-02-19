@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.35] - Feb 19th 2025
+* Manager update: fixed related-table display
+
 ## [0.11.34] - Feb 14th 2025
 * Updated languages
 
@@ -1072,4 +1075,5 @@ Recover from test releases
 [0.11.32]: https://github.com/Esri/solution.js/compare/v0.11.31...v0.11.32 "v0.11.32"
 [0.11.33]: https://github.com/Esri/solution.js/compare/v0.11.32...v0.11.33 "v0.11.33"
 [0.11.34]: https://github.com/Esri/solution.js/compare/v0.11.33...v0.11.34 "v0.11.34"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.34...HEAD "Unreleased Changes"
+[0.11.35]: https://github.com/Esri/solution.js/compare/v0.11.34...v0.11.35 "v0.11.35"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.35...HEAD "Unreleased Changes"
