@@ -2243,6 +2243,7 @@ export class LayerTable {
       await this._handleDefaults();
       await this._sortTable()
       this._initToolInfos();
+      this._controlsThatFitWatchHandler();
       this._updateToolbar();
     } catch (e) {
       console.log(e);
