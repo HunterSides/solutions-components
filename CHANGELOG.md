@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.36] - Feb 21st 2025
+* Manager update: Check fit of tools in action bar after re-initialization
+
 ## [0.11.35] - Feb 19th 2025
 * Manager update: fixed related-table display
 
@@ -1076,4 +1079,5 @@ Recover from test releases
 [0.11.33]: https://github.com/Esri/solution.js/compare/v0.11.32...v0.11.33 "v0.11.33"
 [0.11.34]: https://github.com/Esri/solution.js/compare/v0.11.33...v0.11.34 "v0.11.34"
 [0.11.35]: https://github.com/Esri/solution.js/compare/v0.11.34...v0.11.35 "v0.11.35"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.35...HEAD "Unreleased Changes"
+[0.11.36]: https://github.com/Esri/solution.js/compare/v0.11.35...v0.11.36 "v0.11.36"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.36...HEAD "Unreleased Changes"

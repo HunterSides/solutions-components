@@ -6,9 +6,8 @@
 * \[ \] Switch to `master` branch
 * \[ \] Merge in--but don't commit--the source branch, e.g., `develop` or the current `release/X.X.X` branch
 * \[ \] Run `npm run clean:src`
-* \[ \] Run `build.bat`
 * \[ \] Change the package version number in package.json
-* \[ \] Run `npm install --package-lock-only` to update the package-lock.json file
+* \[ \] Run `build.bat`, which does an npm install (including updating package-lock.json) and a build
 * \[ \] Add entry for version in CHANGELOG.md; there are three places to add or to modify:
   * \[ \] Add line for version; e.g., `## [0.2.5] - December 20th 2022` (a note about what's in the release is helpful here)
   * \[ \] Define the symbol in the just-added line; e.g., `[0.2.5]: https://github.com/Esri/solution.js/compare/v0.2.4...v0.2.5 "v0.2.5"`
