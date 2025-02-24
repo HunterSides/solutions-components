@@ -414,7 +414,7 @@ export class InfoCard {
     const selectedFeatureIndex = this._navigatedToRelatedFeature ? 0 : this._features?.selectedFeatureIndex;
     return (
       <Host>
-        <calcite-shell style={{ position: this.position }}>
+        <calcite-shell class="z-index-1" style={{ position: this.position }}>
           {this._getHeader()}
           <calcite-loader
             class={loadingClass}

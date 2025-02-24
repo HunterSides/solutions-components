@@ -83,6 +83,10 @@
   font-weight: bold;
 }
 
+.z-index-1 {
+  z-index: 1;
+}
+
 .visibility-hidden {
   visibility: hidden;
   height: 0px;
