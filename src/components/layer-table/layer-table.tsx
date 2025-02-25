@@ -2075,7 +2075,9 @@ export class LayerTable {
       if (hasPendingEdits) {
         let continueEditing = false;
         try {
-          await(this._editor as any).cancelWorkflow({ force: false });
+          await this._editor.viewModel.activeWorkflow.cancel({
+            force: false
+          });
         } catch (error) {
           continueEditing = error.name === "workflow:cancel-denied";
         }
