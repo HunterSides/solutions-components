@@ -245,7 +245,9 @@ export class MapLayerPicker {
     skipEditCheck = false
   ): Promise<void> {
     this._skipEditCheck = skipEditCheck;
-    this._setSelectedLayer(id);
+    if (!skipEditCheck || (skipEditCheck && id !== this.selectedIds[0])) {
+        this._setSelectedLayer(id);
+    }
     this._skipEditCheck = false;
   }
 
