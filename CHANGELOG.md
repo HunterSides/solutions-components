@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.38] - Feb 25th 2025
+* Cancel edits using activeWorkflow rather than Editor
+
 ## [0.11.37] - Feb 24th 2025
 * Reporter share z index fix
 
@@ -1084,4 +1087,5 @@ Recover from test releases
 [0.11.35]: https://github.com/Esri/solution.js/compare/v0.11.34...v0.11.35 "v0.11.35"
 [0.11.36]: https://github.com/Esri/solution.js/compare/v0.11.35...v0.11.36 "v0.11.36"
 [0.11.37]: https://github.com/Esri/solution.js/compare/v0.11.36...v0.11.37 "v0.11.37"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.37...HEAD "Unreleased Changes"
+[0.11.38]: https://github.com/Esri/solution.js/compare/v0.11.37...v0.11.38 "v0.11.38"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.38...HEAD "Unreleased Changes"
