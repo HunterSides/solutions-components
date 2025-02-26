@@ -136,6 +136,12 @@ export class MapLayerPicker {
   //--------------------------------------------------------------------------
 
   /**
+   * boolean: when true only the selected dropdown item will be rendered
+   * temp workaround for https://devtopia.esri.com/WebGIS/arcgis-portal-app-templates/issues/11659
+   */
+  @State() force = false;
+
+  /**
    * boolean: when true the map contains more than one valid layers
    * Used in conjunction with showSingleLayerAsLabel
    */
@@ -247,6 +253,12 @@ export class MapLayerPicker {
     this._skipEditCheck = skipEditCheck;
     if (!skipEditCheck || (skipEditCheck && id !== this.selectedIds[0])) {
         this._setSelectedLayer(id);
+    } else if (skipEditCheck && id === this.selectedIds[0]) {
+      // temp workaround should be removed when they add a cancelable event for dropdown items like calciteBeforeItemSelect
+      this.force = true;
+      setTimeout(() => {
+        this.force = false;
+      }, 10);
     }
     this._skipEditCheck = false;
   }
@@ -602,7 +614,7 @@ export class MapLayerPicker {
           selected={selected}
           value={id}
         />
-      ) : (
+      ) : (this.force && selected) || !this.force ? (
         <calcite-dropdown-group
           class={disabled ? "disabled" : ""}
           selectionMode={disabled ? "none" : "single"}
@@ -616,7 +628,7 @@ export class MapLayerPicker {
             {name}
           </calcite-dropdown-item>
         </calcite-dropdown-group>
-      );
+      ) : null;
   }
 
   /**
