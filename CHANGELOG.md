@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.11.40] - Mar 3rd 2025
+* Update column templates when mapInfo changes
+
 ## [0.11.39] - Feb 26th 2025
 * Work around dropdown state issue
 
@@ -1092,4 +1095,5 @@ Recover from test releases
 [0.11.37]: https://github.com/Esri/solution.js/compare/v0.11.36...v0.11.37 "v0.11.37"
 [0.11.38]: https://github.com/Esri/solution.js/compare/v0.11.37...v0.11.38 "v0.11.38"
 [0.11.39]: https://github.com/Esri/solution.js/compare/v0.11.38...v0.11.39 "v0.11.39"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.39...HEAD "Unreleased Changes"
+[0.11.40]: https://github.com/Esri/solution.js/compare/v0.11.39...v0.11.40 "v0.11.40"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.40...HEAD "Unreleased Changes"
