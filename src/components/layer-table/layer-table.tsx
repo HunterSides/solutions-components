@@ -597,6 +597,16 @@ export class LayerTable {
   }
 
   /**
+   * When mapInfo changes update the tables columns
+   */
+  @Watch("mapInfo")
+  async mapInfoWatchHandler(): Promise<void> {
+    if (this._table) {
+      this._resetColumnTemplates();
+    }
+  }
+
+  /**
    * watch for changes in map view and get the first layer
    */
   @Watch("mapView")
@@ -770,11 +780,13 @@ export class LayerTable {
   ): Promise<void> {
     const mapPicker: HTMLMapPickerElement = evt.detail.ref;
     const mapInfo: IMapInfo = evt.detail.mapInfo;
-    const hasPendingEdits = this._hasPendingEdits();
-    if (hasPendingEdits) {
-      evt.preventDefault();
-      const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
-      await mapPicker.setMapByID(editsDiscarded ? mapInfo.id : evt.detail.currentId, !editsDiscarded);
+    if (evt.detail.mapInfo.id !== this.mapInfo.id) {
+      const hasPendingEdits = this._hasPendingEdits();
+      if (hasPendingEdits) {
+        evt.preventDefault();
+        const editsDiscarded = await this._validateActiveEdits([], this.selectedIds);
+        await mapPicker.setMapByID(editsDiscarded ? mapInfo.id : evt.detail.currentId, !editsDiscarded);
+      }
     }
   }
 
