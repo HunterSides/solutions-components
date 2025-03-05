@@ -1,8 +1,0 @@
-{
-  "error": "ข้อผิดพลาด",
-  "featureErrorMsg": "ไม่พบบันทึกข้อมูล",
-  "featureErrorMsgInCurrentMapView": "ไม่พบผลลัพธ์ภายในมุมมองแผนที่",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "ค้นหาข้อความในฟิลด์ {{fields}}"
-}

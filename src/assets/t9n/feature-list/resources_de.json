@@ -1,8 +1,0 @@
-{
-  "error": "Fehler",
-  "featureErrorMsg": "Keine Datensätze gefunden.",
-  "featureErrorMsgInCurrentMapView": "Keine Ergebnisse in der aktuellen Kartenansicht",
-  "thousandsAbbreviation": "{{abbreviated_value}} Tsd.",
-  "millionsAbbreviation": "{{abbreviated_value}} Mio.",
-  "searchPlaceholder": "Suchtext im Feld {{fields}}"
-}

@@ -1,8 +1,0 @@
-{
-  "error": "Erro",
-  "featureErrorMsg": "Nenhum registo encontrado.",
-  "featureErrorMsgInCurrentMapView": "Nenhum resultado na vista de mapa atual",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Pesquisar texto no campo {{fields}}"
-}

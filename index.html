@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@arcgis/acme-lumina-components</title>
+  <link rel="icon" href="data:;base64,=" />
+</head>
+
+<script>
+  const orgUrl = "https://aiassistant.mapsdevext.arcgis.com";
+  const tokenUrl = `${orgUrl}/sharing/rest/generateToken`;
+
+  const params = new URLSearchParams();
+  params.append("username", "tester1_aiassistant");
+  params.append("password", "380NewYorkSt");
+  params.append("referer", window.location.origin);
+  params.append("f", "json");
+
+  const generateToken = () => {
+    return fetch(tokenUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: params
+    })
+      .then(response => response.json())
+      .then(async (data) => {
+        if (data.token) {
+          return data.token
+        } else {
+          return null;
+        }
+      })
+      .catch(error => {
+        return null;
+      });
+  }
+
+  customElements.whenDefined('arcgis-solution-assistant').then(() => {
+    generateToken().then((token) => {
+      const chatComponent = document.getElementById('saa_id');
+      chatComponent.token = token;
+    })
+  });
+
+</script>
+
+<body>
+  <arcgis-solution-assistant id="saa_id"></arcgis-solution-assistant>
+</body>
+
+</html>

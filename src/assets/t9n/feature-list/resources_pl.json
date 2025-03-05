@@ -1,8 +1,0 @@
-{
-  "error": "Błąd",
-  "featureErrorMsg": "Nie znaleziono rekordów.",
-  "featureErrorMsgInCurrentMapView": "Brak wyników w bieżącym widoku mapy",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Wyszukaj tekst w polu {{fields}}"
-}

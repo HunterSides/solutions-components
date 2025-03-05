@@ -1,8 +1,0 @@
-{
-  "error": "Kļūda",
-  "featureErrorMsg": "Nav atrasts neviens ieraksts.",
-  "featureErrorMsgInCurrentMapView": "Esošajā kartes skatā nav rezultātu",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Meklēt tekstu {{fields}} laukā"
-}

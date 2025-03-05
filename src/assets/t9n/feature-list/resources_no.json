@@ -1,8 +1,0 @@
-{
-  "error": "Feil",
-  "featureErrorMsg": "Fant ingen poster.",
-  "featureErrorMsgInCurrentMapView": "Ingen resultater innenfor den gjeldende kartvisningen",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Søk etter tekst i {{fields}} felt"
-}

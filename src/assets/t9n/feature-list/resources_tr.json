@@ -1,8 +1,0 @@
-{
-  "error": "Hata",
-  "featureErrorMsg": "Kayıt bulunamadı.",
-  "featureErrorMsgInCurrentMapView": "Geçerli harita görünümünde sonuç yok",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "{{fields}} alanında metin ara"
-}

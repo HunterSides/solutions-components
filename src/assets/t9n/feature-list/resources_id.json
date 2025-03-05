@@ -1,8 +1,0 @@
-{
-  "error": "Kesalahan",
-  "featureErrorMsg": "Tidak ada catatan ditemukan.",
-  "featureErrorMsgInCurrentMapView": "Tidak ada hasil dalam tampilan peta saat ini",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Cari teks di kolom {{fields}}"
-}

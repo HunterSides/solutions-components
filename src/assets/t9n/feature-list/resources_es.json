@@ -1,8 +1,0 @@
-{
-  "error": "Error",
-  "featureErrorMsg": "No se han encontrado registros.",
-  "featureErrorMsgInCurrentMapView": "Ningún resultado en la vista de mapa actual",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Buscar texto en campo {{fields}}"
-}

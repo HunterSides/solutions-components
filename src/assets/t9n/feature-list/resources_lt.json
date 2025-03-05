@@ -1,8 +1,0 @@
-{
-  "error": "Klaida",
-  "featureErrorMsg": "Įrašų nerasta.",
-  "featureErrorMsgInCurrentMapView": "Esamame žemėlapio rodinyje rezultatų nėra",
-  "thousandsAbbreviation": "{{abbreviated_value}} tūkst.",
-  "millionsAbbreviation": "{{abbreviated_value}} mln.",
-  "searchPlaceholder": "Ieškoti teksto lauke {{fields}}"
-}
