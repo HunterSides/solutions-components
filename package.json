@@ -1,6 +1,6 @@
 {
-  "name": "solution_assistant",
-  "version": "0.0.1",
+  "name": "solutions-components",
+  "version": "1.0.0",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",

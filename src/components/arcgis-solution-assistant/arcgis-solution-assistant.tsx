@@ -77,10 +77,6 @@ export class ArcgisSolutionAssistant extends LitElement {
       ackSequenceNumber: parameter.sequenceNumber,
       inquiryId: parameter.inquiryId
     };
-    if(parameter.context?.intent) {
-      msg.context.intent = parameter.context.intent
-    }
-
     const response: ConversationResponse = await this.requestAIServer(msg, token);
     if (response.hasMore) {
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
