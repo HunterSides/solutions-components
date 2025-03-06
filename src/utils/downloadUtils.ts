@@ -18,46 +18,15 @@
 //#region Declarations
 
 import { exportCSV } from './csvUtils';
-import { ILabel, exportPDF } from './pdfUtils';
+//import { ILabel, exportPDF } from './pdfUtils';
+import { exportPDF } from './pdfUtils';
 import { loadModules } from './loadModules';
 import { queryFeaturesByID } from './queryUtils';
 import { IExportInfo, IExportInfos } from './interfaces';
 import { Sanitizer } from '@esri/arcgis-html-sanitizer';
 import * as common from '@esri/solution-common';
 
-export { ILabel } from './pdfUtils';
-import { useT9n } from '../controllers/useT9n';
-import { PropertyValues } from 'lit';
-import { html as staticHtml } from 'lit/static-html.js';
-import { TemplateResult } from 'lit-html';
-import { createRef, ref, Ref } from 'lit-html/directives/ref.js';
-import { isServer } from 'lit-html/is-server.js';
-import { unsafeStatic, literal } from 'lit-html/static.js';
-import {
-  LitElement,
-  property,
-  createEvent,
-  EventEmitter,
-  EventOptions,
-  Fragment,
-  h,
-  method,
-  noShadowRoot,
-  state,
-  JsxNode,
-  LuminaJsx,
-  PublicLitElement,
-  DefineCustomElements,
-  setAttribute,
-  stringOrBoolean,
-  ToEvents,
-  ToElement,
-} from '@arcgis/lumina';
-import { Nil } from '@arcgis/components-utils';
-import { useWatchAttributes, LuminaPropertyDeclaration, useDirection } from '@arcgis/components-controllers';
-import { reEmitEvent } from '@arcgis/components-controllers/accessor';
-import { getAssetPath, setAssetPath } from '../runtime';
-import { newE2EPage, NewE2EPageOptions, E2EPage, newSpecPage, E2EElement, EventSpy } from '@arcgis/lumina-compiler/puppeteerTesting';
+//export { ILabel } from './pdfUtils';
 
 interface IArcadeExecutors {
   [expressionName: string]: __esri.ArcadeExecutor;
@@ -158,13 +127,16 @@ export async function consolidateLabels(
   useFieldAliasNames = false,
   filterFields = false,
 ): Promise<string[][]> {
-  const labelRequests = [];
+  const labelRequests: any[] = [];
 
   Object.keys(exportInfos).forEach(k => {
     const labelInfo: IExportInfo = exportInfos[k];
-    labelRequests.push(
-      _prepareLabels(webmap, labelInfo.layerView?.layer || labelInfo.layer, labelInfo.ids, formatUsingLayerPopup, includeHeaderNames, fields, useFieldAliasNames, filterFields),
-    );
+    const layer = labelInfo.layerView?.layer || labelInfo.layer;
+    if (layer) {
+      labelRequests.push(
+        _prepareLabels(webmap, layer, labelInfo.ids, formatUsingLayerPopup, includeHeaderNames, fields, useFieldAliasNames, filterFields),
+      );
+    }
     if (isCSVExport) {
       // add the layer id as a temp value separator that we can use to split values for CSV export
       labelRequests.push(Promise.resolve([[k]]));
@@ -204,7 +176,7 @@ export async function downloadCSV(
 
   const layerIds = Object.keys(exportInfos);
 
-  let layerLabels = [];
+  let layerLabels: any[] = [];
   labels.forEach(label => {
     const id = label[0];
     // layerIds are stored as value separator at the end of the values for a given layer
@@ -236,7 +208,7 @@ export async function downloadCSV(
 export async function downloadPDF(
   webmap: __esri.Map,
   exportInfos: IExportInfos,
-  labelPageDescription: ILabel,
+  labelPageDescription: any,// TODO ILabel,
   removeDuplicates = false,
   title = '',
   initialImageDataUrl = '',
@@ -411,7 +383,7 @@ async function _createArcadeExecutors(labelFormat: string, layer: __esri.Feature
   const arcadeExecutors: IArcadeExecutors = {};
 
   // Are any Arcade expressions in the layer?
-  if (!Array.isArray(layer.popupTemplate.expressionInfos) || layer.popupTemplate.expressionInfos.length === 0) {
+  if (!Array.isArray(layer?.popupTemplate?.expressionInfos) || layer?.popupTemplate?.expressionInfos.length === 0) {
     return Promise.resolve(arcadeExecutors);
   }
 
@@ -449,7 +421,7 @@ async function _createArcadeExecutors(labelFormat: string, layer: __esri.Feature
   arcadeExpressionsMatches.forEach((match: string) => {
     const expressionName = match.substring(match.indexOf('/') + 1, match.length - 1);
 
-    (layer.popupTemplate.expressionInfos || []).forEach(expressionInfo => {
+    (layer?.popupTemplate?.expressionInfos || []).forEach(expressionInfo => {
       if (expressionInfo.name === expressionName) {
         createArcadeExecutorPromises[expressionName] = arcade.createArcadeExecutor(expressionInfo.expression, labelingProfile);
       }
@@ -648,9 +620,9 @@ export async function _getLabelFormat(webmap: __esri.Map, layer: __esri.FeatureL
   };
 
   if (layer.popupEnabled) {
-    layer.popupTemplate.fieldInfos.forEach(
+    (layer?.popupTemplate?.fieldInfos || []).forEach(
       // Extract any format info that we have
-      fieldInfo => {
+      (fieldInfo: any) => {
         if (fieldInfo.format) {
           labelFormatProps.attributeFormats[fieldInfo.fieldName.toLowerCase()] = fieldInfo.format;
         }
@@ -660,16 +632,17 @@ export async function _getLabelFormat(webmap: __esri.Map, layer: __esri.FeatureL
     // What is the nature of the label content?
 
     // Fields list
-    if (formatUsingLayerPopup) {
-      const labelFormatType = layer.popupTemplate?.content[0]?.type;
+    if (formatUsingLayerPopup && layer) {
+      const content = layer?.popupTemplate?.content as any || [];
+      const labelFormatType = content && content.length > 0 ? content[0]?.type : undefined;
 
       if (labelFormatType === 'relationship') {
-        const relationshipId = layer.popupTemplate.content[0].relationshipId;
+        const relationshipId = content[0].relationshipId;
 
         // Get related layer
-        const layerRelationship = layer.relationships.find(relationship => relationship.id === relationshipId);
+        const layerRelationship = layer.relationships?.find(relationship => relationship.id === relationshipId);
         let webmapLayers = webmap.layers.toArray().concat(webmap.tables.toArray()) as __esri.FeatureLayer[];
-        webmapLayers = webmapLayers.filter((webmapLayer: __esri.FeatureLayer) => webmapLayer.type === 'feature' && webmapLayer.layerId === layerRelationship.relatedTableId);
+        webmapLayers = webmapLayers.filter((webmapLayer: __esri.FeatureLayer) => webmapLayer.type === 'feature' && webmapLayer.layerId === layerRelationship?.relatedTableId);
 
         if (webmapLayers.length > 0) {
           labelFormatProps = await _getLabelFormat(webmap, webmapLayers[0], formatUsingLayerPopup);
@@ -684,7 +657,7 @@ export async function _getLabelFormat(webmap: __esri.Map, layer: __esri.FeatureL
           webmapLayers = webmapLayers.filter((webmapLayer: __esri.FeatureLayer) => {
             if (webmapLayer.type === 'feature' && webmapLayer.layerId != layer.layerId && webmapLayer.url) {
               // Query the feature layer/table for properties missing from the webmap version
-              const webmapLayerUrl = webmapLayer.url + '/' + webmapLayer.layerId.toString();
+              const webmapLayerUrl = webmapLayer.url + '/' + webmapLayer?.layerId?.toString();
               relationshipCandidatePromises.push(common.getJson(webmapLayerUrl /*, authentication*/));
               return true;
             } else {
@@ -694,10 +667,10 @@ export async function _getLabelFormat(webmap: __esri.Map, layer: __esri.FeatureL
 
           // Of the queried feature layers/tables, find the one with the matching relationship id
           const relationshipCandidates = await Promise.all(relationshipCandidatePromises);
-          let labelFormatPropsPromise: Promise<ILabelFormatProps>;
+          let labelFormatPropsPromise: Promise<ILabelFormatProps | undefined> = Promise.resolve(undefined);
           if (
             !relationshipCandidates.some((candidateLayer: any, i: number) => {
-              if (candidateLayer.relationships && candidateLayer.relationships.some(relationship => relationship.id === relationshipId)) {
+              if (candidateLayer.relationships && candidateLayer.relationships.some((relationship: any) => relationship.id === relationshipId)) {
                 // Found the matching relationship; get the label format from it
                 labelFormatPropsPromise = _getLabelFormat(webmap, webmapLayers[i], formatUsingLayerPopup);
                 return true;
@@ -707,36 +680,36 @@ export async function _getLabelFormat(webmap: __esri.Map, layer: __esri.FeatureL
             })
           ) {
             // Fallback to all fields
-            labelFormatProps.labelFormat = _convertPopupFieldsToLabelSpec(layer.popupTemplate.fieldInfos);
+            labelFormatProps.labelFormat = _convertPopupFieldsToLabelSpec(layer.popupTemplate?.fieldInfos as any);
           } else {
-            labelFormatProps = await labelFormatPropsPromise;
+            labelFormatProps = await labelFormatPropsPromise as any;
             labelFormatProps.relationshipId = relationshipId.toString();
           }
         }
       } else if (labelFormatType === 'fields') {
-        labelFormatProps.labelFormat = _convertPopupFieldsToLabelSpec(layer.popupTemplate.fieldInfos);
+        labelFormatProps.labelFormat = _convertPopupFieldsToLabelSpec(layer.popupTemplate?.fieldInfos as any);
 
         // If popup is configured with "no attribute information", then no fields will visible
         if ((labelFormatProps.labelFormat.format as string).length === 0) {
           // Can we use the popup title?
           labelFormatProps.labelFormat =
-            layer.popupTemplate.title && typeof layer.popupTemplate.title === 'string'
+            layer.popupTemplate?.title && typeof layer.popupTemplate?.title === 'string'
               ? ({ type: 'pattern', format: layer.popupTemplate.title } as ILabelFormat)
               : // Otherwise revert to using attributes
-                _convertPopupFieldsToLabelSpec(layer.popupTemplate.fieldInfos, true);
+                _convertPopupFieldsToLabelSpec(layer.popupTemplate?.fieldInfos as any, true);
         }
 
         // Example text: '<p>{name} {age} years &nbsp;</p><p>started: {start}</p>'
       } else if (labelFormatType === 'text') {
-        labelFormatProps.labelFormat = _convertPopupTextToLabelSpec(layer.popupTemplate.content[0].text);
+        labelFormatProps.labelFormat = _convertPopupTextToLabelSpec(content[0].text);
 
         // Example expression: 'var feat = $feature\nvar label = `\n\t${feat["name"]} ${feat["age"]} years <br>\n\tstarted: ${feat["start"]}\n`\n\nreturn { \n  type : \'text\', \n  text : label\n}',
       } else if (labelFormatType === 'expression') {
-        labelFormatProps.labelFormat = await _convertPopupArcadeToLabelSpec(layer.popupTemplate.content[0].expressionInfo);
+        labelFormatProps.labelFormat = await _convertPopupArcadeToLabelSpec(content[0].expressionInfo);
 
         // Fallback to all fields
       } else {
-        labelFormatProps.labelFormat = _convertPopupFieldsToLabelSpec(layer.popupTemplate.fieldInfos);
+        labelFormatProps.labelFormat = _convertPopupFieldsToLabelSpec(layer.popupTemplate?.fieldInfos as any);
       }
     }
   }
@@ -775,7 +748,7 @@ export function _prepareAttributeValue(
   attributeValue: any,
   attributeType: string,
   attributeDomain: __esri.CodedValueDomain | __esri.RangeDomain | __esri.InheritedDomain | null,
-  attributeFormat: __esri.FieldInfoFormat,
+  attributeFormat: __esri.FieldInfoFormat | undefined,
   intl: any,
 ): string {
   if (attributeValue === null || typeof attributeValue === 'undefined') {
@@ -784,7 +757,7 @@ export function _prepareAttributeValue(
 
   if (attributeDomain && (attributeDomain as __esri.CodedValueDomain).type === 'coded-value') {
     // "coded-value" domain field
-    const value = (attributeDomain as __esri.CodedValueDomain).getName(attributeValue);
+    const value = (attributeDomain as __esri.CodedValueDomain).getName(attributeValue) as any;
     return value?.toString();
   } else {
     // Non-domain field or unsupported domain type
@@ -859,7 +832,7 @@ export async function _prepareLabels(
   ids: number[],
   formatUsingLayerPopup = true,
   includeHeaderNames = false,
-  fields = undefined,
+  fields: any[] | undefined = undefined,
   useFieldAliasNames = false,
   filterFields = false,
 ): Promise<string[][]> {
@@ -875,7 +848,7 @@ export async function _prepareLabels(
   let featureSet: __esri.Graphic[] = [];
   if (typeof labelFormatProps.relationshipId !== 'undefined') {
     // Get the related items for each id; we're asking for the full item
-    const relatedRecordGroups = await _getFeatureServiceRelatedRecords(layer.url, layer.layerId, labelFormatProps.relationshipId, ids, token);
+    const relatedRecordGroups = await _getFeatureServiceRelatedRecords(layer.url as any, layer.layerId as any, labelFormatProps.relationshipId, ids, token);
 
     // Extract the attributes from the results and merge them into a single list. relatedRecordGroups has the form
     //    [{
@@ -901,7 +874,7 @@ export async function _prepareLabels(
     //    }]
     const relatedFeatures: any[] = [];
     relatedRecordGroups.forEach((relatedRecGroup: IRelatedRecordGroup) => {
-      relatedRecGroup.relatedRecords.forEach((relatedRec: IFeature) => {
+      relatedRecGroup.relatedRecords?.forEach((relatedRec: IFeature) => {
         relatedFeatures.push(relatedRec.attributes);
       });
     });
@@ -934,16 +907,16 @@ export async function _prepareLabels(
   const attributeTypes: IAttributeTypes = {};
   const attributeDomains: IAttributeDomains = {};
 
-  if (featureLayer.fields) {
-    featureLayer.fields.forEach(field => {
-      if (filterFields ? fields.indexOf(field.name.toLowerCase()) > -1 : true) {
+  if (featureLayer.fields && fields) {
+    featureLayer.fields.forEach((field: any) => {
+      if (filterFields ? fields.indexOf((field?.name || "").toLowerCase()) > -1 : true) {
         const lowercaseFieldname = field.name.toLowerCase();
         attributeOrigNames[lowercaseFieldname] = field.name;
         attributeDomains[lowercaseFieldname] = field.domain;
         attributeTypes[lowercaseFieldname] = field.type;
       }
     });
-  } else {
+  } else if (fields) {
     // Feature layer is missing fields, so get info from first feature
     Object.keys(featureSet[0]).forEach(fieldName => {
       if (filterFields ? fields.indexOf(fieldName.toLowerCase()) > -1 : true) {
@@ -998,18 +971,18 @@ export async function _prepareLabelsFromAll(
   const labels = featureSet.map(feature => {
     return Object.keys(feature.attributes).map((attributeName: string) => {
       const lowercaseFieldname = attributeName.toLowerCase();
-      return _prepareAttributeValue(feature.attributes[attributeName], attributeTypes[lowercaseFieldname], attributeDomains[lowercaseFieldname], null, intl);
+      return _prepareAttributeValue(feature.attributes[attributeName], attributeTypes[lowercaseFieldname], attributeDomains[lowercaseFieldname], undefined, intl);
     });
   });
 
   // Add header names
   if (includeHeaderNames) {
-    const headerNames = [];
+    const headerNames: any[] = [];
     const featuresAttrs = featureSet[0].attributes;
     const fieldHash = (featureSet[0]?.layer as __esri.FeatureLayer)?.fields.reduce((prev, cur) => {
       prev[cur.name] = cur.alias;
       return prev;
-    }, {});
+    }, {} as any);
     Object.keys(featuresAttrs).forEach(k => {
       headerNames.push(useFieldAliasNames && fieldHash ? fieldHash[k] : k);
     });
