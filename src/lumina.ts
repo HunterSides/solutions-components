@@ -13,3 +13,8 @@
 /// <reference types="@vitest/browser/jest-dom.d.ts" />
 /// <reference types="@vitest/browser/providers/playwright" />
 /// <reference types="@esri/calcite-components/types/lumina" />
+import type { JSX as JSX$0 } from "@arcgis/instant-apps-components/dist/types/components";
+
+declare module "@arcgis/lumina" {
+  interface ImportStencilElements extends JSX$0.IntrinsicElements {}
+}
