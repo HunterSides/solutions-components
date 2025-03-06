@@ -747,8 +747,8 @@ export function _getSelectionSetNames(exportInfos: IExportInfos, id = /.+/): str
 export function _prepareAttributeValue(
   attributeValue: any,
   attributeType: string,
-  attributeDomain: __esri.CodedValueDomain | __esri.RangeDomain | __esri.InheritedDomain | null,
-  attributeFormat: __esri.FieldInfoFormat | undefined,
+  attributeDomain: __esri.CodedValueDomain | __esri.RangeDomain | __esri.InheritedDomain | null | undefined,
+  attributeFormat: __esri.FieldInfoFormat | null | undefined,
   intl: any,
 ): string {
   if (attributeValue === null || typeof attributeValue === 'undefined') {

@@ -264,7 +264,7 @@ export interface ISolutionTemplateEdit {
   data: any;
   properties: any;
   thumbnail: any;
-  resourceFilePaths: IResourcePath[];
+  resourceFilePaths?: IResourcePath[];
   groupDetails?: IItemShare[];
 }
 
