@@ -6140,6 +6140,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"esri-loader@npm:^3.7.0":
+  version: 3.7.0
+  resolution: "esri-loader@npm:3.7.0"
+  checksum: 10/819a22a548b2b208e8cf39816e716881a994e29d32c616f0df3c41c0fd77904f178d3a21766692e9c6c602e66d3c58096ccd19cd5f384f485e6799cba0d3a206
+  languageName: node
+  linkType: hard
+
 "estraverse@npm:^5.1.0, estraverse@npm:^5.2.0, estraverse@npm:^5.3.0":
   version: 5.3.0
   resolution: "estraverse@npm:5.3.0"
@@ -9823,6 +9830,7 @@ __metadata:
     eslint-plugin-prettier: "npm:5.2.3"
     eslint-plugin-react: "npm:7.37.4"
     eslint-plugin-unicorn: "npm:^56.0.1"
+    esri-loader: "npm:^3.7.0"
     focus-trap: "npm:7.6.4"
     jspdf: "npm:^3.0.0"
     lint-staged: "npm:^15.1.0"

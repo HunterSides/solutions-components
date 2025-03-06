@@ -83,6 +83,7 @@
     "eslint-plugin-prettier": "5.2.3",
     "eslint-plugin-react": "7.37.4",
     "eslint-plugin-unicorn": "^56.0.1",
+    "esri-loader": "^3.7.0",
     "lint-staged": "^15.1.0",
     "mkdirp": "3.0.1",
     "monaco-editor-core": "0.34.0",
