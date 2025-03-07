@@ -16,9 +16,8 @@
  */
 
 import { IDeployFileCopyPath, IItemTemplate } from '@esri/solution-common';
-// TODO
-// import type { MapPicker } from '../components/map-picker/map-picker';
-// import type { MapLayerPicker } from '../components/map-layer-picker/map-layer-picker';
+import type { MapPicker } from '../components/map-picker/map-picker';
+import type { MapLayerPicker } from '../components/map-layer-picker/map-layer-picker';
 
 export enum EImageDisplayType {
   GRID = 'GRID',
@@ -459,15 +458,13 @@ export interface IBeforeLayerSelectionChange {
   currentIds?: string[];
   newId?: string;
   newIds?: string[];
-  // TODO
-  //ref: MapLayerPicker['el'];
+  ref: MapLayerPicker['el'];
 }
 
 export interface IBeforeMapChange {
   currentId: string;
   mapInfo: IMapInfo;
-  // TODO
-  //ref: MapPicker['el'];
+  ref: MapPicker['el'];
 }
 
 export interface IMapInfo {
