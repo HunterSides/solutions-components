@@ -1,4 +1,3 @@
-// TODO: [MIGRATION] manually remove this Stencil import
 /**
  * @license
  * Copyright 2025 Esri
