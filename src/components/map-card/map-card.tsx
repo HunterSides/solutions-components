@@ -36,7 +36,7 @@ import {
 } from '@arcgis/lumina';
 import { styles } from './map-card.css';
 import type { MapLayerPicker } from '../map-layer-picker/map-layer-picker';
-// import type { MapTools } from '../map-tools/map-tools';
+import type { MapTools } from '../map-tools/map-tools';
 import type { MapPicker } from '../map-picker/map-picker';
 
 declare global {
@@ -198,7 +198,7 @@ export class MapCard extends LitElement {
   @state() _translations = useT9n<typeof T9nStrings>({name: "map-card"});
 
   /** ISearchConfiguration: Configuration details for the Search widget */
-  @state() _searchConfiguration: ISearchConfiguration | nullish;
+  @state() _searchConfiguration: ISearchConfiguration | undefined;
 
   /** IMapInfo: id and name of the map to display */
   @state() _webMapInfo: IMapInfo;
@@ -246,7 +246,7 @@ export class MapCard extends LitElement {
   protected _mapPicker = createRef<MapPicker['el']>();
 
   // /** HTMLMapToolsElement: the container div for the map tools */
-  // protected _mapTools = createRef<MapTools['el']>();
+  protected _mapTools = createRef<MapTools['el']>();
 
   /** HTMLCalciteDropdownElement: Dropdown the will support overflow tools that won't fit in the current display */
   protected _moreDropdown = createRef<HTMLCalciteDropdownElement>();
@@ -452,7 +452,7 @@ export class MapCard extends LitElement {
   override render(): JsxNode {
     const mapContainerClass = this.isMapLayout ? 'display-flex height-49-px' : '';
     const mapClass = this.hide ? 'visibility-hidden-1' : '';
-    //const themeClass = this.theme === 'dark' ? 'calcite-mode-dark' : 'calcite-mode-light';
+    const themeClass = this.theme === 'dark' ? 'calcite-mode-dark' : 'calcite-mode-light';
     const mapHeightClass = this.mapInfos?.length > 1 || this.isMapLayout ? 'map-height' : 'height-full';
     const progressClass = this.isMapLayout ? '' : 'display-none';
     this._validateActiveActions();
@@ -467,7 +467,7 @@ export class MapCard extends LitElement {
         {/* added calcite progress below header actions to match bottom-border with the split/table view */}
         <calcite-progress class={progressClass} value={0} />
         <div class={`${mapHeightClass} ${mapClass}`} ref={this._mapDiv} />
-        {/* TODO
+        {
         <map-tools
           basemapConfig={this.basemapConfig}
           class={`box-shadow ${themeClass}`}
@@ -488,7 +488,7 @@ export class MapCard extends LitElement {
           stackTools={this.stackTools}
           toolOrder={this.toolOrder}
         />
-        */}
+        }
       </>
     );
   }
@@ -540,6 +540,7 @@ export class MapCard extends LitElement {
    * @param webMapInfo the webmap id and name to load
    */
   protected async _loadMap(webMapInfo: IMapInfo): Promise<void> {
+    console.log("load map")
     // on the first render use the default webmap id if provided otherwise use the first child of the provided mapInfos
     const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
     const defaultMap = this.mapInfos?.filter(i => i.id === this.defaultWebmapId);
@@ -574,8 +575,9 @@ export class MapCard extends LitElement {
 
       await this.mapView.when(() => {
         this._initHome();
-        // TODO
-        //this.mapView.ui.add(this._mapTools.value, { position: this.mapWidgetsPosition, index: this.mapWidgetsIndex });
+        if (this._mapTools.value) {
+          this.mapView.ui.add(this._mapTools.value, { position: this.mapWidgetsPosition, index: this.mapWidgetsIndex });
+        }
         this._defaultWebmapHonored = isDefaultMap ? true : this._defaultWebmapHonored;
         this.mapChanged.emit({
           id: id,

@@ -168,7 +168,7 @@ export interface ISearchSourceConfigItem {
 }
 
 export interface ILocatorSourceConfigItem extends ISearchSourceConfigItem {
-  url: string;
+  url?: string;
   singleLineFieldName: string;
   countryCode: string;
 }

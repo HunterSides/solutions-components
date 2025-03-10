@@ -1,4 +1,3 @@
-// TODO: [MIGRATION] manually remove this Stencil import
 /**
  * @license
  * Copyright 2025 Esri
@@ -40,17 +39,14 @@ declare global {
 }
 
 export class MapPicker extends LitElement {
-  /** string: Locale to use for translation of stings in the UI */
 
   //--------------------------------------------------------------------------
-
   //
-
   //  Properties (public)
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** string: Locale to use for translation of stings in the UI */
   @property() locale: string;
 
   /** IMapInfo[]: array of map infos (name and id) */
@@ -59,17 +55,13 @@ export class MapPicker extends LitElement {
   /** boolean: when true map list will shown in half width. */
   @property() isMapLayout?: boolean;
 
-  /** boolean: controls the state of the map list */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  State (internal)
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** boolean: controls the state of the map list */
   @state() _mapListExpanded = false;
 
   /**
@@ -81,17 +73,13 @@ export class MapPicker extends LitElement {
   /** IMapInfo: id and name of the map to display */
   @state() _webMapInfo: IMapInfo;
 
-  /** HTMLCalciteListElement: this list of map names */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Properties (protected)
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** HTMLCalciteListElement: this list of map names */
   protected _list = createRef<HTMLCalciteListElement>();
 
   /** string: the id of map currently displayed */
@@ -100,18 +88,15 @@ export class MapPicker extends LitElement {
   /** boolean: when true we will not test for any active edits onBeforeMapChange */
   protected _skipEditCheck = false;
 
-  /** Called each time the _webMapInfo prop is changed. */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Watch handlers
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** Called each time the _webMapInfo prop is changed. */
   private _webMapInfoWatchHandler(v: IMapInfo, oldV?: IMapInfo): void {
+    console.log("_webMapInfoWatchHandler")
     if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
       this._loadedId = v?.id;
       this.mapInfoChange.emit(v);
@@ -119,14 +104,12 @@ export class MapPicker extends LitElement {
   }
 
   /** Fetch translations when the locale is updated */
-
   private async localeWatchHandler(): Promise<void> {
     // to support url param and language switcher
     this.el.lang = this.locale;
   }
 
   /** Called each time the mapInfos prop is changed. */
-
   private async mapInfosWatchHandler(v: IMapInfo[], oldV?: IMapInfo[]): Promise<void> {
     if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
       this._webMapSelected(v[0]);
@@ -134,14 +117,11 @@ export class MapPicker extends LitElement {
   }
 
   //--------------------------------------------------------------------------
-
   //
-
   //  Methods (public)
-
   //
-
   //--------------------------------------------------------------------------
+
   @method()
   async setMapByID(id: string, skipEditCheck = false): Promise<void> {
     this._skipEditCheck = skipEditCheck;
@@ -166,17 +146,13 @@ export class MapPicker extends LitElement {
     this._mapListExpanded = mapListExpanded;
   }
 
-  /** Emitted before a new map is loaded */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Events (public)
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** Emitted before a new map is loaded */
   beforeMapInfoChange = createEvent<IBeforeMapChange>();
 
   /** Emitted when a new map is loaded */
@@ -194,11 +170,18 @@ export class MapPicker extends LitElement {
 
   /** Called once after the component has loaded */
   loaded(): void {
+    console.log("MP loaded")
     const webMapInfo = this.mapInfos && this.mapInfos.length > 0 ? this.mapInfos[0] : undefined;
     if (webMapInfo) {
       this._webMapSelected(webMapInfo);
     }
   }
+
+  //--------------------------------------------------------------------------
+  //
+  //  Functions (protected)
+  //
+  //--------------------------------------------------------------------------
 
   /**
    * Get a calcite action group for the map list
@@ -207,16 +190,6 @@ export class MapPicker extends LitElement {
    * @returns the dom node for the action group
    * @protected
    */
-
-  //--------------------------------------------------------------------------
-
-  //
-
-  //  Functions (protected)
-
-  //
-
-  //--------------------------------------------------------------------------
   protected _getMapPicker(): JsxNode {
     const id = 'map-picker-expand-toggle';
     const mapListIcon = this._mapListExpanded ? 'chevron-up' : 'chevron-down';
@@ -251,7 +224,12 @@ export class MapPicker extends LitElement {
   protected _getToolbar(): JsxNode {
     return (
       <div class="display-flex border-right">
-        <calcite-action-bar class="border-bottom-1 action-bar-size" expandDisabled layout="horizontal" slot="header">
+        <calcite-action-bar
+          class="border-bottom-1 action-bar-size"
+          expandDisabled
+          layout="horizontal"
+          slot="header"
+        >
           {this._getMapPicker()}
         </calcite-action-bar>
       </div>
@@ -272,7 +250,11 @@ export class MapPicker extends LitElement {
       <div class={listClass}>
         <calcite-list id="mapList" label="" ref={this._list} selectionAppearance="border" selectionMode="single">
           {this.mapInfos.map(mapInfo => {
-            return <calcite-list-item label={mapInfo.name} onClick={() => this._webMapSelected(mapInfo)} selected={mapInfo.id === this._loadedId} value={mapInfo.id} />;
+            return <calcite-list-item
+              label={mapInfo.name} onClick={() => this._webMapSelected(mapInfo)}
+              selected={mapInfo.id === this._loadedId}
+              value={mapInfo.id}
+            />;
           })}
         </calcite-list>
       </div>
@@ -316,6 +298,7 @@ export class MapPicker extends LitElement {
 
   /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
   override willUpdate(changes: PropertyValues<this>): void {
+    console.log("MP willUpdate")
     /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user, but also any default values your component set.
     To account for this semantics change, the checks for (this.hasUpdated || value != defaultValue) was added in this method
     Please refactor your code to reduce the need for this check.
