@@ -183,18 +183,16 @@ export class MapCard extends LitElement {
   /** IMapInfo: key configuration details about the current map */
   @property() mapInfo: IMapInfo;
 
-  /**
-   * Contains the translations for this component.
-   * All UI strings should be defined here.
-   */
-
   //--------------------------------------------------------------------------
   //
   //  State (internal)
   //
   //--------------------------------------------------------------------------
 
-  /** T9nStrings: Strings for the UI */
+  /**
+   * Contains the translations for this component.
+   * All UI strings should be defined here.
+   */
   @state() _translations = useT9n<typeof T9nStrings>({name: "map-card"});
 
   /** ISearchConfiguration: Configuration details for the Search widget */
@@ -212,13 +210,13 @@ export class MapCard extends LitElement {
   /** IToolSizeInfo[]: The controls that currently fit based on toolbar size */
   @state() _controlsThatFit: IToolSizeInfo[];
 
-  /** esri/config: https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html */
-
   //--------------------------------------------------------------------------
   //
   //  Properties (protected)
   //
   //--------------------------------------------------------------------------
+
+  /** esri/config: https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html */
   protected esriConfig: typeof import('esri/config');
 
   /** esri/widgets/Home: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Home.html */
@@ -287,29 +285,23 @@ export class MapCard extends LitElement {
   /** boolean: When true the observer has been set and we don't need to set it again */
   protected _observerSet = false;
 
-  /** Update the url params when the appLayout changes */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Watch handlers
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** Update the url params when the appLayout changes */
   private appLayoutWatchHandler(): void {
     this._updateShareUrl();
   }
 
   /** Add/remove home widget */
-
   private enableHomeWatchHandler(): void {
     this._initHome();
   }
 
   /** Update the toolbar when the share button is enabled/disabled */
-
   private enableShareWatchHandler(): void {
     // this should be caught by component did render and is when I test locally
     // however have had reported case where it is not somehow on devext so adding explicit check here
@@ -319,14 +311,12 @@ export class MapCard extends LitElement {
   }
 
   /** Fetch translations when the locale is updated */
-
   private async localeWatchHandler(): Promise<void> {
     // to support url param and language switcher
     this.el.lang = this.locale;
   }
 
   /** watch for changes in map view and get the first layer */
-
   private async mapViewWatchHandler(): Promise<void> {
     if (this.mapView) {
       this._updateShareUrl();
@@ -334,7 +324,6 @@ export class MapCard extends LitElement {
   }
 
   /** watch for changes in layer view and verify if it has editing enabled */
-
   private async selectedLayerWatchHandler(): Promise<void> {
     await this.selectedLayer?.when(async () => {
       this._definitionExpression = this.selectedLayer?.definitionExpression;
@@ -342,14 +331,12 @@ export class MapCard extends LitElement {
   }
 
   /** watch for features ids changes */
-
   private async selectedFeaturesIdsWatchHandler(): Promise<void> {
     this._updateShareUrl();
     this._validateEnabledActions();
   }
 
   /** watch for changes to the list of controls that will currently fit in the display */
-
   private _controlsThatFitWatchHandler(): void {
     const ids = this._controlsThatFit
       ? this._controlsThatFit.reduce((prev, cur) => {
@@ -366,17 +353,13 @@ export class MapCard extends LitElement {
     });
   }
 
-  /** Reset the filter */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Methods (public)
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** Reset the filter */
   @method()
   async resetFilter(): Promise<void> {
     this._filterActive = false;
@@ -396,17 +379,13 @@ export class MapCard extends LitElement {
     this._mapLayerPicker.value && void this._mapLayerPicker.value.updateLayer();
   }
 
-  /** Emitted when a new map is loaded */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Events (public)
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** Emitted when a new map is loaded */
   mapChanged = createEvent<IMapChange>();
 
   /** Emitted before a new map is loaded */
@@ -419,20 +398,17 @@ export class MapCard extends LitElement {
   clearSelection = createEvent();
 
   /** Listen for changes to map info and load the appropriate map */
-
   private async mapInfoChange(evt: CustomEvent): Promise<void> {
     await this._loadMap(evt.detail);
   }
 
   /** Listen for change when mapview doesn't contain any layer */
-
   private noLayersFound(): void {
     this.selectedLayer = undefined;
     this.selectedFeaturesIds = [];
   }
 
   /** Handles layer selection change to show new table */
-
   private layerSelectionChange(): void {
     setTimeout(() => {
       this._initToolInfos();
@@ -510,22 +486,18 @@ export class MapCard extends LitElement {
     this._updateShareUrl();
   }
 
+  //--------------------------------------------------------------------------
+  //
+  //  Functions (protected)
+  //
+  //--------------------------------------------------------------------------
+
   /**
    * Load esri javascript api modules
    *
    * @returns Promise resolving when function is done
    * @protected
    */
-
-  //--------------------------------------------------------------------------
-
-  //
-
-  //  Functions (protected)
-
-  //
-
-  //--------------------------------------------------------------------------
   protected async _initModules(): Promise<void> {
     const [WebMap, MapView, Home, esriConfig] = await loadModules(['esri/WebMap', 'esri/views/MapView', 'esri/widgets/Home', 'esri/config']);
     this.WebMap = WebMap;

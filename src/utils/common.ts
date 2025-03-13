@@ -18,7 +18,6 @@
 /*
  | Helper functions from solutions-common
 */
-
 import { convertItemResourceToStorageResource, EFileType, IItemUpdate, updateItem, UserSession, SolutionTemplateFormatVersion } from '@esri/solution-common';
 import { EUpdateType, IResourcePath, IResponse, ISolutionModel, ISolutionModels } from './interfaces';
 import { addItemResource, IItemResourceOptions, removeItemResource, updateItemResource } from '@esri/arcgis-rest-portal';

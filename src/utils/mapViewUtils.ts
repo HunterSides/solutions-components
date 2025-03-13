@@ -127,11 +127,11 @@ export async function getLayerOrTable(mapView: __esri.MapView, id: string): Prom
  * @param mapView the map view to fetch the layer names from
  * @returns Promise resolving with an array of all layers
  */
-export async function getAllLayers(mapView: __esri.MapView): Promise<__esri.Layer[]> {
-  const layers = mapView.map.allLayers.toArray();
+export async function getAllFeatureLayers(mapView: __esri.MapView): Promise<__esri.FeatureLayer[]> {
+  // TODO weird map for TS
+  const layers = mapView.map.allLayers.filter(l => l.type === "feature").toArray().map(l => l as __esri.FeatureLayer);
   let layerViewPromises: any[] = [];
   await mapView.when(() => {
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
     layerViewPromises = layers.map(l => mapView.whenLayerView(l));
   });
   await Promise.allSettled(layerViewPromises);
