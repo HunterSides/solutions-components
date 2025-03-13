@@ -57,7 +57,7 @@ export class DeleteButton extends LitElement {
   @property() icon: string;
 
   /** number[]: The ids that would be deleted */
-  @property() ids = [];
+  @property() ids: number[] = [];
 
   /** esri/views/layers/FeatureLayer: https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html */
   @property() layer: __esri.FeatureLayer;
