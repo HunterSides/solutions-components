@@ -1,0 +1,8 @@
+{
+  "error": "Помилка",
+  "featureErrorMsg": "Записів не знайдено.",
+  "featureErrorMsgInCurrentMapView": "Немає результатів у межах поточного виду карти",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "Пошук тексту у полі {{fields}}"
+}

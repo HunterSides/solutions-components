@@ -1,0 +1,8 @@
+{
+  "error": "Fout",
+  "featureErrorMsg": "Kan geen records vinden",
+  "featureErrorMsgInCurrentMapView": "De huidige kaartweergave bevat geen resultaten",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "Tekst zoeken in veld {{fields}}"
+}

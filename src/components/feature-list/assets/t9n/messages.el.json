@@ -1,0 +1,8 @@
+{
+  "error": "Σφάλμα",
+  "featureErrorMsg": "Δεν βρέθηκαν εγγραφές.",
+  "featureErrorMsgInCurrentMapView": "Δεν υπάρχουν αποτελέσματα εντός της τρέχουσας προβολής χάρτη",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "Αναζήτηση κειμένου στο πεδίο {{fields}}"
+}

@@ -1,0 +1,8 @@
+{
+  "error": "Chyba",
+  "featureErrorMsg": "Nebyly nalezeny žádné záznamy.",
+  "featureErrorMsgInCurrentMapView": "Žádné výsledky v aktuálním zobrazení mapy",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "Vyhledat text v poli {{fields}}"
+}

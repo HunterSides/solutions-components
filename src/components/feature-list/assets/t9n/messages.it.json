@@ -1,0 +1,8 @@
+{
+  "error": "Errore",
+  "featureErrorMsg": "Nessun record trovato.",
+  "featureErrorMsgInCurrentMapView": "Nessun risultato all'interno della vista mappa corrente",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "Cerca testo nel campo {{fields}}"
+}

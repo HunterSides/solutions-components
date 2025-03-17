@@ -1,0 +1,8 @@
+{
+  "error": "Pogreška",
+  "featureErrorMsg": "Nema pronađenih zapisa.",
+  "featureErrorMsgInCurrentMapView": "Nema rezultata u sklopu trenutnog prikaza karte",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "Pretraži tekst u polju {{fields}}"
+}

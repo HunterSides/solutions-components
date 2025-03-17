@@ -1,0 +1,8 @@
+{
+  "error": "Lỗi",
+  "featureErrorMsg": "Không tìm thấy bản ghi nào.",
+  "featureErrorMsgInCurrentMapView": "Không có kết quả nào trong chế độ xem bản đồ hiện tại",
+  "thousandsAbbreviation": "{{abbreviated_value}}k",
+  "millionsAbbreviation": "{{abbreviated_value}}M",
+  "searchPlaceholder": "Tìm kiếm văn bản trong trường {{fields}}"
+}
