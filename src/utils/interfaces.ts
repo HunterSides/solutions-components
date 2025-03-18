@@ -407,13 +407,13 @@ export interface ISearchResult {
 export interface ISelectionSet {
   id: number; // Date.Now() when the item is created...used to update a selection set
   searchResult: any;
-  buffer: __esri.Geometry;
+  buffer: __esri.Geometry | undefined;
   distance: number;
   download: boolean;
   unit: DistanceUnit;
   label: string;
   selectedIds: number[];
-  layerView: __esri.FeatureLayerView;
+  layerView: __esri.FeatureLayerView | undefined;
   geometries: __esri.Geometry[];
   graphics: __esri.Graphic[];
   selectLayers: __esri.FeatureLayerView[];
@@ -424,7 +424,7 @@ export interface ISelectionSet {
   refineInfos: IRefineInfo;
   redoStack?: IRefineOperation[];
   undoStack?: IRefineOperation[];
-  sketchGraphic: __esri.Graphic; // See: https://github.com/Esri/solutions-components/issues/208
+  sketchGraphic: __esri.Graphic | undefined; // See: https://github.com/Esri/solutions-components/issues/208
 }
 
 export interface IRefineInfo {

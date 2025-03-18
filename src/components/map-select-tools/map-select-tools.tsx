@@ -279,7 +279,7 @@ export class MapSelectTools extends LitElement {
    * esri/Graphic: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html
    * Added to support https://github.com/Esri/solutions-components/issues/208
    */
-  protected _sketchGraphic: __esri.Graphic;
+  protected _sketchGraphic: __esri.Graphic | undefined;
 
   /** esri/Graphic[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html */
   protected _graphics: __esri.Graphic[] = [];
@@ -617,6 +617,7 @@ export class MapSelectTools extends LitElement {
    * @protected
    */
   protected _getMapLayerPicker(): JsxNode {
+    const id = this.selectionSet?.layerView?.layer.id;
     return (
       <div class="display-flex padding-sides-1 padding-bottom-1">
         <calcite-label class="font-bold width-full label-margin-0">
@@ -626,7 +627,8 @@ export class MapSelectTools extends LitElement {
             locale={this.locale}
             mapView={this.mapView}
             onlayerSelectionChange={evt => void this._inputLayerSelectionChange(evt)}
-            selectedIds={this.selectLayerView ? [this.selectLayerView.layer.id] : this.selectionSet ? [this.selectionSet.layerView.layer.id] : []}
+            selectedIds={this.selectLayerView ?
+              [this.selectLayerView.layer.id] : this.selectionSet && id !== undefined ? [id] : []}
             showTables={false}
           />
         </calcite-label>
@@ -712,7 +714,8 @@ export class MapSelectTools extends LitElement {
         await this._drawTools.value?.updateGraphics();
       }
 
-      await goToSelection(this.selectionSet.selectedIds, this.selectionSet.layerView, this.mapView, false);
+      this.selectionSet.layerView && await goToSelection(
+        this.selectionSet.selectedIds, this.selectionSet.layerView, this.mapView, false);
     }
   }
 
