@@ -258,7 +258,7 @@ export async function goToSelection(
   layerView: __esri.FeatureLayerView,
   mapView: __esri.MapView,
   flashFeatures = true,
-  featureEffect: any,
+  featureEffect?: any,
   zoomToScale = 0,
 ): Promise<void> {
   const result = await queryExtent(ids, layerView.layer);
