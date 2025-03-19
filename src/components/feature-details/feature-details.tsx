@@ -17,8 +17,7 @@
 
 import { loadModules } from '../../utils/loadModules';
 import { getAllTables } from '../../utils/mapViewUtils';
-import { IReportingOptions } from '../../utils/interfaces';
-import { ILayerItemsHash } from '../layer-list/layer-list';
+import { ILayerItemsHash, IReportingOptions } from '../../utils/interfaces';
 import { PropertyValues } from 'lit';
 import { createRef } from 'lit-html/directives/ref.js';
 import {

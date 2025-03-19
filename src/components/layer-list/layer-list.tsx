@@ -16,6 +16,7 @@
  */
 
 import { getAllFeatureLayers, getFeatureLayerView, getMapLayerHash } from '../../utils/mapViewUtils';
+import { ILayerItemsHash } from '../../utils/interfaces';
 import type T9nStrings from './assets/t9n/messages.en.json';
 import { formatNumber } from '../../utils/languageUtil';
 import { loadModules } from 'esri-loader';
@@ -38,16 +39,6 @@ declare global {
   interface DeclareElements {
     'layer-list': LayerList;
   }
-}
-
-export interface ILayerItemsHash {
-  [key: string]: ILayerDetailsHash;
-}
-interface ILayerDetailsHash {
-  name: string;
-  formattedFeatureCount: string;
-  supportsUpdate: boolean;
-  supportsAdd: boolean;
 }
 
 export class LayerList extends LitElement {

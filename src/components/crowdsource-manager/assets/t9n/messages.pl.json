@@ -1,0 +1,15 @@
+{
+  "open": "Otwórz",
+  "close": "Zamknij",
+  "information": "Informacje",
+  "expandPopup": "Rozwiń okno podręczne",
+  "collapsePopup": "Zwiń okno podręczne",
+  "view": "Widok ({{n}})",
+  "splitView": "Widok podzielony",
+  "tableView": "Widok tabeli",
+  "mapView": "Widok mapy",
+  "filter": "Filtr: {{title}}",
+  "Resetfilter": "Resetuj filtr",
+  "filterByExtentMsg": "Pokaż tylko rekordy w widocznym zasięgu mapy",
+  "filterByExtentTooltipMsg": "Podczas edycji obiektu na mapie narzędzie „filtruj według widocznego zasięgu” nie będzie respektowane"
+}

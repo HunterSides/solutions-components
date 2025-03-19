@@ -123,7 +123,7 @@ export async function consolidateLabels(
   formatUsingLayerPopup = true,
   includeHeaderNames = false,
   isCSVExport = false,
-  fields = undefined,
+  fields: string[] | undefined = undefined,
   useFieldAliasNames = false,
   filterFields = false,
 ): Promise<string[][]> {
@@ -167,7 +167,7 @@ export async function downloadCSV(
   formatUsingLayerPopup: boolean,
   removeDuplicates = false,
   addColumnTitle = false,
-  fields = undefined,
+  fields: string[] | undefined = undefined,
   useFieldAliasNames = false,
   filterFields = false,
 ): Promise<void> {

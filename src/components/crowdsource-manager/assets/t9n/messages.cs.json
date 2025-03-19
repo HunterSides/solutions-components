@@ -1,0 +1,15 @@
+{
+  "open": "Otevřít",
+  "close": "Zavřít",
+  "information": "Informace",
+  "expandPopup": "Rozbalit vyskakovací okno",
+  "collapsePopup": "Sbalit vyskakovací okno",
+  "view": "Zobrazení ({{n}})",
+  "splitView": "Rozdělené zobrazení",
+  "tableView": "Zobrazení tabulky",
+  "mapView": "Zobrazení mapy",
+  "filter": "Filtr: {{title}}",
+  "Resetfilter": "Obnovit filtr",
+  "filterByExtentMsg": "Zobrazit pouze záznamy ve viditelném rozsahu mapy",
+  "filterByExtentTooltipMsg": "Při úpravě prvku na mapě nebude respektován nástroj „filtrovat podle viditelného rozsahu“."
+}

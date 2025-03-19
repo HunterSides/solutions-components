@@ -1,0 +1,15 @@
+{
+  "open": "開啟",
+  "close": "關閉",
+  "information": "資訊",
+  "expandPopup": "展開快顯視窗",
+  "collapsePopup": "折疊快顯視窗",
+  "view": "檢視 ({{n}})",
+  "splitView": "分割視圖",
+  "tableView": "表格視圖",
+  "mapView": "地圖視圖",
+  "filter": "篩選器: {{title}}",
+  "Resetfilter": "重設篩選器",
+  "filterByExtentMsg": "僅顯示可見地圖範圍內的記錄",
+  "filterByExtentTooltipMsg": "在編輯地圖中的圖徵時，將不使用「以可見範圍篩選」工具"
+}

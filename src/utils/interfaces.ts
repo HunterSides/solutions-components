@@ -378,6 +378,17 @@ export interface IVariableItem {
   dependencies?: IVariableItem[];
 }
 
+export interface ILayerItemsHash {
+  [key: string]: ILayerDetailsHash;
+}
+
+export interface ILayerDetailsHash {
+  name: string;
+  formattedFeatureCount: string;
+  supportsUpdate: boolean;
+  supportsAdd: boolean;
+}
+
 /** WKID label and extent */
 export interface IWkidDescription {
   label: string;

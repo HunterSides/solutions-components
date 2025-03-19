@@ -1,0 +1,15 @@
+{
+  "open": "Ava",
+  "close": "Sule",
+  "information": "Teave",
+  "expandPopup": "Laienda hüpikaken",
+  "collapsePopup": "Ahenda hüpikaken",
+  "view": "Kuva ({{n}})",
+  "splitView": "Tükeldatud vaade",
+  "tableView": "Tabelivaade",
+  "mapView": "Kaardivaade",
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "Lähtesta filter",
+  "filterByExtentMsg": "Kuva aruanded ainult kaardi nähtavas ulatuses",
+  "filterByExtentTooltipMsg": "Kaardil objekti redigeerimisel ei järgita tööriista \"Nähtava ulatuse põhjal filtreerimine\""
+}

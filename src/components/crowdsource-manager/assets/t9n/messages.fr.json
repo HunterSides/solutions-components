@@ -1,0 +1,15 @@
+{
+  "open": "Ouvrir",
+  "close": "Fermer",
+  "information": "Informations",
+  "expandPopup": "Développer la fenêtre contextuelle",
+  "collapsePopup": "Réduire la fenêtre contextuelle",
+  "view": "Afficher ({{n}})",
+  "splitView": "Vue fractionnée",
+  "tableView": "Vue tabulaire",
+  "mapView": "Vue cartographique",
+  "filter": "Filtre : {{title}}",
+  "Resetfilter": "Réinitialiser le filtre",
+  "filterByExtentMsg": "Afficher uniquement les enregistrements dans l’étendue visible de la carte",
+  "filterByExtentTooltipMsg": "L’outil 'Filtrer selon l’étendue visible' n’est pas pris en compte lors de la modification d’une entité sur la carte"
+}

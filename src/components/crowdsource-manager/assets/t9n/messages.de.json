@@ -1,0 +1,15 @@
+{
+  "open": "Öffnen",
+  "close": "Schließen",
+  "information": "Informationen",
+  "expandPopup": "Pop-up einblenden",
+  "collapsePopup": "Pop-up ausblenden",
+  "view": "Anzeigen ({{n}})",
+  "splitView": "Geteilte Ansicht",
+  "tableView": "Tabellensicht",
+  "mapView": "Kartenansicht",
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "Filter zurücksetzen",
+  "filterByExtentMsg": "Nur Datensätze in der sichtbaren Kartenausdehnung anzeigen",
+  "filterByExtentTooltipMsg": "Beim Bearbeiten eines Features in der Karte wird das Werkzeug \"Nach sichtbarer Ausdehnung filtern\" nicht berücksichtigt."
+}

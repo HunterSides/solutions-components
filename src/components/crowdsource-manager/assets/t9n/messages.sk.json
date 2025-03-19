@@ -1,0 +1,15 @@
+{
+  "open": "Otvoriť",
+  "close": "Zatvoriť",
+  "information": "Informácie",
+  "expandPopup": "Rozbaliť kontextové okno",
+  "collapsePopup": "Zbaliť kontextové okno",
+  "view": "Zobraziť ({{n}})",
+  "splitView": "Rozdelené zobrazenie",
+  "tableView": "Tabuľkové zobrazenie",
+  "mapView": "Mapové zobrazenie",
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "Resetovať filter",
+  "filterByExtentMsg": "Zobraziť záznamy iba vo viditeľnom rozsahu mapy",
+  "filterByExtentTooltipMsg": "Pri editovaní prvku v mape sa nebude rešpektovať voľba \"filtrovať podľa viditeľného rozsahu\""
+}

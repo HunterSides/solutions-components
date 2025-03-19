@@ -1,0 +1,15 @@
+{
+  "open": "Aç",
+  "close": "Kapat",
+  "information": "Bilgi",
+  "expandPopup": "Açılır pencereyi genişlet",
+  "collapsePopup": "Açılır pencereyi daralt",
+  "view": "Görüntü ({{n}})",
+  "splitView": "Bölünmüş görünüm",
+  "tableView": "Tablo görünümü",
+  "mapView": "Harita görünümü",
+  "filter": "Filtrele: {{title}}",
+  "Resetfilter": "Filtreyi sıfırla",
+  "filterByExtentMsg": "Sadece görünür harita kapsamındaki kayıtları göster",
+  "filterByExtentTooltipMsg": "Haritadaki bir detay düzenlenirken, \"görünür yayılıma göre filtrele\" aracına uyulmayacaktır"
+}

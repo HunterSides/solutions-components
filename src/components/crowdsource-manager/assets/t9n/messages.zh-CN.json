@@ -1,0 +1,15 @@
+{
+  "open": "打开",
+  "close": "关闭",
+  "information": "信息",
+  "expandPopup": "展开弹出窗口",
+  "collapsePopup": "折叠弹出窗口",
+  "view": "视图 ({{n}})",
+  "splitView": "分割视图",
+  "tableView": "表视图",
+  "mapView": "地图视图",
+  "filter": "过滤器： {{title}}",
+  "Resetfilter": "重置过滤器",
+  "filterByExtentMsg": "仅显示可见地图范围内的记录",
+  "filterByExtentTooltipMsg": "在地图中编辑要素时，“按可见范围过滤”工具将不可用"
+}

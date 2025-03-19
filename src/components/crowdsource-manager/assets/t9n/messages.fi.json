@@ -1,0 +1,15 @@
+{
+  "open": "Avaa",
+  "close": "Sulje",
+  "information": "Tiedot",
+  "expandPopup": "Laajenna ponnahdusikkuna",
+  "collapsePopup": "Pienennä ponnahdusikkuna",
+  "view": "Näkymä ({{n}})",
+  "splitView": "Jaettu näkymä",
+  "tableView": "Taulunäkymä",
+  "mapView": "Karttanäkymä",
+  "filter": "Suodatin: {{title}}",
+  "Resetfilter": "Nollaa suodatin",
+  "filterByExtentMsg": "Näytä vain tietueet näkyvässä kartan laajuudessa",
+  "filterByExtentTooltipMsg": "Kun muokkaat kohdetta kartassa, Suodata näkyvän laajuuden mukaan -työkalua ei noudateta"
+}

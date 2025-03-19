@@ -1,0 +1,15 @@
+{
+  "open": "Öppna",
+  "close": "Stäng",
+  "information": "Information",
+  "expandPopup": "Expandera popup-fönster",
+  "collapsePopup": "Dölj popup-fönster",
+  "view": "Vy ({{n}})",
+  "splitView": "Delad vy",
+  "tableView": "Tabellvy",
+  "mapView": "Kartvy",
+  "filter": "Filter: {{title}}",
+  "Resetfilter": "Återställ filter",
+  "filterByExtentMsg": "Visa bara geoobjekt i synlig kartutbredning",
+  "filterByExtentTooltipMsg": "Vid redigering av ett geoobjekt i kartan kommer 'filtrera efter synlig utbredning' inte att respekteras"
+}
