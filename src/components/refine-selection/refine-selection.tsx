@@ -16,10 +16,10 @@
  */
 
 import { EDrawMode, ESelectionMode, EWorkflowType, IRefineOperation, ISelectionSet } from '../../utils/interfaces';
-import { getIdSets, getFeatureLayerView } from '../../utils/mapViewUtils';
+import { getIdSets, getFeatureLayerView, highlightAllFeatures } from '../../utils/mapViewUtils';
 import { queryFeaturesByGeometry } from '../../utils/queryUtils';
 import type T9nStrings from './assets/t9n/messages.en.json';
-//import state from '../../utils/publicNotificationStore';
+import _state from '../../utils/publicNotificationStore';
 import { useT9n } from '../../controllers/useT9n';
 import { PropertyValues } from 'lit';
 import { createRef } from 'lit-html/directives/ref.js';
@@ -533,7 +533,7 @@ export class RefineSelection extends LitElement {
   protected async _highlightFeatures(): Promise<void> {
     this._clearHighlight();
     // TODO state
-    //state.highlightHandles = await highlightAllFeatures(this.selectionSets);
+    _state.highlightHandles = await highlightAllFeatures(this.selectionSets);
   }
 
   /**
@@ -544,7 +544,7 @@ export class RefineSelection extends LitElement {
   protected _clearHighlight(): void {
     console.log("_clearHighlight")
     // TODO state
-    //state.removeHandles();
+    _state.removeHandles();
   }
 
   /**

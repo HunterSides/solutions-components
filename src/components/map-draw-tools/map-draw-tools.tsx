@@ -17,7 +17,7 @@
 
 import { EDrawMode, ESelectionType, ISketchGraphicsChange } from '../../utils/interfaces';
 import { loadModules } from '../../utils/loadModules';
-//import state from '../../utils/publicNotificationStore';
+import _state from '../../utils/publicNotificationStore';
 import type T9nStrings from './assets/t9n/messages.en.json';
 import { useT9n } from '../../controllers/useT9n';
 import { PropertyValues } from 'lit';
@@ -322,14 +322,14 @@ export class MapDrawTools extends LitElement {
    * @protected
    */
   protected _initGraphicsLayer(): void {
-    const title = this._translations.sketchLayer;
+    const title = this._translations.sketchLayer || "";
     const sketchIndex = this.mapView.map.layers.findIndex(l => l.title === title);
     if (sketchIndex > -1) {
       this._sketchGraphicsLayer = this.mapView.map.layers.getItemAt(sketchIndex) as __esri.GraphicsLayer;
     } else {
       this._sketchGraphicsLayer = new this.GraphicsLayer({ title, listMode: 'hide' });
       // TODO state
-      //state.managedLayers[title] = 'sketch';
+      _state.managedLayers[title] = 'sketch';
       this.mapView.map.layers.add(this._sketchGraphicsLayer);
     }
 

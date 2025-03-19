@@ -26,7 +26,7 @@ const { state, onChange } = createStore({
   // List of tables added and managed by the component
   managedTables: [],
   // Handle[]: https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Handles.html#Handle
-  highlightHandles: [],
+  highlightHandles: [] as any[],
   // remove all handles
   removeHandles: () => {
     state.highlightHandles.forEach((h: any) => h?.remove());

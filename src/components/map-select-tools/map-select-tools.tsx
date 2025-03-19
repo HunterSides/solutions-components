@@ -16,10 +16,10 @@
  */
 
 import { loadModules } from '../../utils/loadModules';
-import { getFeatureLayerView, goToSelection } from '../../utils/mapViewUtils';
+import { getFeatureLayerView, goToSelection, highlightFeatures } from '../../utils/mapViewUtils';
 import { getQueryGeoms, queryFeaturesByGeometry, queryObjectIds } from '../../utils/queryUtils';
 import { DistanceUnit, EWorkflowType, ILocatorSourceConfigItem, ISearchConfiguration, ISelectionSet } from '../../utils/interfaces';
-//import state from '../../utils/publicNotificationStore';
+import _state from '../../utils/publicNotificationStore';
 import type T9nStrings from './assets/t9n/messages.en.json';
 //import { getComponentClosestLanguage, getLocaleComponentStrings } from '../../utils/locale';
 import { getComponentClosestLanguage } from '../../utils/locale';
@@ -907,7 +907,7 @@ export class MapSelectTools extends LitElement {
    * @protected
    */
   protected _initGraphicsLayer(): void {
-    const title = this._translations.bufferLayer;
+    const title = this._translations.bufferLayer || "";
 
     if (this.mapView) {
       const bufferIndex = this.mapView.map.layers.findIndex(l => l.title === title);
@@ -916,7 +916,7 @@ export class MapSelectTools extends LitElement {
       } else {
         this._bufferGraphicsLayer = new this.GraphicsLayer({ title, listMode: 'hide' });
         // TODO state
-        //state.managedLayers[title] = 'buffer';
+        _state.managedLayers[title] = 'buffer';
         const sketchIndex = this.mapView.map.layers.findIndex(l => l.title === this._translations.sketchLayer);
         if (sketchIndex > -1) {
           this.mapView.map.layers.add(this._bufferGraphicsLayer, sketchIndex);
@@ -997,11 +997,13 @@ export class MapSelectTools extends LitElement {
    */
   protected async _highlightFeatures(ids: number[]): Promise<void> {
     // TODO state
-    //state.removeHandles();
+    _state.removeHandles();
     if (ids.length > 0) {
       console.log("todo state")
       // TODO state
-      //state.highlightHandles.push(await highlightFeatures(ids, this.selectLayerView, this.mapView));
+      if (this.selectLayerView) {
+      _state.highlightHandles.push(await highlightFeatures(ids, this.selectLayerView, this.mapView));
+      }
     }
     this._numSelected = ids.length;
     this.selectionSetChange.emit(ids.length);
@@ -1118,7 +1120,7 @@ export class MapSelectTools extends LitElement {
     }
 
     // TODO state
-    //state.removeHandles();
+    _state.removeHandles();
 
     // checking for clear as it would throw off tests
     if (this._drawTools.value?.clear) {
@@ -1157,6 +1159,7 @@ export class MapSelectTools extends LitElement {
       if (cur.geometry) {
         prev.push(cur.geometry)
       }
+      return prev;
   }, [] as any) : this.geometries;
     this._graphics = graphics;
   }
@@ -1210,6 +1213,7 @@ export class MapSelectTools extends LitElement {
           if (cur) {
             prev.push(cur);
           }
+          return prev;
         }, [] as __esri.FeatureLayerView[]);
         this._featuresCollection = {};
 

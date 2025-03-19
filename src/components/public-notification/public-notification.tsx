@@ -17,8 +17,8 @@
 
 import { DistanceUnit, EExportType, EPageType, EWorkflowType, IExportInfo, IExportInfos, IRefineIds, ISearchConfiguration, ISelectionSet } from '../../utils/interfaces';
 import { loadModules } from '../../utils/loadModules';
-import { goToSelection } from '../../utils/mapViewUtils';
-//import state from '../../utils/publicNotificationStore';
+import { goToSelection, highlightFeatures } from '../../utils/mapViewUtils';
+import _state from '../../utils/publicNotificationStore';
 import type T9nStrings from './assets/t9n/messages.en.json';
 import { consolidateLabels, removeDuplicateLabels } from '../../utils/downloadUtils';
 import { useT9n } from '../../controllers/useT9n';
@@ -1174,19 +1174,21 @@ export class PublicNotification extends LitElement {
    * @protected
    */
   protected _getManagedLayer(type: 'sketch' | 'buffer'): __esri.GraphicsLayer | undefined {
-    //let layer: __esri.GraphicsLayer;
+    let layer: __esri.GraphicsLayer | undefined = undefined;
     console.log(type);
 
     // TODO state
-    // Object.keys(state.managedLayers).some(k => {
-    //   const i = this.mapView.map.layers.findIndex(l => l.title === k);
-    //   if (state.managedLayers[k] === type) {
-    //     layer = this.mapView.map.layers.getItemAt(i) as __esri.GraphicsLayer;
-    //     return true;
-    //   }
-    // });
-    //return layer;
-    return undefined;
+    Object.keys(_state.managedLayers).some(k => {
+      const i = this.mapView.map.layers.findIndex(l => l.title === k);
+      if (_state.managedLayers[k] === type) {
+        layer = this.mapView.map.layers.getItemAt(i) as __esri.GraphicsLayer;
+        return true;
+      } else {
+        return false;
+      }
+    });
+    console.log(layer)
+    return layer;
   }
 
   /**
@@ -1672,11 +1674,16 @@ export class PublicNotification extends LitElement {
     const idKeys = Object.keys(idSets);
     if (idKeys.length > 0) {
       for (let i = 0; i < idKeys.length; i++) {
-        //const idSet = idSets[idKeys[i]];
+        const idSet = idSets[idKeys[i]];
         console.log(i);
 
         // TODO state
-        //state.highlightHandles.push(await highlightFeatures(idSet.ids, idSet.layerView, this.mapView));
+
+        if (idSet.layerView) {
+        _state.highlightHandles.push(await highlightFeatures(idSet.ids, idSet.layerView, this.mapView));
+
+          //await highlightFeatures(idSet.ids, idSet.layerView, this.mapView);
+        }
       }
     }
   }
@@ -1700,9 +1707,9 @@ export class PublicNotification extends LitElement {
   protected _clearHighlight(): void {
     console.log("_clearHighlight")
     // TODO state
-    // if (state && state.highlightHandles) {
-    //   state.removeHandles();
-    // }
+    if (_state && _state.highlightHandles) {
+      _state.removeHandles();
+    }
   }
 
   /**

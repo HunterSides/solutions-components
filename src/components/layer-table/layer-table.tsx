@@ -471,6 +471,7 @@ export class LayerTable extends LitElement {
         cur.isOverflow = ids.indexOf(id) < 0;
         prev.push(cur);
       }
+      return prev;
     }, [] as any);
   }
 
