@@ -31,8 +31,11 @@ import {
   noShadowRoot,
   state,
   JsxNode,
+  useContextProvider,
+  useContextConsumer,
 } from '@arcgis/lumina';
 import { styles } from './map-draw-tools.css';
+import { managedLayersContext } from '../../utils/publicNotificationContext';
 
 declare global {
   interface DeclareElements {
@@ -45,6 +48,19 @@ export class MapDrawTools extends LitElement {
   static override styles = styles;
 
   static override shadowRootOptions = noShadowRoot;
+
+  constructor() {
+    console.log("MDT")
+    super();
+    // this._managedLayersProvider = useContextProvider({context: managedLayersContext});
+    // this._managedLayersProvider["managed layers"].setValue(["MDT"])
+
+    // this._c = useContextConsumer({context: managedLayersContext, subscribe: true});
+  }
+
+  // @state() _managedLayersProvider: any;
+
+  // @state() _c;
 
   /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
   override willUpdate(changes: PropertyValues<this>): void {
@@ -257,6 +273,8 @@ export class MapDrawTools extends LitElement {
 
   /** Renders the component. */
   override render(): JsxNode {
+    // console.log(`MDT consumer: ${this._c.value}`)
+    // console.log(`MDT provider: ${this._managedLayersProvider.value}`)
     const containerClass = this.drawMode === EDrawMode.SKETCH ? 'border' : 'border esri-widget esri-sketch__panel';
 
     const undoRedoClass = this.drawMode === EDrawMode.SKETCH ? 'display-none' : 'esri-widget esri-sketch__panel border-left esri-sketch__section';
@@ -328,6 +346,12 @@ export class MapDrawTools extends LitElement {
       this._sketchGraphicsLayer = this.mapView.map.layers.getItemAt(sketchIndex) as __esri.GraphicsLayer;
     } else {
       this._sketchGraphicsLayer = new this.GraphicsLayer({ title, listMode: 'hide' });
+      if (title !== undefined) {
+        const ml: any = {};
+        ml[title] = 'sketch';
+        //this._managedLayersProvider.setValue(ml);
+        //console.log(`MDT: ${this._managedLayersProvider.value}`)
+      }
       // TODO state
       //state.managedLayers[title] = 'sketch';
       this.mapView.map.layers.add(this._sketchGraphicsLayer);

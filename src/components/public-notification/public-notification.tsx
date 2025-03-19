@@ -25,6 +25,8 @@ import { useT9n } from '../../controllers/useT9n';
 import { PropertyValues } from 'lit';
 import { createRef } from 'lit-html/directives/ref.js';
 import {
+  useContextProvider,
+  useContextConsumer,
   LitElement,
   property,
   createEvent,
@@ -37,6 +39,7 @@ import { getAssetPath } from '../../runtime';
 import { styles } from './public-notification.css';
 import type { MapSelectTools } from '../map-select-tools/map-select-tools';
 import type { PdfDownload } from '../pdf-download/pdf-download';
+import { managedLayersContext } from '../../utils/publicNotificationContext';
 
 declare global {
   interface DeclareElements {
@@ -51,9 +54,29 @@ export class PublicNotification extends LitElement {
   static override shadowRootOptions = noShadowRoot;
 
   constructor() {
+    console.log("PN")
     super();
     this.listenOn<CustomEvent>(window, 'selectionSetsChanged', this.selectionSetsChanged);
+    // this._managedLayersProvider = useContextProvider({context: managedLayersContext});
+    // this._managedLayersProvider.subscribe = true;
+    // this._managedLayersProvider.setValue(["PN"])
+
+    //this._managedLayersProvider.onContextRequest((s: any) => console.log(`s: ${s}`));
+    //this._managedLayersProvider.onProviderRequest((s: any) => console.log(`s1: ${s}`));
+    //this._managedLayersProvider.callback((s: any) => console.log(`s2: ${s}`))
+
+    this._c = useContextConsumer({context: managedLayersContext, subscribe: true});
+
+    // this._managedLayersProvider.addCallback((a: any,b: any,c: any) => {
+    //   console.log(`a: ${a}`)
+    //   console.log(`b: ${b}`)
+    //   console.log(`c: ${c}`)
+    // })
   }
+
+  //@state() _managedLayersProvider: any;
+
+  @state() _c;
 
   /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
   override willUpdate(changes: PropertyValues<this>): void {
@@ -456,6 +479,8 @@ export class PublicNotification extends LitElement {
 
   /** Renders the component. */
   override render(): JsxNode {
+    console.log(`PN consumer: ${this._c.value}`)
+    //console.log(`PN provider: ${this._managedLayersProvider.value}`)
     const headerSlot = this._isMobile ? 'footer' : 'header';
     return (
       <calcite-shell>
@@ -1174,19 +1199,25 @@ export class PublicNotification extends LitElement {
    * @protected
    */
   protected _getManagedLayer(type: 'sketch' | 'buffer'): __esri.GraphicsLayer | undefined {
-    //let layer: __esri.GraphicsLayer;
+    let layer: __esri.GraphicsLayer | undefined = undefined;
     console.log(type);
+    //console.log(`PN _managedLayersProvider: ${this._managedLayersProvider.value}`)
+
+    const managedLayers = this._c.value;
 
     // TODO state
-    // Object.keys(state.managedLayers).some(k => {
-    //   const i = this.mapView.map.layers.findIndex(l => l.title === k);
-    //   if (state.managedLayers[k] === type) {
-    //     layer = this.mapView.map.layers.getItemAt(i) as __esri.GraphicsLayer;
-    //     return true;
-    //   }
-    // });
-    //return layer;
-    return undefined;
+    managedLayers&& Object.keys(managedLayers).some(k => {
+      const i = this.mapView.map.layers.findIndex(l => l.title === k);
+      if (managedLayers[k] === type) {
+        layer = this.mapView.map.layers.getItemAt(i) as __esri.GraphicsLayer;
+        return true;
+      } else {
+        return false;
+      }
+    });
+    console.log(`PN Layer: ${layer}`)
+    return layer ? layer : undefined;
+    //return undefined;
   }
 
   /**

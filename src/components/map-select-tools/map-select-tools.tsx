@@ -36,12 +36,13 @@ import {
   noShadowRoot,
   state,
   useContextProvider,
+  useContextConsumer,
   JsxNode,
 } from '@arcgis/lumina';
 import { styles } from './map-select-tools.css';
 import type { MapDrawTools } from '../map-draw-tools/map-draw-tools';
 import type { BufferTools } from '../buffer-tools/buffer-tools';
-import {managedLayersContext} from '../../utils/publicNotificationContext';
+import { managedLayersContext } from '../../utils/publicNotificationContext';
 
 declare global {
   interface DeclareElements {
@@ -56,17 +57,24 @@ export class MapSelectTools extends LitElement {
   static override shadowRootOptions = noShadowRoot;
 
   constructor() {
+    console.log("MST")
     super();
     this.listenOn<CustomEvent>(window, 'searchConfigurationChange', this.searchConfigurationChangeChanged);
     this.listenOn<CustomEvent>(window, 'distanceChanged', this.distanceChanged);
     this.listenOn<CustomEvent>(window, 'unitChanged', this.unitChanged);
 
-    this._provider = useContextProvider({ context: managedLayersContext });
+    this._managedLayersProvider = useContextProvider({context: managedLayersContext});
+    this._managedLayersProvider.setValue(["MST"])
+    this._managedLayersProvider.updateObservers();
 
-    console.log(this._provider)
+    this._c = useContextConsumer({context: managedLayersContext, subscribe: true});
+
+    this._c.value && this._managedLayersProvider.setValue([...Array(this._c.value), "MST"])
   }
 
-  protected _provider;
+@state() _managedLayersProvider: any;
+
+@state() _c;
 
   /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
   override willUpdate(changes: PropertyValues<this>): void {
@@ -428,6 +436,8 @@ export class MapSelectTools extends LitElement {
 
   /** Renders the component. */
   override render(): JsxNode {
+    console.log(`MST consumer: ${this._c.value}`)
+    console.log(`MST provider: ${this._managedLayersProvider.value}`)
     const mapToolsClass = this.enableSketchTools ? '' : 'display-none';
     const mapToolsContainerClass = this.enableSketchTools ? 'padding-top-1' : '';
     return (
@@ -915,6 +925,8 @@ export class MapSelectTools extends LitElement {
         this._bufferGraphicsLayer = this.mapView.map.layers.getItemAt(bufferIndex) as __esri.GraphicsLayer;
       } else {
         this._bufferGraphicsLayer = new this.GraphicsLayer({ title, listMode: 'hide' });
+    //console.log(`PN _managedLayersProvider: ${this._c.value}`)
+        //this._c
         // TODO state
         //state.managedLayers[title] = 'buffer';
         const sketchIndex = this.mapView.map.layers.findIndex(l => l.title === this._translations.sketchLayer);
