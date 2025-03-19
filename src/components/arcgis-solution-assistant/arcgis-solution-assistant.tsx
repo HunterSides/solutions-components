@@ -1,10 +1,18 @@
 import { LitElement, createEvent, h, property, state, type JsxNode } from "@arcgis/lumina";
 import { styles } from "./arcgis-solution-assistant.css";
+import { renderTable , type SchemaData, renderExistingSolutionsTable  } from "./utils/renderSupport";
 
 export type ConversationStore = {
   conversationId: string | null;
-  inquiryId: string | null;
-  ackSequenceNumber: number | null;
+  inquiryId?: string | null;
+  ackSequenceNumber?: number | null;
+  context?: ConversationContext;
+}
+
+export type ConversationInput = {
+  message?: string | null;
+  conversationId?: string | null;
+  context?: ConversationContext;
 }
 
 export type ConversationResponse = {
@@ -12,16 +20,34 @@ export type ConversationResponse = {
   inquiryId: string;
   sequenceNumber: number;
   message?: string | null;
-  context?: {
-    author: 'ai' | 'human' | 'system';
-    intent: string;
-  };
+  context?: ConversationContext;
   hasMore: boolean;
+}
+
+export type ConversationContext = {
+  kind: string;
+  author: 'ai' | 'human' | 'system';
+  intent: "Deploy solution" | "Design solution" | "General assistant" | "Recommend solution" | "Solution question" | "Unknown";
+  customBuild: "" | "inspection";
+}
+
+export type DisplayMessage = {
+  text: unknown;
+  sender: 'ai' | 'human' | 'system';
+  format: 'json' | 'text';
+  inquiryId: string;
+  intent: "Deploy solution" | "Design solution" | "General assistant" | "Recommend solution" | "Solution question" | "Unknown";
+  customBuild: "" | "inspection";
 }
 
 export type MessageResponse = {
   response?: string;
   message?: unknown;
+}
+
+export type SolutionMatrix = {
+  intent: string;
+  solutionId: string;
 }
 
 declare global {
@@ -47,13 +73,14 @@ export class ArcgisSolutionAssistant extends LitElement {
     this._isLoading = true;
     const inputValue = this.inputRef.value.trim();
 
-    let userMessage: unknown = { message: inputValue };
+    let userMessage: ConversationInput = { message: inputValue };
     //this.messages = [...this.messages, { text: userMessage.message, sender: 'user' }];
     if (this.conversationStore.conversationId !== null) {
       userMessage = {
         message: inputValue,
         conversationId: this.conversationStore.conversationId
       };
+      console.log(this.conversationStore.context);
       if(this.token) {
         const response = await this.requestAIServer(userMessage, this.token);
         void this.loopRequest(response, this.token);
@@ -72,7 +99,7 @@ export class ArcgisSolutionAssistant extends LitElement {
   };
 
   loopRequest = async (parameter: ConversationResponse, token: string): Promise<void> => {
-    const msg = {
+    const msg: ConversationStore = {
       conversationId: parameter.conversationId,
       ackSequenceNumber: parameter.sequenceNumber,
       inquiryId: parameter.inquiryId
@@ -82,25 +109,27 @@ export class ArcgisSolutionAssistant extends LitElement {
     if (response.hasMore) {
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
       if (response.message && response.message !== null) {
+        if (response.context) {
+          this.conversationStore.context = response.context;
+        }
         if (this._isValidJson(response.message) !== false) {
           this.jsonMessage = this._isValidJson(response.message) as MessageResponse;
-          if (response.context?.intent === "inspection") {
-            this.messages = [...this.messages, { text: this.jsonMessage, sender: response.context.author, format: "json", inquiryId: response.inquiryId }];
+          if (response.context?.intent === "Design solution") {//switch back to Design solution
+            this.messages = [...this.messages, { text: this.jsonMessage, sender: response.context.author, format: "json", inquiryId: response.inquiryId, intent: response.context.intent, customBuild:response.context.customBuild }];
           } else {
-            //if the intention from the user is determined to be NO from the LLM, reset the conversation for a new conversation
-            if(response.context) {
-              if (this.jsonMessage.response && this.jsonMessage.response === "no") {
-                this._resetConversation();
-                this.messages = [...this.messages, { text: "What else can I help you with?", sender: response.context.author, format: "text", inquiryId: response.inquiryId }];
-              } else {
-                this.messages = [...this.messages, { text: this.jsonMessage.message, sender: response.context.author, format: "text", inquiryId: response.inquiryId }];
+            if (response.context?.intent === "Recommend solution") {
+              this.messages = [...this.messages, { text: this.jsonMessage, sender: response.context.author, format: "json", inquiryId: response.inquiryId, intent: response.context.intent, customBuild:response.context.customBuild }];
+            }
+            else {
+              if(response.context) {
+                this.messages = [...this.messages, { text: this.jsonMessage.message, sender: response.context.author, format: "text", inquiryId: response.inquiryId, intent: response.context.intent, customBuild:response.context.customBuild }];
               }
             }
           }
           //this._jsonMessage = this._isValidJson(response.message);
         } else {
           if(response.context) {
-            this.messages = [...this.messages, { text: response.message, sender: response.context.author, format: "text", inquiryId: response.inquiryId }];
+            this.messages = [...this.messages, { text: response.message, sender: response.context.author, format: "text", inquiryId: response.inquiryId, intent: response.context.intent, customBuild:response.context.customBuild }];
           }
         }
       }
@@ -154,6 +183,11 @@ export class ArcgisSolutionAssistant extends LitElement {
     this.inputRef = el;
   };
 
+  _solutionMatrix: SolutionMatrix[] = [
+    {intent: "inspection", solutionId: "123456"},
+    {intent: "foundation", solutionId: "456780"}
+  ]
+
   //#endregion
 
   //#region State Properties
@@ -166,7 +200,7 @@ export class ArcgisSolutionAssistant extends LitElement {
 
   @state() jsonMessage: MessageResponse = {};
 
-  @state() messages: { text: unknown; sender: 'ai' | 'human' | 'system', format: 'json' | 'text', inquiryId: string }[] = [];
+  @state() messages: DisplayMessage[] = [];
 
   @state() private _isLoading = false;
 
@@ -182,15 +216,24 @@ export class ArcgisSolutionAssistant extends LitElement {
 
   //#region Events
 
-  arcgisCreateSolutionEvent = createEvent();
+  arcgisCreateSolutionEvent = createEvent<unknown>();
 
   //#endregion
 
   //#region Private Methods
 
-  emitCreateSolutionEvent (value: unknown): unknown {
-    console.log(value);
-    return this.arcgisCreateSolutionEvent.emit();
+  emitCreateSolutionEvent (context: DisplayMessage): unknown {
+    console.log(context);
+    const intentSolution = this._solutionMatrix.filter((solution) => solution.intent === context.intent)
+    const payLoad: SolutionMatrix = {
+      intent: "",
+      solutionId: "",
+    }
+    if(intentSolution.length > 0) {
+      payLoad.intent = intentSolution[0].intent;
+      payLoad.solutionId = intentSolution[0].solutionId;
+    }
+    return this.arcgisCreateSolutionEvent.emit(payLoad);
   }
 
   //#endregion
@@ -198,6 +241,16 @@ export class ArcgisSolutionAssistant extends LitElement {
   //#region Rendering
 
   override render(): JsxNode {
+    const createContent = (msg: DisplayMessage): JsxNode => {
+      if (msg.intent === 'Recommend solution') {
+        return renderExistingSolutionsTable(msg);
+      }
+      else if (msg.intent === 'Design solution') {
+        return this.renderExtraInformation(msg);
+      } else {
+        return <div></div>;
+      }
+    }
     return (
       <div class="chat-container">
         <calcite-panel class="chat-panel" heading="Solution Assistant">
@@ -210,8 +263,7 @@ export class ArcgisSolutionAssistant extends LitElement {
             {this.messages.map((msg) => (
               <calcite-card class={msg.sender === 'human' ? 'user-message' : 'system-message'}>
                 <div class="message-content">
-                  <strong>{msg.sender === 'human' ? 'You:' : 'AI:'}</strong>
-                  {msg.format === 'json' ? this.renderExtraInformation(msg.text) : msg.text}
+                  {msg.format === 'json' ? createContent(msg) : msg.text as JsxNode}
                 </div>
               </calcite-card>
             ))}
@@ -228,15 +280,13 @@ export class ArcgisSolutionAssistant extends LitElement {
     );
   }
 
-  renderExtraInformation (context: unknown): JsxNode {
+  renderExtraInformation (context: DisplayMessage): JsxNode {
     return <calcite-accordion>
-      <calcite-accordion-item description="View the JSON schema" heading="View Schema">
+      <calcite-accordion-item description="View the schema" heading="View Schema" expanded={true}>
         <calcite-card>
-          <calcite-button onClick={() => this.emitCreateSolutionEvent(context)}>Create Solution</calcite-button>
+          {renderTable(context.text as SchemaData)}
         </calcite-card>
-        <calcite-card>
-          <pre>{JSON.stringify(context, null, 2)}</pre>
-        </calcite-card>
+        <calcite-button onClick={() => this.emitCreateSolutionEvent(context)}>Deploy Solution</calcite-button>
       </calcite-accordion-item>
     </calcite-accordion>
   }
