@@ -35,6 +35,18 @@ declare global {
 
 export class BasemapGallery extends LitElement {
 
+  static override styles = styles;
+
+  override willUpdate(changes: PropertyValues<this>): void {
+    if (changes.has('basemapConfig')) {
+      this.basemapConfigWatchHandler();
+    }
+
+    if (changes.has('mapView')) {
+      this.mapViewWatchHandler();
+    }
+  }
+
   //--------------------------------------------------------------------------
   //
   //  Properties (public)
@@ -54,12 +66,6 @@ export class BasemapGallery extends LitElement {
    */
   @property() basemapWidget: __esri.BasemapGallery;
 
-  /**
-   * esri/widgets/BasemapGallery: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery.html
-   *
-   * BasemapGallery constructor
-   */
-
   //--------------------------------------------------------------------------
   //
   //  State (internal)
@@ -72,6 +78,12 @@ export class BasemapGallery extends LitElement {
   //
 
   //--------------------------------------------------------------------------
+
+  /**
+   * esri/widgets/BasemapGallery: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery.html
+   *
+   * BasemapGallery constructor
+   */
   protected BasemapGallery: typeof import('esri/widgets/BasemapGallery');
 
   /**
@@ -89,6 +101,7 @@ export class BasemapGallery extends LitElement {
   //  Watch handlers
   //
   //--------------------------------------------------------------------------
+
   private async basemapConfigWatchHandler(): Promise<void> {
     if (this.basemapWidget?.source) {
       const portalBasemapsSource = this.basemapWidget?.source as __esri.PortalBasemapsSource;
@@ -103,23 +116,28 @@ export class BasemapGallery extends LitElement {
     });
   }
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   load(): void {
     void this._initModules();
   }
 
-  /** StencilJS: Renders the component. */
+  /** Renders the component. */
   override render(): JsxNode {
     return <div class="display-block" ref={this._basemapElement} />;
   }
 
-  /** StencilJS: Called once just after the component is fully loaded and the first render() occurs. */
-  /** This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
-  async loaded(): Promise<void> {
+  /** Called once just after the component is fully loaded and the first render() occurs. */
+  loaded(): void {
     if (this.mapView) {
-      await this.mapViewWatchHandler();
+      void this.mapViewWatchHandler();
     }
   }
+
+  //--------------------------------------------------------------------------
+  //
+  //  Functions (protected)
+  //
+  //--------------------------------------------------------------------------
 
   /**
    * Load esri javascript api modules
@@ -127,12 +145,6 @@ export class BasemapGallery extends LitElement {
    * @returns Promise resolving when function is done
    * @protected
    */
-
-  //--------------------------------------------------------------------------
-  //
-  //  Functions (protected)
-  //
-  //--------------------------------------------------------------------------
   protected async _initModules(): Promise<void> {
     const [BasemapGallery, PortalBasemapsSource] = await loadModules([
       'esri/widgets/BasemapGallery',
@@ -172,18 +184,6 @@ export class BasemapGallery extends LitElement {
         this.basemapWidget.view = view;
         this.basemapWidget.source = source;
       }
-    }
-  }
-
-  static override styles = styles;
-
-  override willUpdate(changes: PropertyValues<this>): void {
-    if (changes.has('basemapConfig')) {
-      this.basemapConfigWatchHandler();
-    }
-
-    if (changes.has('mapView')) {
-      this.mapViewWatchHandler();
     }
   }
 }
