@@ -79,18 +79,10 @@ export class BasemapGallery extends LitElement {
 
   //--------------------------------------------------------------------------
 
-  /**
-   * esri/widgets/BasemapGallery: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery.html
-   *
-   * BasemapGallery constructor
-   */
+  /** esri/widgets/BasemapGallery: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery.html */
   protected BasemapGallery: typeof import('esri/widgets/BasemapGallery');
 
-  /**
-   * esri/widgets/BasemapGallery/support/PortalBasemapsSource: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery-support-PortalBasemapsSource.html
-   *
-   * PortalBasemapsSource constructor
-   */
+  /** esri/widgets/BasemapGallery/support/PortalBasemapsSource: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-BasemapGallery-support-PortalBasemapsSource.html */
   protected PortalBasemapsSource: typeof import('esri/widgets/BasemapGallery/support/PortalBasemapsSource');
 
   /** HTMLElement: The container div for the basemap gallery widget */
