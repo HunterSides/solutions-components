@@ -41,6 +41,31 @@ declare global {
 
 export class BufferTools extends LitElement {
 
+  static override styles = styles;
+
+  /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
+  override willUpdate(changes: PropertyValues<this>): void {
+    /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user, but also any default values your component set.
+    To account for this semantics change, the checks for (this.hasUpdated || value != defaultValue) was added in this method
+    Please refactor your code to reduce the need for this check.
+    Docs: https://qawebgis.esri.com/components/lumina/transition-from-stencil#watching-for-property-changes */
+    if (changes.has('geometries') && (this.hasUpdated || this.geometries?.length > 0)) {
+      this.geometriesWatchHandler();
+    }
+
+    if (changes.has('disabled') && (this.hasUpdated || this.disabled !== false)) {
+      this.disabledWatchHandler();
+    }
+
+    if (changes.has('locale')) {
+      this.localeWatchHandler();
+    }
+
+    if (changes.has('_translations')) {
+      void this._defineTranslations()
+    }
+  }
+
   //--------------------------------------------------------------------------
   //
   //  Properties (public)
@@ -380,30 +405,5 @@ export class BufferTools extends LitElement {
         return this._setDistance(arg1);
     }
     return null;
-  }
-
-  static override styles = styles;
-
-  /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
-  override willUpdate(changes: PropertyValues<this>): void {
-    /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user, but also any default values your component set.
-    To account for this semantics change, the checks for (this.hasUpdated || value != defaultValue) was added in this method
-    Please refactor your code to reduce the need for this check.
-    Docs: https://qawebgis.esri.com/components/lumina/transition-from-stencil#watching-for-property-changes */
-    if (changes.has('geometries') && (this.hasUpdated || this.geometries?.length > 0)) {
-      this.geometriesWatchHandler();
-    }
-
-    if (changes.has('disabled') && (this.hasUpdated || this.disabled !== false)) {
-      this.disabledWatchHandler();
-    }
-
-    if (changes.has('locale')) {
-      this.localeWatchHandler();
-    }
-
-    if (changes.has('_translations')) {
-      void this._defineTranslations()
-    }
   }
 }
