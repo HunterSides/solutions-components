@@ -119,12 +119,12 @@ export class MapSearch extends LitElement {
     });
   }
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   async load(): Promise<void> {
     await this._initModules();
   }
 
-  /** StencilJS: Called once just after the component is fully loaded and the first render() occurs. */
+  /** Called once just after the component is fully loaded and the first render() occurs. */
   loaded(): void {
     return this._initSearchWidget();
   }

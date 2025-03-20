@@ -112,7 +112,7 @@ export class SolutionSpatialRef extends LitElement {
     //await this._getTranslations();
   }
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   load(): void {
     this._updateUIFromStore();
     //return this._getTranslations();

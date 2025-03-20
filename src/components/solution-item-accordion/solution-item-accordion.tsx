@@ -217,7 +217,7 @@ export class SolutionItemAccordion extends LitElement {
 
   solutionTypeHover = createEvent<ISolutionTypeHover>();
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   async load(): Promise<void> {
     this._sortedTemplateInfos = this._sortTemplates();
     //await this._getTranslations();

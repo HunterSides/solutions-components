@@ -229,7 +229,7 @@ export class MapDrawTools extends LitElement {
   drawRedo = createEvent();
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
+   * Called once just after the component is first connected to the DOM.
    *
    * @returns Promise when complete
    */
@@ -239,7 +239,7 @@ export class MapDrawTools extends LitElement {
   }
 
   /**
-   * StencilJS: Called once just after the component is fully loaded and the first render() occurs.
+   * Called once just after the component is fully loaded and the first render() occurs.
    *
    * @returns Promise when complete
    */
@@ -247,7 +247,7 @@ export class MapDrawTools extends LitElement {
     this._init();
   }
 
-  /** StencilJS: Called every time the component is disconnected from the DOM */
+  /** Called every time the component is disconnected from the DOM */
   override disconnectedCallback(): void {
     // cancel any existing create operations
     this._sketchWidget.cancel();

@@ -222,7 +222,7 @@ export class EditCard extends LitElement {
   }
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
+   * Called once just after the component is first connected to the DOM.
    *
    * @returns Promise when complete
    */

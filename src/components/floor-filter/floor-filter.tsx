@@ -130,7 +130,7 @@ export class FloorFilter extends LitElement {
   /** Emitted on demand when the Site is changed */
   siteChanged = createEvent<string>();
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   load(): void {
     void this._initModules();
   }
@@ -140,8 +140,8 @@ export class FloorFilter extends LitElement {
     return <div ref={this._floorFilterElement} />;
   }
 
-  /** StencilJS: Called once just after the component is first loaded. */
-  /** This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
+  /** Called once just after the component is first loaded. */
+  /** TODO This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
   async loaded(): Promise<void> {
     if (this.mapView && !this.floorFilterWidget) {
       await this._initFloorFilter(this.mapView);

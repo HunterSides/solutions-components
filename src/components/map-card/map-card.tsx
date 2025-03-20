@@ -415,7 +415,7 @@ export class MapCard extends LitElement {
     }, 50);
   }
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   async load(): Promise<void> {
     await this._initModules();
     this._initToolInfos();

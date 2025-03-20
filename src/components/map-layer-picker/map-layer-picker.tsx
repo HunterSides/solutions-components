@@ -280,12 +280,12 @@ export class MapLayerPicker extends LitElement {
   /** Emitted on demand when a layer is selected */
   layerSelectionChange = createEvent<string[]>();
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   async load(): Promise<void> {
     await this._setLayers();
   }
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   /** This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
   /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
   override async willUpdate(changes: PropertyValues<this>): Promise<void> {
@@ -336,7 +336,7 @@ export class MapLayerPicker extends LitElement {
     );
   }
 
-  /** StencilJS: Called once just after the component is fully loaded and the first render() occurs. */
+  /** Called once just after the component is fully loaded and the first render() occurs. */
   loaded(): void {
     if (this.ids.length > 0 || this.selectedIds.length === 1) {
       const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];

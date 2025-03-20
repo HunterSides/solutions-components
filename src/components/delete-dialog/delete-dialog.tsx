@@ -110,7 +110,7 @@ export class DeleteDialog extends LitElement {
   deleteDialogClose = createEvent();
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
+   * Called once just after the component is first connected to the DOM.
    *
    * @returns Promise when complete
    */

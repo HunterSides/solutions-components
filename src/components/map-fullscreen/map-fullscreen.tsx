@@ -109,7 +109,7 @@ export class MapFullscreen extends LitElement {
   /** Emitted on demand when the fullscreen widget state has changed */
   fullscreenStateChange = createEvent<string>();
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   async load(): Promise<void> {
     await this._initModules();
   }
@@ -120,7 +120,7 @@ export class MapFullscreen extends LitElement {
   }
 
   /**
-   * StencilJS: Called just after the component updates.
+   * Called just after the component updates.
    * It's never called during the first render().
    */
   /** This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
@@ -130,7 +130,7 @@ export class MapFullscreen extends LitElement {
     }
   }
 
-  /** StencilJS: Called once just after the component is fully loaded and the first render() occurs. */
+  /** Called once just after the component is fully loaded and the first render() occurs. */
   /** This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
   async loaded(): Promise<void> {
     await this._initFullscreenWidget();

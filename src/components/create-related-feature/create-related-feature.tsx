@@ -180,7 +180,7 @@ export class CreateRelatedFeature extends LitElement {
   formReady = createEvent();
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
+   * Called once just after the component is first connected to the DOM.
    *
    * @returns Promise when complete
    */
@@ -222,13 +222,12 @@ export class CreateRelatedFeature extends LitElement {
     );
   }
 
-  /** StencilJS: Called once just after the component is fully loaded and the first render() occurs. */
-  /** This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
-  async loaded(): Promise<void> {
-    await this.init();
+  /** Called once just after the component is fully loaded and the first render() occurs. */
+  loaded(): void {
+    void this.init();
   }
 
-  /** StencilJS: Called every time the component is disconnected from the DOM, */
+  /** Called every time the component is disconnected from the DOM, */
   override disconnectedCallback(): void {
     if (this._editor) {
       this._editor.destroy();

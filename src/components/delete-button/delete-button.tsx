@@ -131,7 +131,7 @@ export class DeleteButton extends LitElement {
   editsComplete = createEvent<EditType>();
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
+   * Called once just after the component is first connected to the DOM.
    *
    * @returns Promise when complete
    */
@@ -162,7 +162,7 @@ export class DeleteButton extends LitElement {
     );
   }
 
-  /** StencilJS: Called once just after the component is fully loaded and the first render() occurs. */
+  /** Called once just after the component is fully loaded and the first render() occurs. */
   loaded(): void {
     this._setDeleteEnabled();
   }

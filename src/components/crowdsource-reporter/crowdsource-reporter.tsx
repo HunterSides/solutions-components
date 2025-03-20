@@ -72,7 +72,7 @@ export class CrowdsourceReporter extends LitElement {
   static override shadowRootOptions = noShadowRoot;
 
   /**
-   * StencilJS: Called before every render().
+   * Called before every render().
    * Update the filter list's initial definition expressions when the filter list component is available
    */
   /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
@@ -537,7 +537,7 @@ export class CrowdsourceReporter extends LitElement {
   togglePanel = createEvent<{ panelState: boolean; isFormOpen: boolean }>();
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
+   * Called once just after the component is first connected to the DOM.
    * Create component translations and monitor the mediaQuery change to detect mobile/desktop mode
    *
    * @returns Promise when complete

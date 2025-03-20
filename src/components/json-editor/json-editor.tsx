@@ -125,7 +125,7 @@ export class JsonEditor extends LitElement {
     //await this._getTranslations();
   }
 
-  /** StencilJS: Called once just after the component is fully loaded and the first render() occurs. */
+  /** Called once just after the component is fully loaded and the first render() occurs. */
   loaded(): void {
     const editorContainer = document.getElementById(`${this.instanceid}-container`);
     if (editorContainer) {
@@ -188,7 +188,7 @@ export class JsonEditor extends LitElement {
   }
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
+   * Called once just after the component is first connected to the DOM.
    *
    * @returns Promise when complete
    */

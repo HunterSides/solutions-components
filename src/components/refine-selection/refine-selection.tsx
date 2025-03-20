@@ -165,7 +165,7 @@ export class RefineSelection extends LitElement {
   /** Emitted on demand when selection sets change. */
   selectionSetsChanged = createEvent<ISelectionSet[]>();
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   async load(): Promise<void> {
     //await this._getTranslations();
     this._enabledLayerIds = this._getEnabledLayerIds();

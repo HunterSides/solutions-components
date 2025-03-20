@@ -1,6 +1,6 @@
 /**
  * @license
- * Copyright 2022 Esri
+ * Copyright 2025 Esri
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -437,7 +437,7 @@ export class PublicNotification extends LitElement {
   //
   //--------------------------------------------------------------------------
 
-  /** StencilJS: Called every time the component is connected to the DOM */
+  /** Called every time the component is connected to the DOM */
   // TODO...is this right...the lifecycle method??
   override connectedCallback(): void {
     this._mediaQuery = window.matchMedia('(max-width: 600px)');
@@ -446,7 +446,7 @@ export class PublicNotification extends LitElement {
     ) /* TODO: [MIGRATION] If possible, refactor to use on* JSX prop or this.listen()/this.listenOn() utils - they clean up event listeners automatically, thus prevent memory leaks */;
   }
 
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   async load(): Promise<void> {
     //await this._getTranslations();
     await this._initModules();
@@ -474,12 +474,12 @@ export class PublicNotification extends LitElement {
     );
   }
 
-  /** StencilJS: Called once just after the component is first loaded. */
+  /** Called once just after the component is first loaded. */
   loaded(): void {
     this._initSearchConfiguration(this.searchConfiguration);
   }
 
-  /** StencilJS: Called every time the component is disconnected from the DOM */
+  /** Called every time the component is disconnected from the DOM */
   override disconnectedCallback(): void {
     this._mediaQuery.removeEventListener('change', evt =>
       this._setIsMobile(evt),

@@ -221,7 +221,7 @@ export class FeatureDetails extends LitElement {
   featureSelectionChange = createEvent<{ selectedFeature: __esri.Graphic[]; selectedFeatureIndex: number }>();
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
+   * Called once just after the component is first connected to the DOM.
    *
    * @returns Promise when complete
    */

@@ -270,7 +270,7 @@ export class FeatureList extends LitElement {
   featureSelect = createEvent<__esri.Graphic>();
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
+   * Called once just after the component is first connected to the DOM.
    *
    * @returns Promise when complete
    */
@@ -288,7 +288,7 @@ export class FeatureList extends LitElement {
     }
   }
 
-  /** StencilJS: Called once just after the component is fully loaded and the first render() occurs. */
+  /** Called once just after the component is fully loaded and the first render() occurs. */
   /** This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
   async loaded(): Promise<void> {
     await this.initializeFeatureItems();

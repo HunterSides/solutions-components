@@ -452,11 +452,9 @@ export class CrowdsourceManager extends LitElement {
   }
 
   /**
-   * StencilJS: Called once just after the component is first connected to the DOM.
-   *
-   * @returns Promise when complete
+   * Called once just after the component is first connected to the DOM.
    */
-  async load(): Promise<void> {
+  load(): void {
     //await this._getTranslations();
     this._resizeObserver = new ResizeObserver(() => this._onResize());
   }

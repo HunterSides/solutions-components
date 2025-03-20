@@ -85,19 +85,18 @@ export class MapLegend extends LitElement {
     });
   }
 
-  // TODO remove StencilJS
   // TODO check all load...for async
-  /** StencilJS: Called once just after the component is first connected to the DOM. */
+  /** Called once just after the component is first connected to the DOM. */
   async load(): Promise<void> {
     return this._initModules();
   }
 
-  /** StencilJS: Renders the component. */
+  /** Renders the component. */
   override render(): JsxNode {
     return <div ref={this._legendElement} />;
   }
 
-  /** StencilJS: Called once just after the component is fully loaded and the first render() occurs. */
+  /** Called once just after the component is fully loaded and the first render() occurs. */
   /** This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
   async loaded(): Promise<void> {
     if (this.mapView) {
