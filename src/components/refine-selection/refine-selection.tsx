@@ -99,7 +99,7 @@ export class RefineSelection extends LitElement {
    * Contains the translations for this component.
    * All UI strings should be defined here.
    */
-  @state() _translations = useT9n<typeof T9nStrings>({name: "refine"});
+  @state() _translations = useT9n<typeof T9nStrings>({name: "refine-selection"});
 
   /** The current selection mode ADD or REMOVE */
   @state() _selectionMode: ESelectionMode = ESelectionMode.ADD;
