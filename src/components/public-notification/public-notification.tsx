@@ -451,7 +451,7 @@ export class PublicNotification extends LitElement {
     //await this._getTranslations();
     await this._initModules();
     this._initSymbols();
-    this._onboardingImageUrl = getAssetPath(`assets/data/images/onboarding.png`);
+    this._onboardingImageUrl = getAssetPath(`assets/public-notification/images/onboarding.png`);
   }
 
   /** Renders the component. */

@@ -35,13 +35,11 @@ import {
   method,
   noShadowRoot,
   state,
-  useContextProvider,
   JsxNode,
 } from '@arcgis/lumina';
 import { styles } from './map-select-tools.css';
 import type { MapDrawTools } from '../map-draw-tools/map-draw-tools';
 import type { BufferTools } from '../buffer-tools/buffer-tools';
-import {managedLayersContext} from '../../utils/publicNotificationContext';
 
 declare global {
   interface DeclareElements {
@@ -60,13 +58,7 @@ export class MapSelectTools extends LitElement {
     this.listenOn<CustomEvent>(window, 'searchConfigurationChange', this.searchConfigurationChangeChanged);
     this.listenOn<CustomEvent>(window, 'distanceChanged', this.distanceChanged);
     this.listenOn<CustomEvent>(window, 'unitChanged', this.unitChanged);
-
-    this._provider = useContextProvider({ context: managedLayersContext });
-
-    console.log(this._provider)
   }
-
-  protected _provider;
 
   /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
   override willUpdate(changes: PropertyValues<this>): void {
@@ -260,7 +252,7 @@ export class MapSelectTools extends LitElement {
   protected _searchResult: any;
 
   /** esri/widgets/Search: https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html */
-  protected _searchWidget: __esri.widgetsSearch;
+  protected _searchWidget: __esri.widgetsSearch | undefined;
 
   /** number[]: the oids of the selected features */
   protected _selectedIds: number[] = [];
@@ -735,7 +727,12 @@ export class MapSelectTools extends LitElement {
         ...searchConfiguration,
       };
 
-      this._searchWidget = new this.Search(searchOptions);
+      if (!this._searchWidget) {
+        this._searchWidget = new this.Search(searchOptions);
+      } else {
+        this._searchWidget.view = this.mapView;
+        this._searchWidget.searchTerm = this._searchTerm;
+      }
       this._searchWidget.popupEnabled = false;
       this._searchWidget.resultGraphicEnabled = false;
 
@@ -749,10 +746,12 @@ export class MapSelectTools extends LitElement {
       });
 
       await this._searchWidget.when(() => {
-        this._searchWidget.allPlaceholder =
-          this.searchConfiguration?.allPlaceholder && this.searchConfiguration.allPlaceholder.toLowerCase() !== 'find address or place'
-            ? this.searchConfiguration.allPlaceholder
-            : this._translations.placeholder;
+        if (this._searchWidget) {
+          this._searchWidget.allPlaceholder =
+            this.searchConfiguration?.allPlaceholder && this.searchConfiguration.allPlaceholder.toLowerCase() !== 'find address or place'
+              ? this.searchConfiguration.allPlaceholder
+              : this._translations.placeholder;
+        }
       });
     }
   }
@@ -802,7 +801,7 @@ export class MapSelectTools extends LitElement {
       if (this._drawTools.value) {
         this._drawTools.value.graphics = graphics;
       }
-      if (this._searchWidget.resultGraphic) {
+      if (this._searchWidget?.resultGraphic) {
         this._searchWidget.resultGraphic.visible = false;
       }
     } else {
@@ -996,13 +995,10 @@ export class MapSelectTools extends LitElement {
    * @protected
    */
   protected async _highlightFeatures(ids: number[]): Promise<void> {
-    // TODO state
     _state.removeHandles();
     if (ids.length > 0) {
-      console.log("todo state")
-      // TODO state
       if (this.selectLayerView) {
-      _state.highlightHandles.push(await highlightFeatures(ids, this.selectLayerView, this.mapView));
+        _state.highlightHandles.push(await highlightFeatures(ids, this.selectLayerView, this.mapView));
       }
     }
     this._numSelected = ids.length;
@@ -1137,7 +1133,7 @@ export class MapSelectTools extends LitElement {
    * @protected
    */
   protected _clearSearchWidget(): void {
-    this._searchWidget.clear();
+    this._searchWidget?.clear();
     this._searchResult = undefined;
   }
 

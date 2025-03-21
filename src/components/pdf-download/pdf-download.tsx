@@ -16,7 +16,7 @@
  */
 
 // TODO should the pdf specific assets be in the local assets folder??
-import * as pdfLabelFormats from '../../assets/data/labelFormats.json';
+import * as pdfLabelFormats from './assets/data/labelFormats.json';
 import * as downloadUtils from '../../utils/downloadUtils';
 import type T9nStrings from './assets/t9n/messages.en.json';
 import { loadModules } from '../../utils/loadModules';
