@@ -1,8 +1,8 @@
-{
-  "error": "Erro",
-  "featureErrorMsg": "Nenhum registro encontrado.",
-  "featureErrorMsgInCurrentMapView": "Nenhum resultado na visualização do mapa atual",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Procurar texto no campo {{fields}}"
+﻿{
+  "error": "ã_Error___________Ç",
+  "featureErrorMsg": "ã_No records found__________________Ç.",
+  "featureErrorMsgInCurrentMapView": "ã_No results within the current map view____________________Ç",
+  "thousandsAbbreviation": "ã_{{abbreviated_value}}k_______________________Ç",
+  "millionsAbbreviation": "ã_{{abbreviated_value}}M_______________________Ç",
+  "searchPlaceholder": "ã_Search text in {{fields}} field_________________Ç"
 }

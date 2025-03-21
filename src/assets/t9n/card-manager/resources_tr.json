@@ -1,7 +1,7 @@
-{
-  "selectFeaturesToStart": "Başlamak için bir kayıt seçin. Tabloda birden fazla kayıt seçmek için Ctrl tuşuna basarken tıklayın.",
-  "selectFeaturesFromMapToStart": "Başlamak için haritadan bir detay seçin. Birden fazla detay seçmek için Ctrl tuşuna basarken tıklayın.",
-  "createFeature": "Detay oluştur",
-  "createRecord": "Kayıt oluştur",
-  "create": "Oluştur"
+﻿{
+  "selectFeaturesToStart": "ı_Select a record to get started. Click while pressing the Ctrl key to select multiple records in the table______________________________________________________İ.",
+  "selectFeaturesFromMapToStart": "ı_Select a feature from map to get started. Click while pressing the Ctrl key to select multiple features_____________________________________________________İ.",
+  "createFeature": "ı_Create feature_______________İ",
+  "createRecord": "ı_Create record______________İ",
+  "create": "ı_Create_____________İ"
 }

@@ -1,0 +1,15 @@
+﻿{
+  "cancelEdits": "須_Cancel Edits_____________鷗",
+  "collapse": "須_Collapse_________________鷗",
+  "definitionTab": "須_Definition_____________________鷗",
+  "expand": "須_Expand_____________鷗",
+  "geocodeUrl": "須_Geocode URL____________鷗",
+  "geometryUrl": "須_Geometry URL_____________鷗",
+  "itemId": "須_Item ID_______________鷗",
+  "portalBaseUrl": "須_Portal base URL________________鷗",
+  "routeUrl": "須_Route URL___________________鷗",
+  "solutionExtent": "須_Solution extent________________鷗",
+  "solutionItemExtent": "須_Solution item extent_____________________鷗",
+  "spatialReferenceTab": "空間参照",
+  "url": "須_URL_______鷗"
+}

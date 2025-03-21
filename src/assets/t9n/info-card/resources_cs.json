@@ -1,10 +1,10 @@
-{
-  "fetchingData": "Načítání dat",
-  "edit": "Upravit",
-  "enableEditing": "Ve vrstvě musí být povolena možnost aktualizace.",
-  "editDisabled": "Editace zakázána",
+﻿{
+  "fetchingData": "Ř_Fetching data______________ů",
+  "edit": "Ř_Edit_________ů",
+  "enableEditing": "Ř_Update capability must be enabled on the layer_________________________ů.",
+  "editDisabled": "Ř_Editing Disabled_________________ů",
   "next": "Další",
   "back": "Zpět",
-  "indexOfTotal": "{{index}} z {{total}}",
-  "delete": "Smazat"
+  "indexOfTotal": "Ř_{{index}} of {{total}}_______________________ů",
+  "delete": "Ř_Delete_____________ů"
 }

@@ -1,5 +1,5 @@
-{
-  "accept": "ยอมรับ",
-  "message": "เมื่อยอมรับ จะถือว่าคุณอนุญาตให้เราเก็บรวบรวมข้อมูลการใช้งาน ซึ่งรวมถึงคุณลักษณะและการโต้ตอบ เพื่อปรับปรุงประสบการณ์ผู้ใช้ของเรา ข้อมูลทั้งหมดที่ถูกเก็บรวบรวมจะเป็นแบบไม่เปิดเผยตัวตน",
-  "trackingAlertLabel": "การติดตามการแจ้งเตือน"
+﻿{
+  "accept": "ก้_Accept_____________ษฺ",
+  "message": "ก้_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ษฺ.",
+  "trackingAlertLabel": "ก้_Tracking alert_______________ษฺ"
 }

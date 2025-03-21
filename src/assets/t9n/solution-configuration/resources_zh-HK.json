@@ -1,0 +1,15 @@
+﻿{
+  "cancelEdits": "試_Cancel Edits_____________驗",
+  "collapse": "試_Collapse_________________驗",
+  "definitionTab": "試_Definition_____________________驗",
+  "expand": "試_Expand_____________驗",
+  "geocodeUrl": "試_Geocode URL____________驗",
+  "geometryUrl": "試_Geometry URL_____________驗",
+  "itemId": "試_Item ID_______________驗",
+  "portalBaseUrl": "試_Portal base URL________________驗",
+  "routeUrl": "試_Route URL___________________驗",
+  "solutionExtent": "試_Solution extent________________驗",
+  "solutionItemExtent": "試_Solution item extent_____________________驗",
+  "spatialReferenceTab": "空間參考",
+  "url": "試_URL_______驗"
+}

@@ -1,0 +1,8 @@
+﻿{
+  "errorFlag": "Ж_There is an error in the JSON______________________________Я",
+  "undo": "Ж_Undo_________Я",
+  "redo": "Ж_Redo_________Я",
+  "diff": "Ж_Toggle Diff Editor___________________Я",
+  "search": "Поиск",
+  "cancelEdits": "Ж_Cancel Edits_____________Я"
+}

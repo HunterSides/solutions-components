@@ -1,10 +1,10 @@
-{
-  "mapName": "Harita Adı",
-  "more": "Daha fazla",
+﻿{
+  "mapName": "ı_Map Name_________________İ",
+  "more": "ı_More_________İ",
   "filters": "Filtreler",
-  "zoom": "Yakınlaştır",
-  "refresh": "Yenile",
-  "editMultiple": "Çoklu düzenle",
-  "clearSelection": "Seçimi temizle",
+  "zoom": "ı_Zoom_________İ",
+  "refresh": "ı_Refresh_______________İ",
+  "editMultiple": "ı_Edit multiple______________İ",
+  "clearSelection": "ı_Clear selection________________İ",
   "share": "Paylaş"
 }

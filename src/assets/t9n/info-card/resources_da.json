@@ -1,10 +1,10 @@
-{
-  "fetchingData": "Henter data",
-  "edit": "Redigér",
-  "enableEditing": "Opdateringsfunktionalitet skal være aktiveret på laget.",
-  "editDisabled": "Redigering deaktiveret",
+﻿{
+  "fetchingData": "ø_Fetching data______________å",
+  "edit": "ø_Edit_________å",
+  "enableEditing": "ø_Update capability must be enabled on the layer_________________________å.",
+  "editDisabled": "ø_Editing Disabled_________________å",
   "next": "Næste",
   "back": "Tilbage",
-  "indexOfTotal": "{{index}} for {{total}}",
-  "delete": "Slet"
+  "indexOfTotal": "ø_{{index}} of {{total}}_______________________å",
+  "delete": "ø_Delete_____________å"
 }

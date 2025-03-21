@@ -1,7 +1,7 @@
-{
-  "selectFeaturesToStart": "Selecteer een record om aan de slag te gaan. Klik terwijl u de knop CTRL ingedrukt houdt als u meerdere records in de tabel wilt selecteren.",
-  "selectFeaturesFromMapToStart": "Selecteer een object in de kaart om te starten. Klik terwijl u CTRL ingedrukt houdt als u meerdere objecten wilt selecteren.",
-  "createFeature": "Object maken",
-  "createRecord": "Record maken",
-  "create": "Maken"
+﻿{
+  "selectFeaturesToStart": "Ĳ_Select a record to get started. Click while pressing the Ctrl key to select multiple records in the table______________________________________________________ä.",
+  "selectFeaturesFromMapToStart": "Ĳ_Select a feature from map to get started. Click while pressing the Ctrl key to select multiple features_____________________________________________________ä.",
+  "createFeature": "Ĳ_Create feature_______________ä",
+  "createRecord": "Ĳ_Create record______________ä",
+  "create": "Ĳ_Create_____________ä"
 }

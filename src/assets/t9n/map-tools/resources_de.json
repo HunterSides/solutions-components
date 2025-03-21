@@ -1,10 +1,10 @@
-{
-  "legend": "Legende",
+﻿{
+  "legend": "ä_Legend_____________Ü",
   "search": "Suchen",
-  "expand": "Einblenden",
-  "basemap": "Grundkarte",
-  "collapse": "Ausblenden",
-  "enterFullscreen": "Vollbildmodus aktivieren",
-  "exitFullscreen": "Vollbild beenden",
-  "floorFilter": "Geschossfilter"
+  "expand": "ä_Expand_____________Ü",
+  "basemap": "ä_Basemap_______________Ü",
+  "collapse": "ä_Collapse_________________Ü",
+  "enterFullscreen": "ä_Enter full screen__________________Ü",
+  "exitFullscreen": "ä_Exit full screen_________________Ü",
+  "floorFilter": "ä_Floor filter_____________Ü"
 }

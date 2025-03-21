@@ -1,10 +1,10 @@
-{
-  "legend": "מקרא",
+﻿{
+  "legend": "כן_Legend_____________ש",
   "search": "חיפוש",
-  "expand": "הרחב",
-  "basemap": "מפת בסיס",
-  "collapse": "צמצם",
-  "enterFullscreen": "עבור למסך מלא",
-  "exitFullscreen": "צא ממסך מלא",
-  "floorFilter": "מסנן קומות"
+  "expand": "כן_Expand_____________ש",
+  "basemap": "כן_Basemap_______________ש",
+  "collapse": "כן_Collapse_________________ש",
+  "enterFullscreen": "כן_Enter full screen__________________ש",
+  "exitFullscreen": "כן_Exit full screen_________________ש",
+  "floorFilter": "כן_Floor filter_____________ש"
 }

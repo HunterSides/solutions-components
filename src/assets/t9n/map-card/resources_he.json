@@ -1,10 +1,10 @@
-{
-  "mapName": "שם מפה",
-  "more": "עוד",
+﻿{
+  "mapName": "כן_Map Name_________________ש",
+  "more": "כן_More_________ש",
   "filters": "סינונים",
-  "zoom": "זום",
-  "refresh": "רענן",
-  "editMultiple": "ערוך מרובים",
-  "clearSelection": "נקה בחירה",
+  "zoom": "כן_Zoom_________ש",
+  "refresh": "כן_Refresh_______________ש",
+  "editMultiple": "כן_Edit multiple______________ש",
+  "clearSelection": "כן_Clear selection________________ש",
   "share": "שתף"
 }

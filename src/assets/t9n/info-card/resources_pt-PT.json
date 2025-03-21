@@ -1,10 +1,10 @@
-{
-  "fetchingData": "A obter dados",
-  "edit": "Editar",
-  "enableEditing": "A capacidade de atualização tem de estar ativada na camada.",
-  "editDisabled": "Edição Desativada",
+﻿{
+  "fetchingData": "õ_Fetching data______________ç",
+  "edit": "õ_Edit_________ç",
+  "enableEditing": "õ_Update capability must be enabled on the layer_________________________ç.",
+  "editDisabled": "õ_Editing Disabled_________________ç",
   "next": "Seguinte",
-  "back": "Voltar",
-  "indexOfTotal": "{{index}} de {{total}}",
-  "delete": "Eliminar"
+  "back": "Retroceder",
+  "indexOfTotal": "õ_{{index}} of {{total}}_______________________ç",
+  "delete": "õ_Delete_____________ç"
 }

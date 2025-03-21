@@ -1,16 +1,16 @@
-{
-  "listName": "Όνομα λίστας",
-  "listNamePlaceholder": "Εισαγάγετε όνομα εδώ",
-  "searchDistance": "Απόσταση αναζήτησης",
-  "select": "Θεματικό επίπεδο",
-  "selectedFeatures": "{{n}} επιλεγμένα στοιχεία",
-  "selectionLoading": "Φόρτωση επιλογής...",
-  "sketch": "Σχεδίαση",
-  "bufferLayer": "Θεματικό επίπεδο ζώνης",
-  "sketchLayer": "Θεματικό επίπεδο σχεδίασης",
-  "useLayerFeatures": "Χρήση στοιχείων θεματικών επιπέδων",
-  "inputLayer": "Θεματικό επίπεδο εισόδου",
-  "useLayerFeaturesTooltip": "Επιλέξτε ένα θεματικό επίπεδο και χρησιμοποιήστε τα εργαλεία σχεδίασης για να υποδείξετε χαρακτηριστικά που μπορούν να χρησιμοποιηθούν ως όριο για την επιλογή τεμνόμενων χαρακτηριστικών από το θεματικό επίπεδο εισόδου.",
-  "useSearchDistanceTootip": "Καθορίστε μια απόσταση για μία προσωρινή αναζήτηση που θα επιλέξει χαρακτηριστικά εισόδου που τέμνουν την προσωρινή.",
-  "placeholder": "Αναζήτησης διεύθυνσης ή τοποθεσίας"
+﻿{
+  "listName": "π_List name___________________Ω",
+  "listNamePlaceholder": "π_Enter name here________________Ω",
+  "searchDistance": "π_Search distance________________Ω",
+  "select": "π_Layer___________Ω",
+  "selectedFeatures": "π_{{n}} selected features________________________Ω",
+  "selectionLoading": "π_Selection loading__________________Ω",
+  "sketch": "π_Sketch_____________Ω",
+  "bufferLayer": "π_Buffer Layer_____________Ω",
+  "sketchLayer": "π_Sketch Layer_____________Ω",
+  "useLayerFeatures": "π_Use layer features___________________Ω",
+  "inputLayer": "π_Input layer____________Ω",
+  "useLayerFeaturesTooltip": "π_Choose a layer and use the sketch tools to point to features that can be used as a boundary to select intersecting features from the input layer__________________________________________________________________________Ω.",
+  "useSearchDistanceTootip": "π_Define a distance for a search buffer that will select input features that intersect the buffer_________________________________________________Ω.",
+  "placeholder": "π_Find address or place______________________Ω"
 }

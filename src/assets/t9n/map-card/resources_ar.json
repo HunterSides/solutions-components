@@ -1,10 +1,10 @@
-{
-  "mapName": "اسم الخريطة",
-  "more": "المزيد",
+﻿{
+  "mapName": "بيت_Map Name_________________لاحقة",
+  "more": "بيت_More_________لاحقة",
   "filters": "عوامل تصفية",
-  "zoom": "تغيير مقياس الرسم",
-  "refresh": "تحديث",
-  "editMultiple": "تحرير متعدد",
-  "clearSelection": "مسح التحديد",
+  "zoom": "بيت_Zoom_________لاحقة",
+  "refresh": "بيت_Refresh_______________لاحقة",
+  "editMultiple": "بيت_Edit multiple______________لاحقة",
+  "clearSelection": "بيت_Clear selection________________لاحقة",
   "share": "مشاركة"
 }

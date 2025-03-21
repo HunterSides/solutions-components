@@ -1,5 +1,5 @@
-{
-  "accept": "قبول",
-  "message": "بقبولك، فإنك توافق على جمع معلومات الاستخدام، بما في ذلك خصائص المتصفح وتفاعلاته، بهدف تحسين تجربة المستخدم لدينا. جميع المعلومات التي تم جمعها مجهولة المصدر.",
-  "trackingAlertLabel": "تنبيه التتبع"
+﻿{
+  "accept": "بيت_Accept_____________لاحقة",
+  "message": "بيت_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________لاحقة.",
+  "trackingAlertLabel": "بيت_Tracking alert_______________لاحقة"
 }

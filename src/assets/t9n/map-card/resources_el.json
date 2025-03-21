@@ -1,10 +1,10 @@
-{
-  "mapName": "Όνομα Χάρτη",
-  "more": "Περισσότερα",
+﻿{
+  "mapName": "π_Map Name_________________Ω",
+  "more": "π_More_________Ω",
   "filters": "Φίλτρα",
-  "zoom": "Εστίαση",
-  "refresh": "Ανανέωση",
-  "editMultiple": "Επεξεργασία πολλαπλών αντικειμένων",
-  "clearSelection": "Απαλοιφή επιλογών",
+  "zoom": "π_Zoom_________Ω",
+  "refresh": "π_Refresh_______________Ω",
+  "editMultiple": "π_Edit multiple______________Ω",
+  "clearSelection": "π_Clear selection________________Ω",
   "share": "Κοινοποίηση"
 }

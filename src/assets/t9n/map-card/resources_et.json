@@ -1,10 +1,10 @@
-{
-  "mapName": "Kaardi nimi",
-  "more": "Rohkem",
+﻿{
+  "mapName": "Š_Map Name_________________ä",
+  "more": "Š_More_________ä",
   "filters": "Filtrid",
-  "zoom": "Suumi",
-  "refresh": "Värskenda",
-  "editMultiple": "Mitme üksuse muutmine",
-  "clearSelection": "Tühista valik",
-  "share": "Jaga"
+  "zoom": "Š_Zoom_________ä",
+  "refresh": "Š_Refresh_______________ä",
+  "editMultiple": "Š_Edit multiple______________ä",
+  "clearSelection": "Š_Clear selection________________ä",
+  "share": "Jagamine"
 }

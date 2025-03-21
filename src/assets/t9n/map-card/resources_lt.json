@@ -1,10 +1,10 @@
-{
-  "mapName": "Žemėlapio pavadinimas",
-  "more": "Daugiau",
+﻿{
+  "mapName": "Į_Map Name_________________š",
+  "more": "Į_More_________š",
   "filters": "Filtrai",
-  "zoom": "Didinti",
-  "refresh": "Atnaujinti",
-  "editMultiple": "Redaguoti kelis",
-  "clearSelection": "Valyti išranką",
+  "zoom": "Į_Zoom_________š",
+  "refresh": "Į_Refresh_______________š",
+  "editMultiple": "Į_Edit multiple______________š",
+  "clearSelection": "Į_Clear selection________________š",
   "share": "Bendrinti"
 }

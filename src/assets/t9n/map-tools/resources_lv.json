@@ -1,10 +1,10 @@
-{
-  "legend": "Apzīmējumi",
+﻿{
+  "legend": "ķ_Legend_____________ū",
   "search": "Meklēt",
-  "expand": "Izvērst",
-  "basemap": "Pamatkarte",
-  "collapse": "Sakļaut",
-  "enterFullscreen": "Atvērt pilnekrāna režīmu",
-  "exitFullscreen": "Iziet no pilnekrāna režīma",
-  "floorFilter": "Stāvu filtrs"
+  "expand": "ķ_Expand_____________ū",
+  "basemap": "ķ_Basemap_______________ū",
+  "collapse": "ķ_Collapse_________________ū",
+  "enterFullscreen": "ķ_Enter full screen__________________ū",
+  "exitFullscreen": "ķ_Exit full screen_________________ū",
+  "floorFilter": "ķ_Floor filter_____________ū"
 }

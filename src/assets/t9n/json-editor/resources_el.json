@@ -1,0 +1,8 @@
+﻿{
+  "errorFlag": "π_There is an error in the JSON______________________________Ω",
+  "undo": "π_Undo_________Ω",
+  "redo": "π_Redo_________Ω",
+  "diff": "π_Toggle Diff Editor___________________Ω",
+  "search": "Αναζήτηση",
+  "cancelEdits": "π_Cancel Edits_____________Ω"
+}

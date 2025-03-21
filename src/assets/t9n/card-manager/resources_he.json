@@ -1,7 +1,7 @@
-{
-  "selectFeaturesToStart": "בחר רשומה כדי להתחיל. כדי לבחור מספר רשומות בטבלה, לחץ תוך כדי הקשה רציפה על Ctrl.",
-  "selectFeaturesFromMapToStart": "בחר ישות ממפה כדי להתחיל. כדי לבחור מספר ישויות, לחץ תוך כדי הקשה רציפה על Ctrl.",
-  "createFeature": "צור ישות",
-  "createRecord": "צור רשומה",
-  "create": "צור"
+﻿{
+  "selectFeaturesToStart": "כן_Select a record to get started. Click while pressing the Ctrl key to select multiple records in the table______________________________________________________ש.",
+  "selectFeaturesFromMapToStart": "כן_Select a feature from map to get started. Click while pressing the Ctrl key to select multiple features_____________________________________________________ש.",
+  "createFeature": "כן_Create feature_______________ש",
+  "createRecord": "כן_Create record______________ש",
+  "create": "כן_Create_____________ש"
 }

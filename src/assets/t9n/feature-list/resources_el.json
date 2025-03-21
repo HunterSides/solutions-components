@@ -1,8 +1,8 @@
-{
-  "error": "Σφάλμα",
-  "featureErrorMsg": "Δεν βρέθηκαν εγγραφές.",
-  "featureErrorMsgInCurrentMapView": "Δεν υπάρχουν αποτελέσματα εντός της τρέχουσας προβολής χάρτη",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Αναζήτηση κειμένου στο πεδίο {{fields}}"
+﻿{
+  "error": "π_Error___________Ω",
+  "featureErrorMsg": "π_No records found__________________Ω.",
+  "featureErrorMsgInCurrentMapView": "π_No results within the current map view____________________Ω",
+  "thousandsAbbreviation": "π_{{abbreviated_value}}k_______________________Ω",
+  "millionsAbbreviation": "π_{{abbreviated_value}}M_______________________Ω",
+  "searchPlaceholder": "π_Search text in {{fields}} field_________________Ω"
 }

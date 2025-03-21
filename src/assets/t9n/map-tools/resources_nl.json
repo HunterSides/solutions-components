@@ -1,10 +1,10 @@
-{
-  "legend": "Legenda",
+﻿{
+  "legend": "Ĳ_Legend_____________ä",
   "search": "Zoeken",
-  "expand": "Uitvouwen",
-  "basemap": "Basiskaart",
-  "collapse": "Samenvouwen",
-  "enterFullscreen": "Volledig scherm activeren",
-  "exitFullscreen": "Volledig scherm afsluiten",
-  "floorFilter": "Verdiepingenfilter"
+  "expand": "Ĳ_Expand_____________ä",
+  "basemap": "Ĳ_Basemap_______________ä",
+  "collapse": "Ĳ_Collapse_________________ä",
+  "enterFullscreen": "Ĳ_Enter full screen__________________ä",
+  "exitFullscreen": "Ĳ_Exit full screen_________________ä",
+  "floorFilter": "Ĳ_Floor filter_____________ä"
 }

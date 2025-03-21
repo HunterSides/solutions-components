@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "Otvoriť",
   "close": "Zatvoriť",
-  "information": "Informácie",
-  "expandPopup": "Rozbaliť kontextové okno",
-  "collapsePopup": "Zbaliť kontextové okno",
-  "view": "Zobraziť ({{n}})",
-  "splitView": "Rozdelené zobrazenie",
-  "tableView": "Tabuľkové zobrazenie",
-  "mapView": "Mapové zobrazenie",
-  "filter": "Filter: {{title}}",
-  "Resetfilter": "Resetovať filter",
-  "filterByExtentMsg": "Zobraziť záznamy iba vo viditeľnom rozsahu mapy",
-  "filterByExtentTooltipMsg": "Pri editovaní prvku v mape sa nebude rešpektovať voľba \"filtrovať podľa viditeľného rozsahu\""
+  "information": "ĺ_Information____________ľ",
+  "expandPopup": "ĺ_Expand pop-up______________ľ",
+  "collapsePopup": "ĺ_Collapse pop-up________________ľ",
+  "view": "ĺ_View ({{n}})_____________ľ",
+  "splitView": "ĺ_Split view_____________________ľ",
+  "tableView": "ĺ_Table view_____________________ľ",
+  "mapView": "ĺ_Map view_________________ľ",
+  "filter": "ĺ_Filter: {{title}}__________________ľ",
+  "Resetfilter": "ĺ_Reset Filter_____________ľ",
+  "filterByExtentMsg": "ĺ_Only show records in visible map extent_____________________ľ",
+  "filterByExtentTooltipMsg": "ĺ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ľ"
 }

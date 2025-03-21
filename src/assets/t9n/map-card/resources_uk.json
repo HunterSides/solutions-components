@@ -1,10 +1,10 @@
-{
-  "mapName": "Ім'я карти",
-  "more": "Більше",
+﻿{
+  "mapName": "ґ_Map Name_________________Ї",
+  "more": "ґ_More_________Ї",
   "filters": "Фільтри",
-  "zoom": "Масштабування",
-  "refresh": "Оновити",
-  "editMultiple": "Редагувати декілька елементів",
-  "clearSelection": "Очистити вибір",
+  "zoom": "ґ_Zoom_________Ї",
+  "refresh": "ґ_Refresh_______________Ї",
+  "editMultiple": "ґ_Edit multiple______________Ї",
+  "clearSelection": "ґ_Clear selection________________Ї",
   "share": "Поділитися"
 }

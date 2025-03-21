@@ -1,8 +1,8 @@
-{
-  "error": "ข้อผิดพลาด",
-  "featureErrorMsg": "ไม่พบบันทึกข้อมูล",
-  "featureErrorMsgInCurrentMapView": "ไม่พบผลลัพธ์ภายในมุมมองแผนที่",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "ค้นหาข้อความในฟิลด์ {{fields}}"
+﻿{
+  "error": "ก้_Error___________ษฺ",
+  "featureErrorMsg": "ก้_No records found__________________ษฺ.",
+  "featureErrorMsgInCurrentMapView": "ก้_No results within the current map view____________________ษฺ",
+  "thousandsAbbreviation": "ก้_{{abbreviated_value}}k_______________________ษฺ",
+  "millionsAbbreviation": "ก้_{{abbreviated_value}}M_______________________ษฺ",
+  "searchPlaceholder": "ก้_Search text in {{fields}} field_________________ษฺ"
 }

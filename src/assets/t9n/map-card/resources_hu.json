@@ -1,10 +1,10 @@
-{
-  "mapName": "Térkép neve",
-  "more": "Továbbiak",
+﻿{
+  "mapName": "í_Map Name_________________ő",
+  "more": "í_More_________ő",
   "filters": "Szűrők",
-  "zoom": "Nagyítás/kicsinyítés",
-  "refresh": "Frissítés",
-  "editMultiple": "Több szerkesztése",
-  "clearSelection": "Kijelölés megszüntetése",
+  "zoom": "í_Zoom_________ő",
+  "refresh": "í_Refresh_______________ő",
+  "editMultiple": "í_Edit multiple______________ő",
+  "clearSelection": "í_Clear selection________________ő",
   "share": "Megosztás"
 }

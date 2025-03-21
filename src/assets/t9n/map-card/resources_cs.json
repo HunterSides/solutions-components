@@ -1,10 +1,10 @@
-{
-  "mapName": "Název mapy",
-  "more": "Více",
+﻿{
+  "mapName": "Ř_Map Name_________________ů",
+  "more": "Ř_More_________ů",
   "filters": "Filtry",
-  "zoom": "Přiblížení",
-  "refresh": "Obnovit",
-  "editMultiple": "Hromadná editace",
-  "clearSelection": "Zrušit výběr",
+  "zoom": "Ř_Zoom_________ů",
+  "refresh": "Ř_Refresh_______________ů",
+  "editMultiple": "Ř_Edit multiple______________ů",
+  "clearSelection": "Ř_Clear selection________________ů",
   "share": "Sdílet"
 }

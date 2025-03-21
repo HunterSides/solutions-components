@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "Отваряне",
   "close": "Затваряне",
-  "information": "Информация",
-  "expandPopup": "Разгъване на изскачащ прозорец",
-  "collapsePopup": "Свиване на изскачащ прозорец",
-  "view": "Изглед ({{n}})",
-  "splitView": "Разделен изглед",
-  "tableView": "Табличен изглед",
-  "mapView": "Изглед на карта",
-  "filter": "Филтър: {{title}}",
-  "Resetfilter": "Нулиране на филтър",
-  "filterByExtentMsg": "Показване само на записи във видимия обхват на картата",
-  "filterByExtentTooltipMsg": "Докато редактирате обекта в картата, инструментът „филтриране по видим обхват“ няма да бъде спазен"
+  "information": "й_Information____________й",
+  "expandPopup": "й_Expand pop-up______________й",
+  "collapsePopup": "й_Collapse pop-up________________й",
+  "view": "й_View ({{n}})_____________й",
+  "splitView": "й_Split view_____________________й",
+  "tableView": "й_Table view_____________________й",
+  "mapView": "й_Map view_________________й",
+  "filter": "й_Filter: {{title}}__________________й",
+  "Resetfilter": "й_Reset Filter_____________й",
+  "filterByExtentMsg": "й_Only show records in visible map extent_____________________й",
+  "filterByExtentTooltipMsg": "й_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________й"
 }

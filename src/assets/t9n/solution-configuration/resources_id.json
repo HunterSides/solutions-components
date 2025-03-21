@@ -1,0 +1,15 @@
+﻿{
+  "cancelEdits": "ng_Cancel Edits_____________ny",
+  "collapse": "ng_Collapse_________________ny",
+  "definitionTab": "ng_Definition_____________________ny",
+  "expand": "ng_Expand_____________ny",
+  "geocodeUrl": "ng_Geocode URL____________ny",
+  "geometryUrl": "ng_Geometry URL_____________ny",
+  "itemId": "ng_Item ID_______________ny",
+  "portalBaseUrl": "ng_Portal base URL________________ny",
+  "routeUrl": "ng_Route URL___________________ny",
+  "solutionExtent": "ng_Solution extent________________ny",
+  "solutionItemExtent": "ng_Solution item extent_____________________ny",
+  "spatialReferenceTab": "Referensi Spasial",
+  "url": "ng_URL_______ny"
+}

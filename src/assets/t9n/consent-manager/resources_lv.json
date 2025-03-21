@@ -1,5 +1,5 @@
-{
-  "accept": "Pieņemt",
-  "message": "Piekrītot, Jūs ļaujat mums apkopot lietošanas informāciju, tostarp pārlūkprogrammas īpašības un mijiedarbību, lai uzlabotu mūsu lietotāja pieredzi. Visa apkopotā informācija ir anonīma.",
-  "trackingAlertLabel": "Izsekošanas brīdinājums"
+﻿{
+  "accept": "ķ_Accept_____________ū",
+  "message": "ķ_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ū.",
+  "trackingAlertLabel": "ķ_Tracking alert_______________ū"
 }

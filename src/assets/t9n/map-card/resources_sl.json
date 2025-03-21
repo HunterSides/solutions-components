@@ -1,10 +1,10 @@
-{
-  "mapName": "Ime karte",
-  "more": "Več",
+﻿{
+  "mapName": "Š_Map Name_________________č",
+  "more": "Š_More_________č",
   "filters": "Filtri",
-  "zoom": "Povečava",
-  "refresh": "Osveži",
-  "editMultiple": "Uredi več",
-  "clearSelection": "Počisti izbiro",
+  "zoom": "Š_Zoom_________č",
+  "refresh": "Š_Refresh_______________č",
+  "editMultiple": "Š_Edit multiple______________č",
+  "clearSelection": "Š_Clear selection________________č",
   "share": "Deli"
 }

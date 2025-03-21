@@ -1,10 +1,10 @@
-{
-  "legend": "Legenda",
+﻿{
+  "legend": "ng_Legend_____________ny",
   "search": "Cari",
-  "expand": "Bentang",
-  "basemap": "Peta Dasar",
-  "collapse": "Tutup",
-  "enterFullscreen": "Masuk layar penuh",
-  "exitFullscreen": "Keluar dari layar penuh",
-  "floorFilter": "Filter lantai"
+  "expand": "ng_Expand_____________ny",
+  "basemap": "ng_Basemap_______________ny",
+  "collapse": "ng_Collapse_________________ny",
+  "enterFullscreen": "ng_Enter full screen__________________ny",
+  "exitFullscreen": "ng_Exit full screen_________________ny",
+  "floorFilter": "ng_Floor filter_____________ny"
 }

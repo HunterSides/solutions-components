@@ -1,5 +1,5 @@
-{
-  "accept": "Acceptera",
-  "message": "Genom att acceptera tillåter du att vi samlar in användningsinformation, inklusive webbläsaregenskaper och interaktioner, i syfte att förbättra vår användarupplevelse. All information som samlas in är anonym.",
-  "trackingAlertLabel": "Spårningsvarning"
+﻿{
+  "accept": "Å_Accept_____________ö",
+  "message": "Å_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ö.",
+  "trackingAlertLabel": "Å_Tracking alert_______________ö"
 }

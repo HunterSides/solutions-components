@@ -1,0 +1,8 @@
+﻿{
+  "errorFlag": "כן_There is an error in the JSON______________________________ש",
+  "undo": "כן_Undo_________ש",
+  "redo": "כן_Redo_________ש",
+  "diff": "כן_Toggle Diff Editor___________________ש",
+  "search": "חיפוש",
+  "cancelEdits": "כן_Cancel Edits_____________ש"
+}

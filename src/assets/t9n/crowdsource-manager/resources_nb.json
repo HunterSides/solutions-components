@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "Åpne",
   "close": "Lukk",
-  "information": "Informasjon",
-  "expandPopup": "Utvid popup",
-  "collapsePopup": "Skjul popup",
-  "view": "Vis ({{n}})",
-  "splitView": "Delt visning",
-  "tableView": "Tabellvisning",
-  "mapView": "Kartvisning",
-  "filter": "Filtrer: {{title}}",
-  "Resetfilter": "Tilbakestill filter",
-  "filterByExtentMsg": "Vis bare poster i kartets synlige utstrekning",
-  "filterByExtentTooltipMsg": "Under redigering av et geoobjekt i kartet blir ikke verktøyet \"filtrer etter synlig utstrekning\" respektert"
+  "information": "å_Information____________ø",
+  "expandPopup": "å_Expand pop-up______________ø",
+  "collapsePopup": "å_Collapse pop-up________________ø",
+  "view": "å_View ({{n}})_____________ø",
+  "splitView": "å_Split view_____________________ø",
+  "tableView": "å_Table view_____________________ø",
+  "mapView": "å_Map view_________________ø",
+  "filter": "å_Filter: {{title}}__________________ø",
+  "Resetfilter": "å_Reset Filter_____________ø",
+  "filterByExtentMsg": "å_Only show records in visible map extent_____________________ø",
+  "filterByExtentTooltipMsg": "å_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ø"
 }

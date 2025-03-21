@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "打开",
   "close": "关闭",
-  "information": "信息",
-  "expandPopup": "展开弹出窗口",
-  "collapsePopup": "折叠弹出窗口",
-  "view": "视图 ({{n}})",
-  "splitView": "分割视图",
-  "tableView": "表视图",
-  "mapView": "地图视图",
-  "filter": "过滤器： {{title}}",
-  "Resetfilter": "重置过滤器",
-  "filterByExtentMsg": "仅显示可见地图范围内的记录",
-  "filterByExtentTooltipMsg": "在地图中编辑要素时，“按可见范围过滤”工具将不可用"
+  "information": "试_Information____________验",
+  "expandPopup": "试_Expand pop-up______________验",
+  "collapsePopup": "试_Collapse pop-up________________验",
+  "view": "试_View ({{n}})_____________验",
+  "splitView": "试_Split view_____________________验",
+  "tableView": "试_Table view_____________________验",
+  "mapView": "试_Map view_________________验",
+  "filter": "试_Filter: {{title}}__________________验",
+  "Resetfilter": "试_Reset Filter_____________验",
+  "filterByExtentMsg": "试_Only show records in visible map extent_____________________验",
+  "filterByExtentTooltipMsg": "试_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________验"
 }

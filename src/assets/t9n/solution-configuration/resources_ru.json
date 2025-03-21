@@ -1,0 +1,15 @@
+﻿{
+  "cancelEdits": "Ж_Cancel Edits_____________Я",
+  "collapse": "Ж_Collapse_________________Я",
+  "definitionTab": "Ж_Definition_____________________Я",
+  "expand": "Ж_Expand_____________Я",
+  "geocodeUrl": "Ж_Geocode URL____________Я",
+  "geometryUrl": "Ж_Geometry URL_____________Я",
+  "itemId": "Ж_Item ID_______________Я",
+  "portalBaseUrl": "Ж_Portal base URL________________Я",
+  "routeUrl": "Ж_Route URL___________________Я",
+  "solutionExtent": "Ж_Solution extent________________Я",
+  "solutionItemExtent": "Ж_Solution item extent_____________________Я",
+  "spatialReferenceTab": "Пространственная привязка",
+  "url": "Ж_URL_______Я"
+}

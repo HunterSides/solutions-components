@@ -1,5 +1,5 @@
-{
-  "enableSpatialReference": "אפשר פרמטר התייחסות מרחבית",
-  "enableDefaultSpatialReference": "אפשר את ברירת המחדל של הפניה מרחבית",
-  "featureServicesHeading": "החל בחירת התייחסות מרחבית על שירותי תכונה אלה (בחר לפחות אחד):"
+﻿{
+  "enableSpatialReference": "כן_Enable spatial reference parameter__________________ש",
+  "enableDefaultSpatialReference": "כן_Enable default spatial reference (Web Mercator 3857)___________________________ש",
+  "featureServicesHeading": "כן_Apply spatial reference selection to these feature services (select at least one)__________________________________________ש:"
 }

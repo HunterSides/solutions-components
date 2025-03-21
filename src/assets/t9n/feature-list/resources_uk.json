@@ -1,8 +1,8 @@
-{
-  "error": "Помилка",
-  "featureErrorMsg": "Записів не знайдено.",
-  "featureErrorMsgInCurrentMapView": "Немає результатів у межах поточного виду карти",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Пошук тексту у полі {{fields}}"
+﻿{
+  "error": "ґ_Error___________Ї",
+  "featureErrorMsg": "ґ_No records found__________________Ї.",
+  "featureErrorMsgInCurrentMapView": "ґ_No results within the current map view____________________Ї",
+  "thousandsAbbreviation": "ґ_{{abbreviated_value}}k_______________________Ї",
+  "millionsAbbreviation": "ґ_{{abbreviated_value}}M_______________________Ї",
+  "searchPlaceholder": "ґ_Search text in {{fields}} field_________________Ї"
 }

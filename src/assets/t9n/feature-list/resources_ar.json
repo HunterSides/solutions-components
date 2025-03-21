@@ -1,8 +1,8 @@
-{
-  "error": "خطأ",
-  "featureErrorMsg": "لم يتم العثور على سجلات.",
-  "featureErrorMsgInCurrentMapView": "لا توجد نتائج ضمن عرض الخريطة الحالي",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "نص البحث في الحقل {{fields}}"
+﻿{
+  "error": "بيت_Error___________لاحقة",
+  "featureErrorMsg": "بيت_No records found__________________لاحقة.",
+  "featureErrorMsgInCurrentMapView": "بيت_No results within the current map view____________________لاحقة",
+  "thousandsAbbreviation": "بيت_{{abbreviated_value}}k_______________________لاحقة",
+  "millionsAbbreviation": "بيت_{{abbreviated_value}}M_______________________لاحقة",
+  "searchPlaceholder": "بيت_Search text in {{fields}} field_________________لاحقة"
 }

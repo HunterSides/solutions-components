@@ -1,8 +1,8 @@
-{
-  "error": "Fejl",
-  "featureErrorMsg": "Ingen poster fundet.",
-  "featureErrorMsgInCurrentMapView": "Ingen resultater med aktuel kortvisning",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Søg efter tekst i feltet {{fields}}"
+﻿{
+  "error": "ø_Error___________å",
+  "featureErrorMsg": "ø_No records found__________________å.",
+  "featureErrorMsgInCurrentMapView": "ø_No results within the current map view____________________å",
+  "thousandsAbbreviation": "ø_{{abbreviated_value}}k_______________________å",
+  "millionsAbbreviation": "ø_{{abbreviated_value}}M_______________________å",
+  "searchPlaceholder": "ø_Search text in {{fields}} field_________________å"
 }

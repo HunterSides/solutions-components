@@ -1,8 +1,8 @@
-{
-  "error": "Error",
-  "featureErrorMsg": "No s'ha trobat cap registre.",
-  "featureErrorMsgInCurrentMapView": "No hi ha cap resultat a la visualització actual del mapa",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Cerca text al camp {{fields}}"
+﻿{
+  "error": "ó_Error___________à",
+  "featureErrorMsg": "ó_No records found__________________à.",
+  "featureErrorMsgInCurrentMapView": "ó_No results within the current map view____________________à",
+  "thousandsAbbreviation": "ó_{{abbreviated_value}}k_______________________à",
+  "millionsAbbreviation": "ó_{{abbreviated_value}}M_______________________à",
+  "searchPlaceholder": "ó_Search text in {{fields}} field_________________à"
 }

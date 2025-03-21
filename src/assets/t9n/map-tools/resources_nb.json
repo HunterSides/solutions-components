@@ -1,10 +1,10 @@
-{
-  "legend": "Tegnforklaring",
+﻿{
+  "legend": "å_Legend_____________ø",
   "search": "Søk",
-  "expand": "Utvid",
-  "basemap": "Bakgrunnskart",
-  "collapse": "Skjul",
-  "enterFullscreen": "Start fullskjerm",
-  "exitFullscreen": "Avslutt fullskjerm",
-  "floorFilter": "Etasjefilter"
+  "expand": "å_Expand_____________ø",
+  "basemap": "å_Basemap_______________ø",
+  "collapse": "å_Collapse_________________ø",
+  "enterFullscreen": "å_Enter full screen__________________ø",
+  "exitFullscreen": "å_Exit full screen_________________ø",
+  "floorFilter": "å_Floor filter_____________ø"
 }

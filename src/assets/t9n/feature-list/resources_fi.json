@@ -1,8 +1,8 @@
-{
-  "error": "Virhe",
-  "featureErrorMsg": "Tietueita ei löytynyt.",
-  "featureErrorMsgInCurrentMapView": "Ei tuloksia nykyisessä karttanäkymässä",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Hakuteksti kentässä {{fields}}"
+﻿{
+  "error": "Å_Error___________ö",
+  "featureErrorMsg": "Å_No records found__________________ö.",
+  "featureErrorMsgInCurrentMapView": "Å_No results within the current map view____________________ö",
+  "thousandsAbbreviation": "Å_{{abbreviated_value}}k_______________________ö",
+  "millionsAbbreviation": "Å_{{abbreviated_value}}M_______________________ö",
+  "searchPlaceholder": "Å_Search text in {{fields}} field_________________ö"
 }

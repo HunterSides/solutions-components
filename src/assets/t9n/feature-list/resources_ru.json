@@ -1,8 +1,8 @@
-{
-  "error": "Ошибка",
-  "featureErrorMsg": "Записей не найдено.",
-  "featureErrorMsgInCurrentMapView": "Нет результатов в виде текущей карты",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Поиск текста в поле {{fields}}"
+﻿{
+  "error": "Ж_Error___________Я",
+  "featureErrorMsg": "Ж_No records found__________________Я.",
+  "featureErrorMsgInCurrentMapView": "Ж_No results within the current map view____________________Я",
+  "thousandsAbbreviation": "Ж_{{abbreviated_value}}k_______________________Я",
+  "millionsAbbreviation": "Ж_{{abbreviated_value}}M_______________________Я",
+  "searchPlaceholder": "Ж_Search text in {{fields}} field_________________Я"
 }

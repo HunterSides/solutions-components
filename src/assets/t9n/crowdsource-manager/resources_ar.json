@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "فتح",
   "close": "إغلاق",
-  "information": "معلومات",
-  "expandPopup": "توسيع النافذة المنبثقة",
-  "collapsePopup": "طي النافذة المنبثقة",
-  "view": "عرض ({{n}})",
-  "splitView": "عرض التقسيم",
-  "tableView": "عرض الجدول",
-  "mapView": "عرض الخريطة",
-  "filter": "عامل التصفية: {{title}}",
-  "Resetfilter": "إعادة تعيين عامل التصفية",
-  "filterByExtentMsg": "إظهار السجلات في نطاق الخريطة المرئي فقط",
-  "filterByExtentTooltipMsg": "أثناء تحرير المعالم في الخريطة، لن يتم تطبيق أداة \"التصفية حسب المدى المرئي\""
+  "information": "بيت_Information____________لاحقة",
+  "expandPopup": "بيت_Expand pop-up______________لاحقة",
+  "collapsePopup": "بيت_Collapse pop-up________________لاحقة",
+  "view": "بيت_View ({{n}})_____________لاحقة",
+  "splitView": "بيت_Split view_____________________لاحقة",
+  "tableView": "بيت_Table view_____________________لاحقة",
+  "mapView": "بيت_Map view_________________لاحقة",
+  "filter": "بيت_Filter: {{title}}__________________لاحقة",
+  "Resetfilter": "بيت_Reset Filter_____________لاحقة",
+  "filterByExtentMsg": "بيت_Only show records in visible map extent_____________________لاحقة",
+  "filterByExtentTooltipMsg": "بيت_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________لاحقة"
 }

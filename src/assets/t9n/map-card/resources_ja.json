@@ -1,10 +1,10 @@
-{
-  "mapName": "マップ名",
-  "more": "その他",
+﻿{
+  "mapName": "須_Map Name_________________鷗",
+  "more": "須_More_________鷗",
   "filters": "フィルター",
-  "zoom": "ズーム",
-  "refresh": "更新",
-  "editMultiple": "複数を編集",
-  "clearSelection": "選択の解除",
+  "zoom": "須_Zoom_________鷗",
+  "refresh": "須_Refresh_______________鷗",
+  "editMultiple": "須_Edit multiple______________鷗",
+  "clearSelection": "須_Clear selection________________鷗",
   "share": "共有"
 }

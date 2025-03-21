@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "Otvori",
   "close": "Zatvori",
-  "information": "Informacije",
-  "expandPopup": "Proširi iskačući prozor",
-  "collapsePopup": "Spusti iskačući prozor",
-  "view": "Prikaz ({{n}})",
-  "splitView": "Podeljeni prikaz",
-  "tableView": "Tabelarni prikaz",
-  "mapView": "Prikaz mape",
-  "filter": "Filter: {{title}}",
-  "Resetfilter": "Poništite filter",
-  "filterByExtentMsg": "Prikaži samo zapise u vidljivom obuhvatu mape",
-  "filterByExtentTooltipMsg": "Alatka „filtriraj po vidljivom obuhvatu“ neće biti poštovana prilikom uređivanja geoobjekta na mapi"
+  "information": "Č_Information____________ž",
+  "expandPopup": "Č_Expand pop-up______________ž",
+  "collapsePopup": "Č_Collapse pop-up________________ž",
+  "view": "Č_View ({{n}})_____________ž",
+  "splitView": "Č_Split view_____________________ž",
+  "tableView": "Č_Table view_____________________ž",
+  "mapView": "Č_Map view_________________ž",
+  "filter": "Č_Filter: {{title}}__________________ž",
+  "Resetfilter": "Č_Reset Filter_____________ž",
+  "filterByExtentMsg": "Č_Only show records in visible map extent_____________________ž",
+  "filterByExtentTooltipMsg": "Č_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ž"
 }

@@ -1,16 +1,16 @@
-{
-  "listName": "Tên danh sách",
-  "listNamePlaceholder": "Nhập tên ở đây",
-  "searchDistance": "Khoảng cách tìm kiếm",
-  "select": "Lớp",
-  "selectedFeatures": "{{n}} đối tượng được chọn",
-  "selectionLoading": "Đang tải lựa chọn",
-  "sketch": "Phác họa",
-  "bufferLayer": "Lớp Vùng đệm",
-  "sketchLayer": "Lớp Phác họa",
-  "useLayerFeatures": "Sử dụng các đối tượng trong lớp",
-  "inputLayer": "Lớp đầu vào",
-  "useLayerFeaturesTooltip": "Chọn một lớp và sử dụng các công cụ phác hoạ để chỉ đến đối tượng mà có thể được sử dụng làm ranh giới để chọn đối tượng giao cắt từ lớp đầu vào.",
-  "useSearchDistanceTootip": "Xác định khoảng cách cho vùng đệm tìm kiếm mà sẽ chọn đối tượng đầu vào sẽ giao cắt với vùng đệm.",
-  "placeholder": "Tìm địa chỉ hoặc địa điểm"
+﻿{
+  "listName": "Đ_List name___________________ớ",
+  "listNamePlaceholder": "Đ_Enter name here________________ớ",
+  "searchDistance": "Đ_Search distance________________ớ",
+  "select": "Đ_Layer___________ớ",
+  "selectedFeatures": "Đ_{{n}} selected features________________________ớ",
+  "selectionLoading": "Đ_Selection loading__________________ớ",
+  "sketch": "Đ_Sketch_____________ớ",
+  "bufferLayer": "Đ_Buffer Layer_____________ớ",
+  "sketchLayer": "Đ_Sketch Layer_____________ớ",
+  "useLayerFeatures": "Đ_Use layer features___________________ớ",
+  "inputLayer": "Đ_Input layer____________ớ",
+  "useLayerFeaturesTooltip": "Đ_Choose a layer and use the sketch tools to point to features that can be used as a boundary to select intersecting features from the input layer__________________________________________________________________________ớ.",
+  "useSearchDistanceTootip": "Đ_Define a distance for a search buffer that will select input features that intersect the buffer_________________________________________________ớ.",
+  "placeholder": "Đ_Find address or place______________________ớ"
 }

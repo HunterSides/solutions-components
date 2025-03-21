@@ -1,0 +1,5 @@
+﻿{
+  "enableSpatialReference": "试_Enable spatial reference parameter__________________验",
+  "enableDefaultSpatialReference": "试_Enable default spatial reference (Web Mercator 3857)___________________________验",
+  "featureServicesHeading": "试_Apply spatial reference selection to these feature services (select at least one)__________________________________________验:"
+}

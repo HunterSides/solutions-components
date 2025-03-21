@@ -1,8 +1,8 @@
-{
-  "error": "Lỗi",
-  "featureErrorMsg": "Không tìm thấy bản ghi nào.",
-  "featureErrorMsgInCurrentMapView": "Không có kết quả nào trong chế độ xem bản đồ hiện tại",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Tìm kiếm văn bản trong trường {{fields}}"
+﻿{
+  "error": "Đ_Error___________ớ",
+  "featureErrorMsg": "Đ_No records found__________________ớ.",
+  "featureErrorMsgInCurrentMapView": "Đ_No results within the current map view____________________ớ",
+  "thousandsAbbreviation": "Đ_{{abbreviated_value}}k_______________________ớ",
+  "millionsAbbreviation": "Đ_{{abbreviated_value}}M_______________________ớ",
+  "searchPlaceholder": "Đ_Search text in {{fields}} field_________________ớ"
 }

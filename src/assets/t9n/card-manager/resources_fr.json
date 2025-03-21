@@ -1,7 +1,7 @@
-{
-  "selectFeaturesToStart": "Sélectionnez un enregistrement pour commencer. Cliquez tout en maintenant la touche Ctrl enfoncée pour sélectionner plusieurs enregistrements dans la table.",
-  "selectFeaturesFromMapToStart": "Sélectionnez une entité de la carte pour commencer. Cliquez tout en maintenant la touche Ctrl enfoncée pour sélectionner plusieurs entités.",
-  "createFeature": "Créer une entité",
-  "createRecord": "Créer un enregistrement",
-  "create": "Créer"
+﻿{
+  "selectFeaturesToStart": "æ_Select a record to get started. Click while pressing the Ctrl key to select multiple records in the table______________________________________________________Â.",
+  "selectFeaturesFromMapToStart": "æ_Select a feature from map to get started. Click while pressing the Ctrl key to select multiple features_____________________________________________________Â.",
+  "createFeature": "æ_Create feature_______________Â",
+  "createRecord": "æ_Create record______________Â",
+  "create": "æ_Create_____________Â"
 }

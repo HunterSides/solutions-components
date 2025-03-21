@@ -1,5 +1,5 @@
-{
-  "accept": "Godta",
-  "message": "Ved å godta lar du oss innhente bruksinformasjon, blant annet nettleserkarakteristikk og interaksjoner, for å forbedre brukeropplevelsen din. All informasjon samles inn anonymt.",
-  "trackingAlertLabel": "Sporingsvarsel"
+﻿{
+  "accept": "å_Accept_____________ø",
+  "message": "å_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ø.",
+  "trackingAlertLabel": "å_Tracking alert_______________ø"
 }

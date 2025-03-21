@@ -1,10 +1,10 @@
-{
-  "mapName": "Naam kaart",
-  "more": "Meer",
+﻿{
+  "mapName": "Ĳ_Map Name_________________ä",
+  "more": "Ĳ_More_________ä",
   "filters": "Filters",
-  "zoom": "Zoomen",
-  "refresh": "Vernieuwen",
-  "editMultiple": "Meerdere bewerken",
-  "clearSelection": "Selectie wissen",
+  "zoom": "Ĳ_Zoom_________ä",
+  "refresh": "Ĳ_Refresh_______________ä",
+  "editMultiple": "Ĳ_Edit multiple______________ä",
+  "clearSelection": "Ĳ_Clear selection________________ä",
   "share": "Delen"
 }

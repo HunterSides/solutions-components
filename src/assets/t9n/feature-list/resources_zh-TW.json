@@ -1,8 +1,8 @@
-{
-  "error": "錯誤",
-  "featureErrorMsg": "找不到任何記錄。",
-  "featureErrorMsgInCurrentMapView": "目前地圖視圖中沒有結果",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "在 {{fields}} 欄位中搜尋文字"
+﻿{
+  "error": "試_Error___________驗",
+  "featureErrorMsg": "試_No records found__________________驗.",
+  "featureErrorMsgInCurrentMapView": "試_No results within the current map view____________________驗",
+  "thousandsAbbreviation": "試_{{abbreviated_value}}k_______________________驗",
+  "millionsAbbreviation": "試_{{abbreviated_value}}M_______________________驗",
+  "searchPlaceholder": "試_Search text in {{fields}} field_________________驗"
 }

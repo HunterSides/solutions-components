@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "Открыть",
   "close": "Закрыть",
-  "information": "Информация",
-  "expandPopup": "Развернуть всплывающее окно",
-  "collapsePopup": "Свернуть всплывающее окно",
-  "view": "Просмотр ({{n}})",
-  "splitView": "Разделенный вид",
-  "tableView": "Вид таблицы",
-  "mapView": "Вид карты",
-  "filter": "Фильтр: {{title}}",
-  "Resetfilter": "Сбросить фильтр",
-  "filterByExtentMsg": "Показать только записи в видимом экстенте карты",
-  "filterByExtentTooltipMsg": "При редактировании объекта на карте инструмент \"фильтр по видимому экстенту\" учитываться не будет"
+  "information": "Ж_Information____________Я",
+  "expandPopup": "Ж_Expand pop-up______________Я",
+  "collapsePopup": "Ж_Collapse pop-up________________Я",
+  "view": "Ж_View ({{n}})_____________Я",
+  "splitView": "Ж_Split view_____________________Я",
+  "tableView": "Ж_Table view_____________________Я",
+  "mapView": "Ж_Map view_________________Я",
+  "filter": "Ж_Filter: {{title}}__________________Я",
+  "Resetfilter": "Ж_Reset Filter_____________Я",
+  "filterByExtentMsg": "Ж_Only show records in visible map extent_____________________Я",
+  "filterByExtentTooltipMsg": "Ж_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________Я"
 }
