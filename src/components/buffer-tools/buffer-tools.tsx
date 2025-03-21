@@ -45,7 +45,8 @@ export class BufferTools extends LitElement {
 
   /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
   override willUpdate(changes: PropertyValues<this>): void {
-    /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user, but also any default values your component set.
+    /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user,
+    but also any default values your component set.
     To account for this semantics change, the checks for (this.hasUpdated || value != defaultValue) was added in this method
     Please refactor your code to reduce the need for this check.
     Docs: https://qawebgis.esri.com/components/lumina/transition-from-stencil#watching-for-property-changes */
@@ -122,8 +123,11 @@ export class BufferTools extends LitElement {
   //
   //--------------------------------------------------------------------------
 
-  // TODO add help url
+  // https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-operators-geodesicBufferOperator.html
   protected _geodesicBufferOperator: __esri.geodesicBufferOperator;
+
+  // https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-operators-bufferOperator.html
+  protected _bufferOperator: __esri.bufferOperator;
 
   /** Timeout: https://nodejs.org/en/docs/guides/timers-in-node/ */
   protected _bufferTimeout: NodeJS.Timeout;
@@ -235,10 +239,12 @@ export class BufferTools extends LitElement {
    * @protected
    */
   protected async _initModules(): Promise<void> {
-    const [geodesicBufferOperator]: [__esri.geodesicBufferOperator] = await loadModules([
-      'esri/geometry/operators/geodesicBufferOperator'
+    const [geodesicBufferOperator, bufferOperator] = await loadModules([
+      'esri/geometry/operators/geodesicBufferOperator',
+      'esri/geometry/operators/bufferOperator'
     ]);
     this._geodesicBufferOperator = geodesicBufferOperator;
+    this._bufferOperator = bufferOperator;
   }
 
   /**
@@ -300,17 +306,23 @@ export class BufferTools extends LitElement {
         clearTimeout(this._bufferTimeout);
       }
 
-      this._bufferTimeout = setTimeout(() => {
+      this._bufferTimeout = setTimeout(async () => {
+        //const unit = this.
         if (this.geometries?.length > 0 && this.unit && this.distance > 0) {
-          console.log("TODO move away from depricated lib")
-          //const geom = this.geometries[0];
-          //const sr = geom.spatialReference;
-          // TODO update to _geodesicBufferOperator
-          // const buffer =
-          //   sr.isWGS84 || sr.isWebMercator
-          //     ? this._geodesicBufferOperator.execute()  .geodesicBuffer(this.geometries, this.distance, this.unit, this.unionResults)
-          //     : this._geodesicBufferOperator.buffer(this.geometries, this.distance, this.unit, this.unionResults);
-          //this.bufferComplete.emit(buffer);
+          if (!this._geodesicBufferOperator.isLoaded()) {
+            await this._geodesicBufferOperator.load();
+          }
+          const geom = this.geometries[0];
+          const sr = geom.spatialReference;
+
+          //TODO update to _geodesicBufferOperator
+          const geoms: any = this.geometries;
+          const buffer =
+            sr.isWGS84 || sr.isWebMercator
+              ? this._geodesicBufferOperator.executeMany(
+                geoms, [this.distance], { union: this.unionResults, unit: this.unit }
+              ) : this._bufferOperator.executeMany(geoms, [this.distance], { unit: this.unit, union: this.unionResults});
+          this.bufferComplete.emit(buffer);
         }
       }, 400);
     } else {
@@ -365,7 +377,12 @@ export class BufferTools extends LitElement {
   protected _getSliderDisplay(): JsxNode {
     return (
       <div>
-        <calcite-slider labelHandles={true} max={this.max && this.max > 0 ? this.max : undefined} min={this.min} ticks={this.sliderTicks} />
+        <calcite-slider
+          labelHandles={true}
+          max={this.max && this.max > 0 ? this.max : undefined}
+          min={this.min}
+          ticks={this.sliderTicks}
+        />
       </div>
     );
   }

@@ -109,10 +109,10 @@ export class PublicNotification extends LitElement {
   @property() customLabelEnabled: boolean;
 
   /** number: The default value to show for the buffer distance */
-  @property() defaultBufferDistance: number;
+  @property() defaultBufferDistance: number = 0;
 
   /** number: The default value to show for the buffer unit ("feet"|"meters"|"miles"|"kilometers") */
-  @property() defaultBufferUnit: DistanceUnit;
+  @property() defaultBufferUnit: DistanceUnit = "feet";
 
   /** string: The default value to use for the export title */
   @property() defaultExportTitle = '';
