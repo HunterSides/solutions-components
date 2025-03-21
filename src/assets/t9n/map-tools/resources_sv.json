@@ -1,10 +1,10 @@
-{
-  "legend": "Teckenförklaring",
+﻿{
+  "legend": "Å_Legend_____________ö",
   "search": "Sök",
-  "expand": "Expandera",
-  "basemap": "Baskarta",
-  "collapse": "Dölj",
-  "enterFullscreen": "Aktivera helskärmsläge",
-  "exitFullscreen": "Avsluta helskärmsläge",
-  "floorFilter": "Våningsfilter"
+  "expand": "Å_Expand_____________ö",
+  "basemap": "Å_Basemap_______________ö",
+  "collapse": "Å_Collapse_________________ö",
+  "enterFullscreen": "Å_Enter full screen__________________ö",
+  "exitFullscreen": "Å_Exit full screen_________________ö",
+  "floorFilter": "Å_Floor filter_____________ö"
 }

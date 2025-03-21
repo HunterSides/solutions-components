@@ -1,10 +1,10 @@
-{
-  "legend": "Lejant",
+﻿{
+  "legend": "ı_Legend_____________İ",
   "search": "Ara",
-  "expand": "Genişlet",
-  "basemap": "Altlık Harita",
-  "collapse": "Daralt",
-  "enterFullscreen": "Tam ekrana gir",
-  "exitFullscreen": "Tam ekrandan çık",
-  "floorFilter": "Kat filtresi"
+  "expand": "ı_Expand_____________İ",
+  "basemap": "ı_Basemap_______________İ",
+  "collapse": "ı_Collapse_________________İ",
+  "enterFullscreen": "ı_Enter full screen__________________İ",
+  "exitFullscreen": "ı_Exit full screen_________________İ",
+  "floorFilter": "ı_Floor filter_____________İ"
 }

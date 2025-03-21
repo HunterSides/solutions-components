@@ -1,10 +1,10 @@
-{
-  "mapName": "Kartnamn",
-  "more": "Mer",
+﻿{
+  "mapName": "Å_Map Name_________________ö",
+  "more": "Å_More_________ö",
   "filters": "Filter",
-  "zoom": "Zooma",
-  "refresh": "Uppdatera",
-  "editMultiple": "Redigera flera",
-  "clearSelection": "Rensa markering",
+  "zoom": "Å_Zoom_________ö",
+  "refresh": "Å_Refresh_______________ö",
+  "editMultiple": "Å_Edit multiple______________ö",
+  "clearSelection": "Å_Clear selection________________ö",
   "share": "Dela"
 }

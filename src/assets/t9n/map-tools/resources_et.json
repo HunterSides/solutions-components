@@ -1,10 +1,10 @@
-{
-  "legend": "Legendiga kaart",
+﻿{
+  "legend": "Š_Legend_____________ä",
   "search": "Otsing",
-  "expand": "Laienda",
-  "basemap": "Aluskaart",
-  "collapse": "Ahenda",
-  "enterFullscreen": "Kuva täisekraanil",
-  "exitFullscreen": "Välju täisekraanilt",
-  "floorFilter": "Korrusefilter"
+  "expand": "Š_Expand_____________ä",
+  "basemap": "Š_Basemap_______________ä",
+  "collapse": "Š_Collapse_________________ä",
+  "enterFullscreen": "Š_Enter full screen__________________ä",
+  "exitFullscreen": "Š_Exit full screen_________________ä",
+  "floorFilter": "Š_Floor filter_____________ä"
 }

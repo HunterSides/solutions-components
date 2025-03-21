@@ -1,10 +1,10 @@
-{
-  "legend": "Chú giải",
+﻿{
+  "legend": "Đ_Legend_____________ớ",
   "search": "Tìm kiếm",
-  "expand": "Mở rộng",
-  "basemap": "Bản đồ nền",
-  "collapse": "Thu gọn",
-  "enterFullscreen": "Vào chế độ toàn màn hình",
-  "exitFullscreen": "Thoát chế độ toàn màn hình",
-  "floorFilter": "Bộ lọc tầng"
+  "expand": "Đ_Expand_____________ớ",
+  "basemap": "Đ_Basemap_______________ớ",
+  "collapse": "Đ_Collapse_________________ớ",
+  "enterFullscreen": "Đ_Enter full screen__________________ớ",
+  "exitFullscreen": "Đ_Exit full screen_________________ớ",
+  "floorFilter": "Đ_Floor filter_____________ớ"
 }

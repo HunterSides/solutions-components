@@ -1,10 +1,10 @@
-{
-  "legend": "Легенда",
+﻿{
+  "legend": "й_Legend_____________й",
   "search": "Търсене",
-  "expand": "Разгъване",
-  "basemap": "Базова карта",
-  "collapse": "Сгъване",
-  "enterFullscreen": "Влезте в режим на цял екран",
-  "exitFullscreen": "Изход от цял екран",
-  "floorFilter": "Филтър за етаж"
+  "expand": "й_Expand_____________й",
+  "basemap": "й_Basemap_______________й",
+  "collapse": "й_Collapse_________________й",
+  "enterFullscreen": "й_Enter full screen__________________й",
+  "exitFullscreen": "й_Exit full screen_________________й",
+  "floorFilter": "й_Floor filter_____________й"
 }

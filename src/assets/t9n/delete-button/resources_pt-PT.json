@@ -1,8 +1,8 @@
-{
+﻿{
   "cancel": "Cancelar",
-  "confirmMultiple": "Estes elementos serão permanentemente removidos.",
-  "confirmSingle": "Este elemento será permanentemente removido.",
-  "delete": "Eliminar",
-  "deleteCount": "Eliminar ({{n}})",
-  "deleteFeature": "Eliminar elemento"
+  "confirmMultiple": "õ_These features will be permanently removed_______________________ç.",
+  "confirmSingle": "õ_This feature will be permanently removed______________________ç.",
+  "delete": "õ_Delete_____________ç",
+  "deleteCount": "õ_Delete ({{n}})_______________ç",
+  "deleteFeature": "õ_Delete feature_______________ç"
 }

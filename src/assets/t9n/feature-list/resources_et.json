@@ -1,8 +1,8 @@
-{
-  "error": "Tõrge",
-  "featureErrorMsg": "Kirjeid ei leitud.",
-  "featureErrorMsgInCurrentMapView": "Praeguses kaardivaates pole tulemusi",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Otsige teksti väljal {{fields}}"
+﻿{
+  "error": "Š_Error___________ä",
+  "featureErrorMsg": "Š_No records found__________________ä.",
+  "featureErrorMsgInCurrentMapView": "Š_No results within the current map view____________________ä",
+  "thousandsAbbreviation": "Š_{{abbreviated_value}}k_______________________ä",
+  "millionsAbbreviation": "Š_{{abbreviated_value}}M_______________________ä",
+  "searchPlaceholder": "Š_Search text in {{fields}} field_________________ä"
 }

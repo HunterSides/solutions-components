@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "Aç",
   "close": "Kapat",
-  "information": "Bilgi",
-  "expandPopup": "Açılır pencereyi genişlet",
-  "collapsePopup": "Açılır pencereyi daralt",
-  "view": "Görüntü ({{n}})",
-  "splitView": "Bölünmüş görünüm",
-  "tableView": "Tablo görünümü",
-  "mapView": "Harita görünümü",
-  "filter": "Filtrele: {{title}}",
-  "Resetfilter": "Filtreyi sıfırla",
-  "filterByExtentMsg": "Sadece görünür harita kapsamındaki kayıtları göster",
-  "filterByExtentTooltipMsg": "Haritadaki bir detay düzenlenirken, \"görünür yayılıma göre filtrele\" aracına uyulmayacaktır"
+  "information": "ı_Information____________İ",
+  "expandPopup": "ı_Expand pop-up______________İ",
+  "collapsePopup": "ı_Collapse pop-up________________İ",
+  "view": "ı_View ({{n}})_____________İ",
+  "splitView": "ı_Split view_____________________İ",
+  "tableView": "ı_Table view_____________________İ",
+  "mapView": "ı_Map view_________________İ",
+  "filter": "ı_Filter: {{title}}__________________İ",
+  "Resetfilter": "ı_Reset Filter_____________İ",
+  "filterByExtentMsg": "ı_Only show records in visible map extent_____________________İ",
+  "filterByExtentTooltipMsg": "ı_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________İ"
 }

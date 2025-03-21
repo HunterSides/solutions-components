@@ -1,0 +1,5 @@
+﻿{
+  "enableSpatialReference": "須_Enable spatial reference parameter__________________鷗",
+  "enableDefaultSpatialReference": "須_Enable default spatial reference (Web Mercator 3857)___________________________鷗",
+  "featureServicesHeading": "須_Apply spatial reference selection to these feature services (select at least one)__________________________________________鷗:"
+}

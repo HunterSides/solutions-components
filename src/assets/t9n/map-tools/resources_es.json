@@ -1,10 +1,10 @@
-{
-  "legend": "Leyenda",
+﻿{
+  "legend": "á_Legend_____________Ó",
   "search": "Buscar",
-  "expand": "Expandir",
-  "basemap": "Mapa base",
-  "collapse": "Contraer",
-  "enterFullscreen": "Entrar en pantalla completa",
-  "exitFullscreen": "Salir de pantalla completa",
-  "floorFilter": "Filtro de planta"
+  "expand": "á_Expand_____________Ó",
+  "basemap": "á_Basemap_______________Ó",
+  "collapse": "á_Collapse_________________Ó",
+  "enterFullscreen": "á_Enter full screen__________________Ó",
+  "exitFullscreen": "á_Exit full screen_________________Ó",
+  "floorFilter": "á_Floor filter_____________Ó"
 }

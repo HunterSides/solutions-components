@@ -1,8 +1,8 @@
-{
+﻿{
   "cancel": "Ακύρωση",
-  "confirmMultiple": "Αυτά τα στοιχεία θα καταργηθούν οριστικά.",
-  "confirmSingle": "Το στοιχείο αυτό θα καταργηθεί οριστικά.",
-  "delete": "Διαγραφή",
-  "deleteCount": "Διαγραφή ({{n}})",
-  "deleteFeature": "Διαγραφή στοιχείου"
+  "confirmMultiple": "π_These features will be permanently removed_______________________Ω.",
+  "confirmSingle": "π_This feature will be permanently removed______________________Ω.",
+  "delete": "π_Delete_____________Ω",
+  "deleteCount": "π_Delete ({{n}})_______________Ω",
+  "deleteFeature": "π_Delete feature_______________Ω"
 }

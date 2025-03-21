@@ -1,5 +1,5 @@
-{
-  "chooseCategoryMsg": "以下の新しいレポートを送信します。",
-  "provideDetailsMsg": "詳細を入力してください。",
-  "provideLocationMsg": "場所を指定してください。"
+﻿{
+  "chooseCategoryMsg": "須_Submit new reports below__________________________鷗.",
+  "provideDetailsMsg": "須_Please provide the details____________________________鷗.",
+  "provideLocationMsg": "須_Please specify the location_____________________________鷗."
 }

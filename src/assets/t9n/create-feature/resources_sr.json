@@ -1,5 +1,5 @@
-{
-  "chooseCategoryMsg": "Podnesite nove izveštaje u nastavku.",
-  "provideDetailsMsg": "Navedite podatke.",
-  "provideLocationMsg": "Naznačite lokaciju."
+﻿{
+  "chooseCategoryMsg": "Č_Submit new reports below__________________________ž.",
+  "provideDetailsMsg": "Č_Please provide the details____________________________ž.",
+  "provideLocationMsg": "Č_Please specify the location_____________________________ž."
 }

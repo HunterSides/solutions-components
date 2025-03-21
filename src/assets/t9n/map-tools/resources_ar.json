@@ -1,10 +1,10 @@
-{
-  "legend": "وسيلة الإيضاح",
+﻿{
+  "legend": "بيت_Legend_____________لاحقة",
   "search": "بحث",
-  "expand": "توسيع",
-  "basemap": "خريطة أساس",
-  "collapse": "طي",
-  "enterFullscreen": "إدخال ملء الشاشة",
-  "exitFullscreen": "خروج من ملء الشاشة",
-  "floorFilter": "عامل تصفية الطوابق"
+  "expand": "بيت_Expand_____________لاحقة",
+  "basemap": "بيت_Basemap_______________لاحقة",
+  "collapse": "بيت_Collapse_________________لاحقة",
+  "enterFullscreen": "بيت_Enter full screen__________________لاحقة",
+  "exitFullscreen": "بيت_Exit full screen_________________لاحقة",
+  "floorFilter": "بيت_Floor filter_____________لاحقة"
 }

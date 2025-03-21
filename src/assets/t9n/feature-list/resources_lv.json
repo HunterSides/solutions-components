@@ -1,8 +1,8 @@
-{
-  "error": "Kļūda",
-  "featureErrorMsg": "Nav atrasts neviens ieraksts.",
-  "featureErrorMsgInCurrentMapView": "Esošajā kartes skatā nav rezultātu",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Meklēt tekstu {{fields}} laukā"
+﻿{
+  "error": "ķ_Error___________ū",
+  "featureErrorMsg": "ķ_No records found__________________ū.",
+  "featureErrorMsgInCurrentMapView": "ķ_No results within the current map view____________________ū",
+  "thousandsAbbreviation": "ķ_{{abbreviated_value}}k_______________________ū",
+  "millionsAbbreviation": "ķ_{{abbreviated_value}}M_______________________ū",
+  "searchPlaceholder": "ķ_Search text in {{fields}} field_________________ū"
 }

@@ -1,9 +1,9 @@
-{
-  "add": "Adicionar",
-  "remove": "Remover",
-  "featuresAdded": "Elementos adicionados: {{n}}",
-  "featuresRemoved": "Elementos removidos: {{n}}",
-  "totalSelected": "Total de selecionados: {{n}}",
-  "inputLayer": "Camada de entrada",
-  "inputLayerTip": "Escolha a camada de entrada a partir da qual pretende rever os elementos selecionados. Atualize os elementos selecionados a partir de uma camada de entrada de cada vez."
+﻿{
+  "add": "õ_Add_______ç",
+  "remove": "õ_Remove_____________ç",
+  "featuresAdded": "õ_Features added: {{n}}______________________ç",
+  "featuresRemoved": "õ_Features removed: {{n}}________________________ç",
+  "totalSelected": "õ_Total selected: {{n}}______________________ç",
+  "inputLayer": "õ_Input layer____________ç",
+  "inputLayerTip": "õ_Choose input layer to review selected features from, update selected features from one input layer at a time________________________________________________________ç."
 }

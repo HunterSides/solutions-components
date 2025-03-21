@@ -1,10 +1,10 @@
-{
-  "fetchingData": "Извлечение данных",
-  "edit": "Редактировать",
-  "enableEditing": "Возможность обновления должна быть включена для слоя.",
-  "editDisabled": "Редактирование отключено",
+﻿{
+  "fetchingData": "Ж_Fetching data______________Я",
+  "edit": "Ж_Edit_________Я",
+  "enableEditing": "Ж_Update capability must be enabled on the layer_________________________Я.",
+  "editDisabled": "Ж_Editing Disabled_________________Я",
   "next": "Далее",
   "back": "Назад",
-  "indexOfTotal": "{{index}} из {{total}}",
-  "delete": "Удалить"
+  "indexOfTotal": "Ж_{{index}} of {{total}}_______________________Я",
+  "delete": "Ж_Delete_____________Я"
 }

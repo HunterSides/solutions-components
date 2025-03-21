@@ -1,5 +1,5 @@
-{
-  "chooseCategoryMsg": "Kirim laporan baru di bawah ini.",
-  "provideDetailsMsg": "Berikan detail.",
-  "provideLocationMsg": "Tentukan lokasi."
+﻿{
+  "chooseCategoryMsg": "ng_Submit new reports below__________________________ny.",
+  "provideDetailsMsg": "ng_Please provide the details____________________________ny.",
+  "provideLocationMsg": "ng_Please specify the location_____________________________ny."
 }

@@ -1,5 +1,5 @@
-{
-  "chooseCategoryMsg": "Υποβάλετε τις νέες αναφορές παρακάτω.",
-  "provideDetailsMsg": "Καταχωρήστε τις λεπτομέρειες.",
-  "provideLocationMsg": "Καθορίστε την τοποθεσία."
+﻿{
+  "chooseCategoryMsg": "π_Submit new reports below__________________________Ω.",
+  "provideDetailsMsg": "π_Please provide the details____________________________Ω.",
+  "provideLocationMsg": "π_Please specify the location_____________________________Ω."
 }

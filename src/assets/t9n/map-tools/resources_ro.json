@@ -1,10 +1,10 @@
-{
-  "legend": "Legendă",
+﻿{
+  "legend": "Ă_Legend_____________ș",
   "search": "Căutare",
-  "expand": "Extindere",
-  "basemap": "Hartă fundal",
-  "collapse": "Restrângere",
-  "enterFullscreen": "Intrați în modul pe tot ecranul",
-  "exitFullscreen": "Părăsiți modul pe tot ecranul",
-  "floorFilter": "Filtru etaj"
+  "expand": "Ă_Expand_____________ș",
+  "basemap": "Ă_Basemap_______________ș",
+  "collapse": "Ă_Collapse_________________ș",
+  "enterFullscreen": "Ă_Enter full screen__________________ș",
+  "exitFullscreen": "Ă_Exit full screen_________________ș",
+  "floorFilter": "Ă_Floor filter_____________ș"
 }

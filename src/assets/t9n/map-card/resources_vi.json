@@ -1,10 +1,10 @@
-{
-  "mapName": "Tên Bản đồ",
-  "more": "Thêm",
+﻿{
+  "mapName": "Đ_Map Name_________________ớ",
+  "more": "Đ_More_________ớ",
   "filters": "Bộ lọc",
-  "zoom": "Thu phóng",
-  "refresh": "Tải lại",
-  "editMultiple": "Chỉnh sửa nhiều mục",
-  "clearSelection": "Xóa lựa chọn",
+  "zoom": "Đ_Zoom_________ớ",
+  "refresh": "Đ_Refresh_______________ớ",
+  "editMultiple": "Đ_Edit multiple______________ớ",
+  "clearSelection": "Đ_Clear selection________________ớ",
   "share": "Chia sẻ"
 }

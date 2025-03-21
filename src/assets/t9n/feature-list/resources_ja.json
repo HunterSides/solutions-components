@@ -1,8 +1,8 @@
-{
-  "error": "エラー",
-  "featureErrorMsg": "レコードが見つかりませんでした。",
-  "featureErrorMsgInCurrentMapView": "現在のマップ ビュー内に結果がありません",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "{{fields}} フィールドのテキストを検索"
+﻿{
+  "error": "須_Error___________鷗",
+  "featureErrorMsg": "須_No records found__________________鷗.",
+  "featureErrorMsgInCurrentMapView": "須_No results within the current map view____________________鷗",
+  "thousandsAbbreviation": "須_{{abbreviated_value}}k_______________________鷗",
+  "millionsAbbreviation": "須_{{abbreviated_value}}M_______________________鷗",
+  "searchPlaceholder": "須_Search text in {{fields}} field_________________鷗"
 }

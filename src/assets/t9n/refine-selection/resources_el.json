@@ -1,9 +1,9 @@
-{
-  "add": "Προσθήκη",
-  "remove": "Κατάργηση",
-  "featuresAdded": "Προστέθηκαν στοιχεία: {{n}}",
-  "featuresRemoved": "Καταργήθηκαν στοιχεία: {{n}}",
-  "totalSelected": "Σύνολο επιλεγμένων: {{n}}",
-  "inputLayer": "Θεματικό επίπεδο εισόδου",
-  "inputLayerTip": "Επιλέξτε θεματικό επίπεδο εισόδου για να ελέγξετε επιλεγμένα στοιχεία, ενημερώστε επιλεγμένα στοιχεία από ένα θεματικό επίπεδο εισόδου κάθε φορά."
+﻿{
+  "add": "π_Add_______Ω",
+  "remove": "π_Remove_____________Ω",
+  "featuresAdded": "π_Features added: {{n}}______________________Ω",
+  "featuresRemoved": "π_Features removed: {{n}}________________________Ω",
+  "totalSelected": "π_Total selected: {{n}}______________________Ω",
+  "inputLayer": "π_Input layer____________Ω",
+  "inputLayerTip": "π_Choose input layer to review selected features from, update selected features from one input layer at a time________________________________________________________Ω."
 }

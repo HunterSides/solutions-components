@@ -1,8 +1,8 @@
-{
-  "error": "שגיאה",
-  "featureErrorMsg": "לא נמצאו רשומות",
-  "featureErrorMsgInCurrentMapView": "אין תוצאות בתצוגת המפה הנוכחית",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "חיפוש טקסט בשדה {{fields}}"
+﻿{
+  "error": "כן_Error___________ש",
+  "featureErrorMsg": "כן_No records found__________________ש.",
+  "featureErrorMsgInCurrentMapView": "כן_No results within the current map view____________________ש",
+  "thousandsAbbreviation": "כן_{{abbreviated_value}}k_______________________ש",
+  "millionsAbbreviation": "כן_{{abbreviated_value}}M_______________________ש",
+  "searchPlaceholder": "כן_Search text in {{fields}} field_________________ש"
 }

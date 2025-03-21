@@ -1,10 +1,10 @@
-{
-  "mapName": "맵 이름",
-  "more": "더 보기",
+﻿{
+  "mapName": "한_Map Name_________________빠",
+  "more": "한_More_________빠",
   "filters": "필터",
-  "zoom": "확대/축소",
-  "refresh": "새로고침",
-  "editMultiple": "다중 편집",
-  "clearSelection": "선택 해제",
+  "zoom": "한_Zoom_________빠",
+  "refresh": "한_Refresh_______________빠",
+  "editMultiple": "한_Edit multiple______________빠",
+  "clearSelection": "한_Clear selection________________빠",
   "share": "공유"
 }

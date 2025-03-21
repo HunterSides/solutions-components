@@ -1,10 +1,10 @@
-{
-  "mapName": "Имя Карты",
-  "more": "Больше",
+﻿{
+  "mapName": "Ж_Map Name_________________Я",
+  "more": "Ж_More_________Я",
   "filters": "Фильтры",
-  "zoom": "Масштабировать",
-  "refresh": "Обновить",
-  "editMultiple": "Редактировать несколько",
-  "clearSelection": "Очистить выборку",
+  "zoom": "Ж_Zoom_________Я",
+  "refresh": "Ж_Refresh_______________Я",
+  "editMultiple": "Ж_Edit multiple______________Я",
+  "clearSelection": "Ж_Clear selection________________Я",
   "share": "Общий доступ"
 }

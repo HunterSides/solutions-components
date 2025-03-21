@@ -1,16 +1,16 @@
-{
-  "listName": "Nome de lista",
-  "listNamePlaceholder": "Introduzir o nome aqui",
-  "searchDistance": "Distância de pesquisa",
-  "select": "Camada",
-  "selectedFeatures": "{{n}} elemento(s) selecionado(s)",
-  "selectionLoading": "Carregamento de seleção",
-  "sketch": "Rascunho",
-  "bufferLayer": "Camada de Buffer",
-  "sketchLayer": "Camada de Desenho",
-  "useLayerFeatures": "Utilizar elementos da camada",
-  "inputLayer": "Camada de entrada",
-  "useLayerFeaturesTooltip": "Selecione uma camada e utilize as ferramentas de desenho para apontar para elementos que podem ser utilizados como um limite para selecionar elementos de interseção a partir da camada de entrada.",
-  "useSearchDistanceTootip": "Defina uma distância para um buffer de pesquisa que irá selecionar elementos de entrada que intersetam o buffer.",
-  "placeholder": "Encontrar um endereço ou local"
+﻿{
+  "listName": "õ_List name___________________ç",
+  "listNamePlaceholder": "õ_Enter name here________________ç",
+  "searchDistance": "õ_Search distance________________ç",
+  "select": "õ_Layer___________ç",
+  "selectedFeatures": "õ_{{n}} selected features________________________ç",
+  "selectionLoading": "õ_Selection loading__________________ç",
+  "sketch": "õ_Sketch_____________ç",
+  "bufferLayer": "õ_Buffer Layer_____________ç",
+  "sketchLayer": "õ_Sketch Layer_____________ç",
+  "useLayerFeatures": "õ_Use layer features___________________ç",
+  "inputLayer": "õ_Input layer____________ç",
+  "useLayerFeaturesTooltip": "õ_Choose a layer and use the sketch tools to point to features that can be used as a boundary to select intersecting features from the input layer__________________________________________________________________________ç.",
+  "useSearchDistanceTootip": "õ_Define a distance for a search buffer that will select input features that intersect the buffer_________________________________________________ç.",
+  "placeholder": "õ_Find address or place______________________ç"
 }

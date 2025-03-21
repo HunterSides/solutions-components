@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "Ouvrir",
   "close": "Fermer",
-  "information": "Informations",
-  "expandPopup": "Développer la fenêtre contextuelle",
-  "collapsePopup": "Réduire la fenêtre contextuelle",
-  "view": "Afficher ({{n}})",
-  "splitView": "Vue fractionnée",
-  "tableView": "Vue tabulaire",
-  "mapView": "Vue cartographique",
-  "filter": "Filtre : {{title}}",
-  "Resetfilter": "Réinitialiser le filtre",
-  "filterByExtentMsg": "Afficher uniquement les enregistrements dans l’étendue visible de la carte",
-  "filterByExtentTooltipMsg": "L’outil 'Filtrer selon l’étendue visible' n’est pas pris en compte lors de la modification d’une entité sur la carte"
+  "information": "æ_Information____________Â",
+  "expandPopup": "æ_Expand pop-up______________Â",
+  "collapsePopup": "æ_Collapse pop-up________________Â",
+  "view": "æ_View ({{n}})_____________Â",
+  "splitView": "æ_Split view_____________________Â",
+  "tableView": "æ_Table view_____________________Â",
+  "mapView": "æ_Map view_________________Â",
+  "filter": "æ_Filter: {{title}}__________________Â",
+  "Resetfilter": "æ_Reset Filter_____________Â",
+  "filterByExtentMsg": "æ_Only show records in visible map extent_____________________Â",
+  "filterByExtentTooltipMsg": "æ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________Â"
 }

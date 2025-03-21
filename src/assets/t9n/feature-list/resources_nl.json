@@ -1,8 +1,8 @@
-{
-  "error": "Fout",
-  "featureErrorMsg": "Kan geen records vinden",
-  "featureErrorMsgInCurrentMapView": "De huidige kaartweergave bevat geen resultaten",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Tekst zoeken in veld {{fields}}"
+﻿{
+  "error": "Ĳ_Error___________ä",
+  "featureErrorMsg": "Ĳ_No records found__________________ä.",
+  "featureErrorMsgInCurrentMapView": "Ĳ_No results within the current map view____________________ä",
+  "thousandsAbbreviation": "Ĳ_{{abbreviated_value}}k_______________________ä",
+  "millionsAbbreviation": "Ĳ_{{abbreviated_value}}M_______________________ä",
+  "searchPlaceholder": "Ĳ_Search text in {{fields}} field_________________ä"
 }

@@ -1,5 +1,5 @@
-{
-  "accept": "接受",
-  "message": "透過接受，您允許我們收集使用資訊，包括瀏覽器特性和互動，以改善我們的使用者體驗。 所有收集的資訊都是匿名的。",
-  "trackingAlertLabel": "追蹤提示"
+﻿{
+  "accept": "試_Accept_____________驗",
+  "message": "試_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________驗.",
+  "trackingAlertLabel": "試_Tracking alert_______________驗"
 }

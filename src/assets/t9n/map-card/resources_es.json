@@ -1,10 +1,10 @@
-{
-  "mapName": "Nombre del mapa",
-  "more": "Más",
+﻿{
+  "mapName": "á_Map Name_________________Ó",
+  "more": "á_More_________Ó",
   "filters": "Filtros",
-  "zoom": "Zoom",
-  "refresh": "Actualizar",
-  "editMultiple": "Editar varios",
-  "clearSelection": "Borrar selección",
+  "zoom": "á_Zoom_________Ó",
+  "refresh": "á_Refresh_______________Ó",
+  "editMultiple": "á_Edit multiple______________Ó",
+  "clearSelection": "á_Clear selection________________Ó",
   "share": "Compartir"
 }

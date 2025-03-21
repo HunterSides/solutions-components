@@ -1,5 +1,5 @@
-{
-  "accept": "Hyväksy",
-  "message": "Hyväksymällä annat meille luvan käyttötietojen (kuten selaimen ominaisuuksiin ja käyttöön liittyvien tietojen) keräämiseen, jotta voimme parantaa käyttökokemusta. Kaikki kerätyt tiedot ovat nimettömiä.",
-  "trackingAlertLabel": "Seurantavaroitus"
+﻿{
+  "accept": "Å_Accept_____________ö",
+  "message": "Å_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ö.",
+  "trackingAlertLabel": "Å_Tracking alert_______________ö"
 }

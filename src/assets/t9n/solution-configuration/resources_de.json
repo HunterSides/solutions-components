@@ -1,0 +1,15 @@
+﻿{
+  "cancelEdits": "ä_Cancel Edits_____________Ü",
+  "collapse": "ä_Collapse_________________Ü",
+  "definitionTab": "ä_Definition_____________________Ü",
+  "expand": "ä_Expand_____________Ü",
+  "geocodeUrl": "ä_Geocode URL____________Ü",
+  "geometryUrl": "ä_Geometry URL_____________Ü",
+  "itemId": "ä_Item ID_______________Ü",
+  "portalBaseUrl": "ä_Portal base URL________________Ü",
+  "routeUrl": "ä_Route URL___________________Ü",
+  "solutionExtent": "ä_Solution extent________________Ü",
+  "solutionItemExtent": "ä_Solution item extent_____________________Ü",
+  "spatialReferenceTab": "Raumbezug",
+  "url": "ä_URL_______Ü"
+}

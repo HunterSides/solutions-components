@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "Abrir",
   "close": "Fechar",
-  "information": "Informações",
-  "expandPopup": "Expandir pop-up",
-  "collapsePopup": "Fechar pop-up",
-  "view": "Ver ({{n}})",
-  "splitView": "Vista dividida",
-  "tableView": "Vista de tabela",
-  "mapView": "Vista de mapa",
-  "filter": "Filtro: {{title}}",
-  "Resetfilter": "Repor Filtro",
-  "filterByExtentMsg": "Apenas mostrar registos na extensão visível do mapa",
-  "filterByExtentTooltipMsg": "Ao editar um elemento no mapa, a ferramenta \"filtrar por extensão visível\" não será respeitada"
+  "information": "õ_Information____________ç",
+  "expandPopup": "õ_Expand pop-up______________ç",
+  "collapsePopup": "õ_Collapse pop-up________________ç",
+  "view": "õ_View ({{n}})_____________ç",
+  "splitView": "õ_Split view_____________________ç",
+  "tableView": "õ_Table view_____________________ç",
+  "mapView": "õ_Map view_________________ç",
+  "filter": "õ_Filter: {{title}}__________________ç",
+  "Resetfilter": "õ_Reset Filter_____________ç",
+  "filterByExtentMsg": "õ_Only show records in visible map extent_____________________ç",
+  "filterByExtentTooltipMsg": "õ_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________ç"
 }

@@ -1,7 +1,7 @@
-{
-  "selectFeaturesToStart": "Επιλέξτε μια εγγραφή για να ξεκινήσετε. Κάντε κλικ ενώ πατάτε το πλήκτρο Ctrl για να επιλέξετε πολλαπλές εγγραφές στον πίνακα.",
-  "selectFeaturesFromMapToStart": "Επιλέξτε ένα στοιχείο από τον χάρτη για να ξεκινήσετε. Κάντε κλικ ενώ πατάτε το πλήκτρο Ctrl για να επιλέξετε πολλαπλά στοιχεία.",
-  "createFeature": "Δημιουργία στοιχείου",
-  "createRecord": "Δημιουργία εγγραφής",
-  "create": "Δημιουργία"
+﻿{
+  "selectFeaturesToStart": "π_Select a record to get started. Click while pressing the Ctrl key to select multiple records in the table______________________________________________________Ω.",
+  "selectFeaturesFromMapToStart": "π_Select a feature from map to get started. Click while pressing the Ctrl key to select multiple features_____________________________________________________Ω.",
+  "createFeature": "π_Create feature_______________Ω",
+  "createRecord": "π_Create record______________Ω",
+  "create": "π_Create_____________Ω"
 }

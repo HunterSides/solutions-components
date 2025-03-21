@@ -1,10 +1,10 @@
-{
-  "mapName": "Názov mapy",
-  "more": "Viac",
+﻿{
+  "mapName": "ĺ_Map Name_________________ľ",
+  "more": "ĺ_More_________ľ",
   "filters": "Filtre",
-  "zoom": "Priblížiť",
-  "refresh": "Obnoviť",
-  "editMultiple": "Editovať viacnásobne",
-  "clearSelection": "Vyčistiť výber",
+  "zoom": "ĺ_Zoom_________ľ",
+  "refresh": "ĺ_Refresh_______________ľ",
+  "editMultiple": "ĺ_Edit multiple______________ľ",
+  "clearSelection": "ĺ_Clear selection________________ľ",
   "share": "Zdieľať"
 }

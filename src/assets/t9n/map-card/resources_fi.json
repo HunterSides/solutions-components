@@ -1,10 +1,10 @@
-{
-  "mapName": "Kartan nimi",
-  "more": "Enemmän",
+﻿{
+  "mapName": "Å_Map Name_________________ö",
+  "more": "Å_More_________ö",
   "filters": "Suodattimet",
-  "zoom": "Tarkenna",
-  "refresh": "Päivitä",
-  "editMultiple": "Muokkaa useaa",
-  "clearSelection": "Tyhjennä valinnat",
+  "zoom": "Å_Zoom_________ö",
+  "refresh": "Å_Refresh_______________ö",
+  "editMultiple": "Å_Edit multiple______________ö",
+  "clearSelection": "Å_Clear selection________________ö",
   "share": "Jaa"
 }

@@ -1,5 +1,5 @@
-{
-  "accept": "수락",
-  "message": "수락함으로써 Esri에서는 브라우저 특성 및 상호작용 등의 사용 정보를 수집하여 UX를 개선할 수 있습니다. 수집된 모든 정보는 익명으로 처리됩니다.",
-  "trackingAlertLabel": "추적 알림"
+﻿{
+  "accept": "한_Accept_____________빠",
+  "message": "한_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________빠.",
+  "trackingAlertLabel": "한_Tracking alert_______________빠"
 }

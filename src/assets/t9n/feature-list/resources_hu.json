@@ -1,8 +1,8 @@
-{
-  "error": "Hiba",
-  "featureErrorMsg": "Nincsenek rekordok.",
-  "featureErrorMsgInCurrentMapView": "Nincsenek találatok az aktuális térképnézetben",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}H",
-  "searchPlaceholder": "Szöveg keresése a(z) {{fields}} mezőben"
+﻿{
+  "error": "í_Error___________ő",
+  "featureErrorMsg": "í_No records found__________________ő.",
+  "featureErrorMsgInCurrentMapView": "í_No results within the current map view____________________ő",
+  "thousandsAbbreviation": "í_{{abbreviated_value}}k_______________________ő",
+  "millionsAbbreviation": "í_{{abbreviated_value}}M_______________________ő",
+  "searchPlaceholder": "í_Search text in {{fields}} field_________________ő"
 }

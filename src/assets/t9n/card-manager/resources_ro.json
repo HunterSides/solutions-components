@@ -1,7 +1,7 @@
-{
-  "selectFeaturesToStart": "Selectați o înregistrare pentru a începe. Faceți clic în timp ce apăsați tasta Ctrl pentru a selecta mai multe înregistrări în tabel.",
-  "selectFeaturesFromMapToStart": "Selectați un obiect spațial din hartă pentru a începe. Faceți clic în timp ce apăsați tasta Ctrl pentru a selecta mai multe obiecte spațiale.",
-  "createFeature": "Creați un obiect spațial",
-  "createRecord": "Creare înregistrare",
-  "create": "Creare"
+﻿{
+  "selectFeaturesToStart": "Ă_Select a record to get started. Click while pressing the Ctrl key to select multiple records in the table______________________________________________________ș.",
+  "selectFeaturesFromMapToStart": "Ă_Select a feature from map to get started. Click while pressing the Ctrl key to select multiple features_____________________________________________________ș.",
+  "createFeature": "Ă_Create feature_______________ș",
+  "createRecord": "Ă_Create record______________ș",
+  "create": "Ă_Create_____________ș"
 }

@@ -1,10 +1,10 @@
-{
-  "legend": "Legenda",
+﻿{
+  "legend": "Š_Legend_____________č",
   "search": "Iskanje",
-  "expand": "Razširi",
-  "basemap": "Temeljna karta",
-  "collapse": "Strni",
-  "enterFullscreen": "Vstop v celozaslonski način",
-  "exitFullscreen": "Izhod iz celozaslonskega načina",
-  "floorFilter": "Filter nadstropij"
+  "expand": "Š_Expand_____________č",
+  "basemap": "Š_Basemap_______________č",
+  "collapse": "Š_Collapse_________________č",
+  "enterFullscreen": "Š_Enter full screen__________________č",
+  "exitFullscreen": "Š_Exit full screen_________________č",
+  "floorFilter": "Š_Floor filter_____________č"
 }

@@ -1,10 +1,10 @@
-{
-  "mapName": "Kartenname",
-  "more": "Mehr",
+﻿{
+  "mapName": "ä_Map Name_________________Ü",
+  "more": "ä_More_________Ü",
   "filters": "Filter",
-  "zoom": "Zoomen",
-  "refresh": "Aktualisieren",
-  "editMultiple": "Mehrere bearbeiten",
-  "clearSelection": "Auswahl aufheben",
+  "zoom": "ä_Zoom_________Ü",
+  "refresh": "ä_Refresh_______________Ü",
+  "editMultiple": "ä_Edit multiple______________Ü",
+  "clearSelection": "ä_Clear selection________________Ü",
   "share": "Freigeben"
 }

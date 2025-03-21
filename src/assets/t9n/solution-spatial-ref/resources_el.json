@@ -1,0 +1,5 @@
+﻿{
+  "enableSpatialReference": "π_Enable spatial reference parameter__________________Ω",
+  "enableDefaultSpatialReference": "π_Enable default spatial reference (Web Mercator 3857)___________________________Ω",
+  "featureServicesHeading": "π_Apply spatial reference selection to these feature services (select at least one)__________________________________________Ω:"
+}

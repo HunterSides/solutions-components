@@ -1,5 +1,5 @@
-{
-  "noLayersFound": "Δεν βρέθηκαν θεματικά επίπεδα με δυνατότητα επεξεργασίας",
-  "enableEditUpdate": "Ένα ή περισσότερα θεματικά επίπεδα πρέπει να υποστηρίζουν επεξεργασία με τη δυνατότητα \"Ενημέρωση\"",
-  "switchLayer": "Αλλαγή θεματικού επιπέδου"
+﻿{
+  "noLayersFound": "π_No editable layers found_________________________Ω",
+  "enableEditUpdate": "π_One or more layers must support editing with the 'Update' capability____________________________________Ω.",
+  "switchLayer": "π_Switch layer_____________Ω"
 }

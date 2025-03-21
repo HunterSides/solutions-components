@@ -1,8 +1,8 @@
-{
-  "error": "Kesalahan",
-  "featureErrorMsg": "Tidak ada catatan ditemukan.",
-  "featureErrorMsgInCurrentMapView": "Tidak ada hasil dalam tampilan peta saat ini",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Cari teks di kolom {{fields}}"
+﻿{
+  "error": "ng_Error___________ny",
+  "featureErrorMsg": "ng_No records found__________________ny.",
+  "featureErrorMsgInCurrentMapView": "ng_No results within the current map view____________________ny",
+  "thousandsAbbreviation": "ng_{{abbreviated_value}}k_______________________ny",
+  "millionsAbbreviation": "ng_{{abbreviated_value}}M_______________________ny",
+  "searchPlaceholder": "ng_Search text in {{fields}} field_________________ny"
 }

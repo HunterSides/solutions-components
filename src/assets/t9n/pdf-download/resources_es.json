@@ -1,3 +1,3 @@
-{
-  "pdfLabel": "{{n}} por página | {{labelSize}}"
+﻿{
+  "pdfLabel": "á_{{n}} per page | {{labelSize}}_______________________________Ó"
 }

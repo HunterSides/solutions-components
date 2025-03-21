@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "Άνοιγμα",
   "close": "Κλείσιμο",
-  "information": "Πληροφορίες",
-  "expandPopup": "Επέκταση αναδυόμενου παραθύρου",
-  "collapsePopup": "Κλείσιμο αναδυόμενου παραθύρου",
-  "view": "Προβολή ({{n}})",
-  "splitView": "Διαιρεμένη προβολή",
-  "tableView": "Προβολή πίνακα",
-  "mapView": "Προβολή χάρτη",
-  "filter": "Φίλτρο: {{title}}",
-  "Resetfilter": "Επαναφορά φίλτρου",
-  "filterByExtentMsg": "Να εμφανίζονται μόνο οι εγγραφές στην ορατή έκταση χάρτη",
-  "filterByExtentTooltipMsg": "Κατά την επεξεργασία ενός στοιχείου στον χάρτη, το εργαλείο φιλτραρίσματος ανά ορατή έκταση δεν θα λαμβάνεται υπόψη"
+  "information": "π_Information____________Ω",
+  "expandPopup": "π_Expand pop-up______________Ω",
+  "collapsePopup": "π_Collapse pop-up________________Ω",
+  "view": "π_View ({{n}})_____________Ω",
+  "splitView": "π_Split view_____________________Ω",
+  "tableView": "π_Table view_____________________Ω",
+  "mapView": "π_Map view_________________Ω",
+  "filter": "π_Filter: {{title}}__________________Ω",
+  "Resetfilter": "π_Reset Filter_____________Ω",
+  "filterByExtentMsg": "π_Only show records in visible map extent_____________________Ω",
+  "filterByExtentTooltipMsg": "π_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________Ω"
 }

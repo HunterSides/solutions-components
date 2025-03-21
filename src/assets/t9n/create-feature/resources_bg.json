@@ -1,5 +1,5 @@
-{
-  "chooseCategoryMsg": "Изпращане на нови отчети по-долу.",
-  "provideDetailsMsg": "Моля, предоставете подробностите.",
-  "provideLocationMsg": "Моля, посочете местоположението."
+﻿{
+  "chooseCategoryMsg": "й_Submit new reports below__________________________й.",
+  "provideDetailsMsg": "й_Please provide the details____________________________й.",
+  "provideLocationMsg": "й_Please specify the location_____________________________й."
 }

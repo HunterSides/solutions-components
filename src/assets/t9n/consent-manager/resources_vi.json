@@ -1,5 +1,5 @@
-{
-  "accept": "Chấp nhận",
-  "message": "Khi chấp nhập, bạn cho phép chúng tôi thu thập thông tin sử dụng, bao gồm đặc điểm và tương tác của trình duyệt để cải thiện trải nghiệm người dùng. Tất cả thông tin thu thập được đều ẩn danh.",
-  "trackingAlertLabel": "Cảnh báo theo dõi"
+﻿{
+  "accept": "Đ_Accept_____________ớ",
+  "message": "Đ_By accepting, you allow us to collect usage information, including browser characteristics and interactions, to improve our user experience. All information collected is anonymous___________________________________________________________________________________________ớ.",
+  "trackingAlertLabel": "Đ_Tracking alert_______________ớ"
 }

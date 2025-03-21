@@ -1,10 +1,10 @@
-{
-  "legend": "Υπόμνημα",
+﻿{
+  "legend": "π_Legend_____________Ω",
   "search": "Αναζήτηση",
-  "expand": "Ανάπτυξη",
-  "basemap": "Υπόβαθρο",
-  "collapse": "Σύμπτυξη",
-  "enterFullscreen": "Είσοδος σε λειτουργία πλήρους οθόνης",
-  "exitFullscreen": "Έξοδος από τη λειτουργία πλήρους οθόνης",
-  "floorFilter": "Φίλτρο ορόφου"
+  "expand": "π_Expand_____________Ω",
+  "basemap": "π_Basemap_______________Ω",
+  "collapse": "π_Collapse_________________Ω",
+  "enterFullscreen": "π_Enter full screen__________________Ω",
+  "exitFullscreen": "π_Exit full screen_________________Ω",
+  "floorFilter": "π_Floor filter_____________Ω"
 }

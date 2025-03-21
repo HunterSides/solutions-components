@@ -1,15 +1,15 @@
-{
+﻿{
   "open": "開く",
   "close": "閉じる",
-  "information": "情報",
-  "expandPopup": "ポップアップの展開",
-  "collapsePopup": "ポップアップを折りたたむ",
-  "view": "表示 ({{n}})",
-  "splitView": "分割ビュー",
-  "tableView": "テーブル ビュー",
-  "mapView": "マップ ビュー",
-  "filter": "フィルター: {{title}}",
-  "Resetfilter": "フィルターのリセット",
-  "filterByExtentMsg": "表示されるマップ範囲のレコードのみを表示",
-  "filterByExtentTooltipMsg": "マップのフィーチャを編集中に、「表示範囲によるフィルター」ツールは適用されません"
+  "information": "須_Information____________鷗",
+  "expandPopup": "須_Expand pop-up______________鷗",
+  "collapsePopup": "須_Collapse pop-up________________鷗",
+  "view": "須_View ({{n}})_____________鷗",
+  "splitView": "須_Split view_____________________鷗",
+  "tableView": "須_Table view_____________________鷗",
+  "mapView": "須_Map view_________________鷗",
+  "filter": "須_Filter: {{title}}__________________鷗",
+  "Resetfilter": "須_Reset Filter_____________鷗",
+  "filterByExtentMsg": "須_Only show records in visible map extent_____________________鷗",
+  "filterByExtentTooltipMsg": "須_While editing a feature in the map, the 'filter by visible extent' tool will not be respected________________________________________________鷗"
 }

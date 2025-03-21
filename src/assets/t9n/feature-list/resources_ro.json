@@ -1,8 +1,8 @@
-{
-  "error": "Eroare",
-  "featureErrorMsg": "Nu s-au găsit înregistrări.",
-  "featureErrorMsgInCurrentMapView": "Nu există rezultate în vizualizarea hărții curente",
-  "thousandsAbbreviation": "{{abbreviated_value}} k",
-  "millionsAbbreviation": "{{abbreviated_value}} M",
-  "searchPlaceholder": "Căutare text în câmpul {{fields}}"
+﻿{
+  "error": "Ă_Error___________ș",
+  "featureErrorMsg": "Ă_No records found__________________ș.",
+  "featureErrorMsgInCurrentMapView": "Ă_No results within the current map view____________________ș",
+  "thousandsAbbreviation": "Ă_{{abbreviated_value}}k_______________________ș",
+  "millionsAbbreviation": "Ă_{{abbreviated_value}}M_______________________ș",
+  "searchPlaceholder": "Ă_Search text in {{fields}} field_________________ș"
 }

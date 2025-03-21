@@ -1,10 +1,10 @@
-{
-  "mapName": "Kartes nosaukums",
-  "more": "Vairāk",
+﻿{
+  "mapName": "ķ_Map Name_________________ū",
+  "more": "ķ_More_________ū",
   "filters": "Filtri",
-  "zoom": "Tālummaiņa",
-  "refresh": "Atsvaidzināt",
-  "editMultiple": "Rediģēt vairākus",
-  "clearSelection": "Notīrīt izvēli",
+  "zoom": "ķ_Zoom_________ū",
+  "refresh": "ķ_Refresh_______________ū",
+  "editMultiple": "ķ_Edit multiple______________ū",
+  "clearSelection": "ķ_Clear selection________________ū",
   "share": "Koplietot"
 }

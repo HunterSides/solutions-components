@@ -1,5 +1,5 @@
-{
-  "enableSpatialReference": "Activer le paramètre de référence spatiale",
-  "enableDefaultSpatialReference": "Activer la référence spatiale par défaut (Web Mercator 3857)",
-  "featureServicesHeading": "Appliquez la sélection de références spatiales à ces services d'entités (sélectionnez-en au moins un) :"
+﻿{
+  "enableSpatialReference": "æ_Enable spatial reference parameter__________________Â",
+  "enableDefaultSpatialReference": "æ_Enable default spatial reference (Web Mercator 3857)___________________________Â",
+  "featureServicesHeading": "æ_Apply spatial reference selection to these feature services (select at least one)__________________________________________Â:"
 }
