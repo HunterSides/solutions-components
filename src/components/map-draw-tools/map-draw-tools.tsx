@@ -297,7 +297,11 @@ export class MapDrawTools extends LitElement {
    * @protected
    */
   protected async _initModules(): Promise<void> {
-    const [GraphicsLayer, Sketch, SketchViewModel] = await loadModules(['esri/layers/GraphicsLayer', 'esri/widgets/Sketch', 'esri/widgets/Sketch/SketchViewModel']);
+    const [GraphicsLayer, Sketch, SketchViewModel] = await loadModules([
+      'esri/layers/GraphicsLayer',
+      'esri/widgets/Sketch',
+      'esri/widgets/Sketch/SketchViewModel'
+    ]);
     this.GraphicsLayer = GraphicsLayer;
     this.Sketch = Sketch;
     this.SketchViewModel = SketchViewModel;
@@ -487,7 +491,7 @@ export class MapDrawTools extends LitElement {
    */
   protected _updateGraphics(): void {
     setTimeout(() => {
-      if (this.graphics.length === 1) {
+      if (this.graphics.length === 1 && this._sketchWidget) {
         void this._sketchWidget.update(this.graphics, {
           tool: 'reshape',
           enableRotation: false,
