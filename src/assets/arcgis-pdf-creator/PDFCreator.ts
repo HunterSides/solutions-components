@@ -27,7 +27,7 @@
   Subclass for the jsPDF library: PDFCreator_jsPDF
 */
 //--------------------------------------------------------------------------------------------------------------------//
-var EPageType;
+var EPageType: any;
 (function (EPageType) {
     EPageType["A4"] = "A4";
     EPageType["ANSI_A"] = "ANSI A";
@@ -105,7 +105,7 @@ class PDFCreator {
     /**
      * @class PDFCreator
      */
-    static getPageSize(pageType) {
+    static getPageSize(pageType: any) {
         if (typeof pageType === "string") {
             pageType = pageType === EPageType.A4 ? EPageType.A4 : EPageType.ANSI_A;
         }
@@ -120,6 +120,8 @@ class PDFCreator {
                     width: 8.5,
                     height: 11
                 };
+            default:
+                return undefined;
         }
     }
     //-- Public methods ------------------------------------------------------------------------------------------------//
@@ -143,7 +145,7 @@ class PDFCreator {
      *
      * @class PDFCreator
      */
-    applyOpacity(colorIntensity, opacity) {
+    applyOpacity(colorIntensity: any, opacity: any) {
         const backgroundColorIntensity = 1;
         return (colorIntensity * opacity) + backgroundColorIntensity * (1 - opacity);
     }
@@ -155,12 +157,12 @@ class PDFCreator {
      *
      * @class PDFCreator
      */
-    drawImage(imageDataUrl, options) {
+    drawImage(_imageDataUrl: any, _options: any) {
     }
     /**
      * @class PDFCreator
      */
-    drawLine(options) {
+    drawLine(options: any) {
         const updatedOptions = {
             ...this.lineOptions,
             ...options
@@ -191,7 +193,7 @@ class PDFCreator {
     /**
      * @class PDFCreator
      */
-    drawRectangle(options) {
+    drawRectangle(options: any) {
         const updatedOptions = {
             ...this.rectangleOptions,
             ...options
@@ -210,8 +212,8 @@ class PDFCreator {
     /**
      * @class PDFCreator
      */
-    drawTable(text, options) {
-        const updatedOptions = {};
+    drawTable(_text: any, options: any) {
+        const updatedOptions: any = {};
         updatedOptions.lineProperties = {
             ...this.tableOptions.lineProperties,
             ...options.lineProperties
@@ -232,7 +234,7 @@ class PDFCreator {
     /**
      * @class PDFCreator
      */
-    drawText(text, options) {
+    drawText(_text: any, options: any) {
         const updatedOptions = {
             ...this.textOptions,
             ...options
@@ -250,7 +252,7 @@ class PDFCreator {
      *
      * @class PDFCreator
      */
-    fontAscenderBaselineHeight(fontPoints) {
+    fontAscenderBaselineHeight(fontPoints: any) {
         return fontPoints * this.fontProps.fontResolutionInchesPerPoint;
     }
     /**
@@ -258,7 +260,7 @@ class PDFCreator {
      *
      * @class PDFCreator
      */
-    fontAscenderDescenderHeight(fontPoints) {
+    fontAscenderDescenderHeight(fontPoints: any) {
         return this.fontProps.fontFullHeightRatio * this.fontAscenderBaselineHeight(fontPoints);
     }
     /**
@@ -269,7 +271,7 @@ class PDFCreator {
      *
      * @class PDFCreator
      */
-    getFontFileName(lang) {
+    getFontFileName(lang: any) {
         let fontFile = "0b7681dc140844ee9f409bdac249fbf0-general";
         if (lang === "ja") {
             fontFile = "0b7681dc140844ee9f409bdac249fbf0-japanese";
@@ -296,7 +298,7 @@ class PDFCreator {
      *
      * @class PDFCreator
      */
-    getTextWidth(text, fontSize) {
+    getTextWidth(text: any, fontSize: any) {
         const ratioWidthToHeight = 0.6;
         // Return a value for testing
         return text.length * fontSize * this.fontProps.fontResolutionInchesPerPoint * ratioWidthToHeight;
@@ -304,7 +306,7 @@ class PDFCreator {
     /**
      * @class PDFCreator
      */
-    hexToRGB(hex, opacity = 1 // 0..1
+    hexToRGB(hex: any, opacity: any = 1 // 0..1
     ) {
         const colorParts = /^([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
         return colorParts ? {
@@ -320,10 +322,10 @@ class PDFCreator {
     /**
      * @class PDFCreator
      */
-    async initialize(pageProperties = {}, dataPath = "", lang = "en", title = "", drawNeatline = false) {
+    async initialize(pageProperties: any = {}, dataPath = "", lang = "en", title = "", drawNeatline = false) {
         if (JSON.stringify(pageProperties) !== "{}") {
             this.pageOptions.pageType = pageProperties.pageType === EPageType.A4 ? EPageType.A4 : EPageType.ANSI_A;
-            const pageSize = PDFCreator.getPageSize(this.pageOptions.pageType);
+            const pageSize: any = PDFCreator.getPageSize(this.pageOptions.pageType);
             this.pageOptions.width = pageSize.width;
             this.pageOptions.height = pageSize.height;
             this.pageOptions.leftMargin = pageProperties.leftMargin ?? this.pageOptions.leftMargin;
@@ -345,40 +347,40 @@ class PDFCreator {
     /**
      * @class PDFCreator
      */
-    setDrawColor(drawColor, // eslint-disable-line @typescript-eslint/no-unused-vars
-    opacity = 1 // eslint-disable-line @typescript-eslint/no-unused-vars
+    /* tslint:disable:no-unused-variable */
+    setDrawColor(_drawColor: any, _opacity: any = 1
     ) {
     }
     /**
      * @class PDFCreator
      */
-    setFillColor(fillColor, // eslint-disable-line @typescript-eslint/no-unused-vars
-    opacity = 1 // eslint-disable-line @typescript-eslint/no-unused-vars
+    setFillColor(_fillColor: any, // eslint-disable-line @typescript-eslint/no-unused-vars
+    _opacity: any = 1 // eslint-disable-line @typescript-eslint/no-unused-vars
     ) {
     }
     /**
      * @class PDFCreator
      */
-    setFont(lang // eslint-disable-line @typescript-eslint/no-unused-vars
+    setFont(_lang: any // eslint-disable-line @typescript-eslint/no-unused-vars
     ) {
         return Promise.resolve();
     }
     /**
      * @class PDFCreator
      */
-    setFontColor(fontColor // eslint-disable-line @typescript-eslint/no-unused-vars
+    setFontColor(_fontColor: any// eslint-disable-line @typescript-eslint/no-unused-vars
     ) {
     }
     /**
      * @class PDFCreator
      */
-    setFontSize(fontPoints // eslint-disable-line @typescript-eslint/no-unused-vars
+    setFontSize(_fontPoints: any // eslint-disable-line @typescript-eslint/no-unused-vars
     ) {
     }
     /**
      * @class PDFCreator
      */
-    setLang(lang) {
+    setLang(lang: any) {
         if (this.lang !== lang) {
             this.lang = lang;
             return this.setFont(lang);
@@ -390,10 +392,10 @@ class PDFCreator {
     /**
      * @class PDFCreator
      */
-    setLineWidth(width // eslint-disable-line @typescript-eslint/no-unused-vars
+    setLineWidth(_width: any // eslint-disable-line @typescript-eslint/no-unused-vars
     ) {
     }
-    updateLineProperties(updatedProps) {
+    updateLineProperties(updatedProps: any) {
         if (this.lineOptions.lineProperties.thickness !== updatedProps.thickness) {
             this.setLineWidth(updatedProps.thickness); // Note that this changes the drawing width for ALL vectors!
         }

@@ -222,6 +222,7 @@ export class PdfDownload extends LitElement {
    * @protected
    */
   protected _renderOptions(): void {
+    console.log("99999999999999999999A")
     const s: any = pdfLabelFormats;
     const sortedPdfIndo = (s.default || s).sort((a: any, b: any) => {
       const _a = parseInt(a.descriptionPDF.labelsPerPageDisplay, 10);
@@ -230,9 +231,10 @@ export class PdfDownload extends LitElement {
     });
     sortedPdfIndo.forEach((l: any, i: any) => {
       const option = document.createElement(
-        // TODO: [MIGRATION] If this is dynamically creating a web component, please read the docs: https://qawebgis.esri.com/components/lumina/jsx#rendering-jsx-outside-the-component
+        // TODO: [MIGRATION] If this is dynamically creating a web component,
+        // //please read the docs: https://qawebgis.esri.com/components/lumina/jsx#rendering-jsx-outside-the-component
         'calcite-option',
-      );
+      ) as any;
       option.value = l;
       option.innerHTML = this._getLabelSizeText(l);
       if (this._labelInfoElement.value) {

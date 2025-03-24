@@ -21,8 +21,8 @@ import { jsPDF } from 'jspdf';
  * limitations under the License.
  */
 //--------------------------------------------------------------------------------------------------------------------//
-export class PDFCreator_jsPDF extends PDFCreator {
-    jsDoc;
+class PDFCreator_jsPDF extends PDFCreator {
+    jsDoc: any;
     constructor(jspdfToUse = null) {
         super();
         this.jsDoc = jspdfToUse;
@@ -33,7 +33,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
      *
      * @class PDFCreator_jsPDF
      */
-    addPage() {
+    override addPage() {
         super.addPage();
         this.jsDoc.addPage();
         if (this.pageOptions.drawNeatline) {
@@ -49,7 +49,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
      *
      * @class PDFCreator_jsPDF
      */
-    convertLocaleToJsPDFLanguageCode(lang) {
+    convertLocaleToJsPDFLanguageCode(lang: any) {
         let jsPDF_lang;
         if (lang === "it-it") {
             jsPDF_lang = "it";
@@ -76,7 +76,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
      *
      * @class PDFCreator
      */
-    drawImage(imageDataUrl, options) {
+    override drawImage(imageDataUrl: any, options: any) {
         const alias = ""; // "alias of the image (if used multiple times)"
         const compression = "NONE"; // "compression of the generated JPEG, can have the values 'NONE', 'FAST', 'MEDIUM' and 'SLOW'"
         const rotation = 0; // "rotation of the image in degrees (0-359)"
@@ -85,7 +85,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
     /**
      * @class PDFCreator_jsPDF
      */
-    drawLine(options) {
+    override drawLine(options: any) {
         // Update this.lineOptions
         super.drawLine(options);
         this.jsDoc.line(this.pageOptions.leftMargin + this.lineOptions.x1, this.pageOptions.topMargin + this.lineOptions.y1, this.pageOptions.leftMargin + this.lineOptions.x2, this.pageOptions.topMargin + this.lineOptions.y2, (this.lineOptions.lineProperties.color ? "S" : "") // line vs. nothing
@@ -94,7 +94,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
     /**
      * @class PDFCreator_jsPDF
      */
-    drawRectangle(options) {
+    override drawRectangle(options: any) {
         // Update this.rectangleOptions
         super.drawRectangle(options);
         this.jsDoc.rect(this.pageOptions.leftMargin + this.rectangleOptions.left, this.pageOptions.topMargin + this.rectangleOptions.top, this.rectangleOptions.width, this.rectangleOptions.height, (this.rectangleOptions.lineProperties.color ?
@@ -105,7 +105,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
     /**
      * @class PDFCreator_jsPDF
      */
-    drawTable(text, options) {
+    override drawTable(text: any, options: any) {
         // Update this.tableOptions
         super.drawTable(text, options);
         /*
@@ -129,7 +129,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
     /**
      * @class PDFCreator_jsPDF
      */
-    drawText(text, options) {
+    override drawText(text: any, options: any) {
         // Update this.textOptions
         super.drawText(text, options);
         let left = this.pageOptions.leftMargin + this.textOptions.left;
@@ -150,13 +150,13 @@ export class PDFCreator_jsPDF extends PDFCreator {
      *
      * @class PDFCreator_jsPDF
      */
-    getTextWidth(text, fontSize) {
+    override getTextWidth(text: any, fontSize: any) {
         return this.jsDoc.getStringUnitWidth(text) * fontSize / this.jsDoc.internal.scaleFactor;
     }
     /**
      * @class PDFCreator_jsPDF
      */
-    async initialize(pageProperties = {}, dataPath = "", lang = "en", title = "", drawNeatline = false) {
+    override async initialize(pageProperties: any = {}, dataPath = "", lang = "en", title = "", drawNeatline = false) {
         await super.initialize(pageProperties, dataPath, lang, title, drawNeatline);
         // Start the PDF document if it hasn't already been started
         if (!this.jsDoc) {
@@ -179,13 +179,13 @@ export class PDFCreator_jsPDF extends PDFCreator {
     /**
      * @class PDFCreator_jsPDF
      */
-    save() {
+    override save() {
         this.jsDoc.save(this.title + ".pdf");
     }
     /**
      * @class PDFCreator_jsPDF
      */
-    setDrawColor(drawColor, opacity = 1 // 0..1
+    override setDrawColor(drawColor: any, opacity = 1 // 0..1
     ) {
         const rgb = this.hexToRGB(drawColor, opacity);
         // String inputs are in range 0..1, but jsPDF's TypeScript definitions don't have that variant
@@ -194,7 +194,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
     /**
      * @class PDFCreator_jsPDF
      */
-    setFillColor(fillColor, opacity = 1 // 0..1
+    override setFillColor(fillColor: any, opacity = 1 // 0..1
     ) {
         const rgb = this.hexToRGB(fillColor, opacity);
         // String inputs are in range 0..1, but jsPDF's TypeScript definitions don't have that variant
@@ -203,7 +203,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
     /**
      * @class PDFCreator_jsPDF
      */
-    setFont(lang) {
+    override setFont(lang: any) {
         this.jsDoc.setLanguage(this.convertLocaleToJsPDFLanguageCode(lang));
         const fontFileName = this.getFontFileName(lang);
         // Short-circuit loading font if we already have it.
@@ -226,7 +226,7 @@ export class PDFCreator_jsPDF extends PDFCreator {
     /**
      * @class PDFCreator_jsPDF
      */
-    setFontColor(fontColor) {
+    override setFontColor(fontColor: any) {
         const rgb = this.hexToRGB(fontColor);
         // String inputs are in range 0..1, but jsPDF's TypeScript definitions don't have that variant
         this.jsDoc.setTextColor(rgb.r.toString(), rgb.g.toString(), rgb.b.toString());
@@ -234,13 +234,13 @@ export class PDFCreator_jsPDF extends PDFCreator {
     /**
      * @class PDFCreator_jsPDF
      */
-    setFontSize(fontPoints) {
+    override setFontSize(fontPoints: any) {
         this.jsDoc.setFontSize(fontPoints);
     }
     /**
      * @class PDFCreator_jsPDF
      */
-    setLineWidth(width) {
+    override setLineWidth(width: any) {
         this.jsDoc.setLineWidth(width);
     }
 }
