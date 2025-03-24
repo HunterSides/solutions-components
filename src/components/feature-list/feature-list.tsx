@@ -356,7 +356,12 @@ export class FeatureList extends LitElement {
    * @protected
    */
   protected async initModules(): Promise<void> {
-    const [Color, esriConfig, symbolUtils, reactiveUtils] = await loadModules(['esri/Color', 'esri/config', 'esri/symbols/support/symbolUtils', 'esri/core/reactiveUtils']);
+    const [Color, esriConfig, symbolUtils, reactiveUtils] = await loadModules([
+      'esri/Color',
+      'esri/config',
+      'esri/symbols/support/symbolUtils',
+      'esri/core/reactiveUtils'
+    ]);
     this.Color = Color;
     this.esriConfig = esriConfig;
     this.symbolUtils = symbolUtils;

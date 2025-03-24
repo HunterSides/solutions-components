@@ -199,7 +199,7 @@ export class FloorFilter extends LitElement {
   /** Initialize the floor filter or reset the current view if it already exists */
   protected async _initFloorFilter(view: __esri.MapView): Promise<void> {
     const webMap = view?.map as __esri.WebMap;
-    await webMap.when(() => {
+    webMap && await webMap.when(() => {
       if (view && this.enabled && this.FloorFilter && webMap?.floorInfo) {
         this._initContainer();
         this.floorFilterWidget = new this.FloorFilter({

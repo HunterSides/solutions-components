@@ -2348,7 +2348,7 @@ export class CrowdsourceReporter extends LitElement {
   protected updateFilterLayerDefExpression(defExpressions: string[], operator: string): void {
     const initDefExpression = this._initDefExpressions[this._selectedLayerId];
     const combinedExpressions =
-      defExpressions?.length > 0 && initDefExpression != null
+      defExpressions?.length > 0 && initDefExpression
         ? `(${defExpressions.join(operator)}) AND (${initDefExpression})`
         : defExpressions.length > 0
           ? defExpressions.join(operator)

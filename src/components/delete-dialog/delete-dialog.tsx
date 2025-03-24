@@ -120,7 +120,7 @@ export class DeleteDialog extends LitElement {
 
   /** Renders the component. */
   override render(): JsxNode {
-    const confirmMessage = this.ids.length === 1 ? this._translations?.confirmSingle : this._translations?.confirmMultiple;
+    const confirmMessage = this.ids?.length === 1 ? this._translations?.confirmSingle : this._translations?.confirmMultiple;
 
     return (
       <calcite-dialog

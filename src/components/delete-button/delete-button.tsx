@@ -145,7 +145,7 @@ export class DeleteButton extends LitElement {
       <>
         {this.buttonType === 'button' ? (
           <calcite-button appearance="outline" disabled={!this._deleteEndabled} id="solutions-delete" kind="danger" onClick={() => this._delete()} width="full">
-            {this._translations.deleteCount?.replace('{{n}}', this.ids.length.toString())}
+            {this._translations.deleteCount?.replace('{{n}}', this.ids?.length.toString())}
           </calcite-button>
         ) : (
           <calcite-action appearance="solid" disabled={!this._deleteEndabled} id={this.icon} onClick={() => this._delete()} scale="s" text={this._translations.delete || ""}>
@@ -176,7 +176,7 @@ export class DeleteButton extends LitElement {
   /** Verify if the layer supports delete and that we have 1 or more ids */
   protected _setDeleteEnabled(): void {
     this._supportsDelete = this.layer?.editingEnabled && this.layer?.capabilities?.operations?.supportsDelete ? true : false;
-    this._deleteEndabled = !this.disabled || (this._supportsDelete && this.ids.length > 0);
+    this._deleteEndabled = !this.disabled || (this._supportsDelete && this.ids?.length > 0);
   }
 
   /**

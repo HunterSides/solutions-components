@@ -208,7 +208,7 @@ export class MapLayerPicker extends LitElement {
 
   private async mapViewWatchHandler(): Promise<void> {
     await this._setLayers();
-    if (this.ids.length > 0) {
+    if (this.ids?.length > 0) {
       this._hasValidLayers = true;
       this._hasMultipleLayers = this.ids.length > 1;
       this._setSelectedLayer(this.ids[0]);
@@ -301,7 +301,7 @@ export class MapLayerPicker extends LitElement {
       this._layerElement = this.type === "select" ? this._layerSelectElement : this._layerComboboxElement;
     }
 
-    if (this.ids.length > 0 || this.selectedIds.length === 1) {
+    if (this.ids?.length > 0 || this.selectedIds?.length === 1) {
       const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];
       if (id !== this.selectedIds[0]) {
         this._setSelectedLayer(id);
@@ -338,7 +338,7 @@ export class MapLayerPicker extends LitElement {
 
   /** Called once just after the component is fully loaded and the first render() occurs. */
   loaded(): void {
-    if (this.ids.length > 0 || this.selectedIds.length === 1) {
+    if (this.ids?.length > 0 || this.selectedIds?.length === 1) {
       const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];
       if (this.type === 'select') {
         if (this._layerElement.value) {

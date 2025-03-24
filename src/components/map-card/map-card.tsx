@@ -298,7 +298,9 @@ export class MapCard extends LitElement {
 
   /** Add/remove home widget */
   private enableHomeWatchHandler(): void {
-    this._initHome();
+    if (this.mapView) {
+      this._initHome();
+    }
   }
 
   /** Update the toolbar when the share button is enabled/disabled */
@@ -499,7 +501,12 @@ export class MapCard extends LitElement {
    * @protected
    */
   protected async _initModules(): Promise<void> {
-    const [WebMap, MapView, Home, esriConfig] = await loadModules(['esri/WebMap', 'esri/views/MapView', 'esri/widgets/Home', 'esri/config']);
+    const [WebMap, MapView, Home, esriConfig] = await loadModules([
+      'esri/WebMap',
+      'esri/views/MapView',
+      'esri/widgets/Home',
+      'esri/config'
+    ]);
     this.WebMap = WebMap;
     this.MapView = MapView;
     this.Home = Home;
@@ -512,7 +519,6 @@ export class MapCard extends LitElement {
    * @param webMapInfo the webmap id and name to load
    */
   protected async _loadMap(webMapInfo: IMapInfo): Promise<void> {
-    console.log("load map")
     // on the first render use the default webmap id if provided otherwise use the first child of the provided mapInfos
     const loadDefaultMap = !this._defaultWebmapHonored && this.defaultWebmapId;
     const defaultMap = this.mapInfos?.filter(i => i.id === this.defaultWebmapId);
