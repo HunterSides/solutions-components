@@ -441,9 +441,7 @@ export class PublicNotification extends LitElement {
   // TODO...is this right...the lifecycle method??
   override connectedCallback(): void {
     this._mediaQuery = window.matchMedia('(max-width: 600px)');
-    this._mediaQuery.addEventListener('change', evt =>
-      this._setIsMobile(evt),
-    ) /* TODO: [MIGRATION] If possible, refactor to use on* JSX prop or this.listen()/this.listenOn() utils - they clean up event listeners automatically, thus prevent memory leaks */;
+    this.listenOn(this._mediaQuery, 'change', (evt: any) => this._setIsMobile(evt));
   }
 
   /** Called once just after the component is first connected to the DOM. */
@@ -481,9 +479,11 @@ export class PublicNotification extends LitElement {
 
   /** Called every time the component is disconnected from the DOM */
   override disconnectedCallback(): void {
-    this._mediaQuery.removeEventListener('change', evt =>
-      this._setIsMobile(evt),
-    ) /* TODO: [MIGRATION] If possible, refactor to use on* JSX prop or this.listen()/this.listenOn() utils - they clean up event listeners automatically, thus prevent memory leaks */;
+    // TODO check but don't believe this will be necessary with the switch to listenOn
+    // this._mediaQuery.removeEventListener('change', evt =>
+    //   this._setIsMobile(evt),
+    // ) /* TODO: [MIGRATION] If possible, refactor to use on* JSX prop or this.listen()/this.listenOn() utils -
+    // they clean up event listeners automatically, thus prevent memory leaks */;
   }
 
   //--------------------------------------------------------------------------

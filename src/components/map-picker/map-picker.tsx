@@ -40,6 +40,30 @@ declare global {
 
 export class MapPicker extends LitElement {
 
+  static override styles = styles;
+
+  /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
+  override willUpdate(changes: PropertyValues<this>): void {
+    console.log("MP willUpdate")
+    /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user, but also any default values your component set.
+    To account for this semantics change, the checks for (this.hasUpdated || value != defaultValue) was added in this method
+    Please refactor your code to reduce the need for this check.
+    Docs: https://qawebgis.esri.com/components/lumina/transition-from-stencil#watching-for-property-changes */
+
+    // This was not getting hit on load
+    // if (changes.has('_webMapInfo')) {
+    //   this._webMapInfoWatchHandler(this._webMapInfo, changes.get('_webMapInfo'));
+    // }
+
+    if (changes.has('locale')) {
+      this.localeWatchHandler();
+    }
+
+    if (changes.has('mapInfos') && (this.hasUpdated || this.mapInfos?.length > 0)) {
+      this.mapInfosWatchHandler(this.mapInfos, changes.get('mapInfos'));
+    }
+  }
+
   //--------------------------------------------------------------------------
   //
   //  Properties (public)
@@ -70,9 +94,6 @@ export class MapPicker extends LitElement {
    */
   @state() _translations = useT9n<typeof T9nStrings>({name: "map-picker"});
 
-  /** IMapInfo: id and name of the map to display */
-  @state() _webMapInfo: IMapInfo;
-
   //--------------------------------------------------------------------------
   //
   //  Properties (protected)
@@ -84,6 +105,9 @@ export class MapPicker extends LitElement {
 
   /** string: the id of map currently displayed */
   protected _loadedId = '';
+
+  /** IMapInfo: id and name of the map to display */
+  protected _webMapInfo: IMapInfo;
 
   /** boolean: when true we will not test for any active edits onBeforeMapChange */
   protected _skipEditCheck = false;
@@ -269,8 +293,9 @@ export class MapPicker extends LitElement {
   protected _webMapSelected(webMapInfo: IMapInfo): void {
     const currentId = this._loadedId;
     this._loadedId = webMapInfo.id;
+    let updateWebMapInfo = false;
     if (this._skipEditCheck) {
-      this._webMapInfo = webMapInfo;
+      updateWebMapInfo = true;
     } else {
       const evt = this.beforeMapInfoChange.emit({
         currentId,
@@ -278,8 +303,12 @@ export class MapPicker extends LitElement {
         ref: this.el,
       });
       if (!evt.defaultPrevented) {
-        this._webMapInfo = webMapInfo;
+        updateWebMapInfo = true;
       }
+    }
+    if (updateWebMapInfo) {
+      this._webMapInfoWatchHandler(webMapInfo, this._webMapInfo);
+      this._webMapInfo = webMapInfo;
     }
     this._mapListExpanded = false;
   }
@@ -292,27 +321,5 @@ export class MapPicker extends LitElement {
    */
   protected _chooseMap(): void {
     this._mapListExpanded = !this._mapListExpanded;
-  }
-
-  static override styles = styles;
-
-  /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
-  override willUpdate(changes: PropertyValues<this>): void {
-    console.log("MP willUpdate")
-    /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user, but also any default values your component set.
-    To account for this semantics change, the checks for (this.hasUpdated || value != defaultValue) was added in this method
-    Please refactor your code to reduce the need for this check.
-    Docs: https://qawebgis.esri.com/components/lumina/transition-from-stencil#watching-for-property-changes */
-    if (changes.has('_webMapInfo')) {
-      this._webMapInfoWatchHandler(this._webMapInfo, changes.get('_webMapInfo'));
-    }
-
-    if (changes.has('locale')) {
-      this.localeWatchHandler();
-    }
-
-    if (changes.has('mapInfos') && (this.hasUpdated || this.mapInfos?.length > 0)) {
-      this.mapInfosWatchHandler(this.mapInfos, changes.get('mapInfos'));
-    }
   }
 }

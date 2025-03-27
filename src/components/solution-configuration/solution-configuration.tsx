@@ -55,16 +55,30 @@ export class SolutionConfiguration extends LitElement {
     }
 
     this.solutionItemId && void this._loadSolution(this.solutionItemId);
+    this.listenOn(window, 'solutionStoreHasChanges', (evt: any) => {
+      this._updateSaveability(
+        (this._solutionStoreHasChanges = (evt as any).detail),
+        this._solutionEditorHasChanges,
+        this._solutionEditorHasErrors
+      );
+    });
 
-    window.addEventListener('solutionStoreHasChanges', evt => {
-      this._updateSaveability((this._solutionStoreHasChanges = (evt as any).detail), this._solutionEditorHasChanges, this._solutionEditorHasErrors);
-    }) /* TODO: [MIGRATION] If possible, refactor to use on* JSX prop or this.listen()/this.listenOn() utils - they clean up event listeners automatically, thus prevent memory leaks */;
-    window.addEventListener('solutionEditorHasChanges', evt => {
-      this._updateSaveability(this._solutionStoreHasChanges, (this._solutionEditorHasChanges = (evt as any).detail), this._solutionEditorHasErrors);
-    }) /* TODO: [MIGRATION] If possible, refactor to use on* JSX prop or this.listen()/this.listenOn() utils - they clean up event listeners automatically, thus prevent memory leaks */;
-    window.addEventListener('solutionEditorHasErrors', evt => {
-      this._updateSaveability(this._solutionStoreHasChanges, this._solutionEditorHasChanges, (this._solutionEditorHasErrors = (evt as any).detail));
-    }) /* TODO: [MIGRATION] If possible, refactor to use on* JSX prop or this.listen()/this.listenOn() utils - they clean up event listeners automatically, thus prevent memory leaks */;
+    this.listenOn(window, 'solutionEditorHasChanges', (evt: any) => {
+      this._updateSaveability(
+        this._solutionStoreHasChanges,
+        (this._solutionEditorHasChanges = (evt as any).detail),
+        this._solutionEditorHasErrors
+      );
+    });
+
+    this.listenOn(window, 'solutionEditorHasErrors', (evt: any) => {
+      this._updateSaveability(
+        this._solutionStoreHasChanges,
+        this._solutionEditorHasChanges,
+        (this._solutionEditorHasErrors = (evt as any).detail)
+      );
+    });
+
     this.listenOn<CustomEvent>(window, 'solutionItemSelected', this._solutionItemSelected);
   }
 

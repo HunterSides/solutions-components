@@ -1804,10 +1804,7 @@ export class LayerTable extends LitElement {
         this._table.viewModel.addHandles(changeHandle);
         this._table.on('cell-pointerover', this.tempHighlightOnHover.bind(this));
         this._table.on('cell-pointerout', this._removeTempHighlight.bind(this));
-        this._tableNode.addEventListener(
-          'mouseleave',
-          this._removeTempHighlight.bind(this),
-        ) /* TODO: [MIGRATION] If possible, refactor to use on* JSX prop or this.listen()/this.listenOn() utils - they clean up event listeners automatically, thus prevent memory leaks */;
+        this.listenOn(this._tableNode, 'mouseleave', this._removeTempHighlight);
 
         //Add handle to watch size of the table and update the state to reflect the total count
         const handle = this.reactiveUtils.watch(
@@ -2028,8 +2025,7 @@ export class LayerTable extends LitElement {
       this._refreshHandle.remove();
     }
     if (this._layer) {
-      // TODO see if this can switch to listenOn also
-      this._refreshHandle = this._layer.on('refresh', evt => {
+      this.listenOn(this._layer, 'refresh', (evt: any) => {
         if (evt.dataChanged) {
           void this._updateAllIds();
         }

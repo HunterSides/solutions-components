@@ -307,7 +307,6 @@ export class BufferTools extends LitElement {
       }
 
       this._bufferTimeout = setTimeout(async () => {
-        //const unit = this.
         if (this.geometries?.length > 0 && this.unit && this.distance > 0) {
           if (!this._geodesicBufferOperator.isLoaded()) {
             await this._geodesicBufferOperator.load();
@@ -315,7 +314,6 @@ export class BufferTools extends LitElement {
           const geom = this.geometries[0];
           const sr = geom.spatialReference;
 
-          //TODO update to _geodesicBufferOperator
           const geoms: any = this.geometries;
           const buffer =
             sr.isWGS84 || sr.isWebMercator

@@ -43,7 +43,7 @@ export class SolutionTemplateData extends LitElement {
 
   constructor() {
     super();
-    window.addEventListener('solutionEditorContentChanged', evt => {
+    this.listenOn(window, 'solutionEditorContentChanged', (evt: any) => {
       if (this.itemId) {
         const { id, contents } = (evt as any).detail;
         const [itemId, instanceId] = id.split('|');
@@ -62,7 +62,7 @@ export class SolutionTemplateData extends LitElement {
           this._initializing = false;
         }
       }
-    }) /* TODO: [MIGRATION] If possible, refactor to use on* JSX prop or this.listen()/this.listenOn() utils - they clean up event listeners automatically, thus prevent memory leaks */;
+    });
   }
 
   /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
