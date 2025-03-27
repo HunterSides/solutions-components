@@ -51,7 +51,7 @@
     "jspdf": "^3.0.0",
     "minimist": "^1.2.8",
     "pdf-lib": "^1.17.1",
-    "templates-common-library-esm": "npm:templates-common-library@0.0.581-esm",
+    "templates-common-library": "0.0.629",
     "tslib": "^2.7.0"
   },
   "devDependencies": {

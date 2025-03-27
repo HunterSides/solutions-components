@@ -16,9 +16,9 @@
  */
 
 import type T9nStrings from './assets/t9n/messages.en.json';
-//import { Telemetry } from '@esri/telemetry';
+// import { Telemetry } from '@esri/telemetry';
 import { GoogleAnalytics } from '@esri/telemetry-google-analytics';
-//import { Amazon } from '@esri/telemetry-amazon';
+// import { Amazon } from '@esri/telemetry-amazon';
 import { IConsentResponse } from '../../utils/interfaces';
 import { useT9n } from '../../controllers/useT9n';
 import { PropertyValues } from 'lit';
@@ -243,8 +243,8 @@ export class ConsentManager extends LitElement {
         // });
         // options.plugins.push(amazonTracker);
       }
-      //this._telemetryInstance = new Telemetry(options);
-      //await this._telemetryInstance.init();
+      // this._telemetryInstance = new Telemetry(options);
+      // await this._telemetryInstance.init();
       this._loaded = true;
     }
   }

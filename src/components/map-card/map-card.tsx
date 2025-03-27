@@ -18,7 +18,7 @@
 import type T9nStrings from './assets/t9n/messages.en.json';
 import { loadModules } from '../../utils/loadModules';
 import { AppLayout, IBasemapConfig, IMapChange, IMapInfo, ISearchConfiguration, IToolInfo, IToolSizeInfo, theme, TooltipPlacement } from '../../utils/interfaces';
-import { joinAppProxies } from 'templates-common-library-esm/functionality/proxy';
+import { joinAppProxies } from 'templates-common-library/functionality/proxy';
 import { getFeatureLayerView, goToSelection } from '../../utils/mapViewUtils';
 import { useT9n } from '../../controllers/useT9n';
 import { PropertyValues } from 'lit';

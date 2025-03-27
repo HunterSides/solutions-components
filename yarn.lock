@@ -10085,7 +10085,7 @@ __metadata:
     rimraf: "npm:^6.0.1"
     storybook: "npm:^8.5.6"
     tailwindcss: "npm:3.4.17"
-    templates-common-library-esm: "npm:templates-common-library@0.0.581-esm"
+    templates-common-library: "npm:0.0.629"
     tslib: "npm:^2.7.0"
     typescript: "npm:~5.6.3"
     vite: "npm:^5.4.8"
@@ -10550,10 +10550,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"templates-common-library-esm@npm:templates-common-library@0.0.581-esm":
-  version: 0.0.581-esm
-  resolution: "templates-common-library@npm:0.0.581-esm"
-  checksum: 10/690ad6a4452eb95fdcfd08d227b54e206e9cefb7a06e597b934ce0ec65c69c922177f051892768e3c6dc0d7beec40d68a45943d63a4d3b936b69e5a6b99be8df
+"templates-common-library@npm:0.0.629":
+  version: 0.0.629
+  resolution: "templates-common-library@npm:0.0.629"
+  checksum: 10/0ac1b18615eec09e7e25a8a1a486af9361b3e63f3293da8530c0dcf18be73183a616f2a01cc7c1ac9cb11af389259f3a858ff99e984a9f193b081cc542783ff7
   languageName: node
   linkType: hard
 
