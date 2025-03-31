@@ -35,7 +35,7 @@
     "@babel/core": "^7.26.7",
     "@babel/preset-env": "^7.26.7",
     "@babel/preset-typescript": "^7.26.0",
-    "@babel/types": "^7.26.9",
+    "@babel/types": "^7.27.0",
     "@esri/arcgis-rest-service-admin": "^3.7.0",
     "@esri/eslint-plugin-calcite-components": "^1.2.1",
     "@esri/telemetry": "8.0.0",
