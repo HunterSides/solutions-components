@@ -64,11 +64,6 @@ export class MapLayerPicker extends LitElement {
     if (changes.has('type')) {
       this._layerElement = this.type === "select" ? this._layerSelectElement : this._layerComboboxElement;
     }
-
-    if (this.ids?.length > 0 || this.selectedIds?.length === 1) {
-      const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];
-      void this._setSelectedLayer(id);
-    }
   }
 
   //--------------------------------------------------------------------------

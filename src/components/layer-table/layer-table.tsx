@@ -121,7 +121,9 @@ export class LayerTable extends LitElement {
       this._layerWatchHandler();
     }
 
-    if (changes.has('selectedIds') && (this.hasUpdated || this.selectedIds?.length > 0)) {
+    //if (changes.has('selectedIds') && (this.hasUpdated || this.selectedIds?.length > 0)) {
+    if (changes.has('selectedIds') &&
+      (this.hasUpdated || JSON.stringify(changes.get("selectedIds")) !== JSON.stringify(this.selectedIds))) {
       this.selectedIdsWatchHandler();
     }
   }
