@@ -54,6 +54,58 @@ declare global {
 
 export class MapCard extends LitElement {
 
+  constructor() {
+    super();
+    this.listenOn<CustomEvent>(window, 'mapInfoChange', this.mapInfoChange);
+    this.listenOn(window, 'noLayersFound', this.noLayersFound);
+    this.listenOn(window, 'layerSelectionChange', this.layerSelectionChange);
+    this.enableSingleExpand = true;
+    this.stackTools = true;
+  }
+
+  static override styles = styles;
+
+  static override shadowRootOptions = noShadowRoot;
+
+  /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
+  override willUpdate(changes: PropertyValues<this>): void {
+    /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user, but also any default values your component set.
+    To account for this semantics change, the checks for (this.hasUpdated || value != defaultValue) was added in this method
+    Please refactor your code to reduce the need for this check.
+    Docs: https://qawebgis.esri.com/components/lumina/transition-from-stencil#watching-for-property-changes */
+    if (changes.has('appLayout')) {
+      this.appLayoutWatchHandler();
+    }
+
+    if (changes.has('enableHome')) {
+      this.enableHomeWatchHandler();
+    }
+
+    if (changes.has('enableShare') && (this.hasUpdated || this.enableShare !== false)) {
+      this.enableShareWatchHandler();
+    }
+
+    if (changes.has('locale')) {
+      this.localeWatchHandler();
+    }
+
+    if (changes.has('mapView')) {
+      this.mapViewWatchHandler();
+    }
+
+    if (changes.has('selectedLayer')) {
+      this.selectedLayerWatchHandler();
+    }
+
+    if (changes.has('selectedFeaturesIds')) {
+      this.selectedFeaturesIdsWatchHandler();
+    }
+
+    if (changes.has('_controlsThatFit')) {
+      this._controlsThatFitWatchHandler();
+    }
+  }
+
   //--------------------------------------------------------------------------
   //
   //  Properties (public)
@@ -715,10 +767,26 @@ export class MapCard extends LitElement {
     const mobileClass = this.isMobile ? 'border-top' : '';
     const headerElements = this.isMapLayout ? '' : 'display-none';
     return (
-      <calcite-action-bar class={containerClass} expandDisabled={true} expanded={true} id={this._getId('bar')} layout="horizontal">
-        <map-picker class={mapPickerClass} id="map-picker" isMapLayout={this.isMapLayout} locale={this.locale} mapInfos={this.mapInfos} ref={this._mapPicker} />
+      <calcite-action-bar
+        class={containerClass}
+        expandDisabled={true}
+        expanded={true}
+        id={this._getId('bar')}
+        layout="horizontal"
+      >
+        <map-picker
+          class={mapPickerClass}
+          id="map-picker"
+          isMapLayout={this.isMapLayout}
+          locale={this.locale}
+          mapInfos={this.mapInfos}
+          ref={this._mapPicker}
+        />
 
-        <div class={`mapView-header display-flex ${headerElements}`} id="solutions-map-layer-picker-container">
+        <div
+          class={`mapView-header display-flex ${headerElements}`}
+          id="solutions-map-layer-picker-container"
+        >
           <div class={`border-end ${containerClass} ${mobileClass}`}>
             {this.mapView && (
               <map-layer-picker
@@ -887,55 +955,56 @@ export class MapCard extends LitElement {
     // hide multiple edits for R03
     const showMultipleEdits = this.selectedFeaturesIds?.length > 1 && false;
     if (this._translations) {
-      this._toolInfos = [
-        {
+      const toolInfos: IToolInfo[] = [];
+      toolInfos.push({
+        active: false,
+        icon: 'zoom-to-object',
+        indicator: false,
+        label: this._translations.zoom || "",
+        func: () => this._zoom(),
+        disabled: !featuresSelected,
+        isOverflow: false,
+      });
+      toolInfos.push({
+        active: false,
+        icon: 'filter',
+        indicator: false,
+        label: this._translations.filters || "",
+        func: () => this._toggleFilter(),
+        disabled: false,
+        isOverflow: false,
+      });
+
+      if (showMultipleEdits) {
+        toolInfos.push({
           active: false,
-          icon: 'zoom-to-object',
+          icon: 'pencil',
           indicator: false,
-          label: this._translations.zoom,
-          func: () => this._zoom(),
-          disabled: !featuresSelected,
+          label: this._translations.editMultiple || "",
+          func: () => alert(this._translations.editMultiple),
+          disabled: !showMultipleEdits,
           isOverflow: false,
-        },
-        {
-          active: false,
-          icon: 'filter',
-          indicator: false,
-          label: this._translations.filters,
-          func: () => this._toggleFilter(),
-          disabled: false,
-          isOverflow: false,
-        },
-        showMultipleEdits
-          ? {
-              active: false,
-              icon: 'pencil',
-              indicator: false,
-              label: this._translations.editMultiple,
-              func: () => alert(this._translations.editMultiple),
-              disabled: !showMultipleEdits,
-              isOverflow: false,
-            }
-          : undefined as any, // TODO has to be a better way
-        {
-          active: false,
-          icon: 'refresh',
-          indicator: false,
-          label: this._translations.refresh,
-          func: () => this.selectedLayer?.refresh(),
-          disabled: false,
-          isOverflow: false,
-        },
-        {
-          active: false,
-          icon: 'erase',
-          indicator: false,
-          label: this._translations.clearSelection,
-          func: () => this.clearSelection.emit(),
-          disabled: !featuresSelected,
-          isOverflow: false,
-        },
-      ];
+        });
+      }
+      toolInfos.push({
+        active: false,
+        icon: 'refresh',
+        indicator: false,
+        label: this._translations.refresh || "",
+        func: () => this.selectedLayer?.refresh(),
+        disabled: false,
+        isOverflow: false,
+      });
+      toolInfos.push({
+        active: false,
+        icon: 'erase',
+        indicator: false,
+        label: this._translations.clearSelection || "",
+        func: () => this.clearSelection.emit(),
+        disabled: !featuresSelected,
+        isOverflow: false,
+      });
+      this._toolInfos = toolInfos;
       this._defaultVisibleToolSizeInfos = undefined;
     }
   }
@@ -1089,7 +1158,11 @@ export class MapCard extends LitElement {
    * @param text string the text to display in the tooltip
    * @returns VNode The tooltip node
    */
-  protected _getToolTip(placement: TooltipPlacement, referenceElement: string, text: string | nullish): JsxNode {
+  protected _getToolTip(
+    placement: TooltipPlacement,
+    referenceElement: string,
+    text: string | nullish
+  ): JsxNode {
     return document.getElementById(referenceElement) ? (
       <calcite-tooltip placement={placement} referenceElement={'map-' + referenceElement}>
         <span>{text}</span>
@@ -1119,7 +1192,16 @@ export class MapCard extends LitElement {
    * @param slot slot for the action
    * @returns VNode The node representing the DOM element that will contain the action
    */
-  protected _getAction(active: boolean, icon: string, indicator: boolean, label: string, func: any, disabled: boolean, loading: boolean | undefined, slot?: string): JsxNode {
+  protected _getAction(
+    active: boolean,
+    icon: string,
+    indicator: boolean,
+    label: string,
+    func: any,
+    disabled: boolean,
+    loading: boolean | undefined,
+    slot?: string
+  ): JsxNode {
     const _disabled = this.selectedLayer === undefined ? true : disabled;
     return (
       <div class={'display-flex'} id={this._getId(icon)} slot={slot}>
@@ -1149,57 +1231,5 @@ export class MapCard extends LitElement {
    */
   protected _getId(id: string): string {
     return `solutions-action-${id}`;
-  }
-
-  static override styles = styles;
-
-  static override shadowRootOptions = noShadowRoot;
-
-  /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
-  override willUpdate(changes: PropertyValues<this>): void {
-    /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user, but also any default values your component set.
-    To account for this semantics change, the checks for (this.hasUpdated || value != defaultValue) was added in this method
-    Please refactor your code to reduce the need for this check.
-    Docs: https://qawebgis.esri.com/components/lumina/transition-from-stencil#watching-for-property-changes */
-    if (changes.has('appLayout')) {
-      this.appLayoutWatchHandler();
-    }
-
-    if (changes.has('enableHome')) {
-      this.enableHomeWatchHandler();
-    }
-
-    if (changes.has('enableShare') && (this.hasUpdated || this.enableShare !== false)) {
-      this.enableShareWatchHandler();
-    }
-
-    if (changes.has('locale')) {
-      this.localeWatchHandler();
-    }
-
-    if (changes.has('mapView')) {
-      this.mapViewWatchHandler();
-    }
-
-    if (changes.has('selectedLayer')) {
-      this.selectedLayerWatchHandler();
-    }
-
-    if (changes.has('selectedFeaturesIds')) {
-      this.selectedFeaturesIdsWatchHandler();
-    }
-
-    if (changes.has('_controlsThatFit')) {
-      this._controlsThatFitWatchHandler();
-    }
-  }
-
-  constructor() {
-    super();
-    this.listenOn<CustomEvent>(window, 'mapInfoChange', this.mapInfoChange);
-    this.listenOn(window, 'noLayersFound', this.noLayersFound);
-    this.listenOn(window, 'layerSelectionChange', this.layerSelectionChange);
-    this.enableSingleExpand = true;
-    this.stackTools = true;
   }
 }
