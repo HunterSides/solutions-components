@@ -1451,14 +1451,16 @@ export class LayerTable extends LitElement {
   protected _setToolbarSizeInfos(): void {
     let hasWidth = false;
     this._toolbarSizeInfos = [];
-    this._toolbar.value?.childNodes.forEach((c: any, i) => {
+    this._toolbar.value?.childNodes.forEach((c: any) => {
       // handle the action bar
-      if (i === 0) {
+      if (c.id === 'solutions-action-bar') {
         c.childNodes.forEach((actionbarChild: any) => {
-          this._toolbarSizeInfos.push({
-            id: actionbarChild.id,
-            width: actionbarChild.offsetWidth,
-          });
+          if (actionbarChild.id && actionbarChild.offsetWidth > 0) {
+            this._toolbarSizeInfos.push({
+              id: actionbarChild.id,
+              width: actionbarChild.offsetWidth,
+            });
+          }
           if (!hasWidth) {
             hasWidth = actionbarChild.offsetWidth > 0;
           }
@@ -1521,37 +1523,34 @@ export class LayerTable extends LitElement {
           </calcite-button>
         </calcite-action>
         <calcite-dropdown-group selectionMode="none">
-          {dropdownItems.filter((item: IToolInfo) => {
-            if (item) {
-              return (
-                <calcite-dropdown-group
-                  class={`${item.disabled ? 'disabled' : ''} ${item.icon === 'trash' ? 'delete-red' : ''}`}
-                  selectionMode={'none'}
+          {dropdownItems.reduce((prev, cur: IToolInfo) => {
+            prev.push(
+              <calcite-dropdown-group
+                class={`${cur.disabled ? 'disabled' : ''} ${cur.icon === 'trash' ? 'delete-red' : ''}`}
+                selectionMode={'none'}
+              >
+                <calcite-dropdown-item
+                  disabled={cur.loading}
+                  iconStart={cur.isSublist && this._showHideOpen ? 'chevron-down' : cur.loading ? '' : cur.icon}
+                  id={`layer-table-${cur.icon}`}
+                  onClick={cur.func}
                 >
-                  <calcite-dropdown-item
-                    disabled={item.loading}
-                    iconStart={item.isSublist && this._showHideOpen ? 'chevron-down' : item.loading ? '' : item.icon}
-                    id={`layer-table-${item.icon}`}
-                    onClick={item.func}
-                  >
-                    {item.loading ? (
-                      <div class={'display-flex'}>
-                        <calcite-loader
-                          inline={true}
-                          label={item.label}
-                          scale="m"
-                        />
-                        {item.label}
-                      </div>
-                    ) : (
-                      item.label
-                    )}
-                  </calcite-dropdown-item>
-                </calcite-dropdown-group>
-              );
-            } else {
-              return false;
-            }
+                  {cur.loading ? (
+                    <div class={'display-flex'}>
+                      <calcite-loader
+                        inline={true}
+                        label={cur.label}
+                        scale="m"
+                      />
+                      {cur.label}
+                    </div>
+                  ) : (
+                    cur.label
+                  )}
+                </calcite-dropdown-item>
+              </calcite-dropdown-group>
+            );
+            return prev;
           }, [] as JsxNode[])}
         </calcite-dropdown-group>
         {this._showHideOpen ? this._getFieldlist() : undefined}
