@@ -1121,7 +1121,7 @@ export class CrowdsourceManager extends LitElement {
    * @protected
    */
   protected _filterModal(): JsxNode {
-    const showFilterModal = this._layerExpressions?.length > 0;
+    //const showFilterModal = this._layerExpressions?.length > 0;
     return (
       <calcite-dialog
         class="filter-content-space"
@@ -1134,7 +1134,7 @@ export class CrowdsourceManager extends LitElement {
         width="s"
       >
         {!this._layer?.isTable && this._mapExtentFilter()}
-        {showFilterModal && (
+        {/* {showFilterModal && (
           <instant-apps-filter-list
             autoUpdateUrl={false}
             closeBtn={true}
@@ -1147,7 +1147,7 @@ export class CrowdsourceManager extends LitElement {
             view={this._mapView}
             zoomBtn={false}
           />
-        )}
+        )} */}
       </calcite-dialog>
     );
   }

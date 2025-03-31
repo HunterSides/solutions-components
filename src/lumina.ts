@@ -12,6 +12,7 @@
 /// <reference types="vitest/config" />
 /// <reference types="@vitest/browser/jest-dom.d.ts" />
 /// <reference types="@vitest/browser/providers/playwright" />
+/// <reference types="@arcgis/map-components/types/lumina" />
 /// <reference types="@esri/calcite-components/types/lumina" />
 import type { JSX as JSX$0 } from "@arcgis/instant-apps-components/dist/types/components";
 

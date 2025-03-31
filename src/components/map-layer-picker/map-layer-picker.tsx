@@ -1,4 +1,3 @@
-// TODO: [MIGRATION] manually remove this Stencil import
 /**
  * @license
  * Copyright 2025 Esri
@@ -51,6 +50,26 @@ export class MapLayerPicker extends LitElement {
 
   static override styles = styles;
   static override shadowRootOptions = noShadowRoot;
+
+  /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
+  override willUpdate(changes: PropertyValues<this>): void {
+    if (changes.has('locale')) {
+      this.localeWatchHandler();
+    }
+
+    if (changes.has('mapView')) {
+      this.mapViewWatchHandler();
+    }
+
+    if (changes.has('type')) {
+      this._layerElement = this.type === "select" ? this._layerSelectElement : this._layerComboboxElement;
+    }
+
+    if (this.ids?.length > 0 || this.selectedIds?.length === 1) {
+      const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];
+      void this._setSelectedLayer(id);
+    }
+  }
 
   //--------------------------------------------------------------------------
   //
@@ -121,20 +140,16 @@ export class MapLayerPicker extends LitElement {
   /** "select" | "combobox" | "dropdown": type of component to leverage */
   @property() type: 'select' | 'combobox' | 'dropdown' = 'select';
 
+  //--------------------------------------------------------------------------
+  //
+  //  State (internal)
+  //
+  //--------------------------------------------------------------------------
+
   /**
    * boolean: when true only the selected dropdown item will be rendered
    * temp workaround for https://devtopia.esri.com/WebGIS/arcgis-portal-app-templates/issues/11659
    */
-
-  //--------------------------------------------------------------------------
-
-  //
-
-  //  State (internal)
-
-  //
-
-  //--------------------------------------------------------------------------
   @state() force = false;
 
   /**
@@ -158,17 +173,13 @@ export class MapLayerPicker extends LitElement {
   /** T9nStrings: Strings for the UI */
   @state() _translations = useT9n<typeof T9nStrings>({name: "map-layer-picker"});
 
-  /** boolean: When true the default layer has been loaded once and should no longer be used */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Properties (protected)
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** boolean: When true the default layer has been loaded once and should no longer be used */
   protected defaultLayerHonored = false;
 
   protected _layerElement: any;
@@ -188,24 +199,19 @@ export class MapLayerPicker extends LitElement {
   /** IMapItemHash: id/name lookup */
   protected _tableNameHash: IMapItemHash;
 
-  /** Fetch translations when the locale is updated */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Watch handlers
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** Fetch translations when the locale is updated */
   private async localeWatchHandler(): Promise<void> {
     // to support url param and language switcher
     this.el.lang = this.locale;
   }
 
   /** Called each time the mapView prop is changed. */
-
   private async mapViewWatchHandler(): Promise<void> {
     await this._setLayers();
     if (this.ids?.length > 0) {
@@ -218,17 +224,13 @@ export class MapLayerPicker extends LitElement {
     }
   }
 
-  /** Set the layer by id */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Methods (public)
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** Set the layer by id */
   @method()
   async setLayerById(id: string, skipEditCheck = false): Promise<void> {
     this._skipEditCheck = skipEditCheck;
@@ -258,17 +260,13 @@ export class MapLayerPicker extends LitElement {
     this._setSelectedLayer(this.ids[0]);
   }
 
-  /** Emitted before a new map is loaded */
-
   //--------------------------------------------------------------------------
-
   //
-
   //  Events (public)
-
   //
-
   //--------------------------------------------------------------------------
+
+  /** Emitted before a new map is loaded */
   beforeLayerSelectionChange = createEvent<IBeforeLayerSelectionChange>();
 
   /** Emitted on demand when valid layers are found */
@@ -283,35 +281,6 @@ export class MapLayerPicker extends LitElement {
   /** Called once just after the component is first connected to the DOM. */
   async load(): Promise<void> {
     await this._setLayers();
-  }
-
-  /** Called once just after the component is first connected to the DOM. */
-  /** This lifecycle method is not expected to return a promise. The returned promise will be ignored by Lit rather than awaited. */
-  /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
-  override async willUpdate(changes: PropertyValues<this>): Promise<void> {
-    if (changes.has('locale')) {
-      this.localeWatchHandler();
-    }
-
-    if (changes.has('mapView')) {
-      this.mapViewWatchHandler();
-    }
-
-    if (changes.has('type')) {
-      this._layerElement = this.type === "select" ? this._layerSelectElement : this._layerComboboxElement;
-    }
-
-    if (this.ids?.length > 0 || this.selectedIds?.length === 1) {
-      const id = this.selectedIds.length === 1 ? this.selectedIds[0] : this.ids[0];
-      if (id !== this.selectedIds[0]) {
-        this._setSelectedLayer(id);
-      }
-      // update the layer name when changing the layout (for crowdsource manager)
-      else {
-        const layer = await getLayerOrTable(this.mapView, this.selectedIds[0]);
-        this.selectedName = layer?.title;
-      }
-    }
   }
 
   /** Renders the component. */
@@ -351,21 +320,17 @@ export class MapLayerPicker extends LitElement {
     }
   }
 
+  //--------------------------------------------------------------------------
+  //
+  //  Functions (protected)
+  //
+  //--------------------------------------------------------------------------
+
   /**
    * Create a notice to inform the user that no layers were found
    *
    * @returns Calcite Notice component with the message
    */
-
-  //--------------------------------------------------------------------------
-
-  //
-
-  //  Functions (protected)
-
-  //
-
-  //--------------------------------------------------------------------------
   protected _getInvalidPlaceholder(): JsxNode {
     return (
       <div>
@@ -550,30 +515,37 @@ export class MapLayerPicker extends LitElement {
   }
 
   /** Store the layer name based on the user selection */
-  private _setSelectedLayer(id: string): void {
-    let item;
-    const hasDefaultLayer = this.defaultLayerId && !this.defaultLayerHonored;
-    if (hasDefaultLayer) {
-      item = this._getLayerFromHash(this.defaultLayerId);
-      this.defaultLayerHonored = item !== undefined;
-      id = this.defaultLayerHonored ? this.defaultLayerId : id;
-    }
-    item = item ? item : this._getLayerFromHash(id);
-
-    if (!this._skipEditCheck) {
-      const evt = this.beforeLayerSelectionChange.emit({
-        currentId: this.selectedIds[0],
-        newId: id,
-        ref: this.el,
-      });
-
-      if (evt.defaultPrevented) {
-        return;
+  private async _setSelectedLayer(id: string): Promise<void> {
+    if (id !== this.selectedIds[0]) {
+      let item;
+      const hasDefaultLayer = this.defaultLayerId && !this.defaultLayerHonored;
+      if (hasDefaultLayer) {
+        item = this._getLayerFromHash(this.defaultLayerId);
+        this.defaultLayerHonored = item !== undefined;
+        id = this.defaultLayerHonored ? this.defaultLayerId : id;
       }
+      item = item ? item : this._getLayerFromHash(id);
+
+      if (!this._skipEditCheck) {
+        const evt = this.beforeLayerSelectionChange.emit({
+          currentId: this.selectedIds[0],
+          newId: id,
+          ref: this.el,
+        });
+
+        if (evt.defaultPrevented) {
+          return;
+        }
+      }
+      this.selectedName = item?.name;
+      this.selectedIds = [id];
+      this.layerSelectionChange.emit(this.selectedIds);
+    } else {
+      // TODO this was previously done in willRender
+      // update the layer name when changing the layout (for crowdsource manager)
+      const layer = await getLayerOrTable(this.mapView, this.selectedIds[0]);
+      this.selectedName = layer?.title;
     }
-    this.selectedName = item?.name;
-    this.selectedIds = [id];
-    this.layerSelectionChange.emit(this.selectedIds);
   }
 
   /**
@@ -582,7 +554,9 @@ export class MapLayerPicker extends LitElement {
    * @returns ILayerHashInfo for the id
    */
   protected _getLayerFromHash(id: string): ILayerHashInfo {
-    return Object.keys(this._layerNameHash).indexOf(id) > -1 ? this._layerNameHash[id] : Object.keys(this._tableNameHash).indexOf(id) > -1 ? this._tableNameHash[id] : undefined as any; // TODO
+    return Object.keys(this._layerNameHash).indexOf(id) > -1 ?
+      this._layerNameHash[id] : Object.keys(this._tableNameHash).indexOf(id) > -1 ?
+      this._tableNameHash[id] : undefined as any; // TODO
   }
 
   /**
@@ -649,7 +623,8 @@ export class MapLayerPicker extends LitElement {
     const name = this._tableNameHash[id]?.name;
     const validName = name && this.showTables;
     // TODO
-    return validName ? (s.managedTables as any).indexOf(name) < 0 && (this.enabledTableIds.length > 0 ? this.enabledTableIds.indexOf(id) > -1 : true) : validName !== undefined;
+    return validName ? (s.managedTables as any).indexOf(name) < 0 &&
+      (this.enabledTableIds.length > 0 ? this.enabledTableIds.indexOf(id) > -1 : true) : validName !== undefined;
   }
 
   /**

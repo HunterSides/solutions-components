@@ -20,6 +20,7 @@
     -->
     <style>
       body {
+        display: flex;
         margin: 0px;
       }
 
@@ -60,7 +61,7 @@
       require(['esri/WebMap', 'esri/views/MapView'], (WebMap, MapView) => {
         var webMap = new WebMap({
           portalItem: {
-            id: '6a55f6678208461bb7a26d9e418a00bc',
+            id: '3715f4899bea4b2a948347c5c2357e58',
           },
         });
 
@@ -72,7 +73,11 @@
           center: [-98, 42],
         });
 
-        demo.enabledLayerIds = ['Colorado14ers'];
+        //demo.enabledLayerIds = ['Colorado14ers'];
+
+        demo.addEventListener('layerSelectionChange', (v) => {
+          alert(JSON.stringify(v.detail))
+        })
       });
     </script>
   </head>

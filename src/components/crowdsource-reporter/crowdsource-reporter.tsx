@@ -773,7 +773,7 @@ export class CrowdsourceReporter extends LitElement {
             {this._translations?.filterLayerTitle?.replace('{{title}}', this._selectedLayerName)}
           </div>
           <div slot="content">
-            <instant-apps-filter-list
+            {/* <instant-apps-filter-list
               autoUpdateUrl={false}
               closeBtn={true}
               closeBtnOnClick={() => void this._closeFilter()}
@@ -793,7 +793,7 @@ export class CrowdsourceReporter extends LitElement {
               resetFiltersOnDisconnect={false}
               view={this.mapView}
               zoomBtn={false}
-            />
+            /> */}
           </div>
         </calcite-modal>
       )

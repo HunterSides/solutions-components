@@ -244,7 +244,7 @@ export class LayerTable extends LitElement {
   @state() _showOnlySelected = false;
 
   /** IToolInfo[]: Key details used for creating the tools */
-  @state() _toolInfos: (IToolInfo | undefined)[];
+  @state() _toolInfos: IToolInfo[];
 
   /**
    * Contains the translations for this component.
@@ -1171,137 +1171,144 @@ export class LayerTable extends LitElement {
     });
   }
 
-  /**
+ /**
    * Get the full list of toolInfos.
    * Order is important. They should be listed in the order they should display in the UI from
    * Left to Right for the action bar and Top to Bottom for the dropdown.
    */
-  protected _initToolInfos(): void {
-    const featuresSelected = this._featuresSelected();
-    // hide multiple edits for R03
-    const showMultipleEdits = this.selectedIds.length > 1 && this._layer?.capabilities?.operations?.supportsUpdate && false;
-    const showZoom = !this.mapHidden && !this._layer?.isTable;
-    const featuresEmpty = this._featuresEmpty();
-    const showFilterIcon = !this._layer?.isTable || this._hasFilterExpressions();
-    if (this._translations) {
-      this._toolInfos = [
-        showZoom
-          ? {
-              active: false,
-              icon: 'zoom-to-object',
-              indicator: false,
-              label: this._translations.zoom,
-              func: () => this._zoom(),
-              disabled: !featuresSelected,
-              isOverflow: false,
-            }
-          : undefined,
-        showFilterIcon
-          ? {
-              active: false,
-              icon: 'filter',
-              indicator: false,
-              label: this._translations.filters,
-              func: () => (this.createFilterModal ? this._toggleFilter() : this.toggleFilter.emit()),
-              disabled: false,
-              isOverflow: false,
-            }
-          : undefined,
-        showMultipleEdits
-          ? {
-              active: false,
-              icon: 'pencil',
-              indicator: false,
-              label: this._translations.editMultiple,
-              func: () => alert(this._translations.editMultiple),
-              disabled: !showMultipleEdits,
-              isOverflow: false,
-            }
-          : undefined,
-        this._deleteEnabled
-          ? {
-              active: undefined,
-              icon: 'trash',
-              indicator: undefined,
-              label: this._translations.delete,
-              func: () => this._showDelete(),
-              disabled: !featuresSelected,
-              isDanger: true,
-              isOverflow: false,
-            }
-          : undefined,
-        {
-          active: false,
-          icon: 'erase',
-          indicator: false,
-          label: this._translations.clearSelection,
-          func: () => void this.clearSelection(),
-          disabled: !featuresSelected,
-          isOverflow: false,
-        },
-        {
-          active: false,
-          icon: 'selected-items-filter',
-          indicator: false,
-          label: this._showOnlySelected ? this._translations.showAll : this._translations.showSelected,
-          func: () => this._toggleShowSelected(),
-          disabled: !featuresSelected,
-          isOverflow: false,
-        },
-        {
-          active: false,
-          icon: 'list-check-all',
-          indicator: false,
-          func: async () => await this._selectAll(),
-          label: this._translations.selectAll,
-          disabled: featuresEmpty,
-          isOverflow: false,
-        },
-        {
-          active: false,
-          icon: 'compare',
-          indicator: false,
-          func: async () => await this._switchSelected(),
-          label: this._translations.switchSelected,
-          disabled: featuresEmpty,
-          isOverflow: false,
-        },
-        {
-          active: false,
-          icon: 'refresh',
-          indicator: false,
-          func: () => this._refresh(),
-          label: this._translations.refresh,
-          disabled: false,
-          isOverflow: false,
-        },
-        this.enableCSV
-          ? {
-              active: false,
-              icon: 'export',
-              indicator: false,
-              func: () => void this._exportToCSV(),
-              label: this._translations.exportCSV,
-              loading: this._csvExporting,
-              disabled: featuresEmpty,
-              isOverflow: false,
-            }
-          : undefined,
-        {
-          active: false,
-          icon: this._showHideOpen ? 'chevron-down' : 'chevron-right',
-          indicator: false,
-          func: () => this._toggleShowHide(),
-          label: this._translations.showHideColumns,
-          disabled: false,
-          isOverflow: false,
-          isSublist: true,
-        },
-      ] as IToolInfo[] | undefined[];
+ protected _initToolInfos(): void {
+  const featuresSelected = this._featuresSelected();
+  // hide multiple edits for R03
+  const showMultipleEdits = this.selectedIds.length > 1 && this._layer?.capabilities?.operations?.supportsUpdate && false;
+  const showZoom = !this.mapHidden && !this._layer?.isTable;
+  const featuresEmpty = this._featuresEmpty();
+  const showFilterIcon = !this._layer?.isTable || this._hasFilterExpressions();
+  if (this._translations) {
+    const toolInfos:IToolInfo[] = [];
 
-      this._defaultVisibleToolSizeInfos = undefined;
+    if (showZoom) {
+      toolInfos.push({
+        active: false,
+        icon: 'zoom-to-object',
+        indicator: false,
+        label: this._translations.zoom || "",
+        func: () => this._zoom(),
+        disabled: !featuresSelected,
+        isOverflow: false,
+      });
     }
+
+    if (showFilterIcon) {
+      toolInfos.push({
+        active: false,
+        icon: 'filter',
+        indicator: false,
+        label: this._translations.filters || "",
+        func: () => (this.createFilterModal ? this._toggleFilter() : this.toggleFilter.emit()),
+        disabled: false,
+        isOverflow: false,
+      });
+    }
+
+    if (showMultipleEdits) {
+      toolInfos.push({
+        active: false,
+        icon: 'pencil',
+        indicator: false,
+        label: this._translations.editMultiple || "",
+        func: () => alert(this._translations.editMultiple),
+        disabled: !showMultipleEdits,
+        isOverflow: false,
+      });
+    }
+
+    if (this._deleteEnabled) {
+      toolInfos.push({
+        active: false,
+        icon: 'trash',
+        indicator: false,
+        label: this._translations.delete || "",
+        func: () => this._showDelete(),
+        disabled: !featuresSelected,
+        isDanger: true,
+        isOverflow: false,
+      });
+    }
+
+    toolInfos.push({
+      active: false,
+      icon: 'erase',
+      indicator: false,
+      label: this._translations.clearSelection || "",
+      func: () => void this.clearSelection(),
+      disabled: !featuresSelected,
+      isOverflow: false,
+    });
+    toolInfos.push({
+      active: false,
+      icon: 'selected-items-filter',
+      indicator: false,
+      label: (this._showOnlySelected ? this._translations.showAll : this._translations.showSelected) || "",
+      func: () => this._toggleShowSelected(),
+      disabled: !featuresSelected,
+      isOverflow: false,
+    });
+    toolInfos.push({
+      active: false,
+      icon: 'list-check-all',
+      indicator: false,
+      func: async () => await this._selectAll(),
+      label: this._translations.selectAll || "",
+      disabled: featuresEmpty,
+      isOverflow: false,
+    });
+    toolInfos.push({
+      active: false,
+      icon: 'compare',
+      indicator: false,
+      func: async () => await this._switchSelected(),
+      label: this._translations.switchSelected || "",
+      disabled: featuresEmpty,
+      isOverflow: false,
+    });
+    toolInfos.push({
+      active: false,
+      icon: 'refresh',
+      indicator: false,
+      func: () => this._refresh(),
+      label: this._translations.refresh || "",
+      disabled: false,
+      isOverflow: false,
+    });
+
+    if (this.enableCSV) {
+      toolInfos.push({
+        active: false,
+        icon: 'export',
+        indicator: false,
+        func: () => void this._exportToCSV(),
+        label: this._translations.exportCSV || "",
+        loading: this._csvExporting,
+        disabled: featuresEmpty,
+        isOverflow: false,
+      });
+    }
+
+    toolInfos.push({
+      active: false,
+      icon: this._showHideOpen ? 'chevron-down' : 'chevron-right',
+      indicator: false,
+      func: () => this._toggleShowHide(),
+      label: this._translations.showHideColumns || "",
+      disabled: false,
+      isOverflow: false,
+      isSublist: true,
+    });
+
+    this._toolInfos = toolInfos;
+    this._defaultVisibleToolSizeInfos = undefined;
   }
+}
 
   /**
    * Applies a definition expression when floor field and level are available
@@ -1429,8 +1436,10 @@ export class LayerTable extends LitElement {
     let update = JSON.stringify(controlsThatFit) !== JSON.stringify(this._controlsThatFit);
     const actionbar = document.getElementById('solutions-action-bar');
     actionbar?.childNodes?.forEach((n: any) => {
-      if (skipControls.indexOf(n.id) < 0 && !update) {
-        update = this._controlsThatFit.map(c => c.id).indexOf(n.id) < 0;
+      if (n.id && skipControls.indexOf(n.id) < 0 && !update) {
+        update = this._controlsThatFit.map(c => {
+          return c.id
+      }).indexOf(n.id) < 0;
       }
     });
     if (update) {
@@ -1454,7 +1463,7 @@ export class LayerTable extends LitElement {
             hasWidth = actionbarChild.offsetWidth > 0;
           }
         });
-      } else if (!c.referenceElement) {
+      } else if (!c.referenceElement && c.id) {
         // skip tooltips
         this._toolbarSizeInfos.push({
           id: c.id,
@@ -1475,7 +1484,7 @@ export class LayerTable extends LitElement {
    *
    * @returns IToolInfo[] the list of toolInfos that should not display in the overflow dropdown
    */
-  protected _getActionItems(): (IToolInfo | undefined)[] {
+  protected _getActionItems(): IToolInfo[] {
     return this._toolInfos?.filter(toolInfo => toolInfo && !toolInfo.isOverflow) || [];
   }
 
@@ -1512,7 +1521,7 @@ export class LayerTable extends LitElement {
           </calcite-button>
         </calcite-action>
         <calcite-dropdown-group selectionMode="none">
-          {dropdownItems.filter((item: IToolInfo | undefined) => {
+          {dropdownItems.filter((item: IToolInfo) => {
             if (item) {
               return (
                 <calcite-dropdown-group
@@ -1555,7 +1564,7 @@ export class LayerTable extends LitElement {
    *
    * @returns IToolInfo[] the list of toolInfos that should display in the dropdown
    */
-  protected _getDropdownItems(): (IToolInfo | undefined)[] {
+  protected _getDropdownItems(): IToolInfo[] {
     return this._toolInfos?.filter(toolInfo => toolInfo && toolInfo.isOverflow);
   }
 
@@ -1619,7 +1628,7 @@ export class LayerTable extends LitElement {
   protected _getShare(icon: string): JsxNode {
     return (
       <div class="share-action" id={this._getId(icon)}>
-        <instant-apps-social-share
+        {/* <instant-apps-social-share
           autoUpdateShareUrl={false}
           class="instant-app-share"
           embed={this.shareIncludeEmbed}
@@ -1631,7 +1640,7 @@ export class LayerTable extends LitElement {
           shareButtonType="action"
           socialMedia={this.shareIncludeSocial}
           view={this.mapView}
-        />
+        /> */}
         {this._getToolTip('bottom', icon, this._translations.share || "")}
       </div>
     );
@@ -2014,6 +2023,14 @@ export class LayerTable extends LitElement {
       this._initToolInfos();
       this._controlsThatFitWatchHandler();
       this._updateToolbar();
+      // TODO do not understand why this is lost when we reset the table...for now just add back
+      // maybe safer way for temp workaround would be to check/stroe the classlist when the table is created
+      const tableNodeClasses = ["esri-feature-table", "esri-widget"];
+      tableNodeClasses.forEach(c => {
+        if (!this._tableNode.classList.contains(c)) {
+          this._tableNode.classList.add(c);
+        }
+      });
     } catch (e) {
       console.log(e);
     }
@@ -2025,7 +2042,7 @@ export class LayerTable extends LitElement {
       this._refreshHandle.remove();
     }
     if (this._layer) {
-      this.listenOn(this._layer, 'refresh', (evt: any) => {
+      this._layer.on("refresh", (evt: any) => {
         if (evt.dataChanged) {
           void this._updateAllIds();
         }
@@ -2193,7 +2210,6 @@ export class LayerTable extends LitElement {
    * @protected
    */
   protected _filterModal(): JsxNode {
-    alert('_filterModal how does this one get hit??');
     return (
       <calcite-dialog
         class="filter-content-space"
@@ -2205,7 +2221,7 @@ export class LayerTable extends LitElement {
         open={this._filterOpen}
         widthScale="s"
       >
-        <instant-apps-filter-list
+        {/* <instant-apps-filter-list
           autoUpdateUrl={false}
           closeBtn={true}
           closeBtnOnClick={() => void this._closeFilter()}
@@ -2217,7 +2233,7 @@ export class LayerTable extends LitElement {
           ref={this._filterList}
           view={this.mapView}
           zoomBtn={false}
-        />
+        /> */}
       </calcite-dialog>
     );
   }
