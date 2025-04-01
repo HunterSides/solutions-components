@@ -1022,8 +1022,8 @@ export class LayerTable {
                 <div class="bottom-left text-color height-19" id="solutions-selected-count-div">
                   {
                     this._translations.recordsSelected
-                      .replace("{{total}}", total)
-                      .replace("{{selected}}", selected)
+                      .replace("{{total-number-of-layers}}", total)
+                      .replace("{{selected-number-of-layers}}", selected)
                   }
                 </div>
               ) : undefined
@@ -1201,7 +1201,7 @@ export class LayerTable {
           const fieldInfo = this._layer.getField(fieldName.trim());
           fieldAlias.push(fieldInfo.alias)
         });
-        this._searchPlaceHolder = this._translations.searchPlaceholder.replace("{{fields}}", fieldAlias.join(', '));
+        this._searchPlaceHolder = this._translations.searchPlaceholder.replace("{{field_names}}", fieldAlias.join(', '));
         this._fullTextSearchInfo.push({
           'onFields': ['*'],
           'searchTerm': '',

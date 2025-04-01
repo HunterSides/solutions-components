@@ -15,10 +15,10 @@
   "fetchingData": "Fetching Data",
   "refresh": "Refresh",
   "showAll": "Show all",
-  "recordsSelected": "Total: {{total}} | Selection: {{selected}}",
+  "recordsSelected": "Total: {{total-number-of-layers}} | Selection: {{selected-number-of-layers}}",
   "moreOptions": "More table options",
   "showHideColumns": "Show/hide columns",
-  "searchPlaceholder": "Search text in {{fields}} field",
+  "searchPlaceholder": "Search text in fields: {{field_names}}",
   "photosAndFiles": "Photos and files",
   "attachments": "Attachments",
   "relatedRecords": "Related records"
