@@ -1263,7 +1263,13 @@ export class CrowdsourceManager extends LitElement {
    * @protected
    */
   protected _showMapInFullView(): void {
-    const splitMap = document.getElementById('card-mapView')?.childNodes[0];
+    const childNodes = document.getElementById('card-mapView')?.childNodes;
+    let splitMap: any;
+    childNodes?.forEach(n => {
+      if (!splitMap && (n as any).mapView) {
+        splitMap = n;
+      }
+    });
     const fullMapViewClass = document.getElementById('full-map-view');
     if (splitMap && fullMapViewClass) {
       fullMapViewClass.appendChild(splitMap);

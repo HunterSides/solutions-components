@@ -1438,6 +1438,9 @@ export class LayerTable extends LitElement {
     let update = JSON.stringify(controlsThatFit) !== JSON.stringify(this._controlsThatFit);
     const actionbar = document.getElementById('solutions-action-bar');
     actionbar?.childNodes?.forEach((n: any) => {
+      if (n.nodeType !== 1) {
+        return;
+      }
       if (n.id && skipControls.indexOf(n.id) < 0 && !update) {
         update = this._controlsThatFit.map(c => {
           return c.id
@@ -1454,6 +1457,10 @@ export class LayerTable extends LitElement {
     let hasWidth = false;
     this._toolbarSizeInfos = [];
     this._toolbar.value?.childNodes.forEach((c: any) => {
+      // added this to avoid non-element nodes
+      if (c.nodeType !== 1) {
+        return;
+      }
       // handle the action bar
       if (c.id === 'solutions-action-bar') {
         c.childNodes.forEach((actionbarChild: any) => {

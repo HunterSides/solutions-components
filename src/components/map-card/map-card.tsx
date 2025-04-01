@@ -710,6 +710,9 @@ export class MapCard extends LitElement {
     let update = JSON.stringify(controlsThatFit) !== JSON.stringify(this._controlsThatFit);
     const actionbar = document.getElementById('solutions-action-bar');
     actionbar?.childNodes?.forEach((n: any) => {
+      if (n.nodeType !== 1) {
+        return;
+      }
       if (skipControls.indexOf(n.id) < 0 && !update) {
         update = this._controlsThatFit.map(c => c.id).indexOf(n.id) < 0;
       }
@@ -727,10 +730,16 @@ export class MapCard extends LitElement {
   protected _setToolbarSizeInfos(): void {
     let hasWidth = false;
     this._toolbarSizeInfos = [];
-    this._toolbar?.value?.childNodes.forEach((c: any, i) => {
+    this._toolbar?.value?.childNodes.forEach((c: any) => {
+      if (c.nodeType !== 1) {
+        return;
+      }
       // handle the action bar
-      if (i === 0) {
+      if (c.id === "solutions-action-bar") {
         c.childNodes.forEach((actionbarChild: any) => {
+          if (actionbarChild.nodeType !== 1) {
+            return;
+          }
           this._toolbarSizeInfos.push({
             id: actionbarChild.id,
             width: actionbarChild.offsetWidth,
@@ -869,7 +878,8 @@ export class MapCard extends LitElement {
   protected _getShare(icon: string): JsxNode {
     return (
       <div class="share-action" id={this._getId(icon)}>
-        <instant-apps-social-share
+        {/* TODO causes an error when switching to map view in CM...commenting out for now */}
+        {/* <instant-apps-social-share
           autoUpdateShareUrl={false}
           class="instant-app-share"
           embed={this.shareIncludeEmbed}
@@ -886,7 +896,7 @@ export class MapCard extends LitElement {
           shareButtonType="action"
           socialMedia={this.shareIncludeSocial}
           view={this.mapView}
-        />
+        /> */}
         {this._getToolTip('bottom', icon, this._translations.share)}
       </div>
     );
@@ -1087,11 +1097,12 @@ export class MapCard extends LitElement {
         this._moreDropdown.value.open = false;
       }
     }
+    // TODO evaluate...this was causing the list to remain open in some cases
     // if clicked on map picker then toggle the dropdown
-    if ((e.target as any).tagName === 'MAP-PICKER') {
-      this._mapListExpanded = !this._mapListExpanded;
-      this._mapPicker.value && void this._mapPicker.value.toggle(this._mapListExpanded);
-    }
+    // if ((e.target as any).tagName === 'MAP-PICKER') {
+      // this._mapListExpanded = !this._mapListExpanded;
+      // this._mapPicker.value && void this._mapPicker.value.toggle(this._mapListExpanded);
+    // }
     // if clicked on other place then just close the dropdown
     if ((e.target as any).tagName !== 'MAP-PICKER') {
       this._mapListExpanded = false;

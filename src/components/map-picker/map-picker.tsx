@@ -42,9 +42,7 @@ export class MapPicker extends LitElement {
 
   static override styles = styles;
 
-  /** TODO: [MIGRATION] Consider inlining some of the watch functions called inside of this method to reduce boilerplate code */
   override willUpdate(changes: PropertyValues<this>): void {
-    console.log("MP willUpdate")
     /* TODO: [MIGRATION] First time Lit calls willUpdate(), changes will include not just properties provided by the user, but also any default values your component set.
     To account for this semantics change, the checks for (this.hasUpdated || value != defaultValue) was added in this method
     Please refactor your code to reduce the need for this check.
@@ -120,7 +118,6 @@ export class MapPicker extends LitElement {
 
   /** Called each time the _webMapInfo prop is changed. */
   private _webMapInfoWatchHandler(v: IMapInfo, oldV?: IMapInfo): void {
-    console.log("_webMapInfoWatchHandler")
     if (v && JSON.stringify(v) !== JSON.stringify(oldV)) {
       this._loadedId = v?.id;
       this.mapInfoChange.emit(v);
