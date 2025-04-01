@@ -6,6 +6,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.12.0] - Apr 1st 2025
+* String and package updates
+
 ## [0.11.40] - Mar 3rd 2025
 * Update column templates when mapInfo changes
 
@@ -1096,4 +1099,5 @@ Recover from test releases
 [0.11.38]: https://github.com/Esri/solution.js/compare/v0.11.37...v0.11.38 "v0.11.38"
 [0.11.39]: https://github.com/Esri/solution.js/compare/v0.11.38...v0.11.39 "v0.11.39"
 [0.11.40]: https://github.com/Esri/solution.js/compare/v0.11.39...v0.11.40 "v0.11.40"
-[Unreleased]: https://github.com/Esri/solution.js/compare/v0.11.40...HEAD "Unreleased Changes"
+[0.12.0]: https://github.com/Esri/solution.js/compare/v0.11.40...v0.12.0 "v0.12.0"
+[Unreleased]: https://github.com/Esri/solution.js/compare/v0.12.0...HEAD "Unreleased Changes"

@@ -1,6 +1,6 @@
 {
   "name": "@esri/solutions-components",
-  "version": "0.11.40",
+  "version": "0.12.0",
   "description": "Web Components for Esri's Solutions Applications",
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",
@@ -101,7 +101,7 @@
     "jspdf": "^3.0.1",
     "minimist": "^1.2.8",
     "pdf-lib": "^1.17.1",
-    "templates-common-library-esm": "npm:templates-common-library@0.0.581-esm"
+    "templates-common-library": "0.0.629"
   },
   "repository": {
     "type": "git",
