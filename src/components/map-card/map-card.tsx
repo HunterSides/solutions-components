@@ -18,7 +18,7 @@ import { Component, Element, Event, EventEmitter, Host, h, Listen, Prop, State, 
 import MapCard_T9n from "../../assets/t9n/map-card/resources.json"
 import { loadModules } from "../../utils/loadModules";
 import { AppLayout, IBasemapConfig, IMapChange, IMapInfo, ISearchConfiguration, IToolInfo, IToolSizeInfo, theme, TooltipPlacement } from "../../utils/interfaces";
-import { joinAppProxies } from "templates-common-library-esm/functionality/proxy";
+import { joinAppProxies } from "templates-common-library/functionality/proxy";
 import { getLocaleComponentStrings } from "../../utils/locale";
 import { getFeatureLayerView, goToSelection } from "../../utils/mapViewUtils";
 

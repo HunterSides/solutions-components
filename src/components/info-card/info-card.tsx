@@ -597,7 +597,7 @@ export class InfoCard {
             closeButton: this.showCloseBtn,
             featureMenuHeading: false,
             heading: !this.isMobile
-          }
+          } as any
         });
         this._features.viewModel.highlightEnabled = this.highlightEnabled;
         this.reactiveUtils.watch(
