@@ -1815,22 +1815,26 @@ export class LayerTable extends LitElement {
       });
 
       await this._table.when(() => {
-        const changeHandle = this._table.highlightIds.on('change', evt => {
-          void this._handleOnChange(evt);
-        });
-        this._table.viewModel.addHandles(changeHandle);
-        this._table.on('cell-pointerover', this.tempHighlightOnHover.bind(this));
-        this._table.on('cell-pointerout', this._removeTempHighlight.bind(this));
+        this._table.viewModel.addHandles(
+          this._table.highlightIds.on('change', evt => {
+            void this._handleOnChange(evt);
+          }));
+        this._table.viewModel.addHandles(
+          this._table.on('cell-pointerover', this.tempHighlightOnHover.bind(this))
+        );
+        this._table.viewModel.addHandles(
+          this._table.on('cell-pointerout', this._removeTempHighlight.bind(this))
+        );
         this.listenOn(this._tableNode, 'mouseleave', this._removeTempHighlight);
 
         //Add handle to watch size of the table and update the state to reflect the total count
-        const handle = this.reactiveUtils.watch(
-          () => (this._table as any).size,
-          size => {
-            this._size = size;
-          },
-        );
-        this._table.viewModel.addHandles(handle);
+        this._table.viewModel.addHandles(
+          this.reactiveUtils.watch(
+            () => (this._table as any).size,
+            size => {
+              this._size = size;
+            },
+          ));
       });
     }
   }
@@ -2050,7 +2054,7 @@ export class LayerTable extends LitElement {
       this._refreshHandle.remove();
     }
     if (this._layer) {
-      this._layer.on("refresh", (evt: any) => {
+      this._refreshHandle = this._layer.on("refresh", (evt: any) => {
         if (evt.dataChanged) {
           void this._updateAllIds();
         }

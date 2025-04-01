@@ -298,8 +298,6 @@ export class MapSelectTools extends LitElement {
    */
   private async watchGeometriesHandler(newValue: __esri.Geometry[], oldValue?: __esri.Geometry[]): Promise<void> {
     if (newValue !== oldValue) {
-      const isEmpty = newValue.length === 0;
-      await this._clearResults(isEmpty, isEmpty);
       if (newValue.length > 0) {
         return this._highlightWithOIDsOrGeoms();
       }
@@ -736,14 +734,18 @@ export class MapSelectTools extends LitElement {
       this._searchWidget.popupEnabled = false;
       this._searchWidget.resultGraphicEnabled = false;
 
-      this._searchWidget.on('search-clear', () => {
-        const clearLabel = this._searchClearLabel();
-        void this._clearResults(false, clearLabel);
-      });
+      this._searchWidget.viewModel.addHandles(
+        this._searchWidget.on('search-clear', () => {
+          const clearLabel = this._searchClearLabel();
+          if (this._searchResult?.name) {
+            void this._clearResults(false, clearLabel);
+          }
+        }));
 
-      this._searchWidget.on('select-result', searchResults => {
-        void this._selectResult(searchResults.result);
-      });
+      this._searchWidget.viewModel.addHandles(
+        this._searchWidget.on('select-result', searchResults => {
+          void this._selectResult(searchResults.result);
+        }));
 
       await this._searchWidget.when(() => {
         if (this._searchWidget) {

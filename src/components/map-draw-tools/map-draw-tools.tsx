@@ -390,67 +390,72 @@ export class MapDrawTools extends LitElement {
     this._sketchWidget.viewModel.polygonSymbol = this.polygonSymbol;
 
     let forceCreate = false;
-    this._sketchWidget.on('create', evt => {
-      if (evt.state === 'complete') {
-        this.graphics = [evt.graphic];
-        this.sketchGraphicsChange.emit({
-          graphics: this.graphics,
-          useOIDs: false,
-        });
-
-        if (this.drawMode === EDrawMode.REFINE) {
-          // calling create during complete will force the cancel event
-          // https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#event-create
-          forceCreate = true;
-          this._sketchWidget.viewModel.create(evt.tool);
-        }
-      }
-
-      if (evt.state === 'cancel' && this.drawMode === EDrawMode.REFINE && forceCreate) {
-        forceCreate = !forceCreate;
-        this._sketchWidget.viewModel.create(evt.tool);
-      }
-    });
-
-    this._sketchWidget.on('update', evt => {
-      if (!this.editGraphicsEnabled) {
-        this._sketchWidget.viewModel.cancel();
-        this._sketchViewModel.cancel();
-      } else {
-        const eventType = evt?.toolEventInfo?.type;
-        if (eventType === 'reshape-stop' || eventType === 'move-stop') {
-          this.graphics = evt.graphics;
+    this._sketchWidget.viewModel.addHandles(
+      this._sketchWidget.on('create', evt => {
+        if (evt.state === 'complete') {
+          this.graphics = [evt.graphic];
           this.sketchGraphicsChange.emit({
             graphics: this.graphics,
             useOIDs: false,
           });
+
+          if (this.drawMode === EDrawMode.REFINE) {
+            // calling create during complete will force the cancel event
+            // https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#event-create
+            forceCreate = true;
+            this._sketchWidget.viewModel.create(evt.tool);
+          }
         }
-      }
-    });
 
-    this._sketchWidget.on('delete', () => {
-      this.graphics = [];
-      this.sketchGraphicsChange.emit({
-        graphics: this.graphics,
-        useOIDs: false,
-      });
-    });
+        if (evt.state === 'cancel' && this.drawMode === EDrawMode.REFINE && forceCreate) {
+          forceCreate = !forceCreate;
+          this._sketchWidget.viewModel.create(evt.tool);
+        }
+      }));
 
-    this._sketchWidget.on('undo', evt => {
-      this.graphics = evt.graphics;
-      this.sketchGraphicsChange.emit({
-        graphics: this.graphics,
-        useOIDs: false,
-      });
-    });
+    this._sketchWidget.viewModel.addHandles(
+      this._sketchWidget.on('update', evt => {
+        if (!this.editGraphicsEnabled) {
+          this._sketchWidget.viewModel.cancel();
+          this._sketchViewModel.cancel();
+        } else {
+          const eventType = evt?.toolEventInfo?.type;
+          if (eventType === 'reshape-stop' || eventType === 'move-stop') {
+            this.graphics = evt.graphics;
+            this.sketchGraphicsChange.emit({
+              graphics: this.graphics,
+              useOIDs: false,
+            });
+          }
+        }
+      }));
 
-    this._sketchWidget.on('redo', evt => {
-      this.graphics = evt.graphics;
-      this.sketchGraphicsChange.emit({
-        graphics: this.graphics,
-        useOIDs: false,
-      });
-    });
+    this._sketchWidget.viewModel.addHandles(
+      this._sketchWidget.on('delete', () => {
+        this.graphics = [];
+        this.sketchGraphicsChange.emit({
+          graphics: this.graphics,
+          useOIDs: false,
+        });
+      }));
+
+    this._sketchWidget.viewModel.addHandles(
+      this._sketchWidget.on('undo', evt => {
+        this.graphics = evt.graphics;
+        this.sketchGraphicsChange.emit({
+          graphics: this.graphics,
+          useOIDs: false,
+        });
+      }));
+
+    this._sketchWidget.viewModel.addHandles(
+      this._sketchWidget.on('redo', evt => {
+        this.graphics = evt.graphics;
+        this.sketchGraphicsChange.emit({
+          graphics: this.graphics,
+          useOIDs: false,
+        });
+      }));
   }
 
   /**

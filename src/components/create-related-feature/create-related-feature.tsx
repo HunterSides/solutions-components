@@ -335,7 +335,9 @@ export class CreateRelatedFeature extends LitElement {
         await this._editor.startCreateFeaturesWorkflowAtFeatureCreation(creationInfo);
         //hides the header and footer elements in editor widget
         await this.hideEditorsElements();
-        this._editor.viewModel.featureFormViewModel.on('submit', this.submitted.bind(this));
+        this._editor.viewModel.featureFormViewModel.addHandles(
+          this._editor.viewModel.featureFormViewModel.on('submit', this.submitted.bind(this))
+        );
       }
     }
   }

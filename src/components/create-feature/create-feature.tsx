@@ -539,7 +539,9 @@ export class CreateFeature extends LitElement {
       state => {
         if (state === 'ready' && this._editor.viewModel.featureFormViewModel) {
           this._mapViewContainer.value?.classList?.replace('show-map', 'hide-map');
-          this._editor.viewModel.featureFormViewModel.on('submit', this.submitted.bind(this));
+          this._editor.viewModel.featureFormViewModel.addHandles(
+            this._editor.viewModel.featureFormViewModel.on('submit', this.submitted.bind(this))
+          );
           setTimeout(() => {
             void this._setFloorLevel(this.floorLevel);
           }, 50);
@@ -581,18 +583,19 @@ export class CreateFeature extends LitElement {
         const items: __esri.TemplateItem[] = (this._editor.viewModel.featureTemplatesViewModel.items[0] as any).items;
         //once the feature template is selected handle the event for formSubmit and sketch complete
         //also, hide the headers and footer in the editor as we will be showing our own submit and cancel button
-        this._editor.viewModel.featureTemplatesViewModel.on('select', () => {
-          this.progressStatus.emit(75);
-          setTimeout(() => {
-            //hides the header and footer elements in editor widget
-            this.hideEditorsElements().then(
-              () => {
-                resolve({});
-              },
-              e => reject(e),
-            );
-          }, 700);
-        });
+        this._editor.viewModel.featureTemplatesViewModel.addHandles(
+          this._editor.viewModel.featureTemplatesViewModel.on('select', () => {
+            this.progressStatus.emit(75);
+            setTimeout(() => {
+              //hides the header and footer elements in editor widget
+              this.hideEditorsElements().then(
+                () => {
+                  resolve({});
+                },
+                e => reject(e),
+              );
+            }, 700);
+          }));
         //if only one feature template then directly start geometry creation for that
         if (items.length === 1) {
           this._editor.viewModel.featureTemplatesViewModel.select(items[0]);
@@ -632,12 +635,13 @@ export class CreateFeature extends LitElement {
 
     let pointGeometry: any = undefined;
     // on search get the geometry of the searched location and pass it in sketchViewModel and go to featureForm page
-    this._search.on('search-complete', e => {
-      void this._updatedMapView.goTo(e.results[0].results[0].extent);
-      if (this._selectedLayer.geometryType === 'point') {
-        pointGeometry = e.results[0].results[0]?.feature.geometry;
-      }
-    });
+    this._search.viewModel.addHandles(
+      this._search.on('search-complete', e => {
+        void this._updatedMapView.goTo(e.results[0].results[0].extent);
+        if (this._selectedLayer.geometryType === 'point') {
+          pointGeometry = e.results[0].results[0]?.feature.geometry;
+        }
+      }));
 
     //Add handle to watch if search viewModel state is ready
     const createFeatureHandle = this.reactiveUtils.watch(
