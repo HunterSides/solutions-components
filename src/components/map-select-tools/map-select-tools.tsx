@@ -559,7 +559,7 @@ export class MapSelectTools extends LitElement {
         {this._selectionLoading ? (
           <div>
             <calcite-loader
-              class="info-blue"
+              class="info-blue padding-end-1-2"
               inline={true}
               label={selectionLoading || ""}
               scale="m"

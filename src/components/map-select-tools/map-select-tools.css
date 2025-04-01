@@ -83,6 +83,10 @@
   padding-inline-start: 0.5rem;
 }
 
+.padding-end-1-2 {
+  padding-inline-end: 0.5rem;
+}
+
 .icon {
   --calcite-color-icon-color: var(--calcite-color-brand);
 }

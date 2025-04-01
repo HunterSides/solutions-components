@@ -119,7 +119,12 @@ export class PdfDownload extends LitElement {
    * @returns Promise resolving when function is done
    */
   @method()
-  async downloadCSV(webmap: __esri.Map, exportInfos: IExportInfos, removeDuplicates: boolean, addColumnTitle = true): Promise<void> {
+  async downloadCSV(
+    webmap: __esri.Map,
+    exportInfos: IExportInfos,
+    removeDuplicates: boolean,
+    addColumnTitle = true
+  ): Promise<void> {
     return downloadUtils.downloadCSV(
       webmap,
       exportInfos,
@@ -166,12 +171,9 @@ export class PdfDownload extends LitElement {
 
   /** Renders the component. */
   override render(): JsxNode {
-    return <calcite-select disabled={this.disabled} label="" ref={this._labelInfoElement} />;
-  }
-
-  loaded(): void {
-    // Render the options outside of Stencil's rendering so that it doesn't mangle RTL text with embedded LTR
-    this._renderOptions();
+    return <calcite-select disabled={this.disabled} label="" ref={this._labelInfoElement}>
+      {this._renderOptions()}
+    </calcite-select>;
   }
 
   //--------------------------------------------------------------------------
@@ -200,8 +202,8 @@ export class PdfDownload extends LitElement {
    */
   protected _getLabelSizeText(labelInfo: any): string {
     const lNum = labelInfo.descriptionPDF.labelsPerPageDisplay;
-    const lSize = '&lrm;' + (labelInfo.descriptionPDF.labelWidthDisplay as string) +
-      ' x ' + (labelInfo.descriptionPDF.labelHeightDisplay as string) + '&rlm;';
+    const lSize = (labelInfo.descriptionPDF.labelWidthDisplay as string) +
+      ' x ' + (labelInfo.descriptionPDF.labelHeightDisplay as string);
     return this._translations.pdfLabel ?
       this._translations.pdfLabel.replace('{{n}}', lNum).replace('{{labelSize}}', lSize) : "";
   }
@@ -221,28 +223,24 @@ export class PdfDownload extends LitElement {
    *
    * @protected
    */
-  protected _renderOptions(): void {
+  protected _renderOptions(): JsxNode[] {
     const s: any = pdfLabelFormats;
     const sortedPdfIndo = (s.default || s).sort((a: any, b: any) => {
       const _a = parseInt(a.descriptionPDF.labelsPerPageDisplay, 10);
       const _b = parseInt(b.descriptionPDF.labelsPerPageDisplay, 10);
       return _a < _b ? -1 : _a > _b ? 1 : 0;
     });
-    sortedPdfIndo.forEach((l: any, i: any) => {
-      const option = document.createElement(
-        // TODO: [MIGRATION] If this is dynamically creating a web component, please read the docs: https://qawebgis.esri.com/components/lumina/jsx#rendering-jsx-outside-the-component
-        'calcite-option',
-      );
-      option.value = l;
-      option.innerHTML = this._getLabelSizeText(l);
-      if (this._labelInfoElement.value) {
-        this._labelInfoElement.value.appendChild(option);
-      }
+    return sortedPdfIndo.map((l: any, i: any) => {
+      let selected = false;
       if (this.defaultNumLabelsPerPage ?
           parseInt(l.descriptionPDF.labelsPerPageDisplay, 10) === this.defaultNumLabelsPerPage : i === 0) {
         // Setting selected wasn't enough to trigger it being the 'selectedOption'
-        option.selected = true;
+        selected = true;
       }
+      return (<calcite-option selected={selected} value={l}>
+        {this._getLabelSizeText(l)}
+      </calcite-option>
+      );
     });
   }
 }
