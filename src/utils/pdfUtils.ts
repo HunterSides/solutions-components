@@ -15,15 +15,15 @@
 //  * limitations under the License.
 //  */
 
-// //#region Declarations
+//#region Declarations
 
 //TODO
 
-//import * as PDFCreator from '../assets/arcgis-pdf-creator/PDFCreator';
-//import * as PDFCreator_jsPDF from '../assets/arcgis-pdf-creator/PDFCreator_jsPDF';
+import * as PDFCreator from '../assets/arcgis-pdf-creator/PDFCreator';
+import * as PDFCreator_jsPDF from '../assets/arcgis-pdf-creator/PDFCreator_jsPDF';
 import * as PDFLabels from '../assets/arcgis-pdf-creator/PDFLabels';
-//import { getAssetPath } from '../runtime';
-// //export { ILabel } from '../assets/arcgis-pdf-creator/PDFLabels';
+import { getAssetPath } from '../runtime';
+//export { ILabel } from '../assets/arcgis-pdf-creator/PDFLabels';
 
 // //#endregion
 // //#region Public functions
@@ -44,70 +44,70 @@ export function exportPDF(filename: string, labels: string[][], labelPageDescrip
   console.log(labelPageDescription)
   console.log(title)
   console.log(initialImageDataUrl)
-  //void downloadPDFFile(filename, labels, labelPageDescription, title, initialImageDataUrl);
+  void downloadPDFFile(filename, labels, labelPageDescription, title, initialImageDataUrl);
 }
 
-// //#endregion
-// //#region Private functions
+//#endregion
+//#region Private functions
 
-// /**
-//  * Downloads the PDF file.
-//  *
-//  * @param filename Name to use for file (without file extension); defaults to "export"
-//  * @param labels Labels to write
-//  * @param labelPageDescription Page format to use for labels
-//  * @param title Title for each page
-//  * @param initialImageDataUrl Data URL of image for first page
-//  */
-// async function downloadPDFFile(filename: string, labels: string[][], labelPageDescription: PDFLabels.ILabel, title = '', initialImageDataUrl = ''): Promise<void> {
-//   const pdfLib = new PDFCreator_jsPDF.PDFCreator_jsPDF();
-//   await pdfLib.initialize(
-//     {
-//       pageType: 'ANSI_A',
-//     },
-//     getAssetPath(`assets/arcgis-pdf-creator/`),
-//     'en',
-//     filename, // filename without ".pdf"
-//   );
+/**
+ * Downloads the PDF file.
+ *
+ * @param filename Name to use for file (without file extension); defaults to "export"
+ * @param labels Labels to write
+ * @param labelPageDescription Page format to use for labels
+ * @param title Title for each page
+ * @param initialImageDataUrl Data URL of image for first page
+ */
+async function downloadPDFFile(filename: string, labels: string[][], labelPageDescription: PDFLabels.ILabel, title = '', initialImageDataUrl = ''): Promise<void> {
+  const pdfLib = new PDFCreator_jsPDF.PDFCreator_jsPDF(undefined);
+  await pdfLib.initialize(
+    {
+      pageType: 'ANSI_A',
+    },
+    getAssetPath(`assets/arcgis-pdf-creator/`),
+    'en',
+    filename, // filename without ".pdf"
+  );
 
-//   const labeller = new PDFLabels.PDFLabels();
-//   await labeller.initialize(pdfLib);
+  const labeller = new PDFLabels.PDFLabels();
+  await labeller.initialize(pdfLib);
 
-//   const labelSpec = labelPageDescription.labelSpec;
+  const labelSpec = labelPageDescription.labelSpec;
 
-//   let startingPageNum = 1;
+  let startingPageNum = 1;
 
-//   // Add the screenshot to the PDF
-//   if (initialImageDataUrl) {
-//     const pageProperties = labelSpec.pageProperties;
-//     const pageSize = PDFCreator.PDFCreator.getPageSize(pageProperties.pageType);
+  // Add the screenshot to the PDF
+  if (initialImageDataUrl) {
+    const pageProperties = labelSpec.pageProperties;
+    const pageSize = PDFCreator.PDFCreator.getPageSize(pageProperties.pageType || "");
 
-//     pdfLib.drawImage(initialImageDataUrl, {
-//       x: pageProperties.leftMargin,
-//       y: pageProperties.topMargin,
-//       width: pageSize.width - pageProperties.leftMargin - pageProperties.rightMargin,
-//       height: pageSize.height - pageProperties.topMargin - pageProperties.bottomMargin,
-//     });
+    pdfLib.drawImage(initialImageDataUrl, {
+      x: pageProperties.leftMargin || 0,
+      y: pageProperties.topMargin || 0,
+      width: pageSize.width - (pageProperties.leftMargin || 0) - (pageProperties.rightMargin || 0),
+      height: pageSize.height - (pageProperties.topMargin || 0) - (pageProperties.bottomMargin || 0),
+    });
 
-//     if (title) {
-//       labeller.drawSupplementalText(title, 0, -0.1);
-//     }
+    if (title) {
+      labeller.drawSupplementalText(title, 0, -0.1);
+    }
 
-//     if (labels.length > 0) {
-//       pdfLib.addPage();
-//       ++startingPageNum;
-//     }
-//   }
+    if (labels.length > 0) {
+      pdfLib.addPage();
+      ++startingPageNum;
+    }
+  }
 
-//   // Add the labels to the PDF
-//   await labeller.addLabelsToDoc(
-//     labels,
-//     labelSpec,
-//     startingPageNum,
-//     title, // heading
-//   );
+  // Add the labels to the PDF
+  await labeller.addLabelsToDoc(
+    labels,
+    labelSpec,
+    startingPageNum,
+    title, // heading
+  );
 
-//   pdfLib.save();
-// }
+  pdfLib.save();
+}
 
-// //#endregion
+//#endregion

@@ -152,7 +152,9 @@ export function drawMeasurementLines(
     ...PDFCreator.lineOptions,
     ...options
   };
-  PDFCreator.updateLineProperties(updatedOptions.lineProperties);
+  if (updatedOptions.lineProperties) {
+    PDFCreator.updateLineProperties(updatedOptions.lineProperties);
+  }
   PDFCreator.lineOptions = updatedOptions;
 
   // Draw tick marks along horizontal margin lines
@@ -160,19 +162,21 @@ export function drawMeasurementLines(
     PDFCreator.pageOptions.width,
     PDFCreator.pageOptions.leftMargin,
     PDFCreator.pageOptions.rightMargin,
-    options.tickInterval
+    options.tickInterval || 0
   );
   drawVerticalMeasurementTicks(PDFCreator,
     0,  // first (left) tick within margins
     0,  // top of tick
     numHorizontalTicks,
-    options.tickLength, options.tickInterval  // tick properties
+    options.tickLength || 0,
+    options.tickInterval || 0 // tick properties
   );
   drawVerticalMeasurementTicks(PDFCreator,
     0,  // first (left) tick
     PDFCreator.pageOptions.height - PDFCreator.pageOptions.topMargin - PDFCreator.pageOptions.bottomMargin,  // top of tick
     numHorizontalTicks,
-    -options.tickLength, options.tickInterval  // tick properties
+    -(options.tickLength || 0),
+    options.tickInterval || 0  // tick properties
   );
 
   // Draw tick marks along vertical margin lines
@@ -180,19 +184,21 @@ export function drawMeasurementLines(
     PDFCreator.pageOptions.height,
     PDFCreator.pageOptions.topMargin,
     PDFCreator.pageOptions.bottomMargin,
-    options.tickInterval
+    options.tickInterval || 0
   );
   drawHorizontallMeasurementTicks(PDFCreator,
     0,  // first (top) tick
     0,  // left of tick
     numVerticalTicks,
-    options.tickLength, options.tickInterval  // tick properties
+    options.tickLength || 0,
+    options.tickInterval  || 0 // tick properties
   );
   drawHorizontallMeasurementTicks(PDFCreator,
     0,  // first (top) tick
     PDFCreator.pageOptions.width - PDFCreator.pageOptions.leftMargin - PDFCreator.pageOptions.rightMargin,  // left of tick
     numVerticalTicks,
-    -options.tickLength, options.tickInterval  // tick properties
+    -(options.tickLength  || 0),
+    options.tickInterval || 0  // tick properties
   );
 }
 

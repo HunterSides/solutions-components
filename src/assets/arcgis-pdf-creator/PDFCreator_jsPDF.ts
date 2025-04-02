@@ -31,10 +31,12 @@ export class PDFCreator_jsPDF extends PDFCreator.PDFCreator {
   public jsDoc: jsPDF;
 
   public constructor(
-    jspdfToUse: jsPDF = null
+    jspdfToUse: jsPDF | undefined
   ) {
     super();
-    this.jsDoc = jspdfToUse;
+    if (jspdfToUse) {
+      this.jsDoc = jspdfToUse;
+    }
   }
 
   //-- Public methods ------------------------------------------------------------------------------------------------//
@@ -113,11 +115,11 @@ export class PDFCreator_jsPDF extends PDFCreator.PDFCreator {
     super.drawLine(options);
 
     this.jsDoc.line(
-      this.pageOptions.leftMargin + this.lineOptions.x1,
-      this.pageOptions.topMargin + this.lineOptions.y1,
-      this.pageOptions.leftMargin + this.lineOptions.x2,
-      this.pageOptions.topMargin + this.lineOptions.y2,
-      (this.lineOptions.lineProperties.color ? "S" : "")  // line vs. nothing
+      this.pageOptions.leftMargin + (this.lineOptions.x1  || 0),
+      this.pageOptions.topMargin + (this.lineOptions.y1 || 0),
+      this.pageOptions.leftMargin + (this.lineOptions.x2 || 0),
+      this.pageOptions.topMargin + (this.lineOptions.y2 || 0),
+      (this.lineOptions.lineProperties?.color ? "S" : "")  // line vs. nothing
     );
   }
 
@@ -131,12 +133,12 @@ export class PDFCreator_jsPDF extends PDFCreator.PDFCreator {
     super.drawRectangle(options);
 
     this.jsDoc.rect(
-      this.pageOptions.leftMargin + this.rectangleOptions.left,
-      this.pageOptions.topMargin + this.rectangleOptions.top,
-      this.rectangleOptions.width, this.rectangleOptions.height,
-      (this.rectangleOptions.lineProperties.color ?
-        (this.rectangleOptions.fillColor ? "FD" : "S") :  // border + fill vs. border only
-        (this.rectangleOptions.fillColor ? "F" : "")      // fill only vs. nothing
+      this.pageOptions.leftMargin + (this.rectangleOptions.left || 0),
+      this.pageOptions.topMargin + (this.rectangleOptions.top || 0),
+      this.rectangleOptions.width || 0, (this.rectangleOptions.height || 0),
+      (this.rectangleOptions.lineProperties?.color ?
+        (this.rectangleOptions?.fillColor ? "FD" : "S") :  // border + fill vs. border only
+        (this.rectangleOptions?.fillColor ? "F" : "")      // fill only vs. nothing
       )
     );
   }
@@ -166,8 +168,8 @@ export class PDFCreator_jsPDF extends PDFCreator.PDFCreator {
     );
     */
 
-    const left = this.pageOptions.leftMargin + this.textOptions.left;
-    const top = this.pageOptions.topMargin + this.textOptions.top;
+    const left = this.pageOptions.leftMargin + (this.textOptions.left || 0);
+    const top = this.pageOptions.topMargin + (this.textOptions.top || 0);
     this.jsDoc.text(text[0][0], left, top);
   }
 
@@ -181,14 +183,14 @@ export class PDFCreator_jsPDF extends PDFCreator.PDFCreator {
     // Update this.textOptions
     super.drawText(text, options);
 
-    let left = this.pageOptions.leftMargin + this.textOptions.left;
+    let left = this.pageOptions.leftMargin + (this.textOptions.left || 0);
     if (this.lang === "ar" || this.lang === "he") {
       const textWidth =
         (this.jsDoc.context2d.measureText(text) as any).width *
         this.fontProps.fontResolutionInchesPerPoint;
-      left = this.pageOptions.width - this.pageOptions.leftMargin - textWidth - this.textOptions.left;
+      left = this.pageOptions.width - this.pageOptions.leftMargin - textWidth - (this.textOptions.left || 0);
     }
-    const top = this.pageOptions.topMargin + this.textOptions.top + this.fontAscenderBaselineHeight(this.textOptions.fontPoints);
+    const top = this.pageOptions.topMargin + (this.textOptions.top || 0) + this.fontAscenderBaselineHeight(this.textOptions.fontPoints || 0);
     this.jsDoc.text(text, left, top);
   }
 

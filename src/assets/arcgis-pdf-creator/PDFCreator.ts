@@ -254,6 +254,11 @@ export class PDFCreator {
           width: 8.5,
           height: 11
         };
+      default:
+        return {
+          width: 8.5,
+          height: 11
+        };
     }
   }
 
@@ -297,9 +302,10 @@ export class PDFCreator {
    *
    * @class PDFCreator
    */
+  /* tslint:disable:no-unused-variable */
   public drawImage(
-    imageDataUrl: string,
-    options: IImageOptions
+    _imageDataUrl: string,/* tslint:disable:no-unused-variable */
+    _options: IImageOptions/* tslint:disable:no-unused-variable */
   ): void {
   }
 
@@ -360,7 +366,7 @@ export class PDFCreator {
     this.updateLineProperties(updatedOptions.lineProperties);
     if (this.rectangleOptions.fillColor !== updatedOptions.fillColor ||
       this.rectangleOptions.fillOpacity !== updatedOptions.fillOpacity) {
-      this.setFillColor(updatedOptions.fillColor,
+      this.setFillColor(updatedOptions.fillColor || "",
         updatedOptions.fillOpacity);
     }
 
@@ -371,7 +377,7 @@ export class PDFCreator {
    * @class PDFCreator
    */
   public drawTable(
-    text: string[][],
+    _text: string[][],
     options: ITableOptions
   ): void {
     const updatedOptions: ITableOptions = {};
@@ -384,10 +390,12 @@ export class PDFCreator {
       ...options.textProperties
     }
 
-    if (this.tableOptions.textProperties.fontPoints !== updatedOptions.textProperties.fontPoints) {
+    if (updatedOptions.textProperties.fontPoints &&
+      this.tableOptions.textProperties?.fontPoints !== updatedOptions.textProperties.fontPoints) {
       this.setFontSize(updatedOptions.textProperties.fontPoints);
     }
-    if (this.tableOptions.textProperties.fontColor !== updatedOptions.textProperties.fontColor) {
+    if (updatedOptions.textProperties.fontColor &&
+      this.tableOptions.textProperties?.fontColor !== updatedOptions.textProperties.fontColor) {
       this.setFontColor(updatedOptions.textProperties.fontColor);
     }
     this.updateLineProperties(updatedOptions.lineProperties);
@@ -399,7 +407,7 @@ export class PDFCreator {
    * @class PDFCreator
    */
   public drawText(
-    text: string,
+    _text: string,
     options: ITextOptions
   ): void {
     const updatedOptions: ITextOptions = {
@@ -408,10 +416,10 @@ export class PDFCreator {
     };
 
     if (this.textOptions.fontPoints !== updatedOptions.fontPoints) {
-      this.setFontSize(updatedOptions.fontPoints);
+      this.setFontSize(updatedOptions.fontPoints || 0);
     }
     if (this.textOptions.fontColor !== updatedOptions.fontColor) {
-      this.setFontColor(updatedOptions.fontColor);
+      this.setFontColor(updatedOptions.fontColor || "");
     }
 
     this.textOptions = updatedOptions;
@@ -543,10 +551,10 @@ export class PDFCreator {
   /**
    * @class PDFCreator
    */
+  /* tslint:disable:no-unused-variable */
   public setDrawColor(
-
-    drawColor: string,  // eslint-disable-line @typescript-eslint/no-unused-vars
-    opacity = 1  // eslint-disable-line @typescript-eslint/no-unused-vars
+    _drawColor: string,  // eslint-disable-line @typescript-eslint/no-unused-vars
+    _opacity = 1  // eslint-disable-line @typescript-eslint/no-unused-vars
   ): void {
   }
 
@@ -554,8 +562,8 @@ export class PDFCreator {
    * @class PDFCreator
    */
   public setFillColor(
-    fillColor: string,  // eslint-disable-line @typescript-eslint/no-unused-vars
-    opacity = 1  // eslint-disable-line @typescript-eslint/no-unused-vars
+    _fillColor: string,  // eslint-disable-line @typescript-eslint/no-unused-vars
+    _opacity = 1  // eslint-disable-line @typescript-eslint/no-unused-vars
   ): void {
   }
 
@@ -563,7 +571,7 @@ export class PDFCreator {
    * @class PDFCreator
    */
   public setFont(
-    lang: string  // eslint-disable-line @typescript-eslint/no-unused-vars
+    _lang: string  // eslint-disable-line @typescript-eslint/no-unused-vars
   ): Promise<void> {
     return Promise.resolve();
   }
@@ -572,7 +580,7 @@ export class PDFCreator {
    * @class PDFCreator
    */
   public setFontColor(
-    fontColor: string  // eslint-disable-line @typescript-eslint/no-unused-vars
+    _fontColor: string  // eslint-disable-line @typescript-eslint/no-unused-vars
   ): void {
   }
 
@@ -580,7 +588,7 @@ export class PDFCreator {
    * @class PDFCreator
    */
   public setFontSize(
-    fontPoints: number  // eslint-disable-line @typescript-eslint/no-unused-vars
+    _fontPoints: number  // eslint-disable-line @typescript-eslint/no-unused-vars
   ): void {
   }
 
@@ -602,19 +610,19 @@ export class PDFCreator {
    * @class PDFCreator
    */
   public setLineWidth(
-    width: number  // eslint-disable-line @typescript-eslint/no-unused-vars
+    _width: number  // eslint-disable-line @typescript-eslint/no-unused-vars
   ): void {
   }
 
   public updateLineProperties(
     updatedProps: ILineProperties
   ): void {
-    if (this.lineOptions.lineProperties.thickness !== updatedProps.thickness) {
-      this.setLineWidth(updatedProps.thickness);  // Note that this changes the drawing width for ALL vectors!
+    if (!isNaN(Number(updatedProps.thickness)) && this.lineOptions.lineProperties?.thickness !== updatedProps.thickness) {
+      this.setLineWidth(Number(updatedProps.thickness));  // Note that this changes the drawing width for ALL vectors!
     }
-    if (this.lineOptions.lineProperties.color !== updatedProps.color ||
-      this.lineOptions.lineProperties.opacity !== updatedProps.opacity ) {
-      this.setDrawColor(updatedProps.color,
+    if (this.lineOptions.lineProperties?.color !== updatedProps.color ||
+      this.lineOptions.lineProperties?.opacity !== updatedProps.opacity ) {
+      this.setDrawColor(updatedProps.color || "",
         updatedProps.opacity);  // Note that this changes the drawing color & opacity for ALL vectors!
     }
     this.lineOptions.lineProperties = updatedProps;

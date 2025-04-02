@@ -165,8 +165,8 @@ export class PDFLabels {
   ): Promise<number> {
     return new Promise<number>((resolve) => {
       const labelsPerPageDisplay = labelSpec.numLabelsAcross * labelSpec.numLabelsDown;
-      let column: number;
-      let row: number;
+      let column: number = 0;
+      let row: number = 0;
       let currentLabelLeft: number;
       let currentLabelTop: number;
       const maxLabelTextWidth = labelSpec.labelWidth - (2 * labelSpec.labelPadding);
@@ -174,7 +174,7 @@ export class PDFLabels {
       // Draw
       let currentPageNum = startingPageNum;
 
-      const topOfFirstLabel = labelSpec.pageProperties.topMargin - this.PDFCreator.pageOptions.topMargin;
+      const topOfFirstLabel = (labelSpec.pageProperties.topMargin || 0) - this.PDFCreator.pageOptions.topMargin;
 
       if (heading) {
         this.drawSupplementalText(heading, 0, -0.1);
@@ -264,7 +264,7 @@ export class PDFLabels {
 
   public drawLabelGuidelines(
     labelSpec: ILabelSpec,
-    labelBoundaryLinesProperties: PDFCreator.ILineProperties = null
+    labelBoundaryLinesProperties: PDFCreator.ILineProperties
   ): void {
     // Label boundaries
     if (labelBoundaryLinesProperties !== null) {
@@ -272,8 +272,8 @@ export class PDFLabels {
         this.PDFCreator,
         {
           // Margins in the page spec are absolute but we draw in within the margins
-          x0: labelSpec.pageProperties.leftMargin - this.PDFCreator.pageOptions.leftMargin,
-          y0: labelSpec.pageProperties.topMargin - this.PDFCreator.pageOptions.topMargin,
+          x0: (labelSpec.pageProperties.leftMargin || 0) - this.PDFCreator.pageOptions.leftMargin,
+          y0: (labelSpec.pageProperties.topMargin || 0) - this.PDFCreator.pageOptions.topMargin,
           numAcross: labelSpec.numLabelsAcross,
           numDown: labelSpec.numLabelsDown,
           width: labelSpec.labelWidth,
@@ -339,7 +339,7 @@ export class PDFLabels {
    */
   public getLabelFormat(
     averyPartNumber: string
-  ): ILabel {
+  ): ILabel | null {
     if (this.labelFormats.length > 0) {
       const matches = this.labelFormats.filter(
         (format: any) => averyPartNumber === format.descriptionPDF.averyPartNumber
