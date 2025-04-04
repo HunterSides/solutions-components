@@ -1022,8 +1022,8 @@ export class LayerTable {
                 <div class="bottom-left text-color height-19" id="solutions-selected-count-div">
                   {
                     this._translations.recordsSelected
-                      .replace("{{total-number-of-layers}}", total)
-                      .replace("{{selected-number-of-layers}}", selected)
+                      .replace("{{total-number-of-records}}", total)
+                      .replace("{{selected-number-of-records}}", selected)
                   }
                 </div>
               ) : undefined
