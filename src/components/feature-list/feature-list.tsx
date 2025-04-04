@@ -293,7 +293,7 @@ export class FeatureList {
   async whereClauseHandler(): Promise<void> {
     await this.initializeFeatureItems();
   }
-  
+
   /**
    * Watch for filterByMapExtent change and update the features list
    */
@@ -559,7 +559,7 @@ export class FeatureList {
           const fieldInfo = this._selectedLayer.getField(fieldName.trim());
           fieldAlias.push(fieldInfo.alias);
         });
-        this._searchPlaceHolder = this._translations.searchPlaceholder.replace("{{fields}}", fieldAlias.join(', '));
+        this._searchPlaceHolder = this._translations.searchPlaceholder.replace("{{field_names}}", fieldAlias.join(', '));
         this._fullTextSearchInfo.push({
           'onFields': ['*'],
           'searchTerm': '',
@@ -778,7 +778,7 @@ export class FeatureList {
           this._likeFieldAvailable = true;
           let likes = feature.attributes[likeField] || 0;
           if (likes > 999) {
-            likes = likes > 999999 ? this._translations.millionsAbbreviation.replace("{{abbreviated_value}}", Math.floor(likes / 1000000).toString()) : this._translations.thousandsAbbreviation.replace("{{abbreviated_value}}", Math.floor(likes / 1000).toString());
+            likes = likes > 999999 ? this._translations.millions_value.replace("{{millions_value}}", Math.floor(likes / 1000000).toString()) : this._translations.thousands_value.replace("{{thousands_value}}", Math.floor(likes / 1000).toString());
           }
           this._abbreviatedLikeCount = likes;
         }

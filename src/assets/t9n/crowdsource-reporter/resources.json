@@ -15,7 +15,7 @@
   "featureErrorMsg": "No records found.",
   "currentLocationMsg": "Use my current location",
   "addLocationMsg": "Please add a location.",
-  "submitMsg": "Thank you! Your report was successfully submitted.",
+  "submitMsg": "Your report was successfully submitted.",
   "filterLayerTitle": "Filter: {{title}}",
   "indexOfTotal": "{{index}} of {{total}}",
   "comment": "Comment",

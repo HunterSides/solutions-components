@@ -3,7 +3,7 @@
     "listNamePlaceholder": "Enter name here",
     "searchDistance": "Search distance",
     "select": "Layer",
-    "selectedFeatures": "{{n}} selected features",
+    "selectedFeatures": "Selected features: {{n}}",
     "selectionLoading": "Selection loading",
     "sketch": "Sketch",
     "bufferLayer": "Buffer Layer",

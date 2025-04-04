@@ -2,7 +2,7 @@
   "error": "Error",
   "featureErrorMsg": "No records found.",
   "featureErrorMsgInCurrentMapView": "No results within the current map view",
-  "thousandsAbbreviation": "{{abbreviated_value}}k",
-  "millionsAbbreviation": "{{abbreviated_value}}M",
-  "searchPlaceholder": "Search text in {{fields}} field"
+  "thousands_value": "{{thousands_value}}k",
+  "millions_value": "{{millions_value}}M",
+  "searchPlaceholder": "Search text in fields: {{field_names}}"
 }
