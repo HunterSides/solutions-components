@@ -15,7 +15,7 @@
   "fetchingData": "Fetching Data",
   "refresh": "Refresh",
   "showAll": "Show all",
-  "recordsSelected": "Total: {{total-number-of-layers}} | Selection: {{selected-number-of-layers}}",
+  "recordsSelected": "Total: {{total-number-of-records}} | Selection: {{selected-number-of-records}}",
   "moreOptions": "More table options",
   "showHideColumns": "Show/hide columns",
   "searchPlaceholder": "Search text in fields: {{field_names}}",
