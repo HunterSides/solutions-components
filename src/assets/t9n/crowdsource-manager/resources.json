@@ -4,7 +4,7 @@
   "information": "Information",
   "expandPopup": "Expand pop-up",
   "collapsePopup": "Collapse pop-up",
-  "view": "Show selections ({{n}})",
+  "view": "View ({{n}})",
   "splitView": "Split view",
   "tableView": "Table view",
   "mapView": "Map view",
