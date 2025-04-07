@@ -1,0 +1,4 @@
+/*! All material copyright Esri, All Rights Reserved, unless otherwise specified.
+See https://js.arcgis.com/6.0/esri/copyright.txt for details.
+v6.0.0 */
+import{b as n}from"./MB53G4FK.js";import{a as r,b as a}from"./YJ66OQRR.js";import{a as e}from"./JOVIGN7K.js";import{a as t}from"./KGWLHQEP.js";var d=["hub:event:create","hub:event:edit","hub:event:registrants"],l=()=>{let{startDate:s}=n();return{$async:!0,required:["name","startDate","endDate"],properties:{name:t,startDate:{type:"string",format:"date",formatMinimum:s},startTime:{type:"string"},endTime:{type:"string"},attendanceType:{type:"string",enum:[e.InPerson,e.Online,e.Both],default:e.InPerson},isAllDay:{type:"boolean",default:!1},onlineUrl:{type:"string"},referencedContentIds:{type:"array",maxItems:1,items:{type:"string"},default:[]}},allOf:[a,r]}};export{d as a,l as b};

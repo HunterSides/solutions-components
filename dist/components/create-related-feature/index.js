@@ -1,0 +1,3 @@
+import "@esri/calcite-components/components/calcite-notice";
+import "@esri/calcite-components/components/calcite-loader";
+export * from "./customElement.js";

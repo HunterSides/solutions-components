@@ -1,0 +1,10 @@
+import "@esri/calcite-components/components/calcite-loader";
+import "@esri/calcite-components/components/calcite-tabs";
+import "@esri/calcite-components/components/calcite-tab-nav";
+import "@esri/calcite-components/components/calcite-tab-title";
+import "@esri/calcite-components/components/calcite-tab";
+import "../solution-contents/index.js";
+import "@esri/calcite-components/components/calcite-button";
+import "../solution-item/index.js";
+import "../solution-spatial-ref/index.js";
+export * from "./customElement.js";

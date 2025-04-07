@@ -1,0 +1,4 @@
+/*! All material copyright Esri, All Rights Reserved, unless otherwise specified.
+See https://js.arcgis.com/6.0/esri/copyright.txt for details.
+v6.0.0 */
+var C=(E=>(E.GRID="GRID",E.HORIZONTAL="HORIZONTAL",E.VERTICAL="VERTICAL",E))(C||{}),T=(E=>(E[E.Add=0]="Add",E[E.Update=1]="Update",E[E.Remove=2]="Remove",E[E.None=3]="None",E[E.Obsolete=4]="Obsolete",E))(T||{}),a=(E=>(E[E.LIST=0]="LIST",E[E.SELECT=1]="SELECT",E[E.EXPORT=2]="EXPORT",E[E.REFINE=3]="REFINE",E))(a||{}),I=(E=>(E.ADD="ADD",E.REMOVE="REMOVE",E))(I||{}),S=(E=>(E.SEARCH="SEARCH",E.SELECT="SELECT",E.SKETCH="SKETCH",E.REFINE="REFINE",E))(S||{}),e=(E=>(E.CSV="CSV",E.PDF="PDF",E))(e||{}),s=(E=>(E.SKETCH="SKETCH",E.REFINE="REFINE",E))(s||{}),A="{{params.wkid||",N="}}";export{C as a,T as b,a as c,I as d,S as e,e as f,s as g,A as h,N as i};
