@@ -59,6 +59,8 @@ import type { FeatureList } from '../feature-list/feature-list';
 import type { FeatureDetails } from '../feature-details/feature-details';
 import type { CreateFeature } from '../create-feature/create-feature';
 
+import "@arcgis/instant-apps-components";
+
 declare global {
   interface DeclareElements {
     'crowdsource-reporter': CrowdsourceReporter;
@@ -285,7 +287,7 @@ export class CrowdsourceReporter extends LitElement {
    * Contains the translations for this component.
    * All UI strings should be defined here.
    */
-  @state() _translations = useT9n<typeof T9nStrings>({name: "crowdsource-reporter"});
+  @state() _translations = useT9n<typeof T9nStrings>({ blocking: true, name: "crowdsource-reporter", });
 
   /** number: Show the updated progress bar status */
   @state() _updatedProgressBarStatus = 25;
